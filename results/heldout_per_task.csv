@@ -1,0 +1,12 @@
+task,description,voxposer_port,spark,ours
+t0,open bottom drawer,0,19,25
+t1,plate on stove,0,25,25
+t2,bottle in bowl,2,3,3
+t3,open top drawer (cheese inside),0,22,25
+t4,plate on drawer top,0,12,12
+t5,push cheese to stove front,1,1,17
+t6,bottle in bowl (duplicate),1,5,5
+t7,turn off stove,0,7,7
+t8,bottle on plate,7,20,20
+t9,cream cheese on rack,15,2,2
+total (of 250),,26,116,141

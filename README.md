@@ -20,6 +20,41 @@ On 250 held-out episodes (states 25-49): our VoxPoser port 26, SPARK 116, ours 1
 | `robostream/` | Occlusion-memory control experiment without hidden-state leakage (record script, analysis, results, figures) |
 | `deployment/` | Environment setup: RLBench + CoppeliaSim + VoxPoser (pixi), vLLM environment, SPARK scripts and submodule list |
 
+## Results and visualizations
+
+All clips are real recorded simulator episodes (annotation labels only are drawn). Held-out LIBERO-PRO Goal states 25-49, Strict protocol, 250 episodes per method.
+
+| VoxPoser port | SPARK | Ours (part-aware grounding + closed-loop push) |
+|---|---|---|
+| 26/250 | 116/250 | **141/250** |
+
+Per task: [`results/heldout_per_task.csv`](results/heldout_per_task.csv). Paired by state: 26 states where only ours succeeds (t0 6, t3 3, t5 16, t7 1) vs 1 where only SPARK does (t7), sign test p = 4e-7.
+Seven of ten tasks have unchanged aggregate counts; the gain is concentrated in t0, t3 and t5. On t5 the "ours" arm also has part-aware grounding on, so +16 is both changes together.
+Push controls on development states (t5): exact-length open loop 2/10 vs closed loop 8/10; with a 4 cm injected error 0/10 vs 9/10; friction x0.3 0/16 vs 9/16 (p = 0.0008).
+Not shown to help: the VoxPoser H1 recovery (3/4 vs 4/4 for a backtracking baseline, p = 0.25). Every number is listed with its source in `spark/html_experiments/recompute/NUMBERS.md`.
+
+**1. Part-aware grounding, task "open the bottom drawer", state 33.** Original SPARK opens the top drawer; ours opens the bottom one.
+
+![drawer](results/media/drawer_state33_baseline_vs_ours.gif)
+![drawer final frames](results/media/s33_wrong_vs_correct_drawer.png)
+![SAM3 masks](results/media/grounding_masks.png)
+
+**2. Closed-loop push, t5 "push the cream cheese to the front of the stove", state 38.** Left: fixed-length push; right: stops when the observed cheese is in place.
+
+![push](results/media/push_state38_baseline_vs_ours.gif)
+![push keyframes](results/media/push_pair_keyframes.png)
+![push top-down](results/media/push_topdown.png)
+
+**3. VoxPoser: execution failure (H1, injected slip) and planning failure.** Same slip applied to both methods (recording from the first integration run, 128 px upscaled); an integration demonstration, not a statistical win.
+
+![H1 slip](results/media/h1_slip_baseline_vs_ours.gif)
+![H1 frames](results/media/h1_slip_sequence.png)
+
+TakeLidOffSaucepan seed 1: the LLM writes `grasp the saucepan` instead of the lid; execution follows the program, so this is a planning error, not a recovery problem.
+
+![lid](results/media/lid_planning_failure_seed1.gif)
+![lid frames](results/media/lid_planning_failure_sequence.png)
+
 ## Which code reproduces which experiment
 
 | Experiment | Where |
