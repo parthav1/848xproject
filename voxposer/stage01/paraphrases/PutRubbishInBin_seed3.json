@@ -1,0 +1,13 @@
+{
+  "task": "PutRubbishInBin",
+  "seed": 3,
+  "variation": 0,
+  "variation_count": 1,
+  "descriptions": [
+    "put rubbish in bin",
+    "drop the rubbish into the bin",
+    "pick up the rubbish and leave it in the trash can",
+    "throw away the trash, leaving any other objects alone",
+    "chuck way any rubbish on the table rubbish"
+  ]
+}

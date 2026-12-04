@@ -1,0 +1,46 @@
+{
+  "status": "submitted before observing held-out results",
+  "model": "Qwen2.5-Coder-14B-Instruct BF16",
+  "revision": "aedcc2d42b622764e023cf882b6652e646b95671",
+  "seeds": [
+    3,
+    5,
+    11
+  ],
+  "scope": "Held out from seed0 map experiments; seed11 has been used in a different tactile pilot",
+  "instruction": "touch the target sphere with the gripper",
+  "methods": [
+    "periodic target-map rebuild",
+    "observed displacement-triggered rebuild"
+  ],
+  "displacement_threshold_m": 0.02,
+  "conditions": [
+    "no disturbance",
+    "two progress-triggered target shifts"
+  ],
+  "trial_count": 12,
+  "shared_budget": {
+    "waypoints_per_plan": 5,
+    "maximum_plans": 20
+  },
+  "inputs": "Official demo RGB-D point clouds with simulator object masks; no real detector validation",
+  "metrics": [
+    "task success",
+    "actual perturbation count",
+    "contacts",
+    "actual planning calls",
+    "map rebuilds",
+    "observer checks",
+    "language tokens",
+    "measured wall times"
+  ],
+  "rules": [
+    "Keep all seeds and outcomes, including missed events and numerical failures",
+    "Do not infer reduced camera acquisition from fewer map rebuilds",
+    "Do not retune2cm threshold after held-out outcomes",
+    "Record geometric initial-state agreement and generated-code agreement",
+    "Report tradeoffs and all methods, even if event triggering is worse"
+  ],
+  "job_id": 8576438,
+  "method_order": "Counterbalanced by seed-list index: periodic/event, event/periodic, periodic/event"
+}

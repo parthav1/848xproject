@@ -1,0 +1,13 @@
+# E0a/E0c: replay of /fs/gamma-projects/FFD3D/Junhui/vox_wt_e0e1/runs/20261126_e0_live_k1 episodes from their llm_cache (no LLM), GIF off
+TakeLidOffSaucepan_seed0|--task TakeLidOffSaucepan --seed 0 --replay /fs/gamma-projects/FFD3D/Junhui/vox_wt_e0e1/runs/20261126_e0_live_k1/TakeLidOffSaucepan_seed0
+PutRubbishInBin_seed0|--task PutRubbishInBin --seed 0 --replay /fs/gamma-projects/FFD3D/Junhui/vox_wt_e0e1/runs/20261126_e0_live_k1/PutRubbishInBin_seed0
+SlideBlockToTarget_seed0|--task SlideBlockToTarget --seed 0 --replay /fs/gamma-projects/FFD3D/Junhui/vox_wt_e0e1/runs/20261126_e0_live_k1/SlideBlockToTarget_seed0
+MeatOffGrill_seed0|--task MeatOffGrill --seed 0 --replay /fs/gamma-projects/FFD3D/Junhui/vox_wt_e0e1/runs/20261126_e0_live_k1/MeatOffGrill_seed0
+TakeLidOffSaucepan_seed1|--task TakeLidOffSaucepan --seed 1 --replay /fs/gamma-projects/FFD3D/Junhui/vox_wt_e0e1/runs/20261126_e0_live_k1/TakeLidOffSaucepan_seed1
+PutRubbishInBin_seed1|--task PutRubbishInBin --seed 1 --replay /fs/gamma-projects/FFD3D/Junhui/vox_wt_e0e1/runs/20261126_e0_live_k1/PutRubbishInBin_seed1
+SlideBlockToTarget_seed1|--task SlideBlockToTarget --seed 1 --replay /fs/gamma-projects/FFD3D/Junhui/vox_wt_e0e1/runs/20261126_e0_live_k1/SlideBlockToTarget_seed1
+MeatOffGrill_seed1|--task MeatOffGrill --seed 1 --replay /fs/gamma-projects/FFD3D/Junhui/vox_wt_e0e1/runs/20261126_e0_live_k1/MeatOffGrill_seed1
+TakeLidOffSaucepan_seed2|--task TakeLidOffSaucepan --seed 2 --replay /fs/gamma-projects/FFD3D/Junhui/vox_wt_e0e1/runs/20261126_e0_live_k1/TakeLidOffSaucepan_seed2
+PutRubbishInBin_seed2|--task PutRubbishInBin --seed 2 --replay /fs/gamma-projects/FFD3D/Junhui/vox_wt_e0e1/runs/20261126_e0_live_k1/PutRubbishInBin_seed2
+SlideBlockToTarget_seed2|--task SlideBlockToTarget --seed 2 --replay /fs/gamma-projects/FFD3D/Junhui/vox_wt_e0e1/runs/20261126_e0_live_k1/SlideBlockToTarget_seed2
+MeatOffGrill_seed2|--task MeatOffGrill --seed 2 --replay /fs/gamma-projects/FFD3D/Junhui/vox_wt_e0e1/runs/20261126_e0_live_k1/MeatOffGrill_seed2

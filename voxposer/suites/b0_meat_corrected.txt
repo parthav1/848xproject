@@ -1,0 +1,17 @@
+# B0 MeatOffGrill with --corrected-object-names (decisions.md 21: chicken and steak exposed), seeds 0-4 x 3 paraphrases, live LLM (non-batched server)
+# name|run_voxposer.py arguments (endpoint/output added by suite.sbatch)
+MeatOffGrill_seed0_p0|--task MeatOffGrill --seed 0 --paraphrase 0 --corrected-object-names
+MeatOffGrill_seed0_p1|--task MeatOffGrill --seed 0 --paraphrase 1 --corrected-object-names
+MeatOffGrill_seed0_p2|--task MeatOffGrill --seed 0 --paraphrase 2 --corrected-object-names
+MeatOffGrill_seed1_p0|--task MeatOffGrill --seed 1 --paraphrase 0 --corrected-object-names
+MeatOffGrill_seed1_p1|--task MeatOffGrill --seed 1 --paraphrase 1 --corrected-object-names
+MeatOffGrill_seed1_p2|--task MeatOffGrill --seed 1 --paraphrase 2 --corrected-object-names
+MeatOffGrill_seed2_p0|--task MeatOffGrill --seed 2 --paraphrase 0 --corrected-object-names
+MeatOffGrill_seed2_p1|--task MeatOffGrill --seed 2 --paraphrase 1 --corrected-object-names
+MeatOffGrill_seed2_p2|--task MeatOffGrill --seed 2 --paraphrase 2 --corrected-object-names
+MeatOffGrill_seed3_p0|--task MeatOffGrill --seed 3 --paraphrase 0 --corrected-object-names
+MeatOffGrill_seed3_p1|--task MeatOffGrill --seed 3 --paraphrase 1 --corrected-object-names
+MeatOffGrill_seed3_p2|--task MeatOffGrill --seed 3 --paraphrase 2 --corrected-object-names
+MeatOffGrill_seed4_p0|--task MeatOffGrill --seed 4 --paraphrase 0 --corrected-object-names
+MeatOffGrill_seed4_p1|--task MeatOffGrill --seed 4 --paraphrase 1 --corrected-object-names
+MeatOffGrill_seed4_p2|--task MeatOffGrill --seed 4 --paraphrase 2 --corrected-object-names

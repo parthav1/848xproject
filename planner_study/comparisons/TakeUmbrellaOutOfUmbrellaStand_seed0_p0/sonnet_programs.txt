@@ -1,0 +1,69 @@
+# sonnet: outcome success final_success True
+
+### plan_ui  # Query: take umbrella out of umbrella stand
+composer("grasp the umbrella")
+composer("move to 40cm on top of the stand")
+composer("open gripper")
+# done
+
+### composer_ui  # Query: grasp the umbrella
+movable = parse_query_obj('gripper')
+affordance_map = get_affordance_map('a point at the center of the umbrella')
+gripper_map = get_gripper_map('open everywhere except 1cm around the umbrella')
+execute(movable, affordance_map=affordance_map, gripper_map=gripper_map)
+
+### composer_ui  # Query: move to 40cm on top of the stand
+movable = parse_query_obj('gripper')
+affordance_map = get_affordance_map('a point 40cm above the stand')
+execute(movable, affordance_map=affordance_map)
+
+### composer_ui  # Query: open gripper
+movable = parse_query_obj('gripper')
+gripper_map = get_gripper_map('open everywhere')
+execute(movable, gripper_map=gripper_map)
+
+### parse_query_obj  # Query: gripper
+gripper = detect('gripper')
+ret_val = gripper
+
+### parse_query_obj  # Query: umbrella
+umbrella = detect('umbrella')
+ret_val = umbrella
+
+### parse_query_obj  # Query: stand
+stand = detect('stand')
+ret_val = stand
+
+### get_affordance_map  # Query: a point at the center of the umbrella
+affordance_map = get_empty_affordance_map()
+umbrella = parse_query_obj('umbrella')
+x, y, z = umbrella.position
+affordance_map[x, y, z] = 1
+ret_val = affordance_map
+
+### get_affordance_map  # Query: a point 40cm above the stand
+affordance_map = get_empty_affordance_map()
+stand = parse_query_obj('stand')
+(min_x, min_y, min_z), (max_x, max_y, max_z) = stand.aabb
+center_x, center_y, center_z = stand.position
+# 40cm above so we add to z-axis
+x = center_x
+y = center_y
+z = max_z + cm2index(40, 'z')
+affordance_map[x, y, z] = 1
+ret_val = affordance_map
+
+### get_gripper_map  # Query: open everywhere except 1cm around the umbrella
+gripper_map = get_empty_gripper_map()
+# open everywhere
+gripper_map[:, :, :] = 1
+# close when 1cm around the umbrella
+umbrella = parse_query_obj('umbrella')
+set_voxel_by_radius(gripper_map, umbrella.position, radius_cm=1, value=0)
+ret_val = gripper_map
+
+### get_gripper_map  # Query: open everywhere
+gripper_map = get_empty_gripper_map()
+# open everywhere
+gripper_map[:, :, :] = 1
+ret_val = gripper_map

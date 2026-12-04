@@ -1,0 +1,12 @@
+{
+ "instance": "SlideBlockToTarget_seed0_p0",
+ "task": "SlideBlockToTarget",
+ "seed": 0,
+ "paraphrase": 0,
+ "instruction": "slide the block to target",
+ "objects": [
+  "block",
+  "target"
+ ],
+ "planner_query": "objects = ['block', 'target']\n# Query: slide the block to target."
+}

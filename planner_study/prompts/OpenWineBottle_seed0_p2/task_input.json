@@ -1,0 +1,12 @@
+{
+ "instance": "OpenWineBottle_seed0_p2",
+ "task": "OpenWineBottle",
+ "seed": 0,
+ "paraphrase": 2,
+ "instruction": "unscrew the bottle cap then remove it from the wine bottle",
+ "objects": [
+  "bottle",
+  "cap"
+ ],
+ "planner_query": "objects = ['bottle', 'cap']\n# Query: unscrew the bottle cap then remove it from the wine bottle."
+}

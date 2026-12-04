@@ -1,0 +1,11 @@
+{
+  "task": "MeatOffGrill",
+  "seed": 4,
+  "variation": 0,
+  "variation_count": 2,
+  "descriptions": [
+    "take the chicken off the grill",
+    "pick up the chicken and place it next to the grill",
+    "remove the chicken from the grill and set it down to the side"
+  ]
+}

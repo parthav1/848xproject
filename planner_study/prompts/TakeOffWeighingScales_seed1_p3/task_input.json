@@ -1,0 +1,14 @@
+{
+ "instance": "TakeOffWeighingScales_seed1_p3",
+ "task": "TakeOffWeighingScales",
+ "seed": 1,
+ "paraphrase": 3,
+ "instruction": "grasp the red pepper and move it to the table top",
+ "objects": [
+  "scale",
+  "green pepper",
+  "red pepper",
+  "yellow pepper"
+ ],
+ "planner_query": "objects = ['scale', 'green pepper', 'red pepper', 'yellow pepper']\n# Query: grasp the red pepper and move it to the table top."
+}

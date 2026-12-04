@@ -1,0 +1,82 @@
+# sonnet: outcome task_failure final_success False
+
+### plan_ui  # Query: unscrew the bottle cap then remove it from the wine bottle
+composer("grasp the cap")
+composer("turn counter-clockwise by 180 degrees")
+composer("move to 15cm on top of the bottle")
+composer("open gripper")
+# done
+
+### composer_ui  # Query: grasp the cap
+movable = parse_query_obj('gripper')
+affordance_map = get_affordance_map('a point at the center of the cap')
+gripper_map = get_gripper_map('open everywhere except 1cm around the cap')
+execute(movable, affordance_map=affordance_map, gripper_map=gripper_map)
+
+### composer_ui  # Query: turn counter-clockwise by 180 degrees
+movable = parse_query_obj('gripper')
+rotation_map = get_rotation_map('turn counter-clockwise by 180 degrees')
+execute(movable, rotation_map=rotation_map)
+
+### composer_ui  # Query: move to 15cm on top of the bottle
+movable = parse_query_obj('gripper')
+affordance_map = get_affordance_map('a point 15cm above the bottle')
+execute(movable, affordance_map=affordance_map)
+
+### composer_ui  # Query: open gripper
+movable = parse_query_obj('gripper')
+gripper_map = get_gripper_map('open everywhere')
+execute(movable, gripper_map=gripper_map)
+
+### parse_query_obj  # Query: gripper
+gripper = detect('gripper')
+ret_val = gripper
+
+### parse_query_obj  # Query: cap
+cap = detect('cap')
+ret_val = cap
+
+### parse_query_obj  # Query: bottle
+bottle = detect('bottle')
+ret_val = bottle
+
+### get_affordance_map  # Query: a point at the center of the cap
+affordance_map = get_empty_affordance_map()
+cap = parse_query_obj('cap')
+x, y, z = cap.position
+affordance_map[x, y, z] = 1
+ret_val = affordance_map
+
+### get_affordance_map  # Query: a point 15cm above the bottle
+affordance_map = get_empty_affordance_map()
+bottle = parse_query_obj('bottle')
+(min_x, min_y, min_z), (max_x, max_y, max_z) = bottle.aabb
+center_x, center_y, center_z = bottle.position
+# 15cm above so we add to z-axis
+x = center_x
+y = center_y
+z = max_z + cm2index(15, 'z')
+affordance_map[x, y, z] = 1
+ret_val = affordance_map
+
+### get_gripper_map  # Query: open everywhere except 1cm around the cap
+gripper_map = get_empty_gripper_map()
+# open everywhere
+gripper_map[:, :, :] = 1
+# close when 1cm around the cap
+cap = parse_query_obj('cap')
+set_voxel_by_radius(gripper_map, cap.position, radius_cm=1, value=0)
+ret_val = gripper_map
+
+### get_gripper_map  # Query: open everywhere
+gripper_map = get_empty_gripper_map()
+# open everywhere
+gripper_map[:, :, :] = 1
+ret_val = gripper_map
+
+### get_rotation_map  # Query: turn counter-clockwise by 180 degrees
+rotation_map = get_empty_rotation_map()
+curr_rotation = rotation_map[0, 0, 0]
+rotation_delta = euler2quat(0, 0, -np.pi)
+rotation_map[:, :, :] = qmult(curr_rotation, rotation_delta)
+ret_val = rotation_map

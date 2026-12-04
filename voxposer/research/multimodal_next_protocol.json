@@ -1,0 +1,52 @@
+{
+  "title": "Contact evidence triggers reacquisition after loss of visual evidence",
+  "status": "protocol only; no new experiment submitted or run",
+  "source_evidence": {
+    "attachment_holdout_job": 8576144,
+    "trials": 9,
+    "seeds": [11, 23, 31],
+    "observed_drop_over_2cm": ["seed11 forced_release: 12.12 cm"],
+    "unparented_but_physically_retained": ["seed23 forced_release: 2.42 mm", "seed31 forced_release: 1.74 mm"],
+    "frozen_touch_detector": "Magnitude below 30% of first-20-sample median for 3 consecutive samples",
+    "touch_alarm_observed": "seed11 forced_release sample25, evaluator detachment sample20; no alarm in the other eight traces",
+    "important_task_code": "RLBench TakeLidOffSaucepan success requires BOTH GraspedCondition and lid in success detector. Therefore a physically retained unparented lid can fail native task success without a physical drop.",
+    "sonoworld": "Image-conditioned audio generation supplies no independent evidence of this hidden attachment event. No audio should be inserted into the present sensor comparison."
+  },
+  "research_question": "Can contact evidence request a useful fresh observation earlier than periodic vision under temporary camera unavailability, without treating any force drop as proof of a lost grasp?",
+  "immediate_scope": "Sensing and recovery-decision experiment before claiming end-to-end manipulation recovery",
+  "stage1_experiment": {
+    "task": "TakeLidOffSaucepan, initialized by the same authored live demonstration used in attachment_pilot.py",
+    "seeds": [11, 23, 31],
+    "seed_status": "Previously inspected mechanistic follow-up; not fresh held-out evaluation",
+    "conditions": ["maintained stationary grasp", "forced attachment release", "maintained grasp with native 2cm upward motion"],
+    "view_schedule": "Same scheduled camera-blackout interval in every condition; no physical obstacle is implied. Log requested and actually acquired RGB/depth/point-cloud/mask timestamps. Include identical pre-blackout visual prefix for paired conditions when measured initial states agree.",
+    "event_schedule": "Evaluator release at fixed sample20, retained in evaluator_only.json. It is not passed to policy. Maintained-motion starts at the same sample20. Keep the original 20 pre-event +60 post-event samples.",
+    "methods": {
+      "vision_periodic": "Acquire a view every 10 simulator steps during an available-view window; otherwise retain stale observation with its age.",
+      "vision_touch_triggered": "Same periodic schedule and same fixed touch threshold; a touch alarm requests an extra view at the first camera-available step. Alarm records uncertain contact loss, not grasp failure.",
+      "vision_always": "Acquire each simulator step when available; upper-cost sensing comparator.",
+      "touch_only": "Same alarm detector, no visual confirmation; report unresolved evidence rather than automatically regrasping.",
+      "delayed_touch_control": "Same triggered method with touch channel delayed by 5 samples; no threshold retuning."
+    },
+    "fixed_parameters_are_experimental_choices": "10-step periodic interval, 5-step delay, and blackout window must be preregistered before running; current 30%-for-3 threshold was calibrated previously and must remain frozen.",
+    "policy_inputs": ["timestamped camera observations when acquired", "gripper touch forces", "gripper joint positions/open state", "arm joints and velocities", "current task stage"],
+    "never_policy_inputs": ["gripper.get_grasped_objects", "object parenting", "lid world or relative pose from simulator handles", "release command", "future event schedule", "native task success reward"],
+    "reported_outputs": ["contact alarm and observation-request time", "actual acquisition time and camera count", "visual evidence availability and observation age", "confirmed physical displacement from image-derived point clouds", "evaluator relative-lid displacement", "evaluator attachment state separately", "native task success separately", "false observation requests under maintained/motion controls", "uncertainty/abstention count"],
+    "sample_size_warning": "Only one existing true physical drop; report individual cases, not a general sensitivity estimate. A no-drop attachment release is an intentional negative control, not a detector false negative for physical drop."
+  },
+  "feasibility_gate": [
+    "Existing attachment_pilot.py proves six low-dimensional channels available under authored grasp setup.",
+    "Need enable and inspect lid camera streams before claiming visual confirmation; no current lid RGB/depth visibility audit exists.",
+    "Need instrument actual VisionSensor acquisitions, following selective-view pilot; disabling observation arrays alone is insufficient for a sensing-cost claim.",
+    "Need verify a fresh image-derived lid observation after blackout; empty point cloud must remain an explicit missing-evidence result.",
+    "Do not label commanded release as realistic frictional slip: PyRep uses parent-based attachment."
+  ],
+  "stage2_closed_loop_after_gate": {
+    "baseline": "Qwen2.5-Coder-14B-Instruct BF16 generates the lid task program; pause execution at a measured, actually completed grasp stage, preserving the program and robot state.",
+    "recovery": "Contact alarm interrupts remaining nominal steps and requests fresh visual evidence. Only after observed displaced lid does a separate explicit recovery instruction rebuild task-relevant maps. If no view exists or grasp remains ambiguous, abstain instead of fabricating grasp_confirmed.",
+    "new_work_needed": "Current run_voxposer.py has no lid grasp-stage pause/resume primitive, no force-triggered observation callback, and no verified regrasp executor. These must be implemented and validated before claiming manipulation recovery.",
+    "metrics": "Final native task success plus sustained grasp-and-lift state for a predeclared hold interval, unwanted releases/regrasps, collisions, recovery time, actual sensor cost, and language calls. Keep end-of-demo initial success separate from post-interruption success."
+  },
+  "audio_followup": "Only after a causal synchronized contact sound source is implemented or recorded: add audio alone/fusion, shuffled audio, delayed audio, and held-out material/source assets. Generated ambience may vary nuisance conditions but cannot label hidden grasp state.",
+  "novelty_boundary": "Contact sensing, active perception, and replanning are established ideas. Candidate own contribution is task-stage-dependent evidence acquisition and uncertainty-aware recovery selection under matched sensing budgets, supported by controlled negative cases; novelty remains unproven."
+}

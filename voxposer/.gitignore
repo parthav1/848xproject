@@ -1,0 +1,6 @@
+runs/
+__pycache__/
+*.pyc
+*.log
+voxposer_src/cache/
+voxposer_src/visualizations/

@@ -1,0 +1,91 @@
+{
+ "occluded_frames": [
+  29,
+  49,
+  21
+ ],
+ "occluded": {
+  "a": {
+   "availability": 0.0,
+   "mean_err_cm": null,
+   "max_err_cm": null
+  },
+  "b": {
+   "availability": 0.0,
+   "mean_err_cm": null,
+   "max_err_cm": null
+  },
+  "c": {
+   "availability": 1.0,
+   "mean_err_cm": 2.8340190799617955,
+   "max_err_cm": 2.834051870427408
+  }
+ },
+ "partially_visible": {
+  "a": {
+   "availability": 1.0,
+   "mean_err_cm": 2.3339846836492977,
+   "max_err_cm": 2.8344555656881774
+  },
+  "b": {
+   "availability": 1.0,
+   "mean_err_cm": 2.3339846836492977,
+   "max_err_cm": 2.8344555656881774
+  },
+  "c": {
+   "availability": 1.0,
+   "mean_err_cm": 2.3339846836492977,
+   "max_err_cm": 2.8344555656881774
+  }
+ },
+ "after_reappearance_5f": {
+  "a": {
+   "availability": 1.0,
+   "mean_err_cm": 2.3342597773585627,
+   "max_err_cm": 2.8344555656881774
+  },
+  "b": {
+   "availability": 1.0,
+   "mean_err_cm": 2.3342597773585627,
+   "max_err_cm": 2.8344555656881774
+  },
+  "c": {
+   "availability": 1.0,
+   "mean_err_cm": 2.3342597773585627,
+   "max_err_cm": 2.8344555656881774
+  }
+ },
+ "fully_visible": {
+  "a": {
+   "availability": 1.0,
+   "mean_err_cm": 1.6647812142430707,
+   "max_err_cm": 1.6658103613052195
+  },
+  "b": {
+   "availability": 1.0,
+   "mean_err_cm": 1.6647812142430707,
+   "max_err_cm": 1.6658103613052195
+  },
+  "c": {
+   "availability": 1.0,
+   "mean_err_cm": 1.6647812142430707,
+   "max_err_cm": 1.6658103613052195
+  }
+ },
+ "c_within_radius_occluded": 0.0,
+ "c_radius_m": 0.01949256658554077,
+ "c_max_age_frames": 21,
+ "identity_consistent_c": true,
+ "stcm_events_red": [
+  {
+   "time": "T=29",
+   "type": "DISAPPEAR",
+   "description": "Object red cube(91) disappeared. Last seen near green cube(90)."
+  },
+  {
+   "time": "T=50",
+   "type": "APPEAR",
+   "description": "Object red cube(91) appeared at [0.17, -0.18, 0.86]"
+  }
+ ]
+}

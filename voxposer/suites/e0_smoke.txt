@@ -1,0 +1,14 @@
+# E0a/E0b smoke suite (plan.md §7 Stage 0): 4 multi-stage tasks x seeds 0-2, sampled instruction, GIF off.
+# name|run_voxposer.py arguments (endpoint/output added by suite.sbatch)
+TakeLidOffSaucepan_seed0|--task TakeLidOffSaucepan --seed 0
+PutRubbishInBin_seed0|--task PutRubbishInBin --seed 0
+SlideBlockToTarget_seed0|--task SlideBlockToTarget --seed 0
+MeatOffGrill_seed0|--task MeatOffGrill --seed 0
+TakeLidOffSaucepan_seed1|--task TakeLidOffSaucepan --seed 1
+PutRubbishInBin_seed1|--task PutRubbishInBin --seed 1
+SlideBlockToTarget_seed1|--task SlideBlockToTarget --seed 1
+MeatOffGrill_seed1|--task MeatOffGrill --seed 1
+TakeLidOffSaucepan_seed2|--task TakeLidOffSaucepan --seed 2
+PutRubbishInBin_seed2|--task PutRubbishInBin --seed 2
+SlideBlockToTarget_seed2|--task SlideBlockToTarget --seed 2
+MeatOffGrill_seed2|--task MeatOffGrill --seed 2

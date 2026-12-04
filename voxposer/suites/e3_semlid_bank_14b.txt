@@ -1,0 +1,11 @@
+# E3 semantic_lid bank: live B0 (Qwen2.5-Coder-14B, MAX_NUM_SEQS=1), lid on the table and in the object list, no event
+rub_s0_p0_semlidN_live|--task PutRubbishInBin --seed 0 --paraphrase 0 --family semantic_lid:N
+rub_s1_p1_semlidN_live|--task PutRubbishInBin --seed 1 --paraphrase 1 --family semantic_lid:N
+rub_s2_p2_semlidN_live|--task PutRubbishInBin --seed 2 --paraphrase 2 --family semantic_lid:N
+rub_s3_p3_semlidN_live|--task PutRubbishInBin --seed 3 --paraphrase 3 --family semantic_lid:N
+rub_s4_p4_semlidN_live|--task PutRubbishInBin --seed 4 --paraphrase 4 --family semantic_lid:N
+rub_s100_p0_semlidN_live|--task PutRubbishInBin --seed 100 --paraphrase 0 --family semantic_lid:N
+rub_s101_p1_semlidN_live|--task PutRubbishInBin --seed 101 --paraphrase 1 --family semantic_lid:N
+rub_s102_p2_semlidN_live|--task PutRubbishInBin --seed 102 --paraphrase 2 --family semantic_lid:N
+rub_s103_p3_semlidN_live|--task PutRubbishInBin --seed 103 --paraphrase 3 --family semantic_lid:N
+rub_s104_p4_semlidN_live|--task PutRubbishInBin --seed 104 --paraphrase 4 --family semantic_lid:N

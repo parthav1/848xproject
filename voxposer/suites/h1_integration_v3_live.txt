@@ -1,0 +1,10 @@
+# H1 integration v3, live part (LLM re-queries / no bank): MAX_NUM_SEQS=1
+rubbish0_slip_b2|--task PutRubbishInBin --seed 0 --paraphrase 0 --map-refresh-waypoints 5 --method b2 --perturb slip --step-log
+rubbish0_movebin_b2|--task PutRubbishInBin --seed 0 --paraphrase 0 --map-refresh-waypoints 5 --method b2 --perturb move:bin:0:0.08:success --step-log
+reach0_drift_ours|--task ReachTarget --seed 0 --instruction "touch the target sphere with the gripper" --map-refresh-waypoints 5 --target-drift --method ours --step-log
+rubbish1_slip_b2|--task PutRubbishInBin --seed 1 --paraphrase 0 --map-refresh-waypoints 5 --method b2 --perturb slip --step-log
+rubbish1_movebin_b2|--task PutRubbishInBin --seed 1 --paraphrase 0 --map-refresh-waypoints 5 --method b2 --perturb move:bin:0:0.08:success --step-log
+reach1_drift_ours|--task ReachTarget --seed 1 --instruction "touch the target sphere with the gripper" --map-refresh-waypoints 5 --target-drift --method ours --step-log
+rubbish2_slip_b2|--task PutRubbishInBin --seed 2 --paraphrase 0 --map-refresh-waypoints 5 --method b2 --perturb slip --step-log
+rubbish2_movebin_b2|--task PutRubbishInBin --seed 2 --paraphrase 0 --map-refresh-waypoints 5 --method b2 --perturb move:bin:0:0.08:success --step-log
+reach2_drift_ours|--task ReachTarget --seed 2 --instruction "touch the target sphere with the gripper" --map-refresh-waypoints 5 --target-drift --method ours --step-log

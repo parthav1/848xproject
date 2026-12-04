@@ -1,0 +1,12 @@
+{
+ "instance": "TakeLidOffSaucepan_seed0_p0",
+ "task": "TakeLidOffSaucepan",
+ "seed": 0,
+ "paraphrase": 0,
+ "instruction": "take lid off the saucepan",
+ "objects": [
+  "saucepan",
+  "saucepan_lid"
+ ],
+ "planner_query": "objects = ['saucepan', 'saucepan_lid']\n# Query: take lid off the saucepan."
+}

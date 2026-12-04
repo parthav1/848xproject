@@ -1,0 +1,48 @@
+{
+  "status": "submitted after approval service reset",
+  "completed_pilot": 8576486,
+  "next_replication": {
+    "command": "sbatch --time=03:00:00 robotics_dynamic_checkin/qwen_closedloop.sbatch view 1 '3 5 11'",
+    "trials": 6,
+    "unchanged": "Same prompt, preposition, occluder placement rule and selective acquisition protocol",
+    "report": [
+      "task success",
+      "occluder contacts",
+      "initial state and generated program agreement",
+      "view switches"
+    ],
+    "job_id": 8578618,
+    "status": "submitted"
+  },
+  "subsequent_challenges_requiring_implementation": [
+    "Occlude front view, move target while hidden, then acquire wrist view; no simulator target pose may enter the policy.",
+    "Occlude both views: expose unavailable evidence rather than invent target coordinates.",
+    "Delay observations by a fixed number of simulator steps; preserve timestamps and score stale-target errors.",
+    "Moving obstacle threatens an arm link while gripper path remains clear; task completion and collision-free completion scored separately."
+  ],
+  "comparators": [
+    "front only",
+    "all cameras each observation",
+    "switch on missing evidence",
+    "replan without changing view"
+  ],
+  "multimodal_followup": "Use measured gripper/tactile signals for attachment evidence; synthetic SonoWorld audio must remain labeled synthetic and cannot certify hidden events.",
+  "hidden_target_shift": {
+    "status": "submitted, dependency afterany:8578618",
+    "command": "sbatch --time=03:00:00 robotics_dynamic_checkin/qwen_closedloop.sbatch view 1 '3 5 11' 0.05",
+    "actor": "Shift target world Y by +5cm after occluder placement and before first task observation.",
+    "validity": "Require front target mask to have zero pixels after displacement; otherwise record case invalid as explicit error.",
+    "limitations": "This is acquisition after a hidden setup change, not detecting motion online during execution.",
+    "job_id": 8578619
+  },
+  "native_planner_diagnostic": {
+    "job_id": 8578662,
+    "trials": 9,
+    "scope": "Static native planner comparison; no-obstacle/transient/persistent, not time-space recovery"
+  },
+  "lid_visibility_diagnostic": {
+    "job_id": 8578665,
+    "trials": 6,
+    "scope": "Authored grasp setup, actual selective camera acquisitions, no recovery policy"
+  }
+}

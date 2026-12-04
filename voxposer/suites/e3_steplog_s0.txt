@@ -1,0 +1,2 @@
+steplog_rub_s0_none_b1|--task PutRubbishInBin --seed 0 --paraphrase 0 --replay /fs/gamma-projects/FFD3D/Junhui/vox_research/runs/20261126_e1v2_s01/PutRubbishInBin_seed0_p0 --map-log --method b1 --map-refresh-waypoints 5 --step-log
+steplog_rub_s0_relevanceA_b1|--task PutRubbishInBin --seed 0 --paraphrase 0 --replay /fs/gamma-projects/FFD3D/Junhui/vox_research/runs/20261126_e1v2_s01/PutRubbishInBin_seed0_p0 --family relevance:A --map-log --method b1 --map-refresh-waypoints 5 --step-log

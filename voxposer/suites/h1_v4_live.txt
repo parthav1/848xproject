@@ -1,0 +1,10 @@
+# decisions 25 re-run, B2 live (MAX_NUM_SEQS=1); target rule on slip + move-bin, SPARK radius rule on slip
+rubbish0_slip_b2|--task PutRubbishInBin --seed 0 --paraphrase 0 --map-refresh-waypoints 5 --method b2 --perturb slip --step-log
+rubbish0_movebin_b2|--task PutRubbishInBin --seed 0 --paraphrase 0 --map-refresh-waypoints 5 --method b2 --perturb move:bin:0:0.08:success --step-log
+rubbish0_slip_b2_radius|--task PutRubbishInBin --seed 0 --paraphrase 0 --map-refresh-waypoints 5 --method b2 --perturb slip --self-occlusion radius --step-log
+rubbish1_slip_b2|--task PutRubbishInBin --seed 1 --paraphrase 0 --map-refresh-waypoints 5 --method b2 --perturb slip --step-log
+rubbish1_movebin_b2|--task PutRubbishInBin --seed 1 --paraphrase 0 --map-refresh-waypoints 5 --method b2 --perturb move:bin:0:0.08:success --step-log
+rubbish1_slip_b2_radius|--task PutRubbishInBin --seed 1 --paraphrase 0 --map-refresh-waypoints 5 --method b2 --perturb slip --self-occlusion radius --step-log
+rubbish2_slip_b2|--task PutRubbishInBin --seed 2 --paraphrase 0 --map-refresh-waypoints 5 --method b2 --perturb slip --step-log
+rubbish2_movebin_b2|--task PutRubbishInBin --seed 2 --paraphrase 0 --map-refresh-waypoints 5 --method b2 --perturb move:bin:0:0.08:success --step-log
+rubbish2_slip_b2_radius|--task PutRubbishInBin --seed 2 --paraphrase 0 --map-refresh-waypoints 5 --method b2 --perturb slip --self-occlusion radius --step-log

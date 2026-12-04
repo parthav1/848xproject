@@ -1,0 +1,14 @@
+{
+  "task": "TakeOffWeighingScales",
+  "seed": 0,
+  "variation": 0,
+  "variation_count": 3,
+  "descriptions": [
+    "remove the green pepper from the weighing scales and place it on the table",
+    "take the green pepper off of the scales",
+    "lift the green pepper off of the tray and set it down on the table",
+    "grasp the green pepper and move it to the table top",
+    "take the green object off of the scales tray",
+    "put the green item on the item"
+  ]
+}

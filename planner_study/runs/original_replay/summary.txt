@@ -1,0 +1,14 @@
+episode	outcome	final_success	success_ever	undo	collision	failed_arm_actions	sim_time_s	llm_calls	llm_s	planner_s	execution_s	other_s	program_s	episode_wall_s
+LampOff_seed0_p0	task_failure	False	True	True	False	0	17.8	0	0	0.3	35.5	1.2	37.0	52.228011803
+MeatOffGrill_seed0_p1	task_failure	False	False	False	False	0	20.75	0	0	0.7	31.1	2.7	34.6	52.009384632
+OpenWineBottle_seed0_p2	success	True	True	False	False	0	35.75	0	0	1.3	56.7	6.8	64.7	111.258956477
+PushButton_seed0_p0	task_failure	False	False	False	False	0	0.0	0	0	0.8	0.0	2.1	2.9	15.536177936
+PushButton_seed0_p2	success	True	True	False	False	0	13.1	0	0	0.9	20.5	2.0	23.4	69.92384394
+PutRubbishInBin_seed0_p0	success	True	True	False	False	0	25.2	0	0	0.6	55.3	3.6	59.5	106.321778512
+PutRubbishInBin_seed2_p1	success	True	True	False	False	0	22.8	0	0	0.6	47.0	2.8	50.4	63.573298341
+SlideBlockToTarget_seed0_p0	task_failure	False	True	True	False	0	23.1	0	0	0.8	10.3	4.6	15.7	33.046061052
+TakeLidOffSaucepan_seed0_p0	task_failure	False	True	True	False	6	14.6	0	0	1.1	42.0	3.2	46.4	61.157452243
+TakeOffWeighingScales_seed1_p3	success	True	True	False	False	1	19.45	0	0	0.9	64.4	2.3	67.6	116.870326199
+TakeUmbrellaOutOfUmbrellaStand_seed0_p0	unclassified_error	False	False	False	False	0	0.0	0	0	0.0	0.0	1.1	1.1	18.328999075
+TakeUmbrellaOutOfUmbrellaStand_seed0_p2	success	True	True	False	False	0	19.7	0	0	0.8	50.9	3.3	54.9	76.058845679
+{"unclassified_error": 1, "success": 6, "task_failure": 5}

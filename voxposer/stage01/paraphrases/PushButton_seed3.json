@@ -1,0 +1,12 @@
+{
+  "task": "PushButton",
+  "seed": 3,
+  "variation": 10,
+  "variation_count": 18,
+  "descriptions": [
+    "push the olive button",
+    "push down the olive button",
+    "press the button with the olive base",
+    "press the olive button"
+  ]
+}

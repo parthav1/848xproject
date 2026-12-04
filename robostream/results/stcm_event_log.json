@@ -1,0 +1,47 @@
+[
+ {
+  "time": "T=0",
+  "type": "INIT",
+  "description": "Scene initialized. Detected: blue cube(81), green cube(90), red cube(91), box(113)"
+ },
+ {
+  "time": "T=0",
+  "type": "SPATIAL_RELATIONSHIP",
+  "description": "Object green cube(90) is on top of blue cube(81). XOY distance: 0.3cm, Height difference: 5.1cm"
+ },
+ {
+  "time": "T=0",
+  "type": "SPATIAL_RELATIONSHIP",
+  "description": "Object red cube(91) is on top of blue cube(81). XOY distance: 1.3cm, Height difference: 11.2cm"
+ },
+ {
+  "time": "T=0",
+  "type": "SPATIAL_RELATIONSHIP",
+  "description": "Object red cube(91) is on top of green cube(90). XOY distance: 1.1cm, Height difference: 6.1cm"
+ },
+ {
+  "time": "T=14",
+  "type": "SPATIAL_RELATIONSHIP",
+  "description": "Object box(113) is on top of green cube(90). XOY distance: 9.8cm, Height difference: 10.3cm"
+ },
+ {
+  "time": "T=14",
+  "type": "SPATIAL_RELATIONSHIP",
+  "description": "Object box(113) is on top of red cube(91). XOY distance: 9.5cm, Height difference: 4.2cm"
+ },
+ {
+  "time": "T=15",
+  "type": "SPATIAL_RELATIONSHIP",
+  "description": "Object box(113) is on top of blue cube(81). XOY distance: 7.8cm, Height difference: 17.9cm"
+ },
+ {
+  "time": "T=29",
+  "type": "DISAPPEAR",
+  "description": "Object red cube(91) disappeared. Last seen near green cube(90)."
+ },
+ {
+  "time": "T=50",
+  "type": "APPEAR",
+  "description": "Object red cube(91) appeared at [0.17, -0.18, 0.86]"
+ }
+]

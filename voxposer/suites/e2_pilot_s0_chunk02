@@ -1,0 +1,21 @@
+LampOff_s0_p0_obstacleA_b0|--task LampOff --seed 0 --paraphrase 0 --replay /fs/gamma-projects/FFD3D/Junhui/vox_wt_e0e1/runs/20261126_e1_b0_s01/LampOff_seed0_p0 --family obstacle:A
+LampOff_s0_p0_obstacleA_b1|--task LampOff --seed 0 --paraphrase 0 --replay /fs/gamma-projects/FFD3D/Junhui/vox_wt_e0e1/runs/20261126_e1_b0_s01/LampOff_seed0_p0 --family obstacle:A --method b1 --map-refresh-waypoints 5
+LampOff_s0_p0_obstacleB_b0|--task LampOff --seed 0 --paraphrase 0 --replay /fs/gamma-projects/FFD3D/Junhui/vox_wt_e0e1/runs/20261126_e1_b0_s01/LampOff_seed0_p0 --family obstacle:B
+LampOff_s0_p0_obstacleB_b1|--task LampOff --seed 0 --paraphrase 0 --replay /fs/gamma-projects/FFD3D/Junhui/vox_wt_e0e1/runs/20261126_e1_b0_s01/LampOff_seed0_p0 --family obstacle:B --method b1 --map-refresh-waypoints 5
+LampOff_s0_p0_staleA_b0|--task LampOff --seed 0 --paraphrase 0 --replay /fs/gamma-projects/FFD3D/Junhui/vox_wt_e0e1/runs/20261126_e1_b0_s01/LampOff_seed0_p0 --family stale:A
+LampOff_s0_p0_staleA_b1|--task LampOff --seed 0 --paraphrase 0 --replay /fs/gamma-projects/FFD3D/Junhui/vox_wt_e0e1/runs/20261126_e1_b0_s01/LampOff_seed0_p0 --family stale:A --method b1 --map-refresh-waypoints 5
+LampOff_s0_p0_staleB_b0|--task LampOff --seed 0 --paraphrase 0 --replay /fs/gamma-projects/FFD3D/Junhui/vox_wt_e0e1/runs/20261126_e1_b0_s01/LampOff_seed0_p0 --family stale:B
+LampOff_s0_p0_staleB_b1|--task LampOff --seed 0 --paraphrase 0 --replay /fs/gamma-projects/FFD3D/Junhui/vox_wt_e0e1/runs/20261126_e1_b0_s01/LampOff_seed0_p0 --family stale:B --method b1 --map-refresh-waypoints 5
+LampOff_s0_p0_secondaryA_b0|--task LampOff --seed 0 --paraphrase 0 --replay /fs/gamma-projects/FFD3D/Junhui/vox_wt_e0e1/runs/20261126_e1_b0_s01/LampOff_seed0_p0 --family secondary:A
+LampOff_s0_p0_secondaryA_b1|--task LampOff --seed 0 --paraphrase 0 --replay /fs/gamma-projects/FFD3D/Junhui/vox_wt_e0e1/runs/20261126_e1_b0_s01/LampOff_seed0_p0 --family secondary:A --method b1 --map-refresh-waypoints 5
+LampOff_s0_p0_secondaryB_b0|--task LampOff --seed 0 --paraphrase 0 --replay /fs/gamma-projects/FFD3D/Junhui/vox_wt_e0e1/runs/20261126_e1_b0_s01/LampOff_seed0_p0 --family secondary:B
+LampOff_s0_p0_secondaryB_b1|--task LampOff --seed 0 --paraphrase 0 --replay /fs/gamma-projects/FFD3D/Junhui/vox_wt_e0e1/runs/20261126_e1_b0_s01/LampOff_seed0_p0 --family secondary:B --method b1 --map-refresh-waypoints 5
+LampOff_s0_p0_semanticA_b0|--task LampOff --seed 0 --paraphrase 0 --replay /fs/gamma-projects/FFD3D/Junhui/vox_wt_e0e1/runs/20261126_e1_b0_s01/LampOff_seed0_p0 --family semantic:A
+LampOff_s0_p0_semanticA_b1|--task LampOff --seed 0 --paraphrase 0 --replay /fs/gamma-projects/FFD3D/Junhui/vox_wt_e0e1/runs/20261126_e1_b0_s01/LampOff_seed0_p0 --family semantic:A --method b1 --map-refresh-waypoints 5
+LampOff_s0_p0_semanticB_b0|--task LampOff --seed 0 --paraphrase 0 --replay /fs/gamma-projects/FFD3D/Junhui/vox_wt_e0e1/runs/20261126_e1_b0_s01/LampOff_seed0_p0 --family semantic:B
+LampOff_s0_p0_semanticB_b1|--task LampOff --seed 0 --paraphrase 0 --replay /fs/gamma-projects/FFD3D/Junhui/vox_wt_e0e1/runs/20261126_e1_b0_s01/LampOff_seed0_p0 --family semantic:B --method b1 --map-refresh-waypoints 5
+PutRubbishInBin_s0_p0_phaseA_oracle_b0|--task PutRubbishInBin --seed 0 --paraphrase 0 --replay /fs/gamma-projects/FFD3D/Junhui/vox_wt_e0e1/runs/20261126_e1_b0_s01/PutRubbishInBin_seed0_p0 --family phase:A --family-oracle
+PutRubbishInBin_s0_p0_phaseB_oracle_b0|--task PutRubbishInBin --seed 0 --paraphrase 0 --replay /fs/gamma-projects/FFD3D/Junhui/vox_wt_e0e1/runs/20261126_e1_b0_s01/PutRubbishInBin_seed0_p0 --family phase:B --family-oracle
+PutRubbishInBin_s0_p0_slipB_oracle_b0|--task PutRubbishInBin --seed 0 --paraphrase 0 --replay /fs/gamma-projects/FFD3D/Junhui/vox_wt_e0e1/runs/20261126_e1_b0_s01/PutRubbishInBin_seed0_p0 --family slip:B --family-oracle
+PutRubbishInBin_s0_p0_relevanceA_oracle_b0|--task PutRubbishInBin --seed 0 --paraphrase 0 --replay /fs/gamma-projects/FFD3D/Junhui/vox_wt_e0e1/runs/20261126_e1_b0_s01/PutRubbishInBin_seed0_p0 --family relevance:A --family-oracle
+PutRubbishInBin_s0_p0_relevanceB_oracle_b0|--task PutRubbishInBin --seed 0 --paraphrase 0 --replay /fs/gamma-projects/FFD3D/Junhui/vox_wt_e0e1/runs/20261126_e1_b0_s01/PutRubbishInBin_seed0_p0 --family relevance:B --family-oracle

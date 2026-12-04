@@ -1,0 +1,10 @@
+episode	outcome	final_success	success_ever	undo	collision	failed_arm_actions	sim_time_s	llm_calls	llm_s	planner_s	execution_s	other_s	program_s	episode_wall_s
+original_replay__LampOff_seed0_p0	task_failure	False	True	True	False	0	17.8	0	0	0.3	133.6	1.3	135.2	155.005929444
+original_replay__OpenWineBottle_seed0_p2	success	True	True	False	False	0	35.75	0	0	1.2	247.1	6.3	254.7	278.542447466
+original_replay__PushButton_seed0_p0	task_failure	False	False	False	False	0	0.0	0	0	0.8	0.0	2.6	3.3	17.453655001
+original_replay__TakeUmbrellaOutOfUmbrellaStand_seed0_p0	unclassified_error	False	False	False	False	0	0.0	0	0	0.0	0.0	1.4	1.4	23.137826131
+sonnet__LampOff_seed0_p0	success	True	True	False	False	0	12.65	0	0	0.9	106.4	2.7	110.0	124.944244101
+sonnet__OpenWineBottle_seed0_p2	task_failure	False	False	False	False	0	14.65	0	0	0.5	87.1	3.4	91.1	106.741343424
+sonnet__PushButton_seed0_p0	success	True	True	False	False	0	10.2	0	0	1.5	52.7	2.4	56.6	74.241308134
+sonnet__TakeUmbrellaOutOfUmbrellaStand_seed0_p0	success	True	True	False	False	0	16.0	0	0	0.7	153.0	2.5	156.3	178.885165731
+{"unclassified_error": 1, "success": 4, "task_failure": 3}

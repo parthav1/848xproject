@@ -1,0 +1,7 @@
+[
+{"lmp": "plan_ui", "query": "slide the block to target", "code": "composer(\"push the block towards the target\")\n# done"},
+{"lmp": "composer_ui", "query": "push the block towards the target", "code": "movable = parse_query_obj('block')\naffordance_map = get_affordance_map('a point at the center of the target')\nexecute(movable, affordance_map=affordance_map)"},
+{"lmp": "parse_query_obj", "query": "block", "code": "block = detect('block')\nret_val = block"},
+{"lmp": "parse_query_obj", "query": "target", "code": "target = detect('target')\nret_val = target"},
+{"lmp": "get_affordance_map", "query": "a point at the center of the target", "code": "affordance_map = get_empty_affordance_map()\ntarget = parse_query_obj('target')\nx, y, z = target.position\naffordance_map[x, y, z] = 1\nret_val = affordance_map"}
+]

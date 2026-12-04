@@ -1,0 +1,14 @@
+[
+{"lmp": "plan_ui", "query": "put rubbish in bin", "code": "composer(\"grasp the rubbish\")\ncomposer(\"back to default pose\")\ncomposer(\"move to 15cm on top of the bin\")\ncomposer(\"open gripper\")\n# done"},
+{"lmp": "composer_ui", "query": "grasp the rubbish", "code": "movable = parse_query_obj('gripper')\naffordance_map = get_affordance_map('a point at the center of the rubbish')\ngripper_map = get_gripper_map('open everywhere except 1cm around the rubbish')\nexecute(movable, affordance_map=affordance_map, gripper_map=gripper_map)"},
+{"lmp": "composer_ui", "query": "back to default pose", "code": "reset_to_default_pose()"},
+{"lmp": "composer_ui", "query": "move to 15cm on top of the bin", "code": "movable = parse_query_obj('gripper')\naffordance_map = get_affordance_map('a point 15cm above the bin')\nexecute(movable, affordance_map=affordance_map)"},
+{"lmp": "composer_ui", "query": "open gripper", "code": "movable = parse_query_obj('gripper')\ngripper_map = get_gripper_map('open everywhere')\nexecute(movable, gripper_map=gripper_map)"},
+{"lmp": "parse_query_obj", "query": "gripper", "code": "gripper = detect('gripper')\nret_val = gripper"},
+{"lmp": "parse_query_obj", "query": "rubbish", "code": "rubbish = detect('rubbish')\nret_val = rubbish"},
+{"lmp": "parse_query_obj", "query": "bin", "code": "bin = detect('bin')\nret_val = bin"},
+{"lmp": "get_affordance_map", "query": "a point at the center of the rubbish", "code": "affordance_map = get_empty_affordance_map()\nrubbish = parse_query_obj('rubbish')\nx, y, z = rubbish.position\naffordance_map[x, y, z] = 1\nret_val = affordance_map"},
+{"lmp": "get_affordance_map", "query": "a point 15cm above the bin", "code": "affordance_map = get_empty_affordance_map()\nbin = parse_query_obj('bin')\n(min_x, min_y, min_z), (max_x, max_y, max_z) = bin.aabb\ncenter_x, center_y, center_z = bin.position\n# 15cm above so we add to z-axis\nx = center_x\ny = center_y\nz = max_z + cm2index(15, 'z')\naffordance_map[x, y, z] = 1\nret_val = affordance_map"},
+{"lmp": "get_gripper_map", "query": "open everywhere except 1cm around the rubbish", "code": "gripper_map = get_empty_gripper_map()\n# open everywhere\ngripper_map[:, :, :] = 1\n# close when 1cm around the rubbish\nrubbish = parse_query_obj('rubbish')\nset_voxel_by_radius(gripper_map, rubbish.position, radius_cm=1, value=0)\nret_val = gripper_map"},
+{"lmp": "get_gripper_map", "query": "open everywhere", "code": "gripper_map = get_empty_gripper_map()\n# open everywhere\ngripper_map[:, :, :] = 1\nret_val = gripper_map"}
+]
