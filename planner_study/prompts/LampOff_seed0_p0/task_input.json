@@ -1,0 +1,12 @@
+{
+ "instance": "LampOff_seed0_p0",
+ "task": "LampOff",
+ "seed": 0,
+ "paraphrase": 0,
+ "instruction": "turn off the light",
+ "objects": [
+  "lamp",
+  "button"
+ ],
+ "planner_query": "objects = ['lamp', 'button']\n# Query: turn off the light."
+}

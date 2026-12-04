@@ -1,0 +1,55 @@
+# sonnet: outcome success final_success True
+
+### plan_ui  # Query: push the teal button
+composer("close the gripper")
+composer("move to 10cm on top of the button")
+composer("move to the center of the button")
+# done
+
+### composer_ui  # Query: close the gripper
+movable = parse_query_obj('gripper')
+gripper_map = get_gripper_map('close everywhere')
+execute(movable, gripper_map=gripper_map)
+
+### composer_ui  # Query: move to 10cm on top of the button
+movable = parse_query_obj('gripper')
+affordance_map = get_affordance_map('a point 10cm above the button')
+execute(movable, affordance_map=affordance_map)
+
+### composer_ui  # Query: move to the center of the button
+movable = parse_query_obj('gripper')
+affordance_map = get_affordance_map('a point at the center of the button')
+execute(movable, affordance_map=affordance_map)
+
+### parse_query_obj  # Query: gripper
+gripper = detect('gripper')
+ret_val = gripper
+
+### parse_query_obj  # Query: button
+button = detect('button')
+ret_val = button
+
+### get_gripper_map  # Query: close everywhere
+gripper_map = get_empty_gripper_map()
+# close everywhere
+gripper_map[:, :, :] = 0
+ret_val = gripper_map
+
+### get_affordance_map  # Query: a point 10cm above the button
+affordance_map = get_empty_affordance_map()
+button = parse_query_obj('button')
+(min_x, min_y, min_z), (max_x, max_y, max_z) = button.aabb
+center_x, center_y, center_z = button.position
+# 10cm above so we add to z-axis
+x = center_x
+y = center_y
+z = max_z + cm2index(10, 'z')
+affordance_map[x, y, z] = 1
+ret_val = affordance_map
+
+### get_affordance_map  # Query: a point at the center of the button
+affordance_map = get_empty_affordance_map()
+button = parse_query_obj('button')
+x, y, z = button.position
+affordance_map[x, y, z] = 1
+ret_val = affordance_map

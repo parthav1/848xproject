@@ -1,0 +1,23 @@
+{
+  "status": "research protocol; audio pipeline not implemented or validated",
+  "question": "Does independently observed contact sound reduce recovery errors when vision is ambiguous, beyond robot proprioception?",
+  "text_model": "Qwen2.5-Coder-14B-Instruct, BF16; receives measured summaries rather than raw audio",
+  "observation_groups": ["vision", "vision+proprioception", "vision+audio", "vision+proprioception+audio"],
+  "paired_cases": [
+    "object held but occluded versus object slipped and struck table",
+    "intended gripper contact versus unintended arm contact",
+    "impact sound from unrelated object versus target object",
+    "silent failure versus audible failure",
+    "similar sound with different required recovery action"
+  ],
+  "controls": ["muted audio", "time-shuffled audio", "unrelated sound", "added background noise", "delayed audio"],
+  "data_rules": [
+    "No intervention event names, future states, or ground-truth recovery labels in policy observations",
+    "Audio generated solely from visual descriptions is not independent evidence of hidden events",
+    "Contact-triggered sound assets are explicitly synthetic, not a physically validated acoustics model",
+    "Hold out sound recordings, layouts and object instances across development and evaluation",
+    "Use the same decoder and motion planner across observation groups"
+  ],
+  "metrics": ["recovery action correctness", "safe completion", "false-stop rate", "recovery latency", "sensing calls", "missed silent failures"],
+  "acceptance": "Audio must improve held-out ambiguous cases over vision+proprioception; reject benefit claims if shuffled or unrelated audio performs equally well."
+}

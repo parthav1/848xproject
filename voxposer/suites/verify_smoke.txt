@@ -1,0 +1,7 @@
+# verify smoke (check mode)
+MeatOffGrill_seed0_p1|--task MeatOffGrill --seed 0 --paraphrase 1 --replay /fs/gamma-projects/FFD3D/Junhui/vox_wt_e0e1/runs/20261126_e1_b0_s01/MeatOffGrill_seed0_p1 --verify check
+SlideBlockToTarget_seed0_p3|--task SlideBlockToTarget --seed 0 --paraphrase 3 --replay /fs/gamma-projects/FFD3D/Junhui/vox_wt_e0e1/runs/20261126_e1_b0_s01/SlideBlockToTarget_seed0_p3 --verify check
+TakeLidOffSaucepan_seed0_p0|--task TakeLidOffSaucepan --seed 0 --paraphrase 0 --replay /fs/gamma-projects/FFD3D/Junhui/vox_wt_e0e1/runs/20261126_e1_b0_s01/TakeLidOffSaucepan_seed0_p0 --verify check
+TakeOffWeighingScales_seed0_p0|--task TakeOffWeighingScales --seed 0 --paraphrase 0 --replay /fs/gamma-projects/FFD3D/Junhui/vox_wt_e0e1/runs/20261126_e1_b0_s01/TakeOffWeighingScales_seed0_p0 --verify check
+TakeUmbrellaOutOfUmbrellaStand_seed0_p0|--task TakeUmbrellaOutOfUmbrellaStand --seed 0 --paraphrase 0 --replay /fs/gamma-projects/FFD3D/Junhui/vox_wt_e0e1/runs/20261126_e1_b0_s01/TakeUmbrellaOutOfUmbrellaStand_seed0_p0 --verify check
+LampOff_seed1_p2|--task LampOff --seed 1 --paraphrase 2 --replay /fs/gamma-projects/FFD3D/Junhui/vox_wt_e0e1/runs/20261126_e1_b0_s01/LampOff_seed1_p2 --verify check

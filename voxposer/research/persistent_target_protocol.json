@@ -1,0 +1,28 @@
+{
+  "job_id": 8576590,
+  "dependency": "afterany:8576486",
+  "model": "Qwen2.5-Coder-14B-Instruct",
+  "dtype": "bfloat16",
+  "seeds": [
+    3,
+    5,
+    11
+  ],
+  "conditions": [
+    "no_drift",
+    "one_10cm_persistent_shift"
+  ],
+  "methods": [
+    "periodic_five_waypoints",
+    "event_map_2cm"
+  ],
+  "trials": 12,
+  "reason": "Repeated shifts returned to initial target in four of six drift trials; one persistent shift prevents cancellation. These seeds already appeared in the return experiment, so this is a follow-up, not untouched held-out evaluation.",
+  "unchanged": "Map threshold, prompts, planner chunk size and maximum plans; no retuning.",
+  "new_instrumentation": "Log perceived target center at every event-map check.",
+  "limitations": [
+    "Ground-truth object masks",
+    "No camera acquisition saving claim",
+    "No collision avoidance claim"
+  ]
+}

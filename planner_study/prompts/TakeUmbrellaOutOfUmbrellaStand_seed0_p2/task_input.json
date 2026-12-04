@@ -1,0 +1,12 @@
+{
+ "instance": "TakeUmbrellaOutOfUmbrellaStand_seed0_p2",
+ "task": "TakeUmbrellaOutOfUmbrellaStand",
+ "seed": 0,
+ "paraphrase": 2,
+ "instruction": "remove the umbrella from the stand",
+ "objects": [
+  "umbrella",
+  "stand"
+ ],
+ "planner_query": "objects = ['umbrella', 'stand']\n# Query: remove the umbrella from the stand."
+}

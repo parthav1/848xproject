@@ -1,0 +1,41 @@
+# original_replay: outcome task_failure final_success False
+
+### plan_ui  # Query: turn off the light
+composer("close the gripper")
+composer("move to the center of the button")
+composer("back to default pose")
+# done
+
+### composer_ui  # Query: close the gripper
+movable = parse_query_obj('gripper')
+gripper_map = get_gripper_map('close everywhere')
+execute(movable, gripper_map=gripper_map)
+
+### parse_query_obj  # Query: gripper
+gripper = detect('gripper')
+ret_val = gripper
+
+### get_gripper_map  # Query: close everywhere
+gripper_map = get_empty_gripper_map()
+# close everywhere
+gripper_map[:, :, :] = 0
+ret_val = gripper_map
+
+### composer_ui  # Query: move to the center of the button
+movable = parse_query_obj('gripper')
+affordance_map = get_affordance_map('a point at the center of the button')
+execute(movable, affordance_map=affordance_map)
+
+### get_affordance_map  # Query: a point at the center of the button
+affordance_map = get_empty_affordance_map()
+button = parse_query_obj('button')
+x, y, z = button.position
+affordance_map[x, y, z] = 1
+ret_val = affordance_map
+
+### parse_query_obj  # Query: button
+button = detect('button')
+ret_val = button
+
+### composer_ui  # Query: back to default pose
+reset_to_default_pose()

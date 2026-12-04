@@ -1,0 +1,12 @@
+# control: plain B0 replay (no --verify) of the 10 unflagged episodes whose verify-abort replay differed from E1
+# name|args
+OpenWineBottle_seed3_p1|--task OpenWineBottle --seed 3 --paraphrase 1 --replay /fs/gamma-projects/FFD3D/Junhui/vox_wt_e0e1/runs/20261126_e1_b0_s23/OpenWineBottle_seed3_p1
+OpenWineBottle_seed4_p2|--task OpenWineBottle --seed 4 --paraphrase 2 --replay /fs/gamma-projects/FFD3D/Junhui/vox_wt_e0e1/runs/20261126_e1_b0_s4/OpenWineBottle_seed4_p2
+OpenWineBottle_seed2_p1|--task OpenWineBottle --seed 2 --paraphrase 1 --replay /fs/gamma-projects/FFD3D/Junhui/vox_wt_e0e1/runs/20261126_e1_b0_s23/OpenWineBottle_seed2_p1
+OpenWineBottle_seed2_p2|--task OpenWineBottle --seed 2 --paraphrase 2 --replay /fs/gamma-projects/FFD3D/Junhui/vox_wt_e0e1/runs/20261126_e1_b0_s23/OpenWineBottle_seed2_p2
+OpenWineBottle_seed3_p2|--task OpenWineBottle --seed 3 --paraphrase 2 --replay /fs/gamma-projects/FFD3D/Junhui/vox_wt_e0e1/runs/20261126_e1_b0_s23/OpenWineBottle_seed3_p2
+OpenWineBottle_seed4_p1|--task OpenWineBottle --seed 4 --paraphrase 1 --replay /fs/gamma-projects/FFD3D/Junhui/vox_wt_e0e1/runs/20261126_e1_b0_s4/OpenWineBottle_seed4_p1
+OpenWineBottle_seed4_p0|--task OpenWineBottle --seed 4 --paraphrase 0 --replay /fs/gamma-projects/FFD3D/Junhui/vox_wt_e0e1/runs/20261126_e1_b0_s4/OpenWineBottle_seed4_p0
+TakeUmbrellaOutOfUmbrellaStand_seed3_p3|--task TakeUmbrellaOutOfUmbrellaStand --seed 3 --paraphrase 3 --replay /fs/gamma-projects/FFD3D/Junhui/vox_wt_e0e1/runs/20261126_e1_b0_s23/TakeUmbrellaOutOfUmbrellaStand_seed3_p3
+TakeUmbrellaOutOfUmbrellaStand_seed3_p5|--task TakeUmbrellaOutOfUmbrellaStand --seed 3 --paraphrase 5 --replay /fs/gamma-projects/FFD3D/Junhui/vox_wt_e0e1/runs/20261126_e1_b0_s23/TakeUmbrellaOutOfUmbrellaStand_seed3_p5
+OpenWineBottle_seed2_p0|--task OpenWineBottle --seed 2 --paraphrase 0 --replay /fs/gamma-projects/FFD3D/Junhui/vox_wt_e0e1/runs/20261126_e1_b0_s23/OpenWineBottle_seed2_p0

@@ -1,0 +1,129 @@
+{
+  "status": "Research protocol only; no online selector implemented or submitted",
+  "purpose": "Test whether observed obstacle motion is sufficient to select waiting versus a collision-avoiding route, without reading evaluator route labels.",
+  "current_evidence": {
+    "construction": "challenges/feasible_results/8578785/candidate_outcomes.json",
+    "observed_at_protocol_write": "24 completed candidates: 8 evasive witnesses and 3 transient-safe-hold witnesses. Remaining13 candidates retain their rejection reasons.",
+    "evasive_ids_for_evaluator_audit_only": [
+      2,
+      3,
+      8,
+      9,
+      10,
+      13,
+      14,
+      15
+    ],
+    "safe_hold_ids_for_evaluator_audit_only": [
+      18,
+      19,
+      21
+    ],
+    "critical_limit": "Cases were constructed against three frozen native-derived paths. Feasible bank selection is a diagnostic, not novel planning or unbiased generalization evidence.",
+    "latency_limit": "Evasive initial-hold contact can begin at0.65s. Immediate-start witness success does not establish feasibility after observation or computation delay."
+  },
+  "phase_A_component_experiment": {
+    "name": "Online initial-route selection from current observations",
+    "scope": "Same calibrated initial configuration as the frozen bank. Select a route before beginning motion; do not splice a frozen initial-state path into an arbitrary current state.",
+    "allowed_observation_packet": [
+      "Timestamped measured robot joint positions and velocities",
+      "Timestamped current obstacle shape dimensions and world pose",
+      "Task goal position supplied equally to every method",
+      "Two or more past obstacle positions with their observation timestamps",
+      "Robot collision geometry and fixed native-derived route configurations, available equally to every method"
+    ],
+    "first_track": "Clearly labeled oracle-geometry observation track: current obstacle pose/size from simulator measurements, not a vision detector. Robot joints remain proprioceptive measurements.",
+    "forbidden_policy_inputs": [
+      "Candidate id, grid index, axis/sign labels or anchor-link label",
+      "Crossing time, future actor trajectory, event schedule or evaluator velocity",
+      "Evasive/safe-hold tier, accepted/rejected flags, validated_recovery or prefilter/validation results",
+      "Future actual contacts, task-success labels or target sensor ancestry"
+    ],
+    "motion_estimate": "Estimate world velocity from the last two or more timestamped measured obstacle positions. A stationary or missing estimate is uncertainty, not proof that an obstacle will remain stationary. Keep this estimator identical across predictive methods.",
+    "policy_action_set": [
+      "continue nominal",
+      "wait for one observation interval",
+      "select frozen SBL route",
+      "select frozen RRTConnect route",
+      "unresolved/abort"
+    ],
+    "prediction": [
+      "Use native collision geometry and observed constant-velocity extrapolation, testing all robot collision shapes along each calibrated route at its expected execution timestamps.",
+      "Test holding the current configuration over the same prediction horizon; waiting is eligible only if the hold forecast is contact-free.",
+      "Include the predicted command-start delay when aligning obstacle and route timestamps.",
+      "Select among forecast-clear routes using a prespecified tie-break: shortest calibrated completion time, then fixed method order. Do not tune tie-breaks against witness route labels.",
+      "If nominal motion is unsafe and a bounded hold is forecast-clear, wait one interval and reobserve; never use the evaluator's fixed4s witness delay as an online answer.",
+      "If holding is forecast-unsafe and no route is forecast-clear, record unresolved risk. An abort is not successful collision avoidance or task completion."
+    ],
+    "path_timing": "Use each calibrated native-derived path's recorded timing, not a linear interpolation of endpoint poses. Revalidate actual stepped execution after waiting because delay can change the outcome.",
+    "frozen_priority_before_pilot": [
+      "nominal route if forecast clear",
+      "fastest forecast-clear alternative; fixed SBL then RRT tie order",
+      "otherwise wait one observation interval only if holding is forecast clear",
+      "otherwise unresolved"
+    ],
+    "fixed_initial_route_start_gate_rad": 0.001
+  },
+  "matched_comparators": [
+    "Fixed nominal path, with identical acquisition and command-start delay budget",
+    "Fixed SBL alternative, selected before observing a case",
+    "Fixed RRTConnect alternative, selected before observing a case",
+    "Predictive wait plus nominal path, using the same observed velocity and full-arm hold/path collision forecast",
+    "Risk-based wait/route selection, using the same observation packet, geometry and frozen route bank"
+  ],
+  "budget_and_latency": {
+    "sensor_schedule": "First observations at simulator times0 and one timestep; later checks at the same fixed interval for every method. Record actual acquisition calls. A method may ignore measurements, but cannot receive extra measurements.",
+    "compute_budget": "Before comparing outcomes, measure the geometry-check workload on CPU-only non-scoring calibration runs and freeze one common decision deadline. Record CPU model/count, wall time and check count; do not choose the deadline from task successes.",
+    "latency_accounting": [
+      "Report a zero-compute-latency oracle diagnostic separately from latency-accounted execution.",
+      "For latency-accounted simulation, advance the obstacle and physical simulation while the arm executes its declared hold/current action for the decision deadline; do not pause scene time for free.",
+      "Use ceil(deadline/simulation_timestep) simulated steps. Predictions must align route start with that deadline, and observation age must include acquisition and computation delay.",
+      "A result that misses the decision deadline is a deadline miss, not an instantaneous command. Preserve physical contacts and task outcome during the missed interval.",
+      "A sequential measured-delay replay is an explicit simulator latency model, not evidence of real-time concurrent robot execution."
+    ],
+    "total_episode_budget": "Keep the existing240-step episode ceiling, counting observation holds, computation delay, waiting and motion. Equal maximum sensing/check/planning budgets across methods.",
+    "no_free_replanning": "The frozen-path selector does not perform online native planning. Any later native replanning comparator must log and charge planning latency and actual planner calls separately."
+  },
+  "evaluation_sets": {
+    "development": "All24 original construction candidates, including rejected and easy candidates. Freeze code and thresholds after this diagnostic; report results for all24 plus separately stratified11 empirical-feasible witnesses.",
+    "schedule_robustness": {
+      "purpose": "Unseen actor parameters on the same geometry/path bank, not unseen-layout generalization",
+      "prespecified_conditions": [
+        "Original obstacle position at time0, speed multiplied by0.7",
+        "Original obstacle position at time0, speed multiplied by1.3",
+        "Original obstacle position at time0, velocity rotated+15degrees about normalized world axis[1,1,1]",
+        "Original obstacle position at time0, velocity rotated-15degrees about normalized world axis[1,1,1]"
+      ],
+      "count": "24 geometries x4 perturbations =96 cases per method; preserve all outcomes and do not reselect accepted cases by policy success.",
+      "feasibility_reporting": "Perturbations can destroy witness feasibility. After policy scoring, run evaluator-only fixed-route/wait witnesses to annotate empirical feasibility; never pass annotations to policies or drop failures from the primary all-case report."
+    },
+    "later_layout_transfer": "Separate experiment: new target/layout seeds and freshly generated no-obstacle native routes, with obstacle placements sampled independently of route collision outcomes. Report every sampled layout; do not claim layout transfer from velocity perturbations alone."
+  },
+  "metrics": [
+    "Task completion with zero sampled forbidden arm/gripper contacts, primary",
+    "Task completion regardless of contact, separately",
+    "First contact time and contacted links",
+    "Correctly completed waits versus holds that themselves collide",
+    "Unresolved outcomes and aborts, not omitted",
+    "Decision transitions, observation age, camera/geometry acquisitions and CPU check counts",
+    "Wall-clock compute time, simulated decision latency, deadline misses and total episode steps",
+    "Paired outcome differences by case; stratify only using evaluator labels after scoring"
+  ],
+  "phase_B_true_online_replanning_gate": "Only after phase_A timing and selection are verified: introduce an event after motion has begun, observe the actual current joints, and invoke a native planner from that state. Never reset to initial joints or teleport onto a bank path. Validate any bridge/retimed trajectory in actual dynamics and charge planner latency. This is distinct from initial-route selection.",
+  "innovation_boundary": "Observed-velocity collision checks, bank selection and whole-arm checking are standard diagnostic components. A research contribution would require evidence-aware recovery/sensing under uncertainty and matched resource budgets, beyond these bank-selected scenes; no novelty claim follows from this protocol alone.",
+  "implementation_audit_before_submission": [
+    "Trace the selector's actual arguments and closures: current measured obstacle pose/size, timestamped history and robot state only. Candidate schedule data may appear in the evaluator actor, but must not flow into prediction or action selection.",
+    "Confirm that accepted/rejected flags, tier, validated_recovery, candidate id and anchor-link metadata affect reporting only. Inspect conditions that could silently restrict the case loop to accepted witnesses.",
+    "Confirm measured velocity is calculated from previous and current observations with elapsed observation timestamps, not copied from the construction speed or actor axis/sign.",
+    "Check that observation packets never contain future poses or the crossing time; mask or remove unrelated evaluator fields before handing packets to policy code.",
+    "Check fixed routes begin only before any route motion. Waiting may advance dynamics, but no initial-joint reset or configuration teleport is allowed after the episode begins. Log measured joint drift while holding and reject an invalid route-start assumption explicitly.",
+    "Inspect the predicted route time origin: obstacle extrapolation must include observation age and the command-start computation delay, not assume immediate execution.",
+    "Check holding is collision-tested independently of route clearance and that repeated waiting consumes observation and total episode budgets.",
+    "Verify every method incurs the same first-observation delay, observation cadence, decision deadline and240-step episode ceiling. Fixed methods may have cheaper computation, but cannot receive a free zero-delay start in the matched-latency comparison.",
+    "Ensure actual geometry-check wall time and native acquisition/check counts are logged. Deadline overruns, timeout, abort and collision during calculation must remain explicit outcomes.",
+    "Confirm all24 original candidate ids are attempted exactly once per method, including construction rejections, and partial-run resume neither drops nor duplicates completed outcomes.",
+    "Separate missing/incomplete results from failed outcomes; do not infer failure from a pending file or success from a collision-free truncated trace.",
+    "Compare task success and sampled collision-free success separately. Planning/setup errors, invalid start states and unresolved-risk decisions must not be removed from denominators without explicit stratified reporting.",
+    "Record frozen source paths, configuration values and hashes before runtime evaluation; preserve both calibration and all outcome logs for independent review."
+  ]
+}

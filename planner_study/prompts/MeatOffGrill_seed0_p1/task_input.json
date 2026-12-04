@@ -1,0 +1,12 @@
+{
+ "instance": "MeatOffGrill_seed0_p1",
+ "task": "MeatOffGrill",
+ "seed": 0,
+ "paraphrase": 1,
+ "instruction": "pick up the chicken and place it next to the grill",
+ "objects": [
+  "grill",
+  "meat"
+ ],
+ "planner_query": "objects = ['grill', 'meat']\n# Query: pick up the chicken and place it next to the grill."
+}

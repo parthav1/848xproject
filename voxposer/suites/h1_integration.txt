@@ -1,0 +1,15 @@
+# name|run_voxposer.py arguments (endpoint/output added by suite.sbatch). H1 integration check, live Qwen2.5-Coder-14B.
+# Not a benchmark: one seed, one event per family; it checks that each method takes its intended tier.
+rubbish0_slip_ours|--task PutRubbishInBin --seed 0 --map-refresh-waypoints 5 --method ours --perturb slip
+rubbish0_slip_b2|--task PutRubbishInBin --seed 0 --map-refresh-waypoints 5 --method b2 --perturb slip
+rubbish0_slip_b3|--task PutRubbishInBin --seed 0 --map-refresh-waypoints 5 --method b3 --perturb slip
+rubbish0_slip_b4a|--task PutRubbishInBin --seed 0 --map-refresh-waypoints 5 --method b4a --perturb slip
+rubbish0_slip_b4b|--task PutRubbishInBin --seed 0 --map-refresh-waypoints 5 --method b4b --perturb slip
+rubbish0_slip_ours_boundary|--task PutRubbishInBin --seed 0 --map-refresh-waypoints 5 --method ours_boundary --perturb slip
+rubbish0_slip_b1|--task PutRubbishInBin --seed 0 --map-refresh-waypoints 5 --method b1 --perturb slip
+lid0_ours|--task TakeLidOffSaucepan --seed 0 --map-refresh-waypoints 5 --method ours
+rubbish0_movebin_ours|--task PutRubbishInBin --seed 0 --map-refresh-waypoints 5 --method ours --perturb move:bin:0:0.08:success
+rubbish0_movebin_b2|--task PutRubbishInBin --seed 0 --map-refresh-waypoints 5 --method b2 --perturb move:bin:0:0.08:success
+rubbish0_movebin_b1|--task PutRubbishInBin --seed 0 --map-refresh-waypoints 5 --method b1 --perturb move:bin:0:0.08:success
+reach0_drift_ours|--task ReachTarget --seed 0 --instruction "touch the target sphere with the gripper" --map-refresh-waypoints 5 --target-drift --method ours
+lid0_slip_ours|--task TakeLidOffSaucepan --seed 0 --map-refresh-waypoints 5 --method ours --perturb slip

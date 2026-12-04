@@ -1,0 +1,18 @@
+{
+  "status": "source_audit_only",
+  "repository": "https://github.com/HuMathe/sonoworld",
+  "read_date": "2026-11-25",
+  "dependencies_installed": false,
+  "weights_downloaded": false,
+  "conclusion": "image/panorama-conditioned sound scene generator, not a measured-audio contact/slip detector",
+  "immediate_baseline": ["rgb_depth", "joint_positions", "joint_velocities", "joint_forces", "gripper_open", "optional_gripper_touch_forces"],
+  "candidate_audio_use": ["offline ambience and asset diversity", "spatial mixing reference"],
+  "forbidden_evidence_shortcuts": ["generate hidden event sound from evaluator success/failure", "feed event IDs as audio features", "reuse same audio assets across train/test", "claim visual-conditioned generated audio is independent observation"],
+  "tracks": {
+    "oracle": "evaluator-only contacts/attachment, upper bound diagnostics",
+    "synthetic_audio": "causal event renderer; label as designed synthetic sensor",
+    "real_audio": "synchronized microphone and action data; hold out object/material/room/mic"
+  },
+  "ablations": ["vision", "vision_proprioception", "vision_audio", "vision_proprioception_audio", "shuffled_audio", "delayed_audio", "oracle_events"],
+  "next_experiment": "occluded grasp maintained versus slip, with matched visual prefix and force/gripper baseline; do not add audio until a causal sound source is available"
+}

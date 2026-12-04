@@ -1,0 +1,11 @@
+{
+  "task": "OpenWineBottle",
+  "seed": 0,
+  "variation": 0,
+  "variation_count": 1,
+  "descriptions": [
+    "open wine bottle",
+    "screw open the wine bottle",
+    "unscrew the bottle cap then remove it from the wine bottle"
+  ]
+}

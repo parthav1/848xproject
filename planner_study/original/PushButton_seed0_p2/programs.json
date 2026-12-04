@@ -1,0 +1,37 @@
+[
+ {
+  "lmp": "plan_ui",
+  "query": "press the button with the teal base",
+  "code": "composer(\"grasp the button with the teal base\")\ncomposer(\"back to default pose\")"
+ },
+ {
+  "lmp": "composer_ui",
+  "query": "grasp the button with the teal base",
+  "code": "movable = parse_query_obj('gripper')\naffordance_map = get_affordance_map('a point at the center of the button with the teal base')\ngripper_map = get_gripper_map('open everywhere except 1cm around the button with the teal base')\nexecute(movable, affordance_map=affordance_map, gripper_map=gripper_map)"
+ },
+ {
+  "lmp": "parse_query_obj",
+  "query": "gripper",
+  "code": "gripper = detect('gripper')\nret_val = gripper"
+ },
+ {
+  "lmp": "get_affordance_map",
+  "query": "a point at the center of the button with the teal base",
+  "code": "affordance_map = get_empty_affordance_map()\nteal_button = parse_query_obj('button with the teal base')\nx, y, z = teal_button.position\naffordance_map[x, y, z] = 1\nret_val = affordance_map"
+ },
+ {
+  "lmp": "get_gripper_map",
+  "query": "open everywhere except 1cm around the button with the teal base",
+  "code": "gripper_map = get_empty_gripper_map()\n# open everywhere\ngripper_map[:, :, :] = 1\n# close when 1cm around the button with the teal base\nteal_button = parse_query_obj('button with the teal base')\nset_voxel_by_radius(gripper_map, teal_button.position, radius_cm=1, value=0)\nret_val = gripper_map"
+ },
+ {
+  "lmp": "parse_query_obj",
+  "query": "button with the teal base",
+  "code": "button = detect('button')\nret_val = button"
+ },
+ {
+  "lmp": "composer_ui",
+  "query": "back to default pose",
+  "code": "reset_to_default_pose()"
+ }
+]

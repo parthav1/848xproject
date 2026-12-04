@@ -1,0 +1,13 @@
+{
+  "task": "LampOff",
+  "seed": 0,
+  "variation": 0,
+  "variation_count": 1,
+  "descriptions": [
+    "turn off the light",
+    "press the button to turn off the lamp",
+    "press the light switch",
+    "turn the lamp off",
+    "close the gripper and press on the button until the light turns off"
+  ]
+}

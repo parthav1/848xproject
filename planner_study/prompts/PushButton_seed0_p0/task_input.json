@@ -1,0 +1,11 @@
+{
+ "instance": "PushButton_seed0_p0",
+ "task": "PushButton",
+ "seed": 0,
+ "paraphrase": 0,
+ "instruction": "push the teal button",
+ "objects": [
+  "button"
+ ],
+ "planner_query": "objects = ['button']\n# Query: push the teal button."
+}

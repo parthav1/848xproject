@@ -1,0 +1,14 @@
+{
+ "instance": "PutRubbishInBin_seed2_p1",
+ "task": "PutRubbishInBin",
+ "seed": 2,
+ "paraphrase": 1,
+ "instruction": "drop the rubbish into the bin",
+ "objects": [
+  "bin",
+  "rubbish",
+  "tomato1",
+  "tomato2"
+ ],
+ "planner_query": "objects = ['bin', 'rubbish', 'tomato1', 'tomato2']\n# Query: drop the rubbish into the bin."
+}

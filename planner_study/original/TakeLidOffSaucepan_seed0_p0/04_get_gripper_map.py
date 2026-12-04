@@ -1,0 +1,8 @@
+# Query: open everywhere except 1cm around the saucepan_lid
+gripper_map = get_empty_gripper_map()
+# open everywhere
+gripper_map[:, :, :] = 1
+# close when 1cm around the saucepan_lid
+saucepan_lid = parse_query_obj('saucepan_lid')
+set_voxel_by_radius(gripper_map, saucepan_lid.position, radius_cm=1, value=0)
+ret_val = gripper_map

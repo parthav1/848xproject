@@ -1,0 +1,12 @@
+{
+  "task": "PushButton",
+  "seed": 1,
+  "variation": 5,
+  "variation_count": 18,
+  "descriptions": [
+    "push the cyan button",
+    "push down the cyan button",
+    "press the button with the cyan base",
+    "press the cyan button"
+  ]
+}

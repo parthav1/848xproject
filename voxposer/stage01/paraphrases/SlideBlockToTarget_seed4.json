@@ -1,0 +1,13 @@
+{
+  "task": "SlideBlockToTarget",
+  "seed": 4,
+  "variation": 0,
+  "variation_count": 1,
+  "descriptions": [
+    "slide the block to target",
+    "slide the block onto the target",
+    "push the block until it is sitting on top of the target",
+    "slide the block towards the green target",
+    "cover the target with the block by pushing the block in its direction"
+  ]
+}

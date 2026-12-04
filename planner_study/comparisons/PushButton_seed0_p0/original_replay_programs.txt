@@ -1,0 +1,22 @@
+# original_replay: outcome task_failure final_success False
+
+### plan_ui  # Query: push the teal button
+composer("push the teal button")
+
+### composer_ui  # Query: push the teal button
+movable = parse_query_obj('teal button')
+affordance_map = get_affordance_map('a point 10cm into the teal button')
+execute(movable, affordance_map=affordance_map)
+
+### parse_query_obj  # Query: teal button
+teal_button = detect('button')
+ret_val = teal_button
+
+### get_affordance_map  # Query: a point 10cm into the teal button
+affordance_map = get_empty_affordance_map()
+teal_button = parse_query_obj('teal button')
+# negative normal because we are moving into the button.
+moving_dir = -teal_button.normal
+affordance_xyz = teal_button.position + cm2index(10, moving_dir)
+affordance_map[affordance_xyz[0], affordance_xyz[1], affordance_xyz[2]] = 1
+ret_val = affordance_map

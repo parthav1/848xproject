@@ -1,0 +1,8 @@
+# name|run_voxposer.py arguments (endpoint/output added by suite.sbatch)
+TakeLidOffSaucepan_seed0|--task TakeLidOffSaucepan --seed 0
+TakeLidOffSaucepan_seed1|--task TakeLidOffSaucepan --seed 1
+SlideBlockToTarget_seed0|--task SlideBlockToTarget --seed 0
+SlideBlockToTarget_seed1|--task SlideBlockToTarget --seed 1
+PutRubbishInBin_seed0|--task PutRubbishInBin --seed 0
+PutRubbishInBin_seed1|--task PutRubbishInBin --seed 1
+ReachTarget_drift_map5_seed0|--task ReachTarget --seed 0 --instruction "touch the target sphere with the gripper" --map-refresh-waypoints 5 --target-drift

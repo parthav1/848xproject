@@ -1,0 +1,134 @@
+[
+ {
+  "name": "PutRubbishInBin_seed0_p0",
+  "source_episode": "/fs/gamma-projects/FFD3D/Junhui/vox_research/runs/20261126_e1v2_s01/PutRubbishInBin_seed0_p0",
+  "e1v2_final_success": true,
+  "e1v2_outcome": "success",
+  "success_ever": true,
+  "undo": false,
+  "sim_time_s": 25.199999630451202,
+  "collision": false,
+  "error": null
+ },
+ {
+  "name": "PushButton_seed0_p2",
+  "source_episode": "/fs/gamma-projects/FFD3D/Junhui/vox_research/runs/20261126_e1v2_s01/PushButton_seed0_p2",
+  "e1v2_final_success": true,
+  "e1v2_outcome": "success",
+  "success_ever": true,
+  "undo": false,
+  "sim_time_s": 13.100000202655792,
+  "collision": false,
+  "error": null
+ },
+ {
+  "name": "OpenWineBottle_seed0_p2",
+  "source_episode": "/fs/gamma-projects/FFD3D/Junhui/vox_research/runs/20261126_e1v2_s01/OpenWineBottle_seed0_p2",
+  "e1v2_final_success": true,
+  "e1v2_outcome": "success",
+  "success_ever": true,
+  "undo": false,
+  "sim_time_s": 35.75000077486038,
+  "collision": false,
+  "error": null
+ },
+ {
+  "name": "TakeOffWeighingScales_seed1_p3",
+  "source_episode": "/fs/gamma-projects/FFD3D/Junhui/vox_research/runs/20261126_e1v2_s01/TakeOffWeighingScales_seed1_p3",
+  "e1v2_final_success": true,
+  "e1v2_outcome": "success",
+  "success_ever": true,
+  "undo": false,
+  "sim_time_s": 19.449999630451202,
+  "collision": false,
+  "error": null
+ },
+ {
+  "name": "TakeUmbrellaOutOfUmbrellaStand_seed0_p2",
+  "source_episode": "/fs/gamma-projects/FFD3D/Junhui/vox_research/runs/20261126_e1v2_s01/TakeUmbrellaOutOfUmbrellaStand_seed0_p2",
+  "e1v2_final_success": true,
+  "e1v2_outcome": "success",
+  "success_ever": true,
+  "undo": false,
+  "sim_time_s": 19.699999630451202,
+  "collision": false,
+  "error": null
+ },
+ {
+  "name": "PutRubbishInBin_seed2_p1",
+  "source_episode": "/fs/gamma-projects/FFD3D/Junhui/vox_research/runs/20261126_e1v2_s23/PutRubbishInBin_seed2_p1",
+  "e1v2_final_success": true,
+  "e1v2_outcome": "success",
+  "success_ever": true,
+  "undo": false,
+  "sim_time_s": 22.80000001192093,
+  "collision": false,
+  "error": null
+ },
+ {
+  "name": "TakeLidOffSaucepan_seed0_p0",
+  "source_episode": "/fs/gamma-projects/FFD3D/Junhui/vox_research/runs/20261126_e1v2_s01/TakeLidOffSaucepan_seed0_p0",
+  "e1v2_final_success": false,
+  "e1v2_outcome": "task_failure",
+  "success_ever": true,
+  "undo": true,
+  "sim_time_s": 14.600000202655792,
+  "collision": false,
+  "error": null
+ },
+ {
+  "name": "LampOff_seed0_p0",
+  "source_episode": "/fs/gamma-projects/FFD3D/Junhui/vox_research/runs/20261126_e1v2_s01/LampOff_seed0_p0",
+  "e1v2_final_success": false,
+  "e1v2_outcome": "task_failure",
+  "success_ever": true,
+  "undo": true,
+  "sim_time_s": 17.80000001192093,
+  "collision": false,
+  "error": null
+ },
+ {
+  "name": "SlideBlockToTarget_seed0_p0",
+  "source_episode": "/fs/gamma-projects/FFD3D/Junhui/vox_research/runs/20261126_e1v2_s01/SlideBlockToTarget_seed0_p0",
+  "e1v2_final_success": false,
+  "e1v2_outcome": "task_failure",
+  "success_ever": true,
+  "undo": true,
+  "sim_time_s": 23.099999248981476,
+  "collision": false,
+  "error": null
+ },
+ {
+  "name": "MeatOffGrill_seed0_p1",
+  "source_episode": "/fs/gamma-projects/FFD3D/Junhui/vox_research/runs/20261126_e1v2_s01/MeatOffGrill_seed0_p1",
+  "e1v2_final_success": false,
+  "e1v2_outcome": "task_failure",
+  "success_ever": false,
+  "undo": false,
+  "sim_time_s": 20.750000774860382,
+  "collision": false,
+  "error": null
+ },
+ {
+  "name": "PushButton_seed0_p0",
+  "source_episode": "/fs/gamma-projects/FFD3D/Junhui/vox_research/runs/20261126_e1v2_s01/PushButton_seed0_p0",
+  "e1v2_final_success": false,
+  "e1v2_outcome": "task_failure",
+  "success_ever": false,
+  "undo": false,
+  "sim_time_s": 0.0,
+  "collision": false,
+  "error": null
+ },
+ {
+  "name": "TakeUmbrellaOutOfUmbrellaStand_seed0_p0",
+  "source_episode": "/fs/gamma-projects/FFD3D/Junhui/vox_research/runs/20261126_e1v2_s01/TakeUmbrellaOutOfUmbrellaStand_seed0_p0",
+  "e1v2_final_success": false,
+  "e1v2_outcome": "unclassified_error",
+  "success_ever": false,
+  "undo": false,
+  "sim_time_s": 0.0,
+  "collision": false,
+  "error": "TypeError(\"'Handle' object is not subscriptable\")"
+ }
+]

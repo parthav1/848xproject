@@ -1,0 +1,14 @@
+{
+  "task": "TakeLidOffSaucepan",
+  "seed": 3,
+  "variation": 0,
+  "variation_count": 1,
+  "descriptions": [
+    "take lid off the saucepan",
+    "using the handle, lift the lid off of the pan",
+    "remove the lid from the pan",
+    "grip the saucepan's lid and remove it from the pan",
+    "leave the pan open",
+    "uncover the saucepan"
+  ]
+}

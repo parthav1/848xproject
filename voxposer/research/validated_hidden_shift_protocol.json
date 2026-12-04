@@ -1,0 +1,26 @@
+{
+  "geometry_job": 8578708,
+  "grid_conditions": 27,
+  "valid_conditions": 22,
+  "same_observation_joints_as_original": true,
+  "occluder_size_m": 0.15,
+  "selection": "Smallest size in the prespecified grid valid for all three seeds at5cm displacement; no policy outcome used.",
+  "seeds": [
+    3,
+    5,
+    11
+  ],
+  "methods": [
+    "front only",
+    "switch to wrist on missing target"
+  ],
+  "static_control_job": 8578738,
+  "hidden_shift_job": 8578739,
+  "trials_per_job": 6,
+  "limits": [
+    "Target moves before first task observation, not online interruption.",
+    "Oracle target-based observation pose and masks.",
+    "Observation-pose contacts checked; setup trajectory not certified."
+  ],
+  "thresholds": "No event-map or touch threshold changes"
+}

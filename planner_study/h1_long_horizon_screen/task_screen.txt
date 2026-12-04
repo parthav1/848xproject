@@ -1,0 +1,9 @@
+LampOff                          n=25 success@end=5 subtasks_executed={0: 2, 3: 10, 4: 13}
+MeatOffGrill                     n=15 success@end=0 subtasks_executed={2: 1, 3: 4, 5: 10}
+OpenWineBottle                   n=15 success@end=6 subtasks_executed={3: 9, 5: 1, 7: 5}
+PushButton                       n=20 success@end=10 subtasks_executed={0: 1, 1: 4, 2: 12, 4: 3}
+PutRubbishInBin                  n=25 success@end=25 subtasks_executed={4: 25}
+SlideBlockToTarget               n=25 success@end=0 subtasks_executed={1: 20, 3: 5}
+TakeLidOffSaucepan               n=30 success@end=0 subtasks_executed={1: 5, 2: 5, 4: 20}
+TakeOffWeighingScales            n=30 success@end=5 subtasks_executed={2: 8, 4: 10, 5: 12}
+TakeUmbrellaOutOfUmbrellaStand   n=30 success@end=13 subtasks_executed={1: 15, 2: 10, 4: 5}
