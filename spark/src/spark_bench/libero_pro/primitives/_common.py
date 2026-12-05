@@ -55,6 +55,16 @@ def fuzzy_get_det(det_map: dict, label: str):
     return best_det
 
 
+def transit(executor, target, gripper_open, steps: int = 200, *, label=None, monitored: bool = False, **kw):
+    """Free-space move to a pick / place hover point: ``executor._transit`` (planned under cfg.avoidance), or the
+    original straight move for executors without it (test doubles, other executors)."""
+    if hasattr(executor, '_transit'):
+        return executor._transit(target, gripper_open, steps=steps, label=label, monitored=monitored, **kw)
+    if monitored:
+        return executor._move_to_monitored(label or '', target, gripper_open, steps=steps)
+    return executor._move_to(target, gripper_open, steps=steps, **kw)
+
+
 def approach_descend(executor, target: np.ndarray, *,
                       hi: float = 0.10, mid: float = 0.02,
                       high_steps: int = 100, mid_steps: int = 100,
@@ -69,8 +79,11 @@ def approach_descend(executor, target: np.ndarray, *,
     high[2] += hi
     just = target.copy()
     just[2] += mid
-    for waypoint, steps in ((high, high_steps), (just, mid_steps), (target, final_steps)):
-        executor._move_to(waypoint, True, steps=steps)
+    for i, (waypoint, steps) in enumerate(((high, high_steps), (just, mid_steps), (target, final_steps))):
+        if i == 0:   # cfg.avoidance: planned move to the high hover point
+            transit(executor, waypoint, True, steps=steps, label=getattr(executor, 'last_pick_label', None))
+        else:
+            executor._move_to(waypoint, True, steps=steps)
         if MOTION_FIX and blocked_above(executor._ee(), waypoint):
             return   # blocked descent: the caller's reach check sees the short hand
 

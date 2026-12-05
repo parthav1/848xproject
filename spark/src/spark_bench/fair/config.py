@@ -145,6 +145,31 @@ class FairConfig:
     """Multiplier on the sliding friction of every non-robot geom (objects, table): changes how far an object moves per cm of push."""
     phys_drawer_damping: float = 0.0
     """Damping (N s/m) added to every cabinet drawer joint: changes how hard a drawer is to pull."""
+    # dense avoidance map (libero_pro/avoidance; spec: hybrid keypoint + voxel planning). All off by default.
+    avoidance: bool = False
+    """Plan the free-space move of every pick and place (to the hover point above the target) through a voxel
+    avoidance map built from the perception call's agentview + wrist depth, instead of a straight line. Contact
+    skills and the final descents stay direct."""
+    avoidance_prompt: bool = True
+    """With avoidance: tell the planner about the optional avoid / margin / path slots of move_to_keypoint and
+    grasp_se3. Off: the plan never sets them (defaults apply), and the prompt equals the baseline's."""
+    avoidance_resolution: int = 100
+    """Voxels per axis over the workspace (VoxPoser's 100^3)."""
+    avoidance_margin: float = 0.04
+    """Soft clearance (m) kept beyond the hard radius; a plan step's margin slot overrides it."""
+    avoidance_w_avoid: float = 5.0
+    """Weight of the clearance cost in A* (0 = shortest path that only respects the hard radius)."""
+    avoidance_planner: Literal['astar', 'greedy'] = 'astar'
+    """astar (default) or VoxPoser-style greedy descent (ablation)."""
+    avoidance_unknown_as_occupied: bool = False
+    """Voxels no camera has observed count as obstacles (ablation)."""
+    avoidance_on_fail: Literal['recover', 'direct'] = 'recover'
+    """No path: abort the attempt into the runner's recovery (retract, re-detect, rebuild the map, replan with the
+    failure reason), or fall back to the direct move."""
+    avoidance_waypoint_steps: int = 60
+    """Controller step budget per intermediate waypoint (pass-through tolerance 1.5 cm)."""
+    avoidance_log_dir: str = ''
+    """Write each planned move's map, path (.npz) and debug figure (.png) here. Off when empty."""
     views: Literal['both', 'agentview', 'wrist'] = "both"
     """Cameras the robot has: both, agentview only (wrist off), or wrist only (agentview off; the home-pose
     wrist frame binds the scene and the recovery re-detects from the wrist)."""

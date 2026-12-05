@@ -22,6 +22,7 @@ from spark_bench.libero_pro.primitives._common import (
     fuzzy_get_det,
     nudge_toward_base,
     observe_label_xy,
+    transit,
 )
 from spark_bench.libero_pro.motion import MOTION_FIX, reach_short, step_env
 from spark_bench.libero_pro.telemetry import FRANKA_OPEN_APERTURE, find_finger_qpos_addrs
@@ -232,7 +233,7 @@ def _relation_place(executor, det, lbl: str, offset_xy) -> bool:
         lift = ee.copy(); lift[2] = safe_z
         executor._move_to(lift, False, steps=300)
     above = np.array([target_xy[0], target_xy[1], safe_z])
-    executor._move_to(above, False, steps=500)
+    transit(executor, above, False, steps=500, label=lbl)   # cfg.avoidance: planned free-space move
     # Pre-release centring loop: re-observe the container, nudge the EE xy so the held object (at the EE xy)
     # is within (radius - held_radius) of the container centre. Bounded; perception only (strict-legal).
     held_r = _held_radius(executor)
@@ -308,7 +309,7 @@ def _do_place(executor, target: np.ndarray, lbl: str, flat: Optional[bool] = Non
         executor._move_to(lift, False, steps=300)
         above = place_target.copy()
         above[2] = safe_z
-        executor._move_to(above, False, steps=500)
+        transit(executor, above, False, steps=500, label=lbl)   # cfg.avoidance: planned free-space move
         executor._move_to(place_target, False, steps=300)
         return
 
@@ -349,7 +350,7 @@ def _do_place(executor, target: np.ndarray, lbl: str, flat: Optional[bool] = Non
     # caught mid-flight rather than after the descend.
     above = place_target.copy()
     above[2] = safe_z
-    executor._move_to_monitored(lbl, above, False, steps=600)
+    transit(executor, above, False, steps=600, label=lbl, monitored=True)   # cfg.avoidance: planned
     place_target = place_target + getattr(executor, 'monitor_shift', 0.0)   # a mid-flight retarget moved the hover point
     # Step 3: descend to place
     executor._move_to(place_target, False, steps=400)
@@ -388,7 +389,7 @@ def _reground_pick(executor, lbl: str, target: np.ndarray):
         return None
     hover = np.asarray(target, float).copy()
     hover[2] += 0.10
-    executor._move_to(hover, True, steps=150, tol=0.02)   # a view point: no need to settle to 5 mm
+    transit(executor, hover, True, steps=150, label=lbl, tol=0.02)   # a view point: no need to settle to 5 mm
     rec = {'label': lbl, 'fixes': []}
     executor.trial_meta.setdefault('pick_reground', []).append(rec)
     near, fix = np.asarray(target, float)[:2], None
@@ -618,9 +619,8 @@ def _do_top_down_pick(executor, target: np.ndarray) -> None:
     above[2] += 0.08
     # Monitored approach: re-check the scene between chunks so a mid-
     # flight displacement is caught in ~0.7 s instead of at pre-close.
-    executor._move_to_monitored(
-        getattr(executor, 'last_pick_label', '') or '',
-        above, True, steps=150)
+    transit(executor, above, True, steps=150, label=getattr(executor, 'last_pick_label', '') or '',
+                      monitored=True)   # cfg.avoidance: planned free-space move
     target = target + getattr(executor, 'monitor_shift', 0.0)   # a mid-flight retarget moved the hover point
     residual = executor._move_to(target, True, steps=200)
     # Settle-to-contact: the detected keypoint is

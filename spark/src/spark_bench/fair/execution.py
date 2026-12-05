@@ -57,7 +57,21 @@ def _execute(env, score, det, instruction: str, cfg: FairConfig, sam3,
                        cam_w=cfg.cam_width, cam_h=cfg.cam_height,
                        instruction=instruction,
                        prompts_for_refresh=prompts,
-                       trial_meta=trial_meta)
+                       trial_meta=trial_meta,
+                       wrist_depth=getattr(det, 'wrist_depth', None),
+                       wrist_cam=getattr(det, 'wrist_cam', None))
+
+
+def _replan_instruction(instruction: str, trial_meta: Optional[dict], cfg) -> str:
+    """cfg.avoidance: after an attempt that ended with no collision-free path, the replan request names the failure
+    (spec section 6) so the planner can choose another approach or order. Unchanged otherwise."""
+    if not getattr(cfg, 'avoidance', False) or not trial_meta:
+        return instruction
+    last = (trial_meta.get('scene_aborts') or [None])[-1]
+    if not isinstance(last, dict) or last.get('reason') != 'no_path':
+        return instruction
+    return (f"{instruction}\n(The previous attempt stopped: no collision-free path to '{last.get('label')}' "
+            f"({last.get('detail')}). Choose a different approach or order, or set avoid/margin/path on that step.)")
 
 
 def _redetect(env, sam3, prompts, cfg):
@@ -390,6 +404,12 @@ def run_spark_on_libero_env(env, prompts: list, instruction: str,
     mujoco.mj_forward(model, data)
     if getattr(cfg, 'post_conditions', False):
         cfg._pc_pick_hint = pick_hint   # for the analysis record only
+    # cfg.avoidance: the planner prompt documents the avoid / margin / path slots (planning/llm.py reads this);
+    # without the flag the prompt is byte-identical to the baseline's.
+    if getattr(cfg, 'avoidance', False) and getattr(cfg, 'avoidance_prompt', True):
+        os.environ['SPARK_AVOIDANCE_PROMPT'] = '1'
+    else:
+        os.environ.pop('SPARK_AVOIDANCE_PROMPT', None)
 
     def _stash_bt(meta: Optional[dict], score, key: str = 'bt_yaml') -> None:
         if meta is None or not isinstance(score, dict):
@@ -502,7 +522,7 @@ def run_spark_on_libero_env(env, prompts: list, instruction: str,
             if MOTION_FIX:   # a failed pick's labels stay on its instance, not the top-1 look-alike
                 det2.det_map.update(keep_pick_binding(det2.det_map, det.det_map, trial_meta.get('pick_anchor'),
                                                       present=_all_now if PICK_INSTANCE_CHECK else None))
-            score2 = _plan(cfg, instruction, det2.det_map, det2.rgb,
+            score2 = _plan(cfg, _replan_instruction(instruction, trial_meta, cfg), det2.det_map, det2.rgb,
                             pick_hint, place_hint,
                             picks=picks, places=places,
                             pick_counts=pick_counts, prompts=prompts)
