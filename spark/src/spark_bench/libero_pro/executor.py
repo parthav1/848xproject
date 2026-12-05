@@ -16,6 +16,7 @@ import mujoco
 import numpy as np
 
 from spark_core import skillset
+from spark_bench.libero_pro.avoidance.path_planner import GOAL_OUTSIDE
 from spark_bench.libero_pro.binding import BindingMixin, action_uses_keypoint
 from spark_bench.libero_pro.conditions import TreeMixin
 from spark_bench.libero_pro.grasp_close import GraspCloseMixin
@@ -42,6 +43,11 @@ from spark_bench.libero_pro.primitives import simple as _simple
 __all__ = ['LiberoExecutor', 'execute_on_libero']
 
 SCENE_DIFF_FRESHNESS_S = 0.05
+
+
+class TransitAborted(Exception):
+    """A planned free-space move found no path (cfg.avoidance): the step stops here and the runner's recovery takes
+    over (executor.abort / trial_meta['scene_abort'] are set before this is raised)."""
 
 
 def _flatten_tree(tree: Any) -> list[dict]:
@@ -108,7 +114,9 @@ class LiberoExecutor(BindingMixin, GraspCloseMixin, TreeMixin):
                  cam_w: int = 640, cam_h: int = 480,
                  instruction: str = '',
                  prompts_for_refresh: Optional[list] = None,
-                 trial_meta: Optional[dict] = None):
+                 trial_meta: Optional[dict] = None,
+                 wrist_depth: Optional[np.ndarray] = None,
+                 wrist_cam=None):
         self.env = env
         self.cfg = cfg
         self.det_map = det_map
@@ -120,6 +128,12 @@ class LiberoExecutor(BindingMixin, GraspCloseMixin, TreeMixin):
         self.cam_fovy = cam_fovy
         self.cam_w = cam_w
         self.cam_h = cam_h
+        # Wrist frame of the same perception call (cfg.avoidance builds its map from both views).
+        self.wrist_depth = wrist_depth
+        self.wrist_cam = wrist_cam
+        self._avoid = None              # avoidance.executor_hook.AvoidanceContext, built on the first planned move
+        self._cur_params: dict = {}     # params of the plan step being executed (avoid / margin / path slots)
+        self._cur_step: Optional[int] = None
         self.instruction = instruction
         # Prompts the freshness gate re-detects with between primitives (no-op when empty).
         self.prompts_for_refresh = list(prompts_for_refresh or [])
@@ -195,6 +209,45 @@ class LiberoExecutor(BindingMixin, GraspCloseMixin, TreeMixin):
         joint_move(self.env, self.model, self.data, self.joint_ids, self.ee_site,
                    self.arm_actuator_ids, self.gripper_actuator_ids,
                    q_target, gripper_open, steps=steps, kp=kp, kd=kd)
+
+    def _transit(self, target, gripper_open, steps: int = 200, *, label: Optional[str] = None,
+                 monitored: bool = False, **kw) -> float:
+        """Free-space move to the hover point of a pick or place.
+
+        cfg.avoidance off (default), or the step says ``path: direct`` / ``avoid: none``: exactly the move the
+        primitive made before (``_move_to_monitored`` when ``monitored``, else ``_move_to``). On: a path through
+        the avoidance map, tracked waypoint by waypoint with the same controller, the last segment being the
+        original move to ``target`` (so scene-diff monitoring and its retarget still act on the final segment).
+        No path: abort to recovery (TransitAborted), or the direct move under cfg.avoidance_on_fail='direct'.
+        """
+        def direct():
+            if monitored:
+                return self._move_to_monitored(label or '', target, gripper_open, steps=steps)
+            return self._move_to(target, gripper_open, steps=steps, **kw)
+
+        if not getattr(self.cfg, 'avoidance', False):
+            return direct()
+        if self._avoid is None:
+            from spark_bench.libero_pro.avoidance.executor_hook import AvoidanceContext
+            self._avoid = AvoidanceContext(self)
+        res = self._avoid.plan(target, label, self._cur_params or {})
+        if res is None:
+            return direct()
+        if not res.path_found:
+            # Outside the mapped box the map knows nothing, so it is no reason to abort (the move stays direct).
+            if res.reason == GOAL_OUTSIDE or getattr(self.cfg, 'avoidance_on_fail', 'recover') == 'direct':
+                return direct()
+            self.abort = {'reason': 'no_path', 'detail': res.reason, 'label': label, 'context': 'transit',
+                          't': time.time()}
+            self.trial_meta['scene_abort'] = self.abort
+            raise TransitAborted(res.reason)
+        wps = np.asarray(res.waypoints, dtype=float)
+        tgt = np.asarray(target, dtype=float)
+        wps = [w for w in wps if np.linalg.norm(w - tgt) > 1e-4]   # the final segment is the original move
+        wp_steps = int(getattr(self.cfg, 'avoidance_waypoint_steps', 60))
+        for w in wps:
+            self._move_to(w, gripper_open, steps=wp_steps, tol=0.015)   # pass-through: no need to settle
+        return direct()
 
     def _gripper(self, open_gripper, steps=60) -> None:
         gripper_action(self.env, open_gripper, steps=steps)
@@ -277,6 +330,7 @@ class LiberoExecutor(BindingMixin, GraspCloseMixin, TreeMixin):
             capture_pre_place_snapshot(self)
         if not self._pre_primitive_gate(act_idx, act):
             return False
+        self._cur_params, self._cur_step = params, act_idx
         if self.cfg.verbose:
             ee = self._ee()
             print(f"[Exec {act_idx}] {atype} params={params} "
@@ -293,6 +347,8 @@ class LiberoExecutor(BindingMixin, GraspCloseMixin, TreeMixin):
         try:
             if handler is not None:
                 handler(self, params)
+        except TransitAborted:   # cfg.avoidance: no path; abort is set, the runner's recovery takes over
+            pass
         finally:   # one record per executed step, also when the episode clock ends inside it
             ev.update(t1=time.time(), step1=sim_step(getattr(self, 'env', None)),
                       ok=self.abort is None and not getattr(self, 'pick_failed', None))
@@ -337,7 +393,8 @@ def execute_on_libero(env, score: dict, det_map: dict, cfg, *,
                       cam_w: int = 640, cam_h: int = 480,
                       instruction: str = '',
                       prompts_for_refresh: Optional[list] = None,
-                      trial_meta: Optional[dict] = None) -> None:
+                      trial_meta: Optional[dict] = None,
+                      wrist_depth=None, wrist_cam=None) -> None:
     """
     Build a ``LiberoExecutor`` and run ``score`` against ``env``.
 
@@ -348,7 +405,8 @@ def execute_on_libero(env, score: dict, det_map: dict, cfg, *,
     executor = LiberoExecutor(env, cfg, det_map, sam3=sam3, depth=depth,
                               cam_pos=cam_pos, cam_mat=cam_mat, cam_fovy=cam_fovy,
                               cam_w=cam_w, cam_h=cam_h, instruction=instruction,
-                              prompts_for_refresh=prompts_for_refresh, trial_meta=trial_meta)
+                              prompts_for_refresh=prompts_for_refresh, trial_meta=trial_meta,
+                              wrist_depth=wrist_depth, wrist_cam=wrist_cam)
     if executor._invalid:
         return
     executor.run(score)
