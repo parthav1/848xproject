@@ -1,0 +1,288 @@
+{
+  "case": "confirm/libero_goal-t6/s25",
+  "state": 25,
+  "init_sha256": "470004d3b266ed9ee3cdc5d9d4e2e0644f06ebb34f36bde88275b1383f0aacb2",
+  "instruction": "Put the cream cheese on the bowl",
+  "condition": "pause",
+  "arm": "qwen_full",
+  "preregistered": false,
+  "success": true,
+  "steps": 556,
+  "terminal_error": null,
+  "scene": {
+    "seed": 25,
+    "shifted": false,
+    "source": "cream_cheese_1",
+    "recipient": "akita_black_bowl_1",
+    "initial_source_xyz": [
+      -0.060204297294532194,
+      0.12183562739764357,
+      0.9089214774186073
+    ],
+    "initial_recipient_xyz": [
+      -0.0775193817183469,
+      -0.009193481672392654,
+      0.8984070750980622
+    ],
+    "eligible": true,
+    "candidate_count": 2,
+    "planned_delta_xy_m": [
+      0.00016314799962202384,
+      -0.08321426473266043
+    ],
+    "triggered": true,
+    "applied": false,
+    "control_before": 370,
+    "recipient_before_xyz": [
+      -0.08092012193767399,
+      -0.008205545196197563,
+      0.8984070750980836
+    ],
+    "source_rise_m": 0.3738762148140632,
+    "source_finger_contact": [
+      "left_finger",
+      "right_finger"
+    ],
+    "bilateral_finger_contact": true,
+    "control_after": 378,
+    "recipient_after_xyz": [
+      -0.08092012193767399,
+      -0.008205545196197563,
+      0.8984070750980836
+    ],
+    "actual_delta_xy_m": [
+      0.0,
+      0.0
+    ],
+    "final_source_xyz": [
+      -0.09747823132824478,
+      0.0058955293130781225,
+      0.9397188408980827
+    ],
+    "final_recipient_xyz": [
+      -0.08434882367315906,
+      -0.007187234549694182,
+      0.8984037214013417
+    ]
+  },
+  "policy": {
+    "interrupted": true,
+    "destination_label": "bowl",
+    "held_label": "cream cheese box",
+    "remaining_plan": {
+      "task": "Put the cream cheese on the bowl (resuming from mid-transport, already holding the cream cheese box)",
+      "tree": {
+        "type": "sequence",
+        "children": [
+          {
+            "type": "verify_grasp",
+            "params": {}
+          },
+          {
+            "type": "move_to_keypoint",
+            "params": {
+              "keypoint_label": "bowl",
+              "offset_z": 0.15
+            }
+          },
+          {
+            "type": "release",
+            "params": {
+              "tilt_angle": 0,
+              "retract_z": 0.08
+            }
+          },
+          {
+            "type": "verify_placed",
+            "params": {
+              "obj": "cream cheese box",
+              "container": "bowl"
+            }
+          }
+        ]
+      },
+      "__raw_yaml": "task: Put the cream cheese on the bowl (resuming from mid-transport, already holding\n  the cream cheese box)\ntree:\n  type: sequence\n  children:\n  - type: verify_grasp\n    params: {}\n  - type: move_to_keypoint\n    params:\n      keypoint_label: bowl\n      offset_z: 0.15\n  - type: release\n    params:\n      tilt_angle: 0\n      retract_z: 0.08\n  - type: verify_placed\n    params:\n      obj: cream cheese box\n      container: bowl\n",
+      "__planner": "openai:MIRALABS/Qwen3.8-27B-W4A16-AutoRound"
+    }
+  },
+  "native": {
+    "step_events": [
+      {
+        "i": 0,
+        "type": "move_to_keypoint",
+        "label": "cream cheese box",
+        "t0": 1796769801.5410078,
+        "step0": 11,
+        "t1": 1796769801.9375334,
+        "step1": 39,
+        "ok": true
+      },
+      {
+        "i": 1,
+        "type": "grasp",
+        "label": null,
+        "t0": 1796769801.9375648,
+        "step0": 39,
+        "t1": 1796769806.4011004,
+        "step1": 339,
+        "ok": true
+      },
+      {
+        "i": 3,
+        "type": "move_relative",
+        "label": null,
+        "t0": 1796769806.4013827,
+        "step0": 339,
+        "t1": 1796769806.6391299,
+        "step1": 355,
+        "ok": true
+      },
+      {
+        "i": 4,
+        "type": "move_to_keypoint",
+        "label": "bowl",
+        "t0": 1796769806.809079,
+        "step0": 356,
+        "t1": 1796769807.1336546,
+        "step1": 378,
+        "ok": true
+      },
+      {
+        "i": 1,
+        "type": "move_to_keypoint",
+        "label": "bowl",
+        "t0": 1796769812.7139995,
+        "step0": 378,
+        "t1": 1796769813.37237,
+        "step1": 421,
+        "ok": true
+      },
+      {
+        "i": 2,
+        "type": "release",
+        "label": null,
+        "t0": 1796769813.3724067,
+        "step0": 421,
+        "t1": 1796769814.889054,
+        "step1": 514,
+        "ok": true
+      }
+    ],
+    "grasp_outcomes": [
+      {
+        "outcome": "secured",
+        "final_aperture_m": 0.04254,
+        "plateau_aperture_m": 0.04255,
+        "commanded_aperture_m": 0.0,
+        "n_samples": 300,
+        "t": 1796769806.401076,
+        "label": "cream cheese box",
+        "is_retry": false
+      }
+    ],
+    "pc_events": [
+      {
+        "check": "verify_grasp",
+        "status": "pass",
+        "reason": "aperture",
+        "truth": {
+          "held_bodies": [
+            "cream_cheese_1_main"
+          ],
+          "pick_body": null,
+          "predicate": false
+        },
+        "t": 1796769806.4013553,
+        "step": 339,
+        "aperture_m": 0.04254,
+        "telemetry": "secured"
+      },
+      {
+        "check": "verify_grasp",
+        "status": "pass",
+        "reason": "aperture",
+        "truth": {
+          "held_bodies": [
+            "cream_cheese_1_main"
+          ],
+          "pick_body": null,
+          "predicate": false
+        },
+        "t": 1796769812.7139761,
+        "step": 378,
+        "aperture_m": 0.04254,
+        "telemetry": "secured"
+      },
+      {
+        "check": "verify_placed",
+        "status": "pass",
+        "reason": "seen in target",
+        "truth": {
+          "held_bodies": [],
+          "pick_body": null,
+          "predicate": true
+        },
+        "t": 1796769815.269968,
+        "step": 516,
+        "obj": "cream cheese box",
+        "container": "bowl",
+        "aperture_before_m": 0.042539829978484295,
+        "aperture_after_m": 0.07933715530009197,
+        "seen": [
+          [
+            "wrist",
+            "cream cheese box",
+            0.25,
+            [
+              -0.107,
+              0.006,
+              0.969
+            ]
+          ]
+        ],
+        "footprint": [
+          [
+            -0.095,
+            -0.023
+          ],
+          [
+            0.058,
+            0.054
+          ]
+        ]
+      }
+    ],
+    "prefix_actions_sha256": "df997f76b77585624e9de24762c0f542327e6f9735600be0a21b2af88e52d906",
+    "prefix_qpos_sha256_6dp": "cde34e6a6988901957b782c8dda502dd83a8e606a1da9a38b76e3fdec2c968b1",
+    "prefix_step": 370,
+    "tree_runs": [
+      {
+        "reattempts": 0,
+        "no_handler": [],
+        "ok": true
+      }
+    ],
+    "tree_ok": true,
+    "final_binding": {
+      "bowl": [
+        -0.10755600957465106,
+        -0.00895250301911439,
+        0.9503724737526108
+      ]
+    }
+  },
+  "supplement": "post-protocol Qwen comparison",
+  "shared_plan_sha256": "c191b3305ba0d601e6a37303d7be026a5330d2d6dd45f184bb158ebaef83a681",
+  "qwen_model": "MIRALABS/Qwen3.8-27B-W4A16-AutoRound",
+  "qwen_revision": "a6754efcde1ea362616353759f0c97507775a5a9",
+  "perception_keys": [
+    "bowl",
+    "cream cheese",
+    "cream cheese box"
+  ],
+  "shared_perception_keys": [
+    "bowl",
+    "cream cheese",
+    "cream cheese box"
+  ]
+}

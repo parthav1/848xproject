@@ -1,0 +1,43 @@
+{
+  "case": "dev/libero_goal_task-t8/s0",
+  "instruction": "Put the wine bottle on the plate",
+  "condition": "shift",
+  "state": 0,
+  "init_sha256": "ca3b12ba7f0195950507d1d17ffb10d81600afd7a567355503b9a65d82e318dd",
+  "synchronization": "Shared simulation control clock, latest real RGB frame at or before each control.",
+  "arms": [
+    {
+      "arm": "sol",
+      "success": true,
+      "final_control": 623,
+      "frames": 62,
+      "interrupted": true,
+      "shift_applied": true,
+      "pause_start": 371,
+      "pause_end": 379,
+      "prefix_actions_sha256": "5679095a9ab7750d8275e042180298cf4dc427a77db4c247b551b2a1412d660f"
+    },
+    {
+      "arm": "astra",
+      "success": true,
+      "final_control": 623,
+      "frames": 62,
+      "interrupted": true,
+      "shift_applied": true,
+      "pause_start": 371,
+      "pause_end": 379,
+      "prefix_actions_sha256": "5679095a9ab7750d8275e042180298cf4dc427a77db4c247b551b2a1412d660f"
+    },
+    {
+      "arm": "full",
+      "success": true,
+      "final_control": 639,
+      "frames": 63,
+      "interrupted": true,
+      "shift_applied": true,
+      "pause_start": 371,
+      "pause_end": 379,
+      "prefix_actions_sha256": "5679095a9ab7750d8275e042180298cf4dc427a77db4c247b551b2a1412d660f"
+    }
+  ]
+}

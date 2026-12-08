@@ -1,0 +1,68 @@
+{
+  "status": "move",
+  "model": "gpt-6.2-astra",
+  "run": "confirm/libero_goal-t6/s27/shift/astra",
+  "episode": "local-replan",
+  "ledger_id": "2045c6051d674cae8e2c73b6ccaacaeb",
+  "input_sha256": "9fa7d97e6db5446513122ad06788bf3c54c8952095fb586b18c8be15d42de178",
+  "instruction": "Put the cream cheese on the bowl",
+  "label": "bowl",
+  "before_pixel": [
+    314.0,
+    266.0
+  ],
+  "after_pixel": [
+    332.919,
+    235.668
+  ],
+  "prompt": "The robot is carrying an object and paused before placement.\nInstruction: Put the cream cheese on the bowl\nDestination referred to by the current plan: bowl\nBefore the pause, the magenta cross marked a landmark on the destination. The green outline in the BEFORE photograph shows the initial visible region. The AFTER photograph is the current view from the same fixed camera.\nFind the same physical landmark on the same destination now. Follow it if it moved; retain its original position if it stayed put. Ignore motion of the robot or the carried object. If you cannot identify the landmark in the current view, abstain.\nReturn action 'keep' if you judge the landmark unchanged, 'move' for a changed landmark, or 'abstain' if uncertain. For 'move', report the current landmark as integer coordinates on the photograph's 0\u20131000 rulers, x increasing rightward, y downward. For 'keep' or 'abstain', set x and y to zero.",
+  "reply": {
+    "model": "gpt-6.2-astra",
+    "response_id": "resp_0755def1e4469f7d016b18859871cc87d2af3cfd275b45654b",
+    "usage": {
+      "input_tokens": 1132,
+      "input_tokens_details": {
+        "cache_write_tokens": 1129,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 1129
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 22,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1154
+    },
+    "content": "{\"action\":\"move\",\"x\":521,\"y\":492}",
+    "ledger_id": "2045c6051d674cae8e2c73b6ccaacaeb",
+    "cost_usd": 0.012194,
+    "cost_basis": "usage",
+    "latency_seconds": 2.5449841319350526
+  },
+  "receipt": {
+    "id": "2045c6051d674cae8e2c73b6ccaacaeb",
+    "model": "gpt-6.2-astra",
+    "state": "metered",
+    "amount_nano": 12194000,
+    "usage": {
+      "input_tokens": 1132,
+      "input_tokens_details": {
+        "cache_write_tokens": 1129,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 1129
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 22,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1154
+    },
+    "response_id": "resp_0755def1e4469f7d016b18859871cc87d2af3cfd275b45654b",
+    "prompt_sha256": "88f8bf976f3d0f6b80edef71c5e1784e1f29a615d7b93cecd52cad96ca5f416a"
+  }
+}

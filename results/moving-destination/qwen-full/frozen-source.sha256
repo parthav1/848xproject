@@ -1,0 +1,3 @@
+5970a7338cfee8339c20d6c9ebc05b121c78eb1ddb9d26fb99a2ea7420ab11a7  spark/scripts/moving_qwen_full.py
+1dcd9966007fe744ee386de82015aae35f8b2074b422cdc96e211bb653f1960b  spark/slurm/moving_qwen_full.sbatch
+11f9ea5b8101da842fa0d14d4e45770364ccfcbab71a7480a8c97a618886c54a  results/moving-destination/qwen-full/protocol.md

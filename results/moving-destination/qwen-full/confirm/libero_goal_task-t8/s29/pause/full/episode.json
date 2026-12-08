@@ -1,0 +1,170 @@
+{
+  "case": "confirm/libero_goal_task-t8/s29",
+  "state": 29,
+  "init_sha256": "f6ceb7c0f28c02db4594a9e2c723955de88261ca3386c5c120920b7157c7e869",
+  "instruction": "Put the wine bottle on the plate",
+  "condition": "pause",
+  "arm": "qwen_full",
+  "preregistered": false,
+  "success": false,
+  "steps": 690,
+  "terminal_error": null,
+  "scene": {
+    "seed": 29,
+    "shifted": false,
+    "source": "wine_bottle_1",
+    "recipient": "plate_1",
+    "initial_source_xyz": [
+      -0.1885327674352967,
+      -0.04489863649708654,
+      0.8988754774203294
+    ],
+    "initial_recipient_xyz": [
+      0.04924735609132676,
+      -0.016347306152321845,
+      0.9025063385293991
+    ],
+    "eligible": true,
+    "candidate_count": 7,
+    "planned_delta_xy_m": [
+      0.0760071074066677,
+      -0.028001282265299
+    ],
+    "triggered": false,
+    "applied": false,
+    "final_source_xyz": [
+      -0.18856729007196252,
+      -0.044965538133437254,
+      0.8988754774203452
+    ],
+    "final_recipient_xyz": [
+      0.04924735609132676,
+      -0.016347306152321828,
+      0.902506338529415
+    ]
+  },
+  "policy": {},
+  "native": {
+    "step_events": [
+      {
+        "i": 0,
+        "type": "move_to_keypoint",
+        "label": "bottle neck",
+        "t0": 1796769754.1774418,
+        "step0": 11,
+        "t1": 1796769754.4197917,
+        "step1": 29,
+        "ok": true
+      },
+      {
+        "i": 1,
+        "type": "grasp",
+        "label": null,
+        "t0": 1796769754.4198232,
+        "step0": 29,
+        "t1": 1796769758.394619,
+        "step1": 329,
+        "ok": false
+      },
+      {
+        "i": 2,
+        "type": "move_to_keypoint",
+        "label": "bottle neck",
+        "t0": 1796769758.6670117,
+        "step0": 337,
+        "t1": 1796769758.849604,
+        "step1": 350,
+        "ok": true
+      },
+      {
+        "i": 3,
+        "type": "grasp",
+        "label": null,
+        "t0": 1796769758.849632,
+        "step0": 350,
+        "t1": 1796769762.8823664,
+        "step1": 650,
+        "ok": false
+      }
+    ],
+    "grasp_outcomes": [
+      {
+        "outcome": "empty_close",
+        "final_aperture_m": 0.001,
+        "plateau_aperture_m": 0.00121,
+        "commanded_aperture_m": 0.0,
+        "n_samples": 300,
+        "t": 1796769758.3945935,
+        "label": "bottle neck",
+        "is_retry": false
+      },
+      {
+        "outcome": "empty_close",
+        "label": "bottle neck",
+        "is_retry": false,
+        "motion_fix": true,
+        "final_aperture_m": 0.0009997765219454963
+      },
+      {
+        "outcome": "empty_close",
+        "final_aperture_m": 0.001,
+        "plateau_aperture_m": 0.00122,
+        "commanded_aperture_m": 0.0,
+        "n_samples": 300,
+        "t": 1796769762.882341,
+        "label": "bottle neck",
+        "is_retry": false
+      },
+      {
+        "outcome": "empty_close",
+        "label": "bottle neck",
+        "is_retry": false,
+        "motion_fix": true,
+        "final_aperture_m": 0.0009997851544039668
+      }
+    ],
+    "pick_anchor": [
+      -0.183,
+      -0.0454,
+      1.0299
+    ],
+    "tree_runs": [
+      {
+        "reattempts": 1,
+        "no_handler": [],
+        "ok": false
+      }
+    ],
+    "final_binding": {
+      "wine bottle": [
+        -0.1832424806160729,
+        -0.04520192669274419,
+        1.051756304201867
+      ],
+      "bottle neck": [
+        -0.18295452915309968,
+        -0.04523251462732414,
+        1.0293411592060924
+      ],
+      "plate": [
+        0.0463245807887252,
+        -0.017263603581835436,
+        0.9100218300819201
+      ]
+    }
+  },
+  "supplement": "post-protocol Qwen comparison",
+  "shared_plan_sha256": "ea06fcf0fbd759ff71b62e74fbddd0e45cd800366f2c9e6181e4811c485679a1",
+  "qwen_model": "MIRALABS/Qwen3.8-27B-W4A16-AutoRound",
+  "qwen_revision": "a6754efcde1ea362616353759f0c97507775a5a9",
+  "perception_keys": [
+    "bottle neck",
+    "plate",
+    "wine bottle"
+  ],
+  "shared_perception_keys": [
+    "bottle neck",
+    "plate",
+    "wine bottle"
+  ]
+}

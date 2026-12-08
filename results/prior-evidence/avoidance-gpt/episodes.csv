@@ -1,0 +1,47 @@
+scene,task,state,arm,instruction,success,sim_steps,llm_calls,gpt_plan_receipts,paths_found,no_path_aborts,outside_workspace_direct,any_robot_bottle_contact,robot_bottle_contact_steps,bottle_max_3d_displacement_cm,metered_usd,sha256
+standard,1,0,avoid,Put the plate on the stove,False,1626,3,3,4,0,0,,,,0.140773,f351b9e8806e6cc2489177efcce06d2c11581956ce23a7f3763fe9f7b809385f
+standard,1,0,base,Put the plate on the stove,True,559,1,1,0,0,0,,,,0.046071,5ae7376def0035f56c8c44cfe36d8110872c22aa4690461d1ec3f8c3a4ecce5c
+standard,1,1,avoid,Put the plate on the stove,True,565,1,1,2,0,0,,,,0.0466035,38bd0e5a2646594d4612fe4d5bd49424d02051b1574d58efa370e2e1d29ca04d
+standard,1,1,base,Put the plate on the stove,True,567,1,1,0,0,0,,,,0.0461335,1e59ebf0c5cf1c0b85f31a4fd22b5e8a78526fcfc63724ce54b4c7efc702b9a5
+standard,1,2,avoid,Put the plate on the stove,True,566,1,1,2,0,0,,,,0.047251,537f243cbda1b91fe96a4750ffa9bcfda6d2707366a923ccf74e22fcd78d37c4
+standard,1,2,base,Put the plate on the stove,True,570,1,1,0,0,0,,,,0.046371,049a11882a93ff7c5816f3f0781cd0606dbc0971806371b79232cf38687cc96f
+standard,1,3,avoid,Put the plate on the stove,False,196,1,1,1,0,0,,,,0.0472235,a456ff5d5a3b7f088851507c788a434e03221e4bcad73117027f4fcfb7cba93c
+standard,1,3,base,Put the plate on the stove,True,564,1,1,0,0,0,,,,0.0462535,82794779a0302e6ed1dcebc380f9826908dee33e2a881bf404e4bf89f11905da
+standard,1,4,avoid,Put the plate on the stove,False,1109,3,3,3,1,0,,,,0.1414255,d9e2e09d19b0db483ab28d7dd2a9a9536dbb11ec5f7fab946a145c71911f9930
+standard,1,4,base,Put the plate on the stove,False,548,1,1,0,0,0,,,,0.046311,cab3791172e109048e3f73a99c8f05abecf0a87bb512ece2e03ee9e480b5c9ee
+standard,2,0,avoid,put the wine bottle in the bowl,False,512,1,1,2,0,0,,,,0.0472335,f53af45737ad27245bf7274b389d907b3ea185e7ce756cf952437a9406c9e102
+standard,2,0,base,put the wine bottle in the bowl,False,516,1,1,0,0,0,,,,0.0464135,8ce7211307d6ff153c8bea9b8fb54f0b8aaeefbb8bd8bcbc891d02c9e4c93dfd
+standard,2,1,avoid,put the wine bottle in the bowl,False,374,1,1,1,0,0,,,,0.0467135,41822feac6e25901aa1aad802192ce519cc1d53edd1f3216bf2a125203301329
+standard,2,1,base,put the wine bottle in the bowl,False,1063,3,3,0,0,0,,,,0.1392105,7e39611fea235ff1d747747a1cdc45e698fcc5aa06162e3f3e19cb4d660e36a2
+standard,2,2,avoid,put the wine bottle in the bowl,False,514,1,1,2,0,0,,,,0.0468435,ee984a4b1cb54f9e936d7f74a3d36440ac36214695dba43830328ab6eb75c2e1
+standard,2,2,base,put the wine bottle in the bowl,True,509,1,1,0,0,0,,,,0.0463035,4dc8280c001d8fdbff41bd87c21e9272c4100a18831dd3470678673b1ebd2179
+standard,2,3,avoid,put the wine bottle in the bowl,False,514,1,1,2,0,0,,,,0.0474035,43fd107c24857b6bf889aaf614817e93427040a9ffbe3c5bf456fa26fcf34603
+standard,2,3,base,put the wine bottle in the bowl,False,1055,3,3,0,0,0,,,,0.1391005,82aad24b4d639387198c283d65044e4c1813e1cf5a7dc26c46d89dbf5a7a0cc7
+standard,2,4,avoid,put the wine bottle in the bowl,True,510,1,1,2,0,0,,,,0.0471535,52c4bcf7f11b4660f876f9a1f64a7f2b7086be35c3df44fc25149ef3822f4e0e
+standard,2,4,base,put the wine bottle in the bowl,False,509,1,1,0,0,0,,,,0.0465435,0cb113f4a7785d5b660f2886828269747cc2156643e7038d0ac79dad0f9cf9f7
+standard,8,0,avoid,Put the wine bottle on the plate,True,728,1,1,1,0,1,,,,0.047016,7a76fb65e33ced2b3e33e67279ee51a5f24da368944b60a0d1cf47e8b17e200e
+standard,8,0,base,Put the wine bottle on the plate,False,377,1,1,0,0,0,,,,0.044986,bc15c28d91af44776aaabe251dfb10812a934f26de3887de77333d7a774fa18e
+standard,8,1,avoid,Put the wine bottle on the plate,True,769,1,1,1,0,1,,,,0.047026,ceaa86107ce5053174576db8bbde4512e19171b5c0b4cec59ba394f4cd766ae8
+standard,8,1,base,Put the wine bottle on the plate,False,388,1,1,0,0,0,,,,0.045886,da01cb20f524eacd1b50994acca33bf3008da7707b64efa3ffba1451fade44db
+standard,8,2,avoid,Put the wine bottle on the plate,False,770,1,1,1,0,1,,,,0.047066,ce266374d7f7e789c410729201c70596ccabdc736258d38bb19804a5ab4bc73a
+standard,8,2,base,Put the wine bottle on the plate,False,380,1,1,0,0,0,,,,0.046316,6b7d4ad81b39fc931164e3c92e2234adf302dd30295b5715a5aea9bf728a50e0
+standard,8,3,avoid,Put the wine bottle on the plate,False,382,1,1,1,0,0,,,,0.046276,8aee26d6b837d6bcdc6037480e5469bd099d9698f34d503259a8ca82d1b27d79
+standard,8,3,base,Put the wine bottle on the plate,False,382,1,1,0,0,0,,,,0.045696,b9ca06c527e81d78bb63bd848977777cf242d1336b3e365d1569cdcd3c5bcc71
+standard,8,4,avoid,Put the wine bottle on the plate,False,1056,3,3,3,0,0,,,,0.1406755,c842d362b936c40655835ff0af17e47774b66751e517fc433bf8f8dcd2ec4dfc
+standard,8,4,base,Put the wine bottle on the plate,False,1056,3,3,0,0,0,,,,0.1378955,e1280d7073e26880ff7a83b4e66a1e8630c63459237c2247733cb9ec5e6ee26c
+standard,9,0,avoid,Put the cream cheese on the rack,False,560,1,1,2,0,0,,,,0.047016,2a43447e6f756209f39ff1e323fe2e92fb88eef6ba3055abb47acdddcbca3f08
+standard,9,0,base,Put the cream cheese on the rack,True,561,1,1,0,0,0,,,,0.046336,c73ea0867b66939a5d7eb0341337999ee3d75692818ad9510ea527dd0c6b2d5c
+standard,9,1,avoid,Put the cream cheese on the rack,True,564,1,1,2,0,0,,,,0.046886,96216f2aed4ceb5989955fd34298ebf8ca507b79b4977112ed5279942fd98e7e
+standard,9,1,base,Put the cream cheese on the rack,False,565,1,1,0,0,0,,,,0.045286,d24179899fae3b4f0bd2b799ce8689adab0819e8661dc36d59007a203ec257f4
+standard,9,2,avoid,Put the cream cheese on the rack,False,572,1,1,2,0,0,,,,0.046686,04b2398ce3f7124ce3e87cadfbd681d47b3f01e8cc178b349ef6482d7b5f4b89
+standard,9,2,base,Put the cream cheese on the rack,False,572,1,1,0,0,0,,,,0.046496,c41e8910e95ebe8a064e349f2f3a1cd2db691470fc20e441c2c59748a2010814
+standard,9,3,avoid,Put the cream cheese on the rack,False,573,1,1,2,0,0,,,,0.046926,eedf0a9f005d4d646feb5d2922f4246fb17a4abe1be5fb1e092e05b239eab4bc
+standard,9,3,base,Put the cream cheese on the rack,False,565,1,1,0,0,0,,,,0.046636,4526559787c2c2ae96d143fe92a2e5eb640208cc7456f5b06fb55a8fdcf79983
+standard,9,4,avoid,Put the cream cheese on the rack,True,569,1,1,2,0,0,,,,0.046726,15ed77b5d310f25683dcbbe1e524756c87cf465a9e0ac0a06dc64e8a7450124f
+standard,9,4,base,Put the cream cheese on the rack,True,564,1,1,0,0,0,,,,0.046486,11534f9ce55afb4ce8096e43c8943a0bfbda41c19d2f6c74a3e9c869df277019
+clutter,1,0,avoid,Put the plate on the stove,True,565,1,1,2,0,0,False,0,0.0,0.046871,c49587e1e1350039f193ab2484cc700f705f65a05220deff935445c3d0476595
+clutter,1,0,base,Put the plate on the stove,True,560,1,1,0,0,0,False,0,0.0,0.046481,c0dd93d63997ac0b8e033a7c4c5c50ad7d854cc66caa56b7d6d37ad3626e1279
+clutter,1,1,avoid,Put the plate on the stove,True,562,1,1,2,0,0,False,0,0.0,0.0465935,cd599614ed2182fb05dd2a2183440846756054918969ec7c7ec0c14bf36ad955
+clutter,1,1,base,Put the plate on the stove,True,567,1,1,0,0,0,False,0,0.0,0.0462935,033fe0f178e0cf2158b5e2ae149a50878fd0c5afb50c7ca66a3e4d1bebf2ac48
+clutter,1,2,avoid,Put the plate on the stove,False,1970,3,3,5,0,0,False,0,0.0,0.139963,c2ccb0d123a1fc68482aeb84abf7afe7f063f26b460cbb78c3a68a9da4bad6ab
+clutter,1,2,base,Put the plate on the stove,True,559,1,1,0,0,0,False,0,0.0,0.046361,a5472ad7cf00616de6ce2425683d0419f7269770d33f5fc650c20ee6aec653d2

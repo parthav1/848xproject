@@ -1,0 +1,68 @@
+{
+  "status": "move",
+  "model": "gpt-6.2-sol",
+  "run": "confirm/libero_goal-t6/s29/shift/sol",
+  "episode": "local-replan",
+  "ledger_id": "429bb4c748d14ac292ff07e72ad113cd",
+  "input_sha256": "3633cd671b8b1bc335ad82d02b502e420349c2e2abea1793355017ba47a1c0cc",
+  "instruction": "Put the cream cheese on the bowl",
+  "label": "bowl",
+  "before_pixel": [
+    319.0,
+    268.0
+  ],
+  "after_pixel": [
+    274.131,
+    280.694
+  ],
+  "prompt": "The robot is carrying an object and paused before placement.\nInstruction: Put the cream cheese on the bowl\nDestination referred to by the current plan: bowl\nBefore the pause, the magenta cross marked a landmark on the destination. The green outline in the BEFORE photograph shows the initial visible region. The AFTER photograph is the current view from the same fixed camera.\nFind the same physical landmark on the same destination now. Follow it if it moved; retain its original position if it stayed put. Ignore motion of the robot or the carried object. If you cannot identify the landmark in the current view, abstain.\nReturn action 'keep' if you judge the landmark unchanged, 'move' for a changed landmark, or 'abstain' if uncertain. For 'move', report the current landmark as integer coordinates on the photograph's 0\u20131000 rulers, x increasing rightward, y downward. For 'keep' or 'abstain', set x and y to zero.",
+  "reply": {
+    "model": "gpt-6.2-sol",
+    "response_id": "resp_0f1f7abd1879c49b016b1885821d1c87d2a214ce39dd2cba0a",
+    "usage": {
+      "input_tokens": 1132,
+      "input_tokens_details": {
+        "cache_write_tokens": 1129,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 1129
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 22,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1154
+    },
+    "content": "{\"action\":\"move\",\"x\":429,\"y\":586}",
+    "ledger_id": "429bb4c748d14ac292ff07e72ad113cd",
+    "cost_usd": 0.0030485,
+    "cost_basis": "usage",
+    "latency_seconds": 1.2520587510662153
+  },
+  "receipt": {
+    "id": "429bb4c748d14ac292ff07e72ad113cd",
+    "model": "gpt-6.2-sol",
+    "state": "metered",
+    "amount_nano": 3048500,
+    "usage": {
+      "input_tokens": 1132,
+      "input_tokens_details": {
+        "cache_write_tokens": 1129,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 1129
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 22,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1154
+    },
+    "response_id": "resp_0f1f7abd1879c49b016b1885821d1c87d2a214ce39dd2cba0a",
+    "prompt_sha256": "6c06e7b8db32addb6d2f0781ce96be05b4262af54a8609f3c04eee5159901779"
+  }
+}

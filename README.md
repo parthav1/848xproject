@@ -3,6 +3,9 @@
 Training-free, language-guided robotic manipulation: from VoxPoser to SPARK. This repository collects the code behind our project.
 Everything here is simulation only and uses local open-weight models (no paid APIs).
 
+
+This branch tests interruption recovery on LIBERO. The experiments share the same initial plan, move a destination during a transfer, and compare native SPARK, camera tracking and model-based replanning. [Moving-destination experiment and recordings](results/moving-destination/README.md) · [Evidence for the paper and presentation](spark/docs/PRESENTATION_EVIDENCE.md)
+
 ## Story in one paragraph
 
 We first explored VoxPoser (dependency-scoped recovery, whole-arm collision-aware timing, planner quality) and RoboStream (occlusion memory).

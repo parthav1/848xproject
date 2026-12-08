@@ -1,0 +1,156 @@
+{
+  "case": "confirm/libero_goal_task-t8/s25",
+  "state": 25,
+  "init_sha256": "48d18687f787b7d099439625a9e21354f4ee78c7c52187cc6f9597f696b1e83b",
+  "instruction": "Put the wine bottle on the plate",
+  "condition": "pause",
+  "arm": "sol",
+  "preregistered": true,
+  "success": false,
+  "steps": 692,
+  "terminal_error": null,
+  "scene": {
+    "seed": 25,
+    "shifted": false,
+    "source": "wine_bottle_1",
+    "recipient": "plate_1",
+    "initial_source_xyz": [
+      -0.2148142647215579,
+      -0.047872191005150354,
+      0.8988754774203294
+    ],
+    "initial_recipient_xyz": [
+      0.046294130634872456,
+      -0.03141604719149475,
+      0.9025063385293991
+    ],
+    "eligible": true,
+    "candidate_count": 1,
+    "planned_delta_xy_m": [
+      0.0589567339407865,
+      -0.058726007827047004
+    ],
+    "triggered": false,
+    "applied": false,
+    "final_source_xyz": [
+      -0.2148859091662018,
+      -0.04804821024152199,
+      0.8988754774203452
+    ],
+    "final_recipient_xyz": [
+      0.04629413063487245,
+      -0.03141604719149474,
+      0.902506338529415
+    ]
+  },
+  "policy": {},
+  "native": {
+    "step_events": [
+      {
+        "i": 0,
+        "type": "move_to_keypoint",
+        "label": "bottle neck",
+        "t0": 1796768992.3747845,
+        "step0": 11,
+        "t1": 1796768992.861568,
+        "step1": 31,
+        "ok": true
+      },
+      {
+        "i": 1,
+        "type": "grasp",
+        "label": null,
+        "t0": 1796768992.861608,
+        "step0": 31,
+        "t1": 1796769000.1545486,
+        "step1": 331,
+        "ok": false
+      },
+      {
+        "i": 2,
+        "type": "move_to_keypoint",
+        "label": "bottle neck",
+        "t0": 1796769000.768041,
+        "step0": 339,
+        "t1": 1796769001.1121345,
+        "step1": 352,
+        "ok": true
+      },
+      {
+        "i": 3,
+        "type": "grasp",
+        "label": null,
+        "t0": 1796769001.1121726,
+        "step0": 352,
+        "t1": 1796769008.2877686,
+        "step1": 652,
+        "ok": false
+      }
+    ],
+    "grasp_outcomes": [
+      {
+        "outcome": "empty_close",
+        "final_aperture_m": 0.001,
+        "plateau_aperture_m": 0.00121,
+        "commanded_aperture_m": 0.0,
+        "n_samples": 300,
+        "t": 1796769000.1545172,
+        "label": "bottle neck",
+        "is_retry": false
+      },
+      {
+        "outcome": "empty_close",
+        "label": "bottle neck",
+        "is_retry": false,
+        "motion_fix": true,
+        "final_aperture_m": 0.000999786747589673
+      },
+      {
+        "outcome": "empty_close",
+        "final_aperture_m": 0.001,
+        "plateau_aperture_m": 0.00121,
+        "commanded_aperture_m": 0.0,
+        "n_samples": 300,
+        "t": 1796769008.2877371,
+        "label": "bottle neck",
+        "is_retry": false
+      },
+      {
+        "outcome": "empty_close",
+        "label": "bottle neck",
+        "is_retry": false,
+        "motion_fix": true,
+        "final_aperture_m": 0.000999772987209077
+      }
+    ],
+    "pick_anchor": [
+      -0.2093,
+      -0.0484,
+      1.0278
+    ],
+    "tree_runs": [
+      {
+        "reattempts": 1,
+        "no_handler": [],
+        "ok": false
+      }
+    ],
+    "final_binding": {
+      "wine bottle": [
+        -0.2095910818148755,
+        -0.04808412555696549,
+        1.048609319983314
+      ],
+      "bottle neck": [
+        -0.209168456691321,
+        -0.048293812571694225,
+        1.0285862836872681
+      ],
+      "plate": [
+        0.04367258950515851,
+        -0.03245483500296112,
+        0.9100073032868007
+      ]
+    }
+  }
+}

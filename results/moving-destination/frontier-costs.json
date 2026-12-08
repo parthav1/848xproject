@@ -1,0 +1,21 @@
+{
+  "request_count": 128,
+  "billing_status_counts": {
+    "metered": 128
+  },
+  "metered_usd": 2.8740085,
+  "upper_bound_usd": 0.0,
+  "reserved_usd": 0.0,
+  "by_model": {
+    "gpt-6.2-astra": {
+      "metered_usd": 0.319664,
+      "upper_bound_usd": 0.0,
+      "reserved_usd": 0.0
+    },
+    "gpt-6.2-sol": {
+      "metered_usd": 2.5543445,
+      "upper_bound_usd": 0.0,
+      "reserved_usd": 0.0
+    }
+  }
+}

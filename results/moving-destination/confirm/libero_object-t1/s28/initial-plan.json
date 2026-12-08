@@ -1,0 +1,184 @@
+{
+  "instruction": "Pick the cream cheese and place it in the basket",
+  "prompts": [
+    "cream cheese box",
+    "basket",
+    "cream cheese"
+  ],
+  "keys": [
+    "basket",
+    "cream cheese",
+    "cream cheese box"
+  ],
+  "init_sha256": "d8a515bd91c4cf8648699feacd05ae871d6f308ff23ea4754538fd6403e662ac",
+  "plan": {
+    "task": "Pick the cream cheese and place it in the basket",
+    "tree": {
+      "type": "sequence",
+      "children": [
+        {
+          "type": "retry",
+          "params": {
+            "max_attempts": 2
+          },
+          "children": [
+            {
+              "type": "sequence",
+              "children": [
+                {
+                  "type": "move_to_keypoint",
+                  "params": {
+                    "keypoint_label": "cream cheese",
+                    "offset_z": 0
+                  }
+                },
+                {
+                  "type": "grasp",
+                  "params": {
+                    "force": 25,
+                    "target_width": 0.035
+                  }
+                },
+                {
+                  "type": "verify_grasp",
+                  "params": {}
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "move_relative",
+          "params": {
+            "dz": 0.2
+          }
+        },
+        {
+          "type": "fallback",
+          "children": [
+            {
+              "type": "sequence",
+              "children": [
+                {
+                  "type": "move_to_keypoint",
+                  "params": {
+                    "keypoint_label": "basket",
+                    "offset_z": 0.15
+                  }
+                },
+                {
+                  "type": "release",
+                  "params": {
+                    "tilt_angle": 0
+                  }
+                },
+                {
+                  "type": "verify_placed",
+                  "params": {
+                    "obj": "cream cheese",
+                    "container": "basket"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "sequence",
+              "children": [
+                {
+                  "type": "fallback",
+                  "children": [
+                    {
+                      "type": "verify_grasp",
+                      "params": {}
+                    },
+                    {
+                      "type": "sequence",
+                      "children": [
+                        {
+                          "type": "search_keypoint",
+                          "params": {
+                            "keypoint_label": "cream cheese"
+                          }
+                        },
+                        {
+                          "type": "sequence",
+                          "children": [
+                            {
+                              "type": "move_to_keypoint",
+                              "params": {
+                                "keypoint_label": "cream cheese",
+                                "offset_z": 0
+                              }
+                            },
+                            {
+                              "type": "grasp",
+                              "params": {
+                                "force": 25,
+                                "target_width": 0.035
+                              }
+                            },
+                            {
+                              "type": "verify_grasp",
+                              "params": {}
+                            }
+                          ]
+                        },
+                        {
+                          "type": "move_relative",
+                          "params": {
+                            "dz": 0.2
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "sequence",
+                  "children": [
+                    {
+                      "type": "move_to_keypoint",
+                      "params": {
+                        "keypoint_label": "basket",
+                        "offset_z": 0.15
+                      }
+                    },
+                    {
+                      "type": "release",
+                      "params": {
+                        "tilt_angle": 0
+                      }
+                    },
+                    {
+                      "type": "verify_placed",
+                      "params": {
+                        "obj": "cream cheese",
+                        "container": "basket"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "verify": {
+      "all": [
+        {
+          "pred": "inside",
+          "obj": "cream cheese",
+          "container": "basket"
+        },
+        {
+          "pred": "held",
+          "obj": "cream cheese",
+          "value": false
+        }
+      ]
+    },
+    "__raw_yaml": "task: Pick the cream cheese and place it in the basket\ntree:\n  type: sequence\n  children:\n  - type: retry\n    params:\n      max_attempts: 2\n    children:\n    - &id001\n      type: sequence\n      children:\n      - type: move_to_keypoint\n        params:\n          keypoint_label: cream cheese\n          offset_z: 0\n      - type: grasp\n        params:\n          force: 25\n          target_width: 0.035\n      - type: verify_grasp\n        params: {}\n  - type: move_relative\n    params:\n      dz: 0.2\n  - type: fallback\n    children:\n    - &id002\n      type: sequence\n      children:\n      - type: move_to_keypoint\n        params:\n          keypoint_label: basket\n          offset_z: 0.15\n      - type: release\n        params:\n          tilt_angle: 0\n      - type: verify_placed\n        params:\n          obj: cream cheese\n          container: basket\n    - type: sequence\n      children:\n      - type: fallback\n        children:\n        - type: verify_grasp\n          params: {}\n        - type: sequence\n          children:\n          - type: search_keypoint\n            params:\n              keypoint_label: cream cheese\n          - *id001\n          - type: move_relative\n            params:\n              dz: 0.2\n      - *id002\nverify:\n  all:\n  - pred: inside\n    obj: cream cheese\n    container: basket\n  - pred: held\n    obj: cream cheese\n    value: false\n",
+    "__planner": "openai_frontier:gpt-6.2-sol"
+  }
+}

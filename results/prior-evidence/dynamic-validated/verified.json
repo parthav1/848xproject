@@ -1,0 +1,77 @@
+{
+  "conditions": {
+    "uninterrupted": {
+      "resume": {
+        "attempts": 6,
+        "completed": 6,
+        "contact": 0,
+        "success": 6
+      },
+      "standard": {
+        "attempts": 6,
+        "completed": 6,
+        "contact": 0,
+        "success": 6
+      },
+      "replan": {
+        "attempts": 6,
+        "completed": 6,
+        "contact": 0,
+        "success": 6
+      }
+    },
+    "pause": {
+      "resume": {
+        "attempts": 6,
+        "completed": 6,
+        "contact": 0,
+        "success": 6
+      },
+      "standard": {
+        "attempts": 6,
+        "completed": 6,
+        "contact": 0,
+        "success": 6
+      },
+      "replan": {
+        "attempts": 6,
+        "completed": 6,
+        "contact": 0,
+        "success": 6
+      }
+    },
+    "obstacle": {
+      "resume": {
+        "attempts": 6,
+        "completed": 6,
+        "contact": 6,
+        "success": 0
+      },
+      "standard": {
+        "attempts": 6,
+        "completed": 6,
+        "contact": 0,
+        "success": 6
+      },
+      "replan": {
+        "attempts": 6,
+        "completed": 6,
+        "contact": 0,
+        "success": 5
+      }
+    }
+  },
+  "accepted_draws_one_based": {
+    "101": 14,
+    "102": 1,
+    "103": 1,
+    "104": 2,
+    "105": 1,
+    "106": 2
+  },
+  "pretrial_rejections": {
+    "nominal IK infeasible": 5,
+    "no qualifying link-only disturbance": 10
+  },
+  "geometry_identical_across_cells": true
+}

@@ -1,0 +1,364 @@
+{
+  "case": "dev/libero_goal_task-t8/s0",
+  "state": 0,
+  "init_sha256": "ca3b12ba7f0195950507d1d17ffb10d81600afd7a567355503b9a65d82e318dd",
+  "instruction": "Put the wine bottle on the plate",
+  "condition": "shift",
+  "arm": "native",
+  "preregistered": true,
+  "success": true,
+  "steps": 1129,
+  "terminal_error": null,
+  "scene": {
+    "seed": 0,
+    "shifted": true,
+    "source": "wine_bottle_1",
+    "recipient": "plate_1",
+    "initial_source_xyz": [
+      -0.21473616370571086,
+      -0.04468721499264696,
+      0.8988754774203294
+    ],
+    "initial_recipient_xyz": [
+      0.04777819033274917,
+      -0.019415978386449734,
+      0.9025063385293991
+    ],
+    "eligible": true,
+    "candidate_count": 2,
+    "planned_delta_xy_m": [
+      0.07320213165251874,
+      -0.056938681029701836
+    ],
+    "triggered": true,
+    "applied": true,
+    "control_before": 371,
+    "recipient_before_xyz": [
+      0.04777819033274917,
+      -0.019415978386449737,
+      0.902506338529415
+    ],
+    "source_rise_m": 0.4872556880270005,
+    "source_finger_contact": [
+      "left_finger",
+      "right_finger"
+    ],
+    "bilateral_finger_contact": true,
+    "control_after": 379,
+    "recipient_after_xyz": [
+      0.1209803219852679,
+      -0.07635465941615158,
+      0.902506338529415
+    ],
+    "actual_delta_xy_m": [
+      0.07320213165251874,
+      -0.05693868102970184
+    ],
+    "final_source_xyz": [
+      0.09852821071664698,
+      -0.08126961676576393,
+      0.9078036464926892
+    ],
+    "final_recipient_xyz": [
+      0.12103051712199635,
+      -0.07632529082545514,
+      0.902498317957006
+    ]
+  },
+  "policy": {
+    "interrupted": true,
+    "arm": "native",
+    "destination_label": "plate",
+    "held_label": "wine bottle",
+    "nominal_target_m": [
+      0.04507852093607012,
+      -0.020289848188340613,
+      1.3151035098385924
+    ]
+  },
+  "native": {
+    "step_events": [
+      {
+        "i": 0,
+        "type": "move_to_keypoint",
+        "label": "wine bottle",
+        "t0": 1796768517.3605547,
+        "step0": 11,
+        "t1": 1796768517.7447007,
+        "step1": 27,
+        "ok": true
+      },
+      {
+        "i": 1,
+        "type": "grasp",
+        "label": null,
+        "t0": 1796768517.744741,
+        "step0": 27,
+        "t1": 1796768525.5246794,
+        "step1": 327,
+        "ok": true
+      },
+      {
+        "i": 3,
+        "type": "move_relative",
+        "label": null,
+        "t0": 1796768525.525344,
+        "step0": 327,
+        "t1": 1796768526.0618768,
+        "step1": 346,
+        "ok": true
+      },
+      {
+        "i": 4,
+        "type": "move_to_keypoint",
+        "label": "plate",
+        "t0": 1796768526.4381764,
+        "step0": 347,
+        "t1": 1796768544.2526355,
+        "step1": 990,
+        "ok": true
+      },
+      {
+        "i": 5,
+        "type": "release",
+        "label": null,
+        "t0": 1796768544.2526877,
+        "step0": 990,
+        "t1": 1796768546.688965,
+        "step1": 1087,
+        "ok": true
+      }
+    ],
+    "grasp_outcomes": [
+      {
+        "outcome": "secured",
+        "final_aperture_m": 0.01323,
+        "plateau_aperture_m": 0.01492,
+        "commanded_aperture_m": 0.0,
+        "n_samples": 300,
+        "t": 1796768525.5246263,
+        "label": "wine bottle",
+        "is_retry": false
+      }
+    ],
+    "pc_events": [
+      {
+        "check": "verify_grasp",
+        "status": "pass",
+        "reason": "aperture",
+        "truth": {
+          "held_bodies": [
+            "wine_bottle_1_main"
+          ],
+          "pick_body": null,
+          "predicate": false
+        },
+        "t": 1796768525.5252893,
+        "step": 327,
+        "aperture_m": 0.0121,
+        "telemetry": "secured"
+      },
+      {
+        "check": "verify_placed",
+        "status": "pass",
+        "reason": "seen in target",
+        "truth": {
+          "held_bodies": [],
+          "pick_body": null,
+          "predicate": true
+        },
+        "t": 1796768547.4061308,
+        "step": 1089,
+        "obj": "wine bottle",
+        "container": "plate",
+        "aperture_before_m": 0.012094870198508571,
+        "aperture_after_m": 0.07943843518076205,
+        "seen": [
+          [
+            "agentview",
+            "wine bottle",
+            0.95,
+            [
+              0.115,
+              -0.084,
+              1.062
+            ]
+          ]
+        ],
+        "footprint": [
+          [
+            0.129,
+            -0.072
+          ],
+          [
+            0.065,
+            0.065
+          ]
+        ]
+      }
+    ],
+    "prefix_actions_sha256": "5679095a9ab7750d8275e042180298cf4dc427a77db4c247b551b2a1412d660f",
+    "prefix_qpos_sha256_6dp": "95e4cd3c0c9b7338ce580c95b49f41c09a6a3884ca036f146fd2c5c3674801d1",
+    "prefix_step": 371,
+    "scene_diffs": [
+      {
+        "t": 1796768527.2967207,
+        "target_label": "plate",
+        "target_key": "plate",
+        "target_status": "ok",
+        "target_delta_cm": 0.0,
+        "labels": {
+          "wine bottle": {
+            "status": "self"
+          },
+          "plate": {
+            "status": "ok",
+            "delta_cm": 0.0
+          }
+        },
+        "context": "mid_motion",
+        "step": 379
+      },
+      {
+        "t": 1796768530.3249843,
+        "target_label": "plate",
+        "target_key": "plate",
+        "target_status": "moved",
+        "target_delta_cm": 9.41,
+        "labels": {
+          "wine bottle": {
+            "status": "self"
+          },
+          "plate": {
+            "status": "moved",
+            "delta_cm": 9.41
+          }
+        },
+        "context": "mid_motion",
+        "step": 480,
+        "sticky": {
+          "wine bottle": "held",
+          "plate": "associated"
+        }
+      },
+      {
+        "t": 1796768533.1694577,
+        "target_label": "plate",
+        "target_key": "plate",
+        "target_status": "ok",
+        "target_delta_cm": 0.0,
+        "labels": {
+          "wine bottle": {
+            "status": "self"
+          },
+          "plate": {
+            "status": "ok",
+            "delta_cm": 0.0
+          }
+        },
+        "context": "mid_motion",
+        "step": 579,
+        "sticky": {
+          "wine bottle": "held",
+          "plate": "associated"
+        }
+      },
+      {
+        "t": 1796768535.9542112,
+        "target_label": "plate",
+        "target_key": "plate",
+        "target_status": "ok",
+        "target_delta_cm": 0.0,
+        "labels": {
+          "wine bottle": {
+            "status": "self"
+          },
+          "plate": {
+            "status": "ok",
+            "delta_cm": 0.0
+          }
+        },
+        "context": "mid_motion",
+        "step": 678,
+        "sticky": {
+          "wine bottle": "held",
+          "plate": "associated"
+        }
+      },
+      {
+        "t": 1796768538.7063754,
+        "target_label": "plate",
+        "target_key": "plate",
+        "target_status": "ok",
+        "target_delta_cm": 0.0,
+        "labels": {
+          "wine bottle": {
+            "status": "self"
+          },
+          "plate": {
+            "status": "ok",
+            "delta_cm": 0.0
+          }
+        },
+        "context": "mid_motion",
+        "step": 777,
+        "sticky": {
+          "wine bottle": "held",
+          "plate": "associated"
+        }
+      },
+      {
+        "t": 1796768541.4523284,
+        "target_label": "plate",
+        "target_key": "plate",
+        "target_status": "ok",
+        "target_delta_cm": 0.0,
+        "labels": {
+          "wine bottle": {
+            "status": "self"
+          },
+          "plate": {
+            "status": "ok",
+            "delta_cm": 0.0
+          }
+        },
+        "context": "mid_motion",
+        "step": 876,
+        "sticky": {
+          "wine bottle": "held",
+          "plate": "associated"
+        }
+      }
+    ],
+    "retarget_events": [
+      {
+        "label": "plate",
+        "delta_cm": 9.41,
+        "context": "mid_motion",
+        "t_flag": 1796768530.3249843,
+        "t_resume": 1796768530.3251007,
+        "step": 480
+      }
+    ],
+    "tree_runs": [
+      {
+        "reattempts": 0,
+        "no_handler": [],
+        "ok": true
+      }
+    ],
+    "tree_ok": true,
+    "final_binding": {
+      "wine bottle": [
+        -0.2094843600623703,
+        -0.044914871652455335,
+        1.048882023070605
+      ],
+      "plate": [
+        0.11947864356739335,
+        -0.07782774743465166,
+        0.90995318432516
+      ]
+    }
+  }
+}
