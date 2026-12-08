@@ -104,6 +104,8 @@ class FairConfig:
     place_centre_volume: bool = False
     """Round 2 (with relation_place): the container centre is the xy median of ALL its mask points instead of its top 2 cm band
     (a leaning / tall container's top band is displaced from the surface an object rests on)."""
+    placement_mode: Literal['original', 'geometry', 'controlled'] = 'original'
+    """Rack/bowl placement ablation: fit the support region, with optional guarded final descent."""
     object_servo: bool = False
     """Round 2 (with relation_place): the pre-release centring loop servoes the OBSERVED held object (its re-detected
     mask centroid vs the container region) instead of the end-effector xy; the corrective EE move equals the object

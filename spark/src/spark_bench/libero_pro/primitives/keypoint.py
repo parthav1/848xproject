@@ -25,6 +25,7 @@ from spark_bench.libero_pro.primitives._common import (
     transit,
 )
 from spark_bench.libero_pro.motion import MOTION_FIX, reach_short, step_env
+from spark_bench.libero_pro.primitives.placement_geometry import lower_to_support, support_point
 from spark_bench.libero_pro.telemetry import FRANKA_OPEN_APERTURE, find_finger_qpos_addrs
 
 __all__ = ['handle']
@@ -98,10 +99,9 @@ def handle(executor, params: dict) -> None:
     det = fuzzy_get_det(executor.det_map, label)
     if det is None or det.position_3d is None:
         return
-    target = det.position_3d.copy()
-    target += np.array([params.get('offset_x', 0),
-                         params.get('offset_y', 0),
-                         params.get('offset_z', 0)])
+    offset = np.array([params.get('offset_x', 0), params.get('offset_y', 0),
+                       params.get('offset_z', 0)])
+    target = det.position_3d + offset
 
     lbl = label.lower()
     # SPARK_SKILLSET=plain measures the pick without the rim strategies below.
@@ -114,6 +114,18 @@ def handle(executor, params: dict) -> None:
     target[2] = max(target[2], 0.005)
 
     if executor.holding:
+        mode = getattr(executor.cfg, 'placement_mode', 'original')
+        if mode != 'original' and not is_wipe_target and ('rack' in lbl or 'bowl' in lbl):
+            pts = _mask_pts(executor, det)
+            support = support_point(pts, det.position_3d[2], lbl) if pts is not None else None
+            if support is not None:
+                target = support + offset
+                target[2] = max(target[2], 0.005)
+                hang = getattr(executor, 'placement_grasp_hang', None) if mode == 'controlled' else None
+                contact_z = support[2] + hang if hang is not None else None
+                _do_place(executor, target, lbl, flat=_flat_top(pts) if geo else None,
+                          contact_z=contact_z)
+                return
         # Sprint 15 goal-conditioned placement: drop onto the container's support-surface centre with a
         # pre-release centring loop. Handles its own transit+release; abstains (returns False) to the
         # open-loop path below when the container mask is unavailable, so working tasks never regress.
@@ -127,8 +139,7 @@ def handle(executor, params: dict) -> None:
             # A tall place target (cabinet: mask spans its front face) has its centroid on the front, low;
             # releasing there dropped the wine bottle off the front edge (goal 2 position). Aim at the
             # centre of the surface it will rest on.
-            target = top + np.array([params.get('offset_x', 0), params.get('offset_y', 0),
-                                     params.get('offset_z', 0)])
+            target = top + offset
         _do_place(executor, target, lbl, flat=_flat_top(_mask_pts(executor, det)) if geo else None)
     elif is_wipe_target:
         executor._move_to(target, False, steps=400)
@@ -286,7 +297,8 @@ def _relation_place(executor, det, lbl: str, offset_xy) -> bool:
     return True
 
 
-def _do_place(executor, target: np.ndarray, lbl: str, flat: Optional[bool] = None) -> None:
+def _do_place(executor, target: np.ndarray, lbl: str, flat: Optional[bool] = None,
+              contact_z: Optional[float] = None) -> None:
     place_target = target.copy()
     # Remember where we intend to land the held object - the post-release
     # event capture verifies the placement against this.
@@ -341,6 +353,8 @@ def _do_place(executor, target: np.ndarray, lbl: str, flat: Optional[bool] = Non
     ee = executor._ee()
     safe_z = max(float(ee[2]) + 0.05,
                  float(place_target[2]) + 0.20)
+    if contact_z is not None:
+        safe_z = max(safe_z, contact_z + 0.08)
     # Step 1: lift in place
     if ee[2] < safe_z - 0.02:
         lift = ee.copy()
@@ -351,9 +365,17 @@ def _do_place(executor, target: np.ndarray, lbl: str, flat: Optional[bool] = Non
     above = place_target.copy()
     above[2] = safe_z
     transit(executor, above, False, steps=600, label=lbl, monitored=True)   # cfg.avoidance: planned
-    place_target = place_target + getattr(executor, 'monitor_shift', 0.0)   # a mid-flight retarget moved the hover point
+    shift = getattr(executor, 'monitor_shift', 0.0)
+    place_target = place_target + shift   # a mid-flight retarget moved the hover point
     # Step 3: descend to place
-    executor._move_to(place_target, False, steps=400)
+    if contact_z is None:
+        executor._move_to(place_target, False, steps=400)
+    else:
+        place_target[2] = contact_z + np.broadcast_to(shift, (3,))[2]
+        outcome = lower_to_support(executor, place_target)
+        executor.trial_meta.setdefault('placement_descents', []).append({
+            'label': lbl, 'outcome': outcome, 'support_ee_z': float(place_target[2]),
+        })
 
 
 # Pick
@@ -439,6 +461,7 @@ def _do_pick(executor, label: str, det, target: np.ndarray,
     # Reset per pick: only the top-down path crawls, and a stale depth from
     # an earlier pick must never bias this object's release height.
     executor.last_crawl_dz = 0.0
+    executor.placement_grasp_hang = None
     executor.last_pick_shape = None
     executor.rim_off = None
     executor.pick_failed = None
@@ -478,6 +501,14 @@ def _do_pick(executor, label: str, det, target: np.ndarray,
         _do_plate_rim_pinch(executor, target, pts=pts)
     else:
         _do_top_down_pick(executor, target)
+        if (getattr(executor.cfg, 'placement_mode', 'original') == 'controlled'
+                and pts is not None and len(pts) > 50 and not executor.pick_failed):
+            # Before closing, estimate how far the object base will hang below
+            # the EE. Both values are available to the policy in Strict mode.
+            base_z = np.percentile(pts[:, 2], 10)
+            hang = float(executor._ee()[2] - base_z)
+            if 0.0 <= hang <= 0.25:
+                executor.placement_grasp_hang = hang
 
 
 def turned_rim(rim_target: np.ndarray, centre_y: float) -> np.ndarray:

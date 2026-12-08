@@ -24,6 +24,7 @@ KEPT = {
     'drawer_band_fallback',
     'drawer_pull_from_reached',
     # Sprint 15 goal-conditioned placement controller
+    'placement_mode',
     'relation_place', 'object_servo', 'place_centre_iters', 'place_centre_volume', 'push_servo', 'push_pred', 'push_open_exact', 'push_start_lateral', 'push_pred_diag',
     # dense avoidance map for the free-space moves (libero_pro/avoidance/, docs/AVOIDANCE.md)
     'avoidance', 'avoidance_prompt', 'avoidance_resolution', 'avoidance_margin', 'avoidance_w_avoid',
