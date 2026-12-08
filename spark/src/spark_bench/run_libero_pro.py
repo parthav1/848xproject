@@ -15,6 +15,7 @@ import json
 import logging
 import os
 import time
+from contextlib import nullcontext
 from pathlib import Path
 
 import numpy as np
@@ -41,6 +42,10 @@ def _load_checkpoint(path: Path, cfg: FairConfig) -> list:
         return []
     if prev.get('num_trials') != cfg.num_trials or prev.get('trial_offset', 0) != cfg.trial_offset:
         return []
+    if prev.get('avoidance_distractor', False) != cfg.avoidance_distractor:
+        raise ValueError(f"Checkpoint {path} used a different distractor setting; use a fresh output directory")
+    if tuple(prev.get('visual_skills', ())) != cfg.visual_skills:
+        raise ValueError(f"Checkpoint {path} used different visual skills; use a fresh output directory")
     banked = prev.get('perturbations', {}).get(cfg.perturbation, {}).get('task_details', [])
     log.info("checkpoint %s: %d tasks banked", path, len(banked))
     return banked
@@ -53,6 +58,10 @@ def _write(path: Path, cfg: FairConfig, task_details: list) -> None:
            'perturbations': {cfg.perturbation: {
                'per_task': rates, 'average': float(np.mean(rates)) if rates else 0.0,
                'task_details': task_details}}}
+    if cfg.avoidance_distractor:
+        out['avoidance_distractor'] = True
+    if cfg.visual_skills:
+        out['visual_skills'] = list(cfg.visual_skills)
     tmp = path.with_suffix('.tmp')
     tmp.write_text(json.dumps(out, indent=2))
     os.replace(tmp, path)
@@ -79,6 +88,7 @@ def run_trial(env, init_states, trial: int, task_info: dict, cfg: FairConfig) ->
     idx = trial + cfg.trial_offset
     t0 = s0 = None
     trace = None
+    distractor = None
     try:
         env.seed(idx)
         env.reset()
@@ -91,6 +101,9 @@ def run_trial(env, init_states, trial: int, task_info: dict, cfg: FairConfig) ->
             trial_meta['phys'] = _scale_physics(env, cfg.phys_friction, cfg.phys_drawer_damping)
         for _ in range(10):
             env.step(np.zeros(7))
+        if cfg.avoidance_distractor:
+            from spark_bench.fair.avoidance_distractor import BottleDistractor
+            distractor = BottleDistractor(env)
         if cfg.trace_dir:   # analysis record; the executor never reads it
             from spark_bench.dyn.trace import TrialTrace
             trace = TrialTrace(env, Path(cfg.trace_dir) / f'T{idx}.npz', task_info.get('pick', ''),
@@ -102,11 +115,12 @@ def run_trial(env, init_states, trial: int, task_info: dict, cfg: FairConfig) ->
             trial_meta['noise'] = noise_rec
         timing.reset()
         t0, s0 = time.perf_counter(), int(env.env.timestep)
-        success = run_spark_on_libero_env(
-            env, task_info['prompts'], task_info['instruction'],
-            task_info.get('pick', ''), task_info.get('place', ''), cfg, trial_meta=trial_meta,
-            picks=task_info.get('picks') or None, places=task_info.get('places') or None,
-            pick_counts=task_info.get('pick_counts') or None)
+        with distractor.observe() if distractor is not None else nullcontext():
+            success = run_spark_on_libero_env(
+                env, task_info['prompts'], task_info['instruction'],
+                task_info.get('pick', ''), task_info.get('place', ''), cfg, trial_meta=trial_meta,
+                picks=task_info.get('picks') or None, places=task_info.get('places') or None,
+                pick_counts=task_info.get('pick_counts') or None)
         trial_meta['success'] = bool(success)
     except Exception as e:  # noqa: BLE001 - one broken trial is a failed trial, not a failed run
         log.warning("trial %d error: %s", trial, e)
@@ -124,6 +138,8 @@ def run_trial(env, init_states, trial: int, task_info: dict, cfg: FairConfig) ->
         trial_meta["terminal_state"] = read_terminal_state(env.sim.model._model, env.sim.data._data)
     except Exception as e:  # noqa: BLE001
         trial_meta["terminal_state_error"] = repr(e)[:120]
+    if distractor is not None:
+        trial_meta['distractor'] = distractor.record
     if trace is not None:
         cfg._trace = None
         trace.close()
@@ -135,6 +151,11 @@ def run_trial(env, init_states, trial: int, task_info: dict, cfg: FairConfig) ->
 
 
 def run_suite(cfg: FairConfig) -> None:
+    if cfg.avoidance_distractor and not (
+        cfg.suite == 'goal' and cfg.perturbation == 'task' and cfg.only_task_id == 1
+        and 0 <= cfg.trial_offset < cfg.trial_offset + cfg.num_trials <= 3 and not cfg.dev_placements
+    ):
+        raise ValueError("--avoidance-distractor supports goal/task 1 official development states 0–2 only")
     if cfg.dev_placements and cfg.trial_offset < 1000:
         raise ValueError("--dev-placements needs --trial-offset >= 1000")
     if noise.active(cfg) and not cfg.dev_placements:

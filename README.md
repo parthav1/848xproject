@@ -1,7 +1,7 @@
 # 848xproject
 
 Training-free, language-guided robotic manipulation: from VoxPoser to SPARK. This repository collects the code behind our project.
-Everything here is simulation only and uses local open-weight models (no paid APIs).
+All robot experiments run in simulation. The historical held-out comparison used a local open-weight model. This branch also evaluates SPARK's voxel avoidance map with a metered GPT planner on LIBERO-PRO. [Avoidance results and videos](results/avoidance-gpt/README.md) · [Run instructions](spark/docs/AVOIDANCE.md)
 
 ## Story in one paragraph
 
@@ -27,6 +27,8 @@ All clips are real recorded simulator episodes (annotation labels only are drawn
 | VoxPoser port | SPARK | Ours (part-aware grounding + closed-loop push) |
 |---|---|---|
 | 26/250 | 116/250 | **141/250** |
+
+A follow-up reran all 250 episodes on the same split with four instruction-specific RGB-D skills and the original Qwen planner for other instructions. It scored **229/250 (91.6%)**. The skills accounted for 87 of the 88 additional successes and passed 24/25 trials on five newly sampled layouts. [Follow-up results and simulator recordings](results/score-improvement/README.md)
 
 Per task: [`results/heldout_per_task.csv`](results/heldout_per_task.csv). Paired by state: 26 states where only ours succeeds (t0 6, t3 3, t5 16, t7 1) vs 1 where only SPARK does (t7), sign test p = 4e-7.
 Seven of ten tasks have unchanged aggregate counts; the gain is concentrated in t0, t3 and t5. On t5 the "ours" arm also has part-aware grounding on, so +16 is both changes together.
