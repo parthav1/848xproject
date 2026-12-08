@@ -1,0 +1,13 @@
+pair,arm,baseline,matched_n,arm_endpoint_xy_cm_median,stale_endpoint_xy_cm_median,improvement_over_stale_cm_median
+libero_goal_task-t8,stale,stale,0,,,
+libero_goal_task-t8,native,stale,0,,,
+libero_goal_task-t8,gated,stale,0,,,
+libero_goal-t6,stale,stale,4,6.186011098174676,6.186011098174676,0.0
+libero_goal-t6,native,stale,4,5.06315750442082,6.186011098174676,2.205693783498511
+libero_goal-t6,gated,stale,4,5.06315750442082,6.186011098174676,2.205693783498511
+libero_object-t1,stale,stale,5,8.051555600176394,8.051555600176394,0.0
+libero_object-t1,native,stale,5,1.5904178246813636,8.051555600176394,6.567665206964039
+libero_object-t1,gated,stale,5,1.5904178246813636,8.051555600176394,6.567665206964039
+libero_90-t71,stale,stale,3,14.34522145178072,14.34522145178072,0.0
+libero_90-t71,native,stale,3,11.475326253413995,14.34522145178072,2.8698951983667254
+libero_90-t71,gated,stale,3,11.475326253413995,14.34522145178072,2.8698951983667254

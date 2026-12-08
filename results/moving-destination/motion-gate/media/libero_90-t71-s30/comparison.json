@@ -1,0 +1,43 @@
+{
+  "case": "confirm/libero_90-t71/s30",
+  "instruction": "put the red mug on the plate",
+  "condition": "shift",
+  "state": 30,
+  "init_sha256": "ffe82d30a4d3f58673dd5e78f01daafa1e4d1becee97dad5eaa65aa85eb1abe1",
+  "synchronization": "Shared simulation control clock, latest real RGB frame at or before each control.",
+  "arms": [
+    {
+      "arm": "stale",
+      "success": false,
+      "final_control": 1119,
+      "frames": 112,
+      "interrupted": true,
+      "shift_applied": true,
+      "pause_start": 385,
+      "pause_end": 393,
+      "prefix_actions_sha256": "36564c219d956ac185b4e26e7b950a0ddd4e1766e0c6d49863975f2be1fa74f9"
+    },
+    {
+      "arm": "native",
+      "success": false,
+      "final_control": 672,
+      "frames": 67,
+      "interrupted": true,
+      "shift_applied": true,
+      "pause_start": 385,
+      "pause_end": 393,
+      "prefix_actions_sha256": "36564c219d956ac185b4e26e7b950a0ddd4e1766e0c6d49863975f2be1fa74f9"
+    },
+    {
+      "arm": "gated",
+      "success": false,
+      "final_control": 672,
+      "frames": 67,
+      "interrupted": true,
+      "shift_applied": true,
+      "pause_start": 385,
+      "pause_end": 393,
+      "prefix_actions_sha256": "36564c219d956ac185b4e26e7b950a0ddd4e1766e0c6d49863975f2be1fa74f9"
+    }
+  ]
+}

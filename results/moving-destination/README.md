@@ -23,6 +23,12 @@ Each cell below covers the same 20 initial states, five per object pair. Twelve 
 
 **Local versus frontier full replanning.** We also ran 40 additional rollouts with the same saved initial Sol plans and the local Qwen3.8‑27B model generating the remaining behavior tree. Full Qwen scored **5/20 moved and 8/20 stationary**, versus **7/20 and 9/20** for full Sol. All reset IDs, label sets, interruption times and grasp classifications matched. In the separate GPU reruns, only 3 of the 12 reached starts had exactly matching pre-interruption actions and six-decimal poses. Measured pre-interruption height and recipient-position differences stayed below 0.1 mm. The small difference is descriptive. These supplemental rollouts incurred $0 in OpenAI charges. [Full replanner comparison](qwen-full/README.md) · [Paired results](qwen-full/paired.csv)
 
+## Did a camera check improve the existing monitor on fresh starts?
+
+We froze one rule for every object pair. Resume the saved waypoint if the camera confidently measures at most 1.5 cm of movement. Otherwise, enable SPARK's monitor. On 20 fresh starts, the gate and the existing monitor each completed **6/20** assignments with a moved destination and **7/20** with a pause alone. Continuing to the old waypoint completed **1/20** and **7/20**, respectively. The gate chose monitoring in all 13 cases where the destination physically moved. It matched the existing monitor's aggregate task success. [Follow-up report](motion-gate/README.md) · [All four preselected recordings](motion-gate/media/README.md)
+
+Across development (24), the main comparison (240), the Qwen comparison (40), and the fresh-start follow-up (120), we scored **424 simulator rollouts**. These include repeated policies and conditions on the same starts. Metered OpenAI usage totaled **$3.858171 across 168 requests**, with no outstanding reservations. [Costs by model](frontier-costs.json) · [Per-request receipts](frontier-receipts.csv)
+
 ## Recovery strategies
 
 | Strategy | What changes when the robot resumes |

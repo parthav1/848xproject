@@ -1,9 +1,9 @@
 {
-  "request_count": 128,
+  "request_count": 168,
   "billing_status_counts": {
-    "metered": 128
+    "metered": 168
   },
-  "metered_usd": 2.8740085,
+  "metered_usd": 3.858171,
   "upper_bound_usd": 0.0,
   "reserved_usd": 0.0,
   "by_model": {
@@ -13,7 +13,7 @@
       "reserved_usd": 0.0
     },
     "gpt-6.2-sol": {
-      "metered_usd": 2.5543445,
+      "metered_usd": 3.538507,
       "upper_bound_usd": 0.0,
       "reserved_usd": 0.0
     }

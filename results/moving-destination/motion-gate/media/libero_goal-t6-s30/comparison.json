@@ -1,0 +1,43 @@
+{
+  "case": "confirm/libero_goal-t6/s30",
+  "instruction": "Put the cream cheese on the bowl",
+  "condition": "shift",
+  "state": 30,
+  "init_sha256": "0244cf6756098e66ecc4adad42f9a95919084bf00a7e4bc75d9bc1c19544df57",
+  "synchronization": "Shared simulation control clock, latest real RGB frame at or before each control.",
+  "arms": [
+    {
+      "arm": "stale",
+      "success": false,
+      "final_control": 1111,
+      "frames": 112,
+      "interrupted": true,
+      "shift_applied": true,
+      "pause_start": 373,
+      "pause_end": 381,
+      "prefix_actions_sha256": "a8a15361184be6f23747fbb3e7329d59b7b3095640ccfd2d3ed142e4aa8dddb6"
+    },
+    {
+      "arm": "native",
+      "success": false,
+      "final_control": 892,
+      "frames": 90,
+      "interrupted": true,
+      "shift_applied": true,
+      "pause_start": 373,
+      "pause_end": 381,
+      "prefix_actions_sha256": "a8a15361184be6f23747fbb3e7329d59b7b3095640ccfd2d3ed142e4aa8dddb6"
+    },
+    {
+      "arm": "gated",
+      "success": false,
+      "final_control": 892,
+      "frames": 90,
+      "interrupted": true,
+      "shift_applied": true,
+      "pause_start": 373,
+      "pause_end": 381,
+      "prefix_actions_sha256": "a8a15361184be6f23747fbb3e7329d59b7b3095640ccfd2d3ed142e4aa8dddb6"
+    }
+  ]
+}

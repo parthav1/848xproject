@@ -1,0 +1,164 @@
+{
+  "instruction": "Put the cream cheese on the bowl",
+  "prompts": [
+    "cream cheese package",
+    "bowl",
+    "cream cheese"
+  ],
+  "keys": [
+    "bowl",
+    "cream cheese",
+    "cream cheese package"
+  ],
+  "init_sha256": "89f983bbd02f0161af58b2d7056f810ce9bc16e755b5df07ce126c1cd48eff5d",
+  "plan": {
+    "task": "Put the cream cheese package in the bowl",
+    "tree": {
+      "type": "sequence",
+      "children": [
+        {
+          "type": "retry",
+          "params": {
+            "max_attempts": 2
+          },
+          "children": [
+            {
+              "type": "sequence",
+              "children": [
+                {
+                  "type": "move_to_keypoint",
+                  "params": {
+                    "keypoint_label": "cream cheese package",
+                    "offset_z": 0
+                  }
+                },
+                {
+                  "type": "grasp",
+                  "params": {
+                    "force": 25,
+                    "target_width": 0.035
+                  }
+                },
+                {
+                  "type": "verify_grasp",
+                  "params": {}
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "move_relative",
+          "params": {
+            "dz": 0.2
+          }
+        },
+        {
+          "type": "fallback",
+          "children": [
+            {
+              "type": "sequence",
+              "children": [
+                {
+                  "type": "move_to_keypoint",
+                  "params": {
+                    "keypoint_label": "bowl",
+                    "offset_z": 0.15
+                  }
+                },
+                {
+                  "type": "release",
+                  "params": {
+                    "tilt_angle": 0,
+                    "retract_z": 0.08
+                  }
+                },
+                {
+                  "type": "verify_placed",
+                  "params": {
+                    "obj": "cream cheese package",
+                    "container": "bowl"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "sequence",
+              "children": [
+                {
+                  "type": "search_keypoint",
+                  "params": {
+                    "keypoint_label": "cream cheese package",
+                    "search_radius": 0.15,
+                    "num_loops": 2
+                  }
+                },
+                {
+                  "type": "move_to_keypoint",
+                  "params": {
+                    "keypoint_label": "cream cheese package",
+                    "offset_z": 0
+                  }
+                },
+                {
+                  "type": "grasp",
+                  "params": {
+                    "force": 25,
+                    "target_width": 0.035
+                  }
+                },
+                {
+                  "type": "verify_grasp",
+                  "params": {}
+                },
+                {
+                  "type": "move_relative",
+                  "params": {
+                    "dz": 0.2
+                  }
+                },
+                {
+                  "type": "move_to_keypoint",
+                  "params": {
+                    "keypoint_label": "bowl",
+                    "offset_z": 0.15
+                  }
+                },
+                {
+                  "type": "release",
+                  "params": {
+                    "tilt_angle": 0,
+                    "retract_z": 0.08
+                  }
+                },
+                {
+                  "type": "verify_placed",
+                  "params": {
+                    "obj": "cream cheese package",
+                    "container": "bowl"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "verify": {
+      "all": [
+        {
+          "pred": "inside",
+          "obj": "cream cheese package",
+          "container": "bowl"
+        },
+        {
+          "pred": "held",
+          "obj": "cream cheese package",
+          "value": false
+        }
+      ]
+    },
+    "__raw_yaml": "task: Put the cream cheese package in the bowl\ntree:\n  type: sequence\n  children:\n  - type: retry\n    params:\n      max_attempts: 2\n    children:\n    - type: sequence\n      children:\n      - type: move_to_keypoint\n        params:\n          keypoint_label: cream cheese package\n          offset_z: 0\n      - type: grasp\n        params:\n          force: 25\n          target_width: 0.035\n      - type: verify_grasp\n        params: {}\n  - type: move_relative\n    params:\n      dz: 0.2\n  - type: fallback\n    children:\n    - type: sequence\n      children:\n      - type: move_to_keypoint\n        params:\n          keypoint_label: bowl\n          offset_z: 0.15\n      - type: release\n        params:\n          tilt_angle: 0\n          retract_z: 0.08\n      - type: verify_placed\n        params:\n          obj: cream cheese package\n          container: bowl\n    - type: sequence\n      children:\n      - type: search_keypoint\n        params:\n          keypoint_label: cream cheese package\n          search_radius: 0.15\n          num_loops: 2\n      - type: move_to_keypoint\n        params:\n          keypoint_label: cream cheese package\n          offset_z: 0\n      - type: grasp\n        params:\n          force: 25\n          target_width: 0.035\n      - type: verify_grasp\n        params: {}\n      - type: move_relative\n        params:\n          dz: 0.2\n      - type: move_to_keypoint\n        params:\n          keypoint_label: bowl\n          offset_z: 0.15\n      - type: release\n        params:\n          tilt_angle: 0\n          retract_z: 0.08\n      - type: verify_placed\n        params:\n          obj: cream cheese package\n          container: bowl\nverify:\n  all:\n  - pred: inside\n    obj: cream cheese package\n    container: bowl\n  - pred: held\n    obj: cream cheese package\n    value: false\n",
+    "__planner": "openai_frontier:gpt-6.2-sol"
+  }
+}
