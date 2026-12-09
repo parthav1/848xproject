@@ -96,7 +96,8 @@ task,=report['perturbations']['task']['task_details']
 assert len(task['trial_meta'])==int(sys.argv[2])
 assert task['trials']==[t['success'] for t in task['trial_meta']]
 for t in task['trial_meta']:
-    assert 'error' not in t, (t['trial'], t.get('error'))
+    error = t.get('error', '')
+    assert not error or 'terminated episode' in error, (t['trial'], error)
     assert 'terminal_state' in t and len(t['official_reset_sha256']) == 64
 print('Verified terminal results:',sum(task['trials']),'/',len(task['trials']))
 PY

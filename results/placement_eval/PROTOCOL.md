@@ -20,8 +20,8 @@ From the root of the evaluation checkout on UMIACS, these commands use the cache
 
 ```bash
 mkdir -p runs/placement
-smoke=$(sbatch --parsable --array=0-7%8 spark/slurm/cluster_placement.sbatch smoke)
-sbatch --dependency=afterok:"$smoke" --kill-on-invalid-dep=yes --array=0-41%12 spark/slurm/cluster_placement.sbatch official
+smoke=$(sbatch --parsable --time=00:20:00 --array=0-7%8 spark/slurm/cluster_placement.sbatch smoke)
+sbatch --time=01:15:00 --dependency=afterok:"$smoke" --kill-on-invalid-dep=yes --array=0-41%12 spark/slurm/cluster_placement.sbatch official
 for phase in baseline placement dynamic; do
   python3 spark/analysis/compare_placement.py results/placement_eval "$phase"
 done
