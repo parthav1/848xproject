@@ -1,10 +1,10 @@
 # Moving objects: figures and videos
 
-Simulation results for moving objects. L: constant velocity. ONE: our model with one future and no waiting. OURS: many futures, waits before push / place. SPARK: original.
+Simulation results for moving objects. L: constant velocity. ONE: our model with one future and no waiting. MANY: many futures, waits before push / place. SPARK: original.
 
-`videos/`: one per scene, the same initial state for all methods; SPARK top left, L top right, ONE bottom left, OURS bottom right.
+`videos/`: one per scene, the same initial state for all methods; SPARK top left, L top right, ONE bottom left, MANY bottom right.
 
-| Video | Scene | This run: SPARK / L / ONE / OURS |
+| Video | Scene | This run: SPARK / L / ONE / MANY |
 |---|---|---|
 | `videos/1.mp4` | Table: constant velocity: Everything stands still: put the box on the plate | success / success / success / success |
 | `videos/2.mp4` | Table: constant velocity: A drifting box: pick it up and put it on the plate | failure / success / success / success |
@@ -41,7 +41,7 @@ Simulation results for moving objects. L: constant velocity. ONE: our model with
 
 | File | Content |
 |---|---|
-| `algorithm_loop.svg` | The loop OURS runs every 0.35 s |
+| `algorithm_loop.svg` | The loop MANY runs every 0.35 s |
 | `fig_algo_futures.png` | Futures of the plate at three moments, belt corner |
 | `fig_algo_timeline.png` | When ONE and OURS push, belt corner |
 | `fig_place.png` | 2 s predictions before the belt corner, per method |
