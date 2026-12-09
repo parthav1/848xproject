@@ -1,0 +1,619 @@
+{
+  "reference_root": "runs/clutter-reference-8679396",
+  "candidate_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "constraints": {
+    "button_sweep_m": 0.12,
+    "minimum_button_clearance_m": 0.012,
+    "minimum_nominal_tip_clearance_m": 0.045,
+    "minimum_post_spacing_m": 0.05
+  },
+  "geometry_source_sha256": "80eda7f225eff25b4de0f1515449008cc437a07daf03b14db4c825b46d8ca413",
+  "accepted_seeds": [
+    0,
+    1,
+    2,
+    4,
+    5
+  ],
+  "rejected_seeds": [
+    3
+  ],
+  "layouts": [
+    {
+      "seed": 0,
+      "reference_sha256": "cce4999727ac775442f9fdde43e1f9ed26b7cccb4929e785f10b67105269c8fc",
+      "obstacles": [
+        {
+          "role": "distractor",
+          "name": "clutter_distractor_0",
+          "center_m": [
+            0.10981456935405731,
+            -0.09556212276220322,
+            0.8179998397827148
+          ],
+          "radius_m": 0.033,
+          "height_m": 0.13,
+          "volume_m3": 0.00044475527196870707,
+          "button_sweep_clearance_lower_bound_m": 0.03100887800878245
+        },
+        {
+          "role": "distractor",
+          "name": "clutter_distractor_1",
+          "center_m": [
+            0.04619169607758522,
+            0.30511584877967834,
+            0.8379998803138733
+          ],
+          "radius_m": 0.038,
+          "height_m": 0.17,
+          "volume_m3": 0.0007711981646032224,
+          "button_sweep_clearance_lower_bound_m": 0.1423661078236946
+        },
+        {
+          "role": "reference_link_post",
+          "name": "clutter_link_post",
+          "center_m": [
+            -0.026165664196014404,
+            0.006298910826444626,
+            0.982999861240387
+          ],
+          "radius_m": 0.028,
+          "height_m": 0.46,
+          "volume_m3": 0.0011329839745906232,
+          "button_sweep_clearance_lower_bound_m": 0.1372873861609015
+        },
+        {
+          "role": "distractor",
+          "name": "clutter_distractor_2",
+          "center_m": [
+            0.46216297149658203,
+            -0.331547349691391,
+            0.8029998540878296
+          ],
+          "radius_m": 0.031,
+          "height_m": 0.1,
+          "volume_m3": 0.00030190705400997913,
+          "button_sweep_clearance_lower_bound_m": 0.31072450313513833
+        }
+      ],
+      "minimum_spacing_m": 0.10890083601936659,
+      "occupied_volume_m3": 0.002650844465172532,
+      "calibration": {
+        "reference_sample": 51,
+        "link_meshes": [
+          "Panda_link5_respondable"
+        ],
+        "tip_gap_m": 0.2232029840325396,
+        "endpoint_q_clear": true,
+        "gripper_clear_at_intersection": true,
+        "height_draw": 0,
+        "geometry_probes": 230
+      },
+      "screen": {
+        "draws": [
+          {
+            "height_m": 0.46,
+            "counts": {
+              "evaluated": 491,
+              "nominal_low_pose_intersects": 183,
+              "outside_workspace_or_button_corridor": 261,
+              "no_target_link_intersection": 46,
+              "accepted": 1
+            }
+          }
+        ],
+        "geometry_probes": 230
+      },
+      "arm_shapes": [
+        "Panda_link1_respondable",
+        "Panda_link2_respondable",
+        "Panda_link3_respondable",
+        "Panda_link4_respondable",
+        "Panda_link5_respondable",
+        "Panda_link6_respondable",
+        "Panda_link7_respondable"
+      ],
+      "gripper_shapes": [
+        "Panda_gripper",
+        "Panda_leftfinger_force_contact",
+        "Panda_leftfinger_respondable",
+        "Panda_rightfinger_force_contact",
+        "Panda_rightfinger_respondable"
+      ],
+      "first_step_contact_free": true
+    },
+    {
+      "seed": 1,
+      "reference_sha256": "9db9acfcaa4c1a7b628340fe1a8ab3cdc6e796030a44d479a2a5fd61bfc697b8",
+      "obstacles": [
+        {
+          "role": "distractor",
+          "name": "clutter_distractor_0",
+          "center_m": [
+            0.523698627948761,
+            -0.3298652172088623,
+            0.8179998397827148
+          ],
+          "radius_m": 0.033,
+          "height_m": 0.13,
+          "volume_m3": 0.00044475527196870707,
+          "button_sweep_clearance_lower_bound_m": 0.3548676073205319
+        },
+        {
+          "role": "distractor",
+          "name": "clutter_distractor_1",
+          "center_m": [
+            0.05127257853746414,
+            0.0960853323340416,
+            0.8379998803138733
+          ],
+          "radius_m": 0.038,
+          "height_m": 0.17,
+          "volume_m3": 0.0007711981646032224,
+          "button_sweep_clearance_lower_bound_m": 0.1869144517070492
+        },
+        {
+          "role": "reference_link_post",
+          "name": "clutter_link_post",
+          "center_m": [
+            -0.038093842566013336,
+            -0.09126443415880203,
+            0.982999861240387
+          ],
+          "radius_m": 0.028,
+          "height_m": 0.46,
+          "volume_m3": 0.0011329839745906232,
+          "button_sweep_clearance_lower_bound_m": 0.050724494223422414
+        },
+        {
+          "role": "distractor",
+          "name": "clutter_distractor_2",
+          "center_m": [
+            0.22513815760612488,
+            0.22839581966400146,
+            0.8029998540878296
+          ],
+          "radius_m": 0.031,
+          "height_m": 0.1,
+          "volume_m3": 0.00030190705400997913,
+          "button_sweep_clearance_lower_bound_m": 0.3548113503051583
+        }
+      ],
+      "minimum_spacing_m": 0.1415723782822924,
+      "occupied_volume_m3": 0.002650844465172532,
+      "calibration": {
+        "reference_sample": 67,
+        "link_meshes": [
+          "Panda_link5_respondable"
+        ],
+        "tip_gap_m": 0.1894791821276553,
+        "endpoint_q_clear": true,
+        "gripper_clear_at_intersection": true,
+        "height_draw": 0,
+        "geometry_probes": 19
+      },
+      "screen": {
+        "draws": [
+          {
+            "height_m": 0.46,
+            "counts": {
+              "evaluated": 818,
+              "outside_workspace_or_button_corridor": 799,
+              "no_target_link_intersection": 13,
+              "nominal_low_pose_intersects": 5,
+              "accepted": 1
+            }
+          }
+        ],
+        "geometry_probes": 19
+      },
+      "arm_shapes": [
+        "Panda_link1_respondable",
+        "Panda_link2_respondable",
+        "Panda_link3_respondable",
+        "Panda_link4_respondable",
+        "Panda_link5_respondable",
+        "Panda_link6_respondable",
+        "Panda_link7_respondable"
+      ],
+      "gripper_shapes": [
+        "Panda_gripper",
+        "Panda_leftfinger_force_contact",
+        "Panda_leftfinger_respondable",
+        "Panda_rightfinger_force_contact",
+        "Panda_rightfinger_respondable"
+      ],
+      "first_step_contact_free": true
+    },
+    {
+      "seed": 2,
+      "reference_sha256": "5f047c8dec7e9f17d4a44ace2d4afae3eeafe40bb6c6e55ecf4465f316dd3654",
+      "obstacles": [
+        {
+          "role": "distractor",
+          "name": "clutter_distractor_0",
+          "center_m": [
+            -0.012368218973279,
+            0.1029176414012909,
+            0.8179998397827148
+          ],
+          "radius_m": 0.033,
+          "height_m": 0.13,
+          "volume_m3": 0.00044475527196870707,
+          "button_sweep_clearance_lower_bound_m": 0.14549170769525435
+        },
+        {
+          "role": "distractor",
+          "name": "clutter_distractor_1",
+          "center_m": [
+            0.05426415428519249,
+            0.40171849727630615,
+            0.8379998803138733
+          ],
+          "radius_m": 0.038,
+          "height_m": 0.17,
+          "volume_m3": 0.0007711981646032224,
+          "button_sweep_clearance_lower_bound_m": 0.3329918725979916
+        },
+        {
+          "role": "reference_link_post",
+          "name": "clutter_link_post",
+          "center_m": [
+            0.07662585377693176,
+            -0.15897312760353088,
+            0.982999861240387
+          ],
+          "radius_m": 0.028,
+          "height_m": 0.46,
+          "volume_m3": 0.0011329839745906232,
+          "button_sweep_clearance_lower_bound_m": 0.0360691773681195
+        },
+        {
+          "role": "distractor",
+          "name": "clutter_distractor_2",
+          "center_m": [
+            0.35468658804893494,
+            0.18343323469161987,
+            0.8029998540878296
+          ],
+          "radius_m": 0.031,
+          "height_m": 0.1,
+          "volume_m3": 0.00030190705400997913,
+          "button_sweep_clearance_lower_bound_m": 0.1423126562889395
+        }
+      ],
+      "minimum_spacing_m": 0.21559848133098403,
+      "occupied_volume_m3": 0.002650844465172532,
+      "calibration": {
+        "reference_sample": 38,
+        "link_meshes": [
+          "Panda_link6_respondable"
+        ],
+        "tip_gap_m": 0.10118974086249322,
+        "endpoint_q_clear": true,
+        "gripper_clear_at_intersection": true,
+        "height_draw": 0,
+        "geometry_probes": 7
+      },
+      "screen": {
+        "draws": [
+          {
+            "height_m": 0.46,
+            "counts": {
+              "evaluated": 9,
+              "nominal_low_pose_intersects": 6,
+              "outside_workspace_or_button_corridor": 2,
+              "accepted": 1
+            }
+          }
+        ],
+        "geometry_probes": 7
+      },
+      "arm_shapes": [
+        "Panda_link1_respondable",
+        "Panda_link2_respondable",
+        "Panda_link3_respondable",
+        "Panda_link4_respondable",
+        "Panda_link5_respondable",
+        "Panda_link6_respondable",
+        "Panda_link7_respondable"
+      ],
+      "gripper_shapes": [
+        "Panda_gripper",
+        "Panda_leftfinger_force_contact",
+        "Panda_leftfinger_respondable",
+        "Panda_rightfinger_force_contact",
+        "Panda_rightfinger_respondable"
+      ],
+      "first_step_contact_free": true
+    },
+    {
+      "seed": 3,
+      "reference_sha256": "fd9dd0e0a1833884c15f55edb2045be2d772f56d21973dca8213484b0f39f9ef",
+      "error": "No feasible reference-path post for seed 3 after 5 heights and 750 geometry probes",
+      "screen": {
+        "draws": [
+          {
+            "height_m": 0.46,
+            "counts": {
+              "evaluated": 2088,
+              "outside_workspace_or_button_corridor": 1987,
+              "tip_sweep_too_close": 86,
+              "no_target_link_intersection": 15
+            }
+          },
+          {
+            "height_m": 0.36,
+            "counts": {
+              "evaluated": 9512,
+              "outside_workspace_or_button_corridor": 8946,
+              "no_target_link_intersection": 177,
+              "tip_sweep_too_close": 389
+            }
+          },
+          {
+            "height_m": 0.55,
+            "counts": {
+              "evaluated": 9512,
+              "outside_workspace_or_button_corridor": 8946,
+              "nominal_low_pose_intersects": 1,
+              "tip_sweep_too_close": 452,
+              "no_target_link_intersection": 113
+            }
+          },
+          {
+            "height_m": 0.65,
+            "counts": {
+              "evaluated": 9512,
+              "outside_workspace_or_button_corridor": 8946,
+              "nominal_low_pose_intersects": 1,
+              "tip_sweep_too_close": 524,
+              "no_target_link_intersection": 41
+            }
+          },
+          {
+            "height_m": 0.26,
+            "counts": {
+              "evaluated": 9512,
+              "outside_workspace_or_button_corridor": 8946,
+              "no_target_link_intersection": 402,
+              "tip_sweep_too_close": 164
+            }
+          }
+        ],
+        "geometry_probes": 750
+      }
+    },
+    {
+      "seed": 4,
+      "reference_sha256": "30bc165d3a766841961a418f8b64c5c1440debe1d159de2e0d18c45a2abcc3cc",
+      "obstacles": [
+        {
+          "role": "distractor",
+          "name": "clutter_distractor_0",
+          "center_m": [
+            0.047843389213085175,
+            0.2171858847141266,
+            0.8179998397827148
+          ],
+          "radius_m": 0.033,
+          "height_m": 0.13,
+          "volume_m3": 0.00044475527196870707,
+          "button_sweep_clearance_lower_bound_m": 0.3409292175138824
+        },
+        {
+          "role": "distractor",
+          "name": "clutter_distractor_1",
+          "center_m": [
+            0.24385978281497955,
+            0.17934787273406982,
+            0.8379998803138733
+          ],
+          "radius_m": 0.038,
+          "height_m": 0.17,
+          "volume_m3": 0.0007711981646032224,
+          "button_sweep_clearance_lower_bound_m": 0.19600263039506657
+        },
+        {
+          "role": "reference_link_post",
+          "name": "clutter_link_post",
+          "center_m": [
+            0.09669829905033112,
+            -0.02849491685628891,
+            1.0279998779296875
+          ],
+          "radius_m": 0.028,
+          "height_m": 0.55,
+          "volume_m3": 0.0013546547522279191,
+          "button_sweep_clearance_lower_bound_m": 0.1704089342145417
+        },
+        {
+          "role": "distractor",
+          "name": "clutter_distractor_2",
+          "center_m": [
+            0.5006925463676453,
+            0.3127458989620209,
+            0.8029998540878296
+          ],
+          "radius_m": 0.031,
+          "height_m": 0.1,
+          "volume_m3": 0.00030190705400997913,
+          "button_sweep_clearance_lower_bound_m": 0.34020064113942283
+        }
+      ],
+      "minimum_spacing_m": 0.1286350212545276,
+      "occupied_volume_m3": 0.0028725152428098278,
+      "calibration": {
+        "reference_sample": 35,
+        "link_meshes": [
+          "Panda_link5_respondable"
+        ],
+        "tip_gap_m": 0.22805038485390441,
+        "endpoint_q_clear": true,
+        "gripper_clear_at_intersection": true,
+        "height_draw": 2,
+        "geometry_probes": 3151
+      },
+      "screen": {
+        "draws": [
+          {
+            "height_m": 0.46,
+            "counts": {
+              "evaluated": 864,
+              "nominal_low_pose_intersects": 192,
+              "outside_workspace_or_button_corridor": 278,
+              "no_target_link_intersection": 394
+            }
+          },
+          {
+            "height_m": 0.36,
+            "counts": {
+              "evaluated": 3936,
+              "no_target_link_intersection": 2186,
+              "outside_workspace_or_button_corridor": 1450,
+              "nominal_low_pose_intersects": 300
+            }
+          },
+          {
+            "height_m": 0.55,
+            "counts": {
+              "evaluated": 111,
+              "nominal_low_pose_intersects": 55,
+              "outside_workspace_or_button_corridor": 32,
+              "no_target_link_intersection": 23,
+              "accepted": 1
+            }
+          }
+        ],
+        "geometry_probes": 3151
+      },
+      "arm_shapes": [
+        "Panda_link1_respondable",
+        "Panda_link2_respondable",
+        "Panda_link3_respondable",
+        "Panda_link4_respondable",
+        "Panda_link5_respondable",
+        "Panda_link6_respondable",
+        "Panda_link7_respondable"
+      ],
+      "gripper_shapes": [
+        "Panda_gripper",
+        "Panda_leftfinger_force_contact",
+        "Panda_leftfinger_respondable",
+        "Panda_rightfinger_force_contact",
+        "Panda_rightfinger_respondable"
+      ],
+      "first_step_contact_free": true
+    },
+    {
+      "seed": 5,
+      "reference_sha256": "bf658038c898b4a72b3fc749779cc014c9da86d95fc51f3b572d72fce575cf03",
+      "obstacles": [
+        {
+          "role": "distractor",
+          "name": "clutter_distractor_0",
+          "center_m": [
+            0.3599224388599396,
+            0.34148019552230835,
+            0.8179998397827148
+          ],
+          "radius_m": 0.033,
+          "height_m": 0.13,
+          "volume_m3": 0.00044475527196870707,
+          "button_sweep_clearance_lower_bound_m": 0.17639421578976414
+        },
+        {
+          "role": "distractor",
+          "name": "clutter_distractor_1",
+          "center_m": [
+            0.5103916525840759,
+            0.1040618047118187,
+            0.8379998803138733
+          ],
+          "radius_m": 0.038,
+          "height_m": 0.17,
+          "volume_m3": 0.0007711981646032224,
+          "button_sweep_clearance_lower_bound_m": 0.15821581428191725
+        },
+        {
+          "role": "reference_link_post",
+          "name": "clutter_link_post",
+          "center_m": [
+            -0.03208248317241669,
+            0.09529589116573334,
+            0.982999861240387
+          ],
+          "radius_m": 0.028,
+          "height_m": 0.46,
+          "volume_m3": 0.0011329839745906232,
+          "button_sweep_clearance_lower_bound_m": 0.17755852022862814
+        },
+        {
+          "role": "distractor",
+          "name": "clutter_distractor_2",
+          "center_m": [
+            -0.03825490176677704,
+            -0.2995707094669342,
+            0.8029998540878296
+          ],
+          "radius_m": 0.031,
+          "height_m": 0.1,
+          "volume_m3": 0.00030190705400997913,
+          "button_sweep_clearance_lower_bound_m": 0.2861940577608211
+        }
+      ],
+      "minimum_spacing_m": 0.2100844651947208,
+      "occupied_volume_m3": 0.002650844465172532,
+      "calibration": {
+        "reference_sample": 46,
+        "link_meshes": [
+          "Panda_link5_respondable"
+        ],
+        "tip_gap_m": 0.24002068799953377,
+        "endpoint_q_clear": true,
+        "gripper_clear_at_intersection": true,
+        "height_draw": 0,
+        "geometry_probes": 153
+      },
+      "screen": {
+        "draws": [
+          {
+            "height_m": 0.46,
+            "counts": {
+              "evaluated": 314,
+              "nominal_low_pose_intersects": 48,
+              "outside_workspace_or_button_corridor": 161,
+              "no_target_link_intersection": 104,
+              "accepted": 1
+            }
+          }
+        ],
+        "geometry_probes": 153
+      },
+      "arm_shapes": [
+        "Panda_link1_respondable",
+        "Panda_link2_respondable",
+        "Panda_link3_respondable",
+        "Panda_link4_respondable",
+        "Panda_link5_respondable",
+        "Panda_link6_respondable",
+        "Panda_link7_respondable"
+      ],
+      "gripper_shapes": [
+        "Panda_gripper",
+        "Panda_leftfinger_force_contact",
+        "Panda_leftfinger_respondable",
+        "Panda_rightfinger_force_contact",
+        "Panda_rightfinger_respondable"
+      ],
+      "first_step_contact_free": true
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+diff --git a/src/interfaces.py b/src/interfaces.py
+index 120d625..12f9a02 100644
+--- a/src/interfaces.py
++++ b/src/interfaces.py
+@@ -409,6 +409,7 @@ def setup_LMP(env, general_config, debug=False):
+   # creating APIs that the LMPs can interact with
+   fixed_vars = {
+       'np': np,
++      'vec2quat': pointat2quat,  # world-frame gripper +Z direction in the rotation prompt
+       'euler2quat': transforms3d.euler.euler2quat,
+       'quat2euler': transforms3d.euler.quat2euler,
+       'qinverse': transforms3d.quaternions.qinverse,
+@@ -489,4 +490,4 @@ def pc2voxel_map(points, voxel_bounds_robot_min, voxel_bounds_robot_max, map_siz
+   voxel_map = np.zeros((map_size, map_size, map_size))
+   for i in range(points_vox.shape[0]):
+       voxel_map[points_vox[i, 0], points_vox[i, 1], points_vox[i, 2]] = 1
+-  return voxel_map
+\ No newline at end of file
++  return voxel_map

@@ -1,0 +1,41 @@
+model,task,seed,status,reached_and_completed,final_success,actions,error
+GPT-6.2 Sol,PushButton,0,completed,True,True,34,
+Qwen2.5-Coder-14B-Instruct,PushButton,0,completed,True,True,32,
+GPT-6.2 Sol,PushButton,1,error,False,False,1,AssertionError: Unknown object name: maroon button
+Qwen2.5-Coder-14B-Instruct,PushButton,1,completed,False,False,38,
+GPT-6.2 Sol,PushButton,2,error,False,False,1,
+Qwen2.5-Coder-14B-Instruct,PushButton,2,completed,True,True,32,
+GPT-6.2 Sol,PushButton,3,error,False,False,1,TypeError: 'NoneType' object is not subscriptable
+Qwen2.5-Coder-14B-Instruct,PushButton,3,completed,False,False,38,
+GPT-6.2 Sol,PushButton,4,error,False,False,2,TypeError: 'NoneType' object is not subscriptable
+Qwen2.5-Coder-14B-Instruct,PushButton,4,completed,True,True,32,
+GPT-6.2 Sol,PushButton,5,error,False,False,2,TypeError: 'NoneType' object is not subscriptable
+Qwen2.5-Coder-14B-Instruct,PushButton,5,completed,True,True,32,
+GPT-6.2 Sol,PushButton,6,error,False,False,37,KeyError: 'face_center'
+Qwen2.5-Coder-14B-Instruct,PushButton,6,completed,False,False,38,
+GPT-6.2 Sol,PushButton,7,completed,True,True,41,
+Qwen2.5-Coder-14B-Instruct,PushButton,7,completed,False,False,39,
+GPT-6.2 Sol,PushButton,8,error,False,False,2,KeyError: 'face_center'
+Qwen2.5-Coder-14B-Instruct,PushButton,8,completed,True,True,37,
+GPT-6.2 Sol,PushButton,9,error,False,False,2,TypeError: 'NoneType' object is not subscriptable
+Qwen2.5-Coder-14B-Instruct,PushButton,9,completed,True,True,32,
+GPT-6.2 Sol,TakeLidOffSaucepan,0,error,False,False,0,AssertionError: Unknown object name: saucepan_lid handle
+Qwen2.5-Coder-14B-Instruct,TakeLidOffSaucepan,0,completed,True,False,44,
+GPT-6.2 Sol,TakeLidOffSaucepan,1,error,False,False,0,AssertionError: Unknown object name: saucepan_lid handle
+Qwen2.5-Coder-14B-Instruct,TakeLidOffSaucepan,1,completed,True,False,44,
+GPT-6.2 Sol,TakeLidOffSaucepan,2,error,False,False,0,AssertionError: Unknown object name: saucepan_lid handle
+Qwen2.5-Coder-14B-Instruct,TakeLidOffSaucepan,2,completed,True,False,44,
+GPT-6.2 Sol,TakeLidOffSaucepan,3,error,False,False,0,AssertionError: Unknown object name: saucepan_lid handle
+Qwen2.5-Coder-14B-Instruct,TakeLidOffSaucepan,3,completed,True,False,43,
+GPT-6.2 Sol,TakeLidOffSaucepan,4,error,False,False,0,AssertionError: Unknown object name: saucepan_lid handle
+Qwen2.5-Coder-14B-Instruct,TakeLidOffSaucepan,4,timeout,False,False,44,
+GPT-6.2 Sol,TakeLidOffSaucepan,5,error,False,False,0,AssertionError: Unknown object name: saucepan_lid handle
+Qwen2.5-Coder-14B-Instruct,TakeLidOffSaucepan,5,completed,True,False,44,
+GPT-6.2 Sol,TakeLidOffSaucepan,6,error,False,False,0,AssertionError: Unknown object name: saucepan lid handle
+Qwen2.5-Coder-14B-Instruct,TakeLidOffSaucepan,6,completed,True,False,44,
+GPT-6.2 Sol,TakeLidOffSaucepan,7,error,False,False,0,AssertionError: Unknown object name: saucepan_lid handle
+Qwen2.5-Coder-14B-Instruct,TakeLidOffSaucepan,7,completed,True,False,44,
+GPT-6.2 Sol,TakeLidOffSaucepan,8,error,False,False,0,AssertionError: Unknown object name: saucepan_lid handle
+Qwen2.5-Coder-14B-Instruct,TakeLidOffSaucepan,8,completed,True,False,44,
+GPT-6.2 Sol,TakeLidOffSaucepan,9,error,False,False,0,"SyntaxError: invalid syntax (<unknown>, line 1)"
+Qwen2.5-Coder-14B-Instruct,TakeLidOffSaucepan,9,completed,True,False,45,

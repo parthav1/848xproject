@@ -1,0 +1,13 @@
+diff --git a/src/LMP.py b/src/LMP.py
+--- a/src/LMP.py
++++ b/src/LMP.py
+@@ -48,6 +48,9 @@ class LMP:
+         return prompt, user_query
+     
+     def _cached_api_call(self, **kwargs):
++        if self._cfg.get('backend') == 'local_chat':
++            from local_llm import cached_program
++            return cached_program(self._cfg, self._cache, **kwargs)
+         # check whether completion endpoint or chat endpoint is used
+         if kwargs['model'] != 'gpt-3.5-turbo-instruct' and \
+             any([chat_model in kwargs['model'] for chat_model in ['gpt-3.5', 'gpt-4']]):

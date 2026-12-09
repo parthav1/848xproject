@@ -1,0 +1,18 @@
+{
+  "model": "gpt-6.2-sol",
+  "temperature": null,
+  "max_tokens": 1024,
+  "trace_sha256": "43dda76b1a303abc3712335fa81c91b6c2ec640de006d6d021db389523c78ab9",
+  "programs": {
+    "cf37e28dec0e329dc830284b171ec231eee15b2fe9f91583a13c1e67188418ac": "composer(\"close the gripper\")\ncomposer(\"press the center of the maroon button with the closed gripper\")\ncomposer(\"back to default pose\")\n# done",
+    "fbe414639884aab2231434dcf28319a317e4bd5d18931adb88a5652d434f4642": "movable = parse_query_obj('gripper')\ngripper_map = get_gripper_map('close everywhere')\nexecute(movable, gripper_map=gripper_map)",
+    "fa5df7d41c794ef0599d997591677bc16c3b323c9e7cfe77553f064a2a381e21": "gripper = detect('gripper')\nret_val = gripper",
+    "58c8d26856ecbafe653f89e990c8e243c5cdba53189979ddfb034a375eafcdd1": "gripper_map = get_empty_gripper_map()\ngripper_map[:, :, :] = 0\nret_val = gripper_map",
+    "7ae55e95bdf09d8c6982f7a2580dd89f993d96a5e5f243f2a6411082fc6583a8": "movable = parse_query_obj('gripper')\ngripper_map = get_gripper_map('close everywhere')\nexecute(movable, gripper_map=gripper_map)\n\naffordance_map = get_affordance_map('a point at the center of the maroon button')\nvelocity_map = get_velocity_map('slow down when near the maroon button')\nexecute(movable, affordance_map=affordance_map, velocity_map=velocity_map, gripper_map=gripper_map)",
+    "be1f3b9a6e8d902cbf393cb7d40e61b260678c1a802623eec1cbc10b4943d4c8": "affordance_map = get_empty_affordance_map()\nmaroon_button = parse_query_obj('maroon button')\nx, y, z = maroon_button.position\naffordance_map[x, y, z] = 1\nret_val = affordance_map",
+    "ab276097d0f6aa398e979221e6416b76aa8bbcdb356f6b3ff4874e42f0ae9f74": "velocity_map = get_empty_velocity_map()\nmaroon_button = parse_query_obj('maroon_button')\nset_voxel_by_radius(velocity_map, maroon_button.position, radius_cm=10, value=0.5)\nret_val = velocity_map",
+    "d9fa1212ec042bf3344a0ec2f3414e37a1fe34ae2e5d1bf9fb5a36ffbc170ede": "ret_val = detect('button')",
+    "c166d79a7ec9933218e7cef86b969bfc9341043d338038d6998d42107ee8b7f9": "ret_val = detect('button')",
+    "1275fa312f9188eca5230f561171db44bd4edafa4702cd87fdfd6f98ae5def60": "reset_to_default_pose()"
+  }
+}

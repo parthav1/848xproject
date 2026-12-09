@@ -1,0 +1,8 @@
+# Legacy OpenAI SDK is required by upstream VoxPoser's imports, not by local HTTP.
+openai==0.28.1
+numpy==1.26.4
+PyYAML==6.0.2
+Pygments==2.19.2
+plotly==5.24.1
+transforms3d==0.4.2
+pytest==8.4.2

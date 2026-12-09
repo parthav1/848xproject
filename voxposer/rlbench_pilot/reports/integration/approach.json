@@ -1,0 +1,56 @@
+{
+  "whole_arm": true,
+  "seed": 1,
+  "success": true,
+  "task": "approach 12 cm above the button",
+  "plans": [
+    {
+      "controller": "whole-arm",
+      "attempt": 0,
+      "physics_steps": 21,
+      "start_xyz": [
+        0.2784350514411926,
+        -0.008148325607180595,
+        1.4720227718353271
+      ],
+      "target_xyz": [
+        0.06439393758773804,
+        -0.3109596073627472,
+        0.8934140205383301
+      ],
+      "target_voxels": 1,
+      "avoidance_voxels": 5871,
+      "candidates": 67,
+      "viable": 60,
+      "cost": 0.3875066437306012,
+      "interrupted": true
+    },
+    {
+      "controller": "whole-arm",
+      "attempt": 1,
+      "physics_steps": 129,
+      "start_xyz": [
+        0.30436232686042786,
+        -0.03266208618879318,
+        1.3791465759277344
+      ],
+      "target_xyz": [
+        0.07500001788139343,
+        -0.3109596073627472,
+        0.8934140205383301
+      ],
+      "target_voxels": 1,
+      "avoidance_voxels": 5925,
+      "candidates": 67,
+      "viable": 60,
+      "cost": 0.28844291389006455,
+      "final_error_m": 0.0006781291406810837
+    }
+  ],
+  "camera_goal": [
+    0.07026569212250494,
+    -0.3104468790999105,
+    0.8917896035717319
+  ],
+  "final_error_m": 0.004404068949054628
+}

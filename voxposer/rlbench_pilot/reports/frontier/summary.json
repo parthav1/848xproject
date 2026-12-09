@@ -1,0 +1,60 @@
+{
+  "by_model": {
+    "Qwen2.5-Coder-14B-Instruct": {
+      "PushButton": {
+        "episodes": 10,
+        "reached": 6,
+        "final": 6,
+        "errors": 0,
+        "timeouts": 0
+      },
+      "all": {
+        "episodes": 20,
+        "reached": 15,
+        "final": 6,
+        "errors": 0,
+        "timeouts": 1
+      },
+      "TakeLidOffSaucepan": {
+        "episodes": 10,
+        "reached": 9,
+        "final": 0,
+        "errors": 0,
+        "timeouts": 1
+      }
+    },
+    "GPT-6.2 Sol": {
+      "PushButton": {
+        "episodes": 10,
+        "reached": 2,
+        "final": 2,
+        "errors": 8,
+        "timeouts": 0
+      },
+      "all": {
+        "episodes": 20,
+        "reached": 2,
+        "final": 2,
+        "errors": 18,
+        "timeouts": 0
+      },
+      "TakeLidOffSaucepan": {
+        "episodes": 10,
+        "reached": 0,
+        "final": 0,
+        "errors": 10,
+        "timeouts": 0
+      }
+    }
+  },
+  "paired_final": {
+    "both_final": 1,
+    "qwen_only": 5,
+    "frontier_only": 1,
+    "neither_final": 13
+  },
+  "frontier_run": "runs/frontier-8679124",
+  "qwen_run": "runs/qwen-20261103T235732243204Z",
+  "metered_usd": 0.2962448,
+  "unresolved_reservations_usd": 0.0
+}

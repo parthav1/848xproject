@@ -1,0 +1,13 @@
+{
+  "model": "Qwen/Qwen2.5-Coder-14B-Instruct",
+  "trace_sha256": "6e7212045738a340378406e60229ad3f2ab79e2ee3cc94d307697eb260604918",
+  "programs": {
+    "760c9a12ac90a816f7807a3da85a544ae8d7c150b150d02898266a2cbafbdcb7": "composer(\"grasp the maroon button\")\ncomposer(\"back to default pose\")",
+    "cb998703395392cd11758bd74829a3b6b8f114720681b0fd39443c4d7e3fa4f8": "movable = parse_query_obj('gripper')\naffordance_map = get_affordance_map('a point at the center of the maroon button')\ngripper_map = get_gripper_map('open everywhere except 1cm around the maroon button')\nexecute(movable, affordance_map=affordance_map, gripper_map=gripper_map)",
+    "3cd1515e99a50f22466d5f2dc01c22b330132a3a1936452a7d6eedf28adec8b0": "gripper = detect('gripper')\nret_val = gripper",
+    "40b4d5a9c920c3fd7b0906d730e674db99917ccfbdec7d94ac09757878a4842f": "affordance_map = get_empty_affordance_map()\nmaroon_button = parse_query_obj('maroon button')\nx, y, z = maroon_button.position\naffordance_map[x, y, z] = 1\nret_val = affordance_map",
+    "276db8883db797e7eb1cf5ca4e4e75ee4ae5e5f29d5d455f3e359425cc6740db": "gripper_map = get_empty_gripper_map()\n# open everywhere\ngripper_map[:, :, :] = 1\n# close when 1cm around the maroon button\nmaroon_button = parse_query_obj('maroon button')\nset_voxel_by_radius(gripper_map, maroon_button.position, radius_cm=1, value=0)\nret_val = gripper_map",
+    "03ff27109226d9671d9f4328cf642a0b93f765ccbbce73d6d6937b2ddad06bc8": "button = detect('button')\nret_val = button",
+    "9004c14eb2daf791fd52c911730dccdda161efebaee42450ea3caa5e939e1e47": "reset_to_default_pose()"
+  }
+}
