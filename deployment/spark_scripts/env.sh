@@ -35,9 +35,14 @@ if [ -n "${CUDA_VISIBLE_DEVICES:-}" ]; then
   export MUJOCO_EGL_DEVICE_ID=${MUJOCO_EGL_DEVICE_ID:-${CUDA_VISIBLE_DEVICES%%,*}}
 fi
 
-# Planner: the vLLM server from serve_planner.sh.
+# The default planner uses local vLLM. The metered frontier backend reads its
+# key from the project and always connects directly to api.openai.com.
 export SPARK_LLM_BACKEND=${SPARK_LLM_BACKEND:-openai}
-export SPARK_LLM_MODEL=${SPARK_LLM_MODEL:-$QWEN_MODEL}
+if [[ "$SPARK_LLM_BACKEND" == "openai_frontier" ]]; then
+  export SPARK_LLM_MODEL=${SPARK_LLM_MODEL:-gpt-6.2-sol}
+else
+  export SPARK_LLM_MODEL=${SPARK_LLM_MODEL:-$QWEN_MODEL}
+fi
 export OPENAI_BASE_URL=${OPENAI_BASE_URL:-http://127.0.0.1:${PORT:-8000}/v1}
 export OPENAI_API_KEY=${OPENAI_API_KEY:-EMPTY}
 

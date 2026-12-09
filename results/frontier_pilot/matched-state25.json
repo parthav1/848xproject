@@ -1,0 +1,248 @@
+{
+  "suite": "LIBERO-PRO Goal, task perturbation",
+  "task_id": 5,
+  "initial_state": 25,
+  "selection": "First index in the original 25\u201349 evaluation block. Historical Qwen outcomes were available before the GPT run.",
+  "scoring": "Official terminal success, strict protocol. Qwen from historical state-level results. GPT on a separate installation.",
+  "qwen_source": "spark/html_experiments/push_figures/NOTES.md",
+  "matched_outcomes": {
+    "stock": {
+      "gpt-6.2-sol": false,
+      "Qwen3.8-27B-W4A16": false,
+      "gpt_generated_plan": "task: Push the cream cheese to the front of the stove\ntree:\n  type: sequence\n  children:\n  - type: push_object\n    params:\n      keypoint_label: small blue box\n      target_label: stove\n      force_limit: 10.0\n",
+      "gpt_score_source": "runs/frontier-8725180-task5-state25/stock/goal.json",
+      "gpt_score_sha256": "bfd5f0bcab5f121c20e0e4e93333b4b151119afbace5d63d228ff32623eff87e",
+      "cost_by_purpose": [
+        {
+          "purpose": "adaptive_variants",
+          "rows_by_status": {
+            "metered": 1
+          },
+          "metered_usd": 0.001578,
+          "upper_bound_usd": 0.0,
+          "reserved_usd": 0.0
+        },
+        {
+          "purpose": "bt_generation",
+          "rows_by_status": {
+            "metered": 1
+          },
+          "metered_usd": 0.0421985,
+          "upper_bound_usd": 0.0,
+          "reserved_usd": 0.0
+        }
+      ]
+    },
+    "adapted": {
+      "gpt-6.2-sol": true,
+      "Qwen3.8-27B-W4A16": true,
+      "gpt_generated_plan": "task: Push the cream cheese box to the front of the stove\ntree:\n  type: sequence\n  children:\n  - type: push_object\n    params:\n      keypoint_label: small blue box\n      target_label: stove\n      force_limit: 10.0\n",
+      "gpt_score_source": "runs/frontier-8725180-task5-state25/adapted/goal.json",
+      "gpt_score_sha256": "a7afca61b918e008ba76abb3059e4ae64e62e19841afe7b02f549ecba49e5b30",
+      "cost_by_purpose": [
+        {
+          "purpose": "adaptive_variants",
+          "rows_by_status": {
+            "metered": 1
+          },
+          "metered_usd": 0.001588,
+          "upper_bound_usd": 0.0,
+          "reserved_usd": 0.0
+        },
+        {
+          "purpose": "bt_generation",
+          "rows_by_status": {
+            "metered": 1
+          },
+          "metered_usd": 0.042326,
+          "upper_bound_usd": 0.0,
+          "reserved_usd": 0.0
+        },
+        {
+          "purpose": "wrist_verify",
+          "rows_by_status": {
+            "metered": 1
+          },
+          "metered_usd": 0.000696,
+          "upper_bound_usd": 0.0,
+          "reserved_usd": 0.0
+        }
+      ]
+    }
+  },
+  "costs_usd": {
+    "project": {
+      "metered_usd": 0.6938868,
+      "upper_bound_usd": 0.0,
+      "reserved_usd": 0.0,
+      "rows_by_status": {
+        "metered": 230
+      }
+    },
+    "spark_pilot": {
+      "metered_usd": 0.2181855,
+      "upper_bound_usd": 0.0,
+      "reserved_usd": 0.0,
+      "rows_by_status": {
+        "metered": 10
+      }
+    },
+    "selected_run": {
+      "metered_usd": 0.0883865,
+      "upper_bound_usd": 0.0,
+      "reserved_usd": 0.0,
+      "rows_by_status": {
+        "metered": 5
+      }
+    }
+  },
+  "api_receipts": [
+    {
+      "id": "b9161cc852c34380958d90afe589a763",
+      "run": "spark-libero-v1/frontier-8725180-task5-state25/stock",
+      "purpose": "adaptive_variants",
+      "model": "gpt-6.2-sol",
+      "state": "metered",
+      "amount_nanodollars": 1578000,
+      "usage": {
+        "input_tokens": 154,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 127,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 281
+      },
+      "response_id": "resp_0c7552d8c0bb48ce016b131fd6344087d2ab88e88eb72352a6",
+      "request_sha256": "94cd0a93ca336d0724adc29ed2943424efa68dfc227e1264c860ec4c49a3dfcc"
+    },
+    {
+      "id": "0b7cc8fc0a1948378d55646d076668e5",
+      "run": "spark-libero-v1/frontier-8725180-task5-state25/stock",
+      "purpose": "bt_generation",
+      "model": "gpt-6.2-sol",
+      "state": "metered",
+      "amount_nanodollars": 42198500,
+      "usage": {
+        "input_tokens": 16628,
+        "input_tokens_details": {
+          "cache_write_tokens": 16625,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 16625
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 63,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 16691
+      },
+      "response_id": "resp_0fbfd989f0605a76016b131fe9d46087d2975c251ddce07d5e",
+      "request_sha256": "6acb9148567cd44d415c533b657b3d5e7614ae2aae4af05b89335a403c8f3030"
+    },
+    {
+      "id": "bb41790f707b4678a6cec957937cab94",
+      "run": "spark-libero-v1/frontier-8725180-task5-state25/adapted",
+      "purpose": "adaptive_variants",
+      "model": "gpt-6.2-sol",
+      "state": "metered",
+      "amount_nanodollars": 1588000,
+      "usage": {
+        "input_tokens": 154,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 128,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 282
+      },
+      "response_id": "resp_04ec515f3c9b2f5c016b13200c1ab087d288aeafbbe1b58806",
+      "request_sha256": "94cd0a93ca336d0724adc29ed2943424efa68dfc227e1264c860ec4c49a3dfcc"
+    },
+    {
+      "id": "9af9db78f32c4ee2b803e377b78161cd",
+      "run": "spark-libero-v1/frontier-8725180-task5-state25/adapted",
+      "purpose": "wrist_verify",
+      "model": "gpt-6.2-sol",
+      "state": "metered",
+      "amount_nanodollars": 696000,
+      "usage": {
+        "input_tokens": 308,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 8,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 316
+      },
+      "response_id": "resp_07a33d3b5a0ce4b4016b13201d7bb487d2919828e5df0f9258",
+      "request_sha256": "9759cb00ac7b76a31e542b186dd3bba2d115c3654c9c621514c441dab9e9e44a"
+    },
+    {
+      "id": "5175cea7ea4e4ad7b5bf33c9a41611ee",
+      "run": "spark-libero-v1/frontier-8725180-task5-state25/adapted",
+      "purpose": "bt_generation",
+      "model": "gpt-6.2-sol",
+      "state": "metered",
+      "amount_nanodollars": 42326000,
+      "usage": {
+        "input_tokens": 16675,
+        "input_tokens_details": {
+          "cache_write_tokens": 16672,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 16672
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 64,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 16739
+      },
+      "response_id": "resp_04c1235a2e91c2a5016b132020028487d2b53230c51c46b5d8",
+      "request_sha256": "04b110221f58b85c5dd1c3fcee29f489d7fcaca57e3b8ad3ad9f38a907d2e2e9"
+    }
+  ],
+  "earlier_voxposer_rlbench_final_successes": {
+    "PushButton": {
+      "trials_per_model": 10,
+      "gpt-6.2-sol": 2,
+      "Qwen2.5-Coder-14B-Instruct": 6
+    },
+    "TakeLidOffSaucepan": {
+      "trials_per_model": 10,
+      "gpt-6.2-sol": 0,
+      "Qwen2.5-Coder-14B-Instruct": 0
+    }
+  },
+  "rlbench_sources": [
+    "runs/qwen-20261103T235732243204Z/episodes.json",
+    "runs/frontier-8679124/seed*/episodes.json"
+  ],
+  "rlbench_scoring": "Matched seeds, instructions and variations. Errors and timeouts are unsuccessful episodes."
+}

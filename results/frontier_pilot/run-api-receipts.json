@@ -1,0 +1,106 @@
+[
+  {
+    "id": "2ecee7c5a1104a058a23fbf74e405191",
+    "run": "spark-libero-v1/frontier-8724505-task5-state0/stock",
+    "purpose": "adaptive_variants",
+    "model": "gpt-6.2-sol",
+    "state": "metered",
+    "amount_nanodollars": 1588000,
+    "usage": {
+      "input_tokens": 154,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 128,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 282
+    },
+    "response_id": "resp_0e999873a83a312e016b131a3d9c0087d2a57435a3ce47bf44",
+    "request_sha256": "94cd0a93ca336d0724adc29ed2943424efa68dfc227e1264c860ec4c49a3dfcc"
+  },
+  {
+    "id": "cc603ee852574651aaefe031bcd52371",
+    "run": "spark-libero-v1/frontier-8724505-task5-state0/stock",
+    "purpose": "bt_generation",
+    "model": "gpt-6.2-sol",
+    "state": "metered",
+    "amount_nanodollars": 42208500,
+    "usage": {
+      "input_tokens": 16628,
+      "input_tokens_details": {
+        "cache_write_tokens": 16625,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 16625
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 64,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 16692
+    },
+    "response_id": "resp_07fdd64e55976ab5016b131a4f4cec87d28f07c8b8bb51f200",
+    "request_sha256": "7e48cde16c735381aa0255a74d6a42dddfdef9304dec95cebd50fca7d373a118"
+  },
+  {
+    "id": "ae9aa53ed9924a4fb09793242133a4d9",
+    "run": "spark-libero-v1/frontier-8724505-task5-state0/adapted",
+    "purpose": "adaptive_variants",
+    "model": "gpt-6.2-sol",
+    "state": "metered",
+    "amount_nanodollars": 1578000,
+    "usage": {
+      "input_tokens": 154,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 127,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 281
+    },
+    "response_id": "resp_02e1cc4d2d02a027016b131a6a6c5c87d2ab5729a8cf6a04f5",
+    "request_sha256": "94cd0a93ca336d0724adc29ed2943424efa68dfc227e1264c860ec4c49a3dfcc"
+  },
+  {
+    "id": "8fd70ce6d2cf49c1b3c0c60e822a54a6",
+    "run": "spark-libero-v1/frontier-8724505-task5-state0/adapted",
+    "purpose": "bt_generation",
+    "model": "gpt-6.2-sol",
+    "state": "metered",
+    "amount_nanodollars": 42208500,
+    "usage": {
+      "input_tokens": 16628,
+      "input_tokens_details": {
+        "cache_write_tokens": 16625,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 16625
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 64,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 16692
+    },
+    "response_id": "resp_02fb105746b21d3e016b131a7b6d4c87d2990e61ba38c9de14",
+    "request_sha256": "4d8cdee825eac7520b91fc88aaaac20732b805bf20c279ed2096a61fb5bb77f0"
+  }
+]

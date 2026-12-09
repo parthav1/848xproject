@@ -1,0 +1,7 @@
+task: open drawer
+tree:
+  type: sequence
+  children:
+    - type: open_drawer
+      params:
+        keypoint_label: drawer handle
