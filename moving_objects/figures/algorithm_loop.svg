@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 910 330" role="img" aria-label="The loop that runs every 0.35 s: each of the 300 futures is simulated 6.7 s ahead with three causes, a new image scores them, and the decision either goes now (grasp) or waits until 80 percent agree (push, place)." style="width:100%;height:auto;color:#111;background:#fff;font:13px system-ui,sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+<g fill="none" stroke="currentColor" stroke-width="1.5">
+<rect x="30" y="10" width="230" height="70" rx="8" stroke-dasharray="5 4"/>
+<rect x="330" y="10" width="230" height="70" rx="8"/>
+<rect x="30" y="120" width="230" height="90" rx="8"/>
+<rect x="330" y="120" width="230" height="90" rx="8"/>
+<rect x="680" y="70" width="200" height="80" rx="8" stroke="#257de0" stroke-width="2"/>
+<rect x="680" y="180" width="200" height="80" rx="8" stroke="#257de0" stroke-width="2"/>
+<line x1="145" y1="80" x2="145" y2="116" marker-end="url(#ah)"/>
+<line x1="445" y1="80" x2="445" y2="116" marker-end="url(#ah)"/>
+<line x1="260" y1="165" x2="326" y2="165" marker-end="url(#ah)"/>
+<path d="M560,150 L620,150 L620,110 L676,110" marker-end="url(#ah)"/>
+<path d="M560,180 L620,180 L620,220 L676,220" marker-end="url(#ah)"/>
+<path d="M780,260 L780,305 L145,305 L145,214" marker-end="url(#ah)"/>
+</g>
+<g fill="currentColor" text-anchor="middle">
+<text x="145" y="40" font-weight="700">Step 1: 300 futures</text><text x="145" y="60">each with its own guesses</text>
+<text x="445" y="40" font-weight="700">New image</text><text x="445" y="60">every 0.35 s, 0.35 s late</text>
+<text x="145" y="150" font-weight="700">Step 2: simulate 6.7 s</text><text x="145" y="170">place · contact · gravity</text><text x="145" y="188">one path per future</text>
+<text x="445" y="150" font-weight="700">Step 3: score the futures</text><text x="445" y="170">near the image: weight up</text><text x="445" y="188">far from it: weight down</text>
+<text x="780" y="100" font-weight="700">Step 4, grasp</text><text x="780" y="120">go now, to where</text><text x="780" y="137">most futures meet</text>
+<text x="780" y="210" font-weight="700">Step 4, push / place</text><text x="780" y="230">go if ≥ 80 % agree,</text><text x="780" y="247">else wait</text>
+<text x="293" y="157" font-size="12">paths</text>
+<text x="465" y="102" font-size="12" text-anchor="start">positions</text>
+<text x="590" y="140" font-size="12">survivors</text>
+<text x="460" y="298" font-size="12">the hand moves; 0.35 s later the loop runs again</text>
+</g></svg>
