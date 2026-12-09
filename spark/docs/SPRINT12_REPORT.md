@@ -26,4 +26,4 @@ Stock SPARK checks the horizontal footprint. The Qwen verifier reads two RGB ima
 - On task 8, state 7, the bottle lay across the plate rim. The benchmark accepted that contact. A retry disturbed it. These two false alarms account for both final successes lost relative to stock SPARK.
 - The adaptive check consulted Qwen on four ambiguous cases. All four were genuine failures. Before re-observation or fallback its first observations agreed with the evaluator in 13/21 cases. It also recognized a valid placement on task 8, state 6, after settling. On task 9, the cheese could rest on the rack structure outside the slot that the evaluator scores.
 
-[Rerun the pilot](../slurm/sprint12__pilot_array.sbatch) | [Integration traces](../../results/sprint12_integration_tests/)
+[Pilot launcher](../slurm/sprint12__pilot_array.sbatch), [placement and recovery tests](../src/spark_bench/tests/test_closed_loop_adaptive.py)
