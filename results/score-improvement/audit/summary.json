@@ -1,0 +1,215 @@
+{
+  "scope": "Five-task specialist evaluation and repeatability of the original four task IDs.",
+  "paths_relative_to": "848x repository root",
+  "baseline_csv": "results/heldout_per_task.csv",
+  "baseline_method_column": "ours",
+  "baseline_goal_task_successes": 141,
+  "baseline_goal_task_n": 250,
+  "baseline_changed_successes": 29,
+  "official_changed_successes": 116,
+  "official_changed_n": 125,
+  "net_successes_on_changed_tasks": 87,
+  "unchanged_archived_successes": 112,
+  "unchanged_archived_n": 125,
+  "mixed_source_total_successes": 228,
+  "mixed_source_total_n": 250,
+  "randomized_successes": 24,
+  "randomized_n": 25,
+  "tasks": [
+    {
+      "task": 2,
+      "instruction": "put the wine bottle in the bowl",
+      "official_n": 25,
+      "archived_successes": 3,
+      "official_successes": 25,
+      "official_failures": [],
+      "randomized_n": 5,
+      "randomized_successes": 5,
+      "randomized_failures": [],
+      "state_archive": ".cache/spark-avoidance/third_party/LIBERO-PRO/libero/libero/init_files/libero_goal_task/put_the_wine_bottle_on_top_of_the_cabinet.pruned_init",
+      "bddl": ".cache/spark-avoidance/third_party/LIBERO-PRO/libero/libero/bddl_files/libero_goal_task/put_the_wine_bottle_on_top_of_the_cabinet.bddl",
+      "policy_sha256": "d2e7383fb1dd9155377b4a552476c23301c5b21a43e8785349cc6e61a52ad43d"
+    },
+    {
+      "task": 4,
+      "instruction": "Put the plate on the top of the drawer",
+      "official_n": 25,
+      "archived_successes": 12,
+      "official_successes": 20,
+      "official_failures": [
+        29,
+        40,
+        43,
+        45,
+        47
+      ],
+      "randomized_n": 5,
+      "randomized_successes": 5,
+      "randomized_failures": [],
+      "state_archive": ".cache/spark-avoidance/third_party/LIBERO-PRO/libero/libero/init_files/libero_goal_task/put_the_bowl_on_top_of_the_cabinet.pruned_init",
+      "bddl": ".cache/spark-avoidance/third_party/LIBERO-PRO/libero/libero/bddl_files/libero_goal_task/put_the_bowl_on_top_of_the_cabinet.bddl",
+      "policy_sha256": "09f963e63ac498049321023c2ee8f83558437f1c1f169e0794a7b2bbdfe7e7d0"
+    },
+    {
+      "task": 6,
+      "instruction": "put the wine bottle in the bowl",
+      "official_n": 25,
+      "archived_successes": 5,
+      "official_successes": 24,
+      "official_failures": [
+        44
+      ],
+      "randomized_n": 5,
+      "randomized_successes": 5,
+      "randomized_failures": [],
+      "state_archive": ".cache/spark-avoidance/third_party/LIBERO-PRO/libero/libero/init_files/libero_goal_task/put_the_cream_cheese_in_the_bowl.pruned_init",
+      "bddl": ".cache/spark-avoidance/third_party/LIBERO-PRO/libero/libero/bddl_files/libero_goal_task/put_the_cream_cheese_in_the_bowl.bddl",
+      "policy_sha256": "d2e7383fb1dd9155377b4a552476c23301c5b21a43e8785349cc6e61a52ad43d"
+    },
+    {
+      "task": 7,
+      "instruction": "Turn off the stove",
+      "official_n": 25,
+      "archived_successes": 7,
+      "official_successes": 25,
+      "official_failures": [],
+      "randomized_n": 5,
+      "randomized_successes": 5,
+      "randomized_failures": [],
+      "state_archive": ".cache/spark-avoidance/third_party/LIBERO-PRO/libero/libero/init_files/libero_goal_task/turn_on_the_stove.pruned_init",
+      "bddl": ".cache/spark-avoidance/third_party/LIBERO-PRO/libero/libero/bddl_files/libero_goal_task/turn_on_the_stove.bddl",
+      "policy_sha256": "c1c6061574be0c82daafb42e2a923a7252bc2a0337f4a84571b0f5ee26bc1bc3"
+    },
+    {
+      "task": 9,
+      "instruction": "Put the cream cheese on the rack",
+      "official_n": 25,
+      "archived_successes": 2,
+      "official_successes": 22,
+      "official_failures": [
+        25,
+        35,
+        45
+      ],
+      "randomized_n": 5,
+      "randomized_successes": 4,
+      "randomized_failures": [
+        3102
+      ],
+      "state_archive": ".cache/spark-avoidance/third_party/LIBERO-PRO/libero/libero/init_files/libero_goal_task/put_the_wine_bottle_on_the_rack.pruned_init",
+      "bddl": ".cache/spark-avoidance/third_party/LIBERO-PRO/libero/libero/bddl_files/libero_goal_task/put_the_wine_bottle_on_the_rack.bddl",
+      "policy_sha256": "98c754668b8f4d4998e9cffcfe73bb4f1449fc7b5d4bdd4a93acf21ece141c83"
+    }
+  ],
+  "source_snapshot": "results/score-improvement/audit/final-skills-source.tar.gz",
+  "source_snapshot_sha256": "aef5ed6eb4be40e0d36edd3319819e9e1a47e05e85f4e0b59171d9a5dace4b22",
+  "fingerprint_manifest": "results/score-improvement/provenance/final-skills.tsv",
+  "repeatability": {
+    "previous_snapshot": "results/score-improvement/provenance/four-skills-source.tar.gz",
+    "previous_snapshot_sha256": "0d545772b07bf263a45b056244fe9a9af54a1868791a31b966d999de6fad144f",
+    "task_ids": [
+      2,
+      6,
+      7,
+      9
+    ],
+    "repeated_episodes": 100,
+    "matching_reset_hashes": 100,
+    "matching_terminal_results": 100,
+    "matching_controls": 99,
+    "matching_diagnostic_dicts": 55,
+    "control_differences": [
+      {
+        "task": 6,
+        "state": 37,
+        "earlier": 207,
+        "final": 208
+      }
+    ],
+    "source": "results/score-improvement/audit/repeated-episodes.csv",
+    "interpretation": "Both official runs produced the same outcome for every repeated episode. Some trajectories and diagnostics varied. The final dispatcher fingerprint changed after adding the new plate route. The existing controller files retained their original contents."
+  },
+  "official_verification": "All 125 recorded initialization SHA-256 digests equal the indexed upstream array bytes. All are distinct. Each logged controller digest matches the archived policy, dispatcher and evaluator concatenated in that order. Transitive dependencies fall outside these digests.",
+  "official_reset": "The focused evaluator seeds the simulator, resets, loads the indexed official state, idles for ten controls with cameras paused, takes the next idle step and renders current RGB-D before dispatch.",
+  "terminal_protocol": "The dispatcher supplies camera and robot observation keys, masks step reward, done and info, runs the skill, idles up to 40 controls and checks benchmark success at termination. The simulator uses internal ground truth to compute the terminal predicate. Review of the four controllers and shared helpers found camera geometry and robot proprioception used for control. Native terminal-state diagnostics and the randomized reset trace contain ground truth for analysis only.",
+  "native_execution": "Native run_libero_pro uses spark_bench.fair.execution.run_spark_on_libero_env and calls the same visual_skills.route and execute. An official native smoke run and direct evaluator both failed task 9 on state 3. Randomized trials used the native path. The five-task official run used the focused evaluator.",
+  "native_smoke_sources": [
+    "results/score-improvement/native-smoke/goal.json",
+    "results/score-improvement/dev/rack/task9-state3.json"
+  ],
+  "randomized_jobs": [
+    {
+      "job": 8813763,
+      "task_ids": [
+        2,
+        6,
+        7,
+        9
+      ],
+      "launcher": "results/score-improvement/randomized/run.sbatch"
+    },
+    {
+      "job": 8813863,
+      "task_ids": [
+        4
+      ],
+      "launcher": "results/score-improvement/randomized/plate.sbatch"
+    }
+  ],
+  "randomized_reset": "Seeds 3100 through 3104 load the modulo-indexed official state first, then call env.reset() again to sample fresh free-body placements. Traces record initial XYZ after ten idle steps. All five tasks share the same arrangement for a given seed. This gives five distinct arrangements across 25 task episodes.",
+  "randomized_layout_sha256_float32_le_xyz": {
+    "3100": "87dfb0561a7083c914747cceed47332750e19920718601ef6831a02c3c76fe6d",
+    "3101": "d81cc9499f2a51964f4555123fad820c9b2b74054458958404bebaf9a34a538f",
+    "3102": "8437c9be5534605044d91947919697aafc4db89dbd4a7642e6c4f0db0b3b5335",
+    "3103": "143010d96c2da51c30313401cf8d50f7bf14650341aae56dff61e090969b600d",
+    "3104": "53847c255176a8cc037b2a9bc483a9d9121cae2a58dd162dd71762b8500ed3cb"
+  },
+  "randomized_positions_body_order": [
+    "akita_black_bowl_1_main",
+    "cream_cheese_1_main",
+    "wine_bottle_1_main",
+    "plate_1_main"
+  ],
+  "randomized_span_xy_cm": [
+    [
+      1.33,
+      2.49
+    ],
+    [
+      3.36,
+      3.07
+    ],
+    [
+      1.69,
+      2.07
+    ],
+    [
+      1.9,
+      1.19
+    ]
+  ],
+  "randomized_smallest_max_body_xy_change_from_same_official_index_cm": 0.997,
+  "randomized_provenance": "Native result files identify the selected skill and contain zero model and detector calls. Native files omit source fingerprints. Official record fingerprints are individually verified.",
+  "stove": {
+    "initial_official_knob_qpos_rad": 0.0,
+    "goal_predicate": "flat_stove.turn_off returns qpos < 0",
+    "observed_off_angle_official_range_rad": [
+      0.019433318116854052,
+      0.04002844490732479
+    ],
+    "randomized_terminal_knob_qpos_range_rad": [
+      -0.00432,
+      -0.00396
+    ],
+    "development_idle_successes": "0/12",
+    "source": "results/score-improvement/stove/README.md"
+  },
+  "limitations": [
+    "The aggregate 228/250 combines archived outcomes for five tasks with new outcomes for five. It is a retrospective comparison on a previously reported split. Baseline findings informed task selection. There is no fresh all-task measurement in this audit.",
+    "Historical inputs available here are per-task counts. Per-state historical outcomes were not verified, so the net improvement does not identify individual historical flips.",
+    "The five task IDs represent four distinct instructions. Tasks 2 and 6 use the same bottle and bowl and have distinct official state hashes.",
+    "Instruction-specific controllers use known appearances, camera calibration and specialized motions. No language model was invoked for these skills. This comparison does not isolate voxel avoidance, measure a model improvement or establish general-purpose planning.",
+    "The stove reset fixes the joint at zero, immediately adjacent to the strict negative success threshold. A small turn suffices. These trials provide no test of turning a stove off from a fully on position.",
+    "The five development layouts perturb the same objects by centimeters. They do not test different assets, dynamic obstacles, broad pose changes or a blind new benchmark."
+  ]
+}

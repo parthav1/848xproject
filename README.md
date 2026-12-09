@@ -3,6 +3,18 @@
 Training-free, language-guided robotic manipulation: from VoxPoser to SPARK. This repository collects the code behind our project.
 All robot experiments run in simulation. The historical held-out comparison used a local open-weight model. This branch also evaluates SPARK's voxel avoidance map with a metered GPT planner on LIBERO-PRO. [Avoidance results and videos](results/avoidance-gpt/README.md) · [Run instructions](spark/docs/AVOIDANCE.md)
 
+## The 229/250 branch
+
+`spark-229-visual-skills` contains the SPARK implementation that scored **229/250** on the ten LIBERO-PRO Goal tasks. Add `--visual-skills bowl plate_drawer stove rack` to the ordinary runner to enable its four instruction-specific controllers. Five task IDs use those controllers and five use the original Qwen planner. The previous policy scored **141/250** on the same initial states. [Scorecard](results/score-improvement/SCORE.md) · [Side-by-side recordings](results/score-improvement/matched-state25/README.md)
+
+To verify 229 from the published simulator records on a CPU, run:
+
+```bash
+python3 spark/scripts/summarize_visual_skills.py --root results/score-improvement --require-complete
+```
+
+The separate `moving-destination` branch contains the task-independent interruption and recovery experiments. [Dynamic experiment and results](https://github.com/parthav1/848xproject/tree/moving-destination/results/moving-destination)
+
 ## Story in one paragraph
 
 We first explored VoxPoser (dependency-scoped recovery, whole-arm collision-aware timing, planner quality) and RoboStream (occlusion memory).

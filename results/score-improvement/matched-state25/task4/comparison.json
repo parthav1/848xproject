@@ -1,0 +1,17 @@
+{
+  "task": 4,
+  "state": 25,
+  "instruction": "Put the plate on the top of the drawer",
+  "init_state_sha256": "3f75daab067f124d3ac70e0341294be8bb492bc4119b4d2078cc7c4eed082a20",
+  "horizon": 2000,
+  "historical_success": true,
+  "skill_success": true,
+  "historical_controls": 567,
+  "skill_controls": 312,
+  "skill_fingerprint": "09f963e63ac498049321023c2ee8f83558437f1c1f169e0794a7b2bbdfe7e7d0",
+  "frame_selection": "Simultaneous control time; preceding captured frame; terminal frames held.",
+  "first_shown_step": 12,
+  "control_steps_per_frame": 4,
+  "fps": 12,
+  "openai_cost_usd": 0
+}

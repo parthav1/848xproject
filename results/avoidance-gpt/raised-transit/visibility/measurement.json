@@ -1,0 +1,67 @@
+{
+  "suite": "LIBERO-PRO Goal",
+  "task": 1,
+  "state": 0,
+  "gripper": "empty and open",
+  "before_staging": {
+    "bottle_pixels": {
+      "agentview": 202,
+      "robot0_eye_in_hand": 358
+    },
+    "bottle_points_within_map": 549,
+    "bottle_points_after_table": 536,
+    "bottle_points_retained": 536,
+    "retained_height_above_table_cm": 15.841242622318674,
+    "occupied_voxels": 7197
+  },
+  "after_staging": {
+    "bottle_pixels": {
+      "agentview": 24,
+      "robot0_eye_in_hand": 0
+    },
+    "bottle_points_within_map": 24,
+    "bottle_points_after_table": 17,
+    "bottle_points_retained": 17,
+    "retained_height_above_table_cm": 2.9199285401528496,
+    "occupied_voxels": 5058
+  },
+  "crossing": {
+    "start": [
+      -0.06984535852508388,
+      -0.05389893044404391,
+      1.0072032303422054
+    ],
+    "goal": [
+      -0.34838493980312124,
+      -0.05379604196963412,
+      1.0138754774203294
+    ],
+    "samples": 201,
+    "before_staging": 70,
+    "after_staging": 0,
+    "either_view": 70
+  },
+  "clear": {
+    "start": [
+      -0.06984535852508388,
+      -0.05389893044404391,
+      1.0072032303422054
+    ],
+    "goal": [
+      0.07161506019687883,
+      -0.05379604196963412,
+      1.0138754774203294
+    ],
+    "samples": 201,
+    "before_staging": 0,
+    "after_staging": 0,
+    "either_view": 0
+  },
+  "clear_direct_execution": {
+    "physics_steps": 2750,
+    "robot_bottle_contact_steps": 0,
+    "max_bottle_displacement_m": 1.5876202899433945e-14,
+    "end_transit_error_m": 0.05381808683922947,
+    "final_tilt_deg": 0.000712319475632005
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "state": 4,
+  "arm": "map",
+  "target_m": [
+    -0.3404452334323832,
+    -0.036465851919849794,
+    1.0138754774203294
+  ],
+  "start_hand_m": [
+    -0.061644326190625716,
+    -0.03627912141042812,
+    1.000553050998111
+  ],
+  "start_hash": "01c664c7dea80ec8ea674cfad07121940cfb2ff8cd93fb834d82dc106c786973",
+  "setup_max_allowed_shift_m": 0.002,
+  "stage_error_m": 0.013377583395420781,
+  "setup_bottle_shift_m": 1.587618925213974e-14,
+  "start_bottle_tilt_deg": 0.000712319475632005,
+  "valid_stage": false,
+  "clean_reach": false,
+  "max_initial_qpos_qvel_diff": 0.0
+}

@@ -1,0 +1,161 @@
+{
+  "setup": "Scripted open-hand transit across unmodified wine bottle, no held object or language task. Native external and wrist depth, no object masks, labeled obstacles or API calls.",
+  "max_initial_qpos_qvel_difference": 0.0,
+  "direct": {
+    "arm": "direct",
+    "task": 1,
+    "state": 0,
+    "bottle_initial": [
+      -0.2083849398031212,
+      -0.05379604196963412,
+      0.8988754774203294
+    ],
+    "bottle_final": [
+      -0.22669782814019196,
+      -0.055070502216336546,
+      0.9215911604162121
+    ],
+    "start": [
+      -0.06984535852508388,
+      -0.05389893044404391,
+      1.0072032303422054
+    ],
+    "target": [
+      -0.34838493980312124,
+      -0.05379604196963412,
+      1.0138754774203294
+    ],
+    "end_hand": [
+      -0.34931415367187935,
+      -0.0541249810840484,
+      1.0113183587417378
+    ],
+    "error_m": 0.0048128046168704535,
+    "transit_physics_steps": 675,
+    "observed_physics_steps": 1175,
+    "contact_physics_steps": 23,
+    "transit_contact_physics_steps": 23,
+    "holding_contact_physics_steps": 0,
+    "geom_pairs": [
+      [
+        "gripper0_hand_collision",
+        "wine_bottle_1_g10"
+      ],
+      [
+        "gripper0_hand_collision",
+        "wine_bottle_1_g11"
+      ],
+      [
+        "gripper0_hand_collision",
+        "wine_bottle_1_g12"
+      ]
+    ],
+    "peak_bottle_displacement_m": 0.039507221310802615,
+    "map": []
+  },
+  "map_on": {
+    "arm": "map-on",
+    "task": 1,
+    "state": 0,
+    "bottle_initial": [
+      -0.2083849398031212,
+      -0.05379604196963412,
+      0.8988754774203294
+    ],
+    "bottle_final": [
+      -0.2267338520307131,
+      -0.05507684301437912,
+      0.9215911604162123
+    ],
+    "start": [
+      -0.06984535852508388,
+      -0.05389893044404391,
+      1.0072032303422054
+    ],
+    "target": [
+      -0.34838493980312124,
+      -0.05379604196963412,
+      1.0138754774203294
+    ],
+    "end_hand": [
+      -0.3731590626509598,
+      -0.05043422466503036,
+      1.0063606375456693
+    ],
+    "error_m": 0.0012223925811879535,
+    "transit_physics_steps": 575,
+    "observed_physics_steps": 1075,
+    "contact_physics_steps": 44,
+    "transit_contact_physics_steps": 44,
+    "holding_contact_physics_steps": 0,
+    "geom_pairs": [
+      [
+        "gripper0_hand_collision",
+        "wine_bottle_1_g10"
+      ],
+      [
+        "gripper0_hand_collision",
+        "wine_bottle_1_g11"
+      ],
+      [
+        "gripper0_hand_collision",
+        "wine_bottle_1_g12"
+      ]
+    ],
+    "peak_bottle_displacement_m": 0.03947905599062064,
+    "map": [
+      {
+        "i": 0,
+        "step": null,
+        "label": null,
+        "target_key": null,
+        "held": null,
+        "held_radius": null,
+        "avoid": "all",
+        "margin": null,
+        "start": [
+          -0.0698,
+          -0.0539,
+          1.0072
+        ],
+        "target": [
+          -0.3484,
+          -0.0538,
+          1.0139
+        ],
+        "build_s": 0.498,
+        "start_clearance": 0.0962,
+        "path_found": true,
+        "reason": null,
+        "n_waypoints": 9,
+        "min_clearance": 0.0812,
+        "max_cost": 0.0,
+        "length": 0.2787,
+        "plan_time_s": 0.0498,
+        "n_expanded": 51,
+        "escape_used": false,
+        "map": {
+          "shape": [
+            100,
+            100,
+            100
+          ],
+          "voxel_size": [
+            0.0075,
+            0.008,
+            0.006
+          ],
+          "occupied": 5053,
+          "blocked": 113156,
+          "unknown": null,
+          "r_hard": 0.04,
+          "table_z": 0.9022994354623793,
+          "avoid": "all",
+          "target_labels": [],
+          "held_label": null,
+          "n_obstacle_points": 20443
+        }
+      }
+    ]
+  }
+}

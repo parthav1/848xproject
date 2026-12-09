@@ -1,0 +1,40 @@
+{
+  "task": 9,
+  "state": 26,
+  "instruction": "Put the cream cheese on the rack",
+  "policy": "rack",
+  "fingerprint": "98c754668b8f4d4998e9cffcfe73bb4f1449fc7b5d4bdd4a93acf21ece141c83",
+  "init_state_sha256": "c2e92e665ae97895c2fbb3ef99ffdeaf801c68411f1c69ec25b1195323546c8d",
+  "success": true,
+  "controls": 356,
+  "details": {
+    "visual_skill": "rack",
+    "rack_policy": {
+      "grasp": [
+        -0.06084104539197055,
+        0.13264604701471888,
+        0.9099547234987174
+      ],
+      "support": [
+        -0.24828312492386928,
+        -0.25741257140460194,
+        1.1746841222908686
+      ],
+      "release": [
+        -0.24828312492386928,
+        -0.25741257140460194,
+        1.1935868942836645
+      ],
+      "move_errors_m": [
+        0.001324346407362787,
+        0.00273126248618077,
+        0.003108097018655618,
+        0.001115200585451902,
+        0.022265600598327183,
+        0.004811199148770928
+      ],
+      "carton_pixels": 725,
+      "wood_pixels": 10807
+    }
+  }
+}

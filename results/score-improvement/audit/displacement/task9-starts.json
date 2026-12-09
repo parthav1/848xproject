@@ -1,0 +1,627 @@
+{
+  "25": {
+    "init_state_sha256": "cd69016695514940315857d4c41ed67dfff0fbc06b2248e36c226378dc981382",
+    "xyz_m": {
+      "akita_black_bowl_1_main": [
+        -0.0916,
+        -0.0101,
+        0.8984
+      ],
+      "cream_cheese_1_main": [
+        -0.0437,
+        0.1371,
+        0.9089
+      ],
+      "wine_bottle_1_main": [
+        -0.1963,
+        -0.063,
+        0.8989
+      ],
+      "plate_1_main": [
+        0.0354,
+        -0.015,
+        0.9025
+      ]
+    }
+  },
+  "26": {
+    "init_state_sha256": "c2e92e665ae97895c2fbb3ef99ffdeaf801c68411f1c69ec25b1195323546c8d",
+    "xyz_m": {
+      "akita_black_bowl_1_main": [
+        -0.0787,
+        0.0144,
+        0.8984
+      ],
+      "cream_cheese_1_main": [
+        -0.0678,
+        0.1339,
+        0.9089
+      ],
+      "wine_bottle_1_main": [
+        -0.1887,
+        -0.0383,
+        0.8989
+      ],
+      "plate_1_main": [
+        0.046,
+        -0.0293,
+        0.9025
+      ]
+    }
+  },
+  "27": {
+    "init_state_sha256": "ecc633b24ed50ae12e81bf71848b8dcc3a0f80678506cbbd10e1f0fd44593fec",
+    "xyz_m": {
+      "akita_black_bowl_1_main": [
+        -0.079,
+        0.0013,
+        0.8984
+      ],
+      "cream_cheese_1_main": [
+        -0.0551,
+        0.1116,
+        0.9089
+      ],
+      "wine_bottle_1_main": [
+        -0.1872,
+        -0.0535,
+        0.8989
+      ],
+      "plate_1_main": [
+        0.0426,
+        -0.0301,
+        0.9025
+      ]
+    }
+  },
+  "28": {
+    "init_state_sha256": "a102e8e4dd951b2bfbc07eed84f9960efc42de5e35ae6a63989ff278c3d144f2",
+    "xyz_m": {
+      "akita_black_bowl_1_main": [
+        -0.0884,
+        -0.0105,
+        0.8984
+      ],
+      "cream_cheese_1_main": [
+        -0.047,
+        0.127,
+        0.9089
+      ],
+      "wine_bottle_1_main": [
+        -0.1931,
+        -0.064,
+        0.8989
+      ],
+      "plate_1_main": [
+        0.0491,
+        -0.0226,
+        0.9025
+      ]
+    }
+  },
+  "29": {
+    "init_state_sha256": "8b05815c4eeed6d6d281c45f4f7f5221363c6600eff25731c94207071539036a",
+    "xyz_m": {
+      "akita_black_bowl_1_main": [
+        -0.091,
+        0.0107,
+        0.8984
+      ],
+      "cream_cheese_1_main": [
+        -0.0532,
+        0.1206,
+        0.9089
+      ],
+      "wine_bottle_1_main": [
+        -0.1933,
+        -0.0607,
+        0.8989
+      ],
+      "plate_1_main": [
+        0.0388,
+        -0.029,
+        0.9025
+      ]
+    }
+  },
+  "30": {
+    "init_state_sha256": "d3aac2fae1d9ea316fb62d85014edf216a50231601aaa4594e0a6e6831f5202a",
+    "xyz_m": {
+      "akita_black_bowl_1_main": [
+        -0.0788,
+        0.0093,
+        0.8984
+      ],
+      "cream_cheese_1_main": [
+        -0.067,
+        0.1459,
+        0.9089
+      ],
+      "wine_bottle_1_main": [
+        -0.1913,
+        -0.0635,
+        0.8989
+      ],
+      "plate_1_main": [
+        0.0555,
+        -0.0174,
+        0.9025
+      ]
+    }
+  },
+  "31": {
+    "init_state_sha256": "34225987d6071078046c830daf84a3afc1125a8de7fff673fd1a826f458dc8ff",
+    "xyz_m": {
+      "akita_black_bowl_1_main": [
+        -0.0756,
+        -0.0004,
+        0.8984
+      ],
+      "cream_cheese_1_main": [
+        -0.0544,
+        0.1313,
+        0.9089
+      ],
+      "wine_bottle_1_main": [
+        -0.2044,
+        -0.0356,
+        0.8989
+      ],
+      "plate_1_main": [
+        0.0426,
+        -0.0107,
+        0.9025
+      ]
+    }
+  },
+  "32": {
+    "init_state_sha256": "c931ab71d92b6725ab46ad6456b46ce396205da1ca2369ee45e0c45f62acbb1b",
+    "xyz_m": {
+      "akita_black_bowl_1_main": [
+        -0.0992,
+        -0.0071,
+        0.8984
+      ],
+      "cream_cheese_1_main": [
+        -0.0635,
+        0.1266,
+        0.9089
+      ],
+      "wine_bottle_1_main": [
+        -0.1867,
+        -0.0367,
+        0.8989
+      ],
+      "plate_1_main": [
+        0.0387,
+        -0.0121,
+        0.9025
+      ]
+    }
+  },
+  "33": {
+    "init_state_sha256": "f9b2f37e9464513b59de04883b2407a866d218b5b9740f661711fed0fa10766a",
+    "xyz_m": {
+      "akita_black_bowl_1_main": [
+        -0.0838,
+        -0.0058,
+        0.8984
+      ],
+      "cream_cheese_1_main": [
+        -0.0335,
+        0.139,
+        0.9089
+      ],
+      "wine_bottle_1_main": [
+        -0.2076,
+        -0.0355,
+        0.8989
+      ],
+      "plate_1_main": [
+        0.041,
+        -0.0224,
+        0.9025
+      ]
+    }
+  },
+  "34": {
+    "init_state_sha256": "56237da9d7d6a34c09974bb2704e0efc804ce4a4532d4fd21dd9256c04a26ed5",
+    "xyz_m": {
+      "akita_black_bowl_1_main": [
+        -0.0929,
+        0.0094,
+        0.8984
+      ],
+      "cream_cheese_1_main": [
+        -0.0396,
+        0.1224,
+        0.9089
+      ],
+      "wine_bottle_1_main": [
+        -0.2102,
+        -0.0442,
+        0.8989
+      ],
+      "plate_1_main": [
+        0.0569,
+        -0.0344,
+        0.9025
+      ]
+    }
+  },
+  "35": {
+    "init_state_sha256": "a48d138df23b7262d9f15a7d0680bfef1bc48cd7876def0f75c4fd434050f6e7",
+    "xyz_m": {
+      "akita_black_bowl_1_main": [
+        -0.0949,
+        0.0001,
+        0.8984
+      ],
+      "cream_cheese_1_main": [
+        -0.0491,
+        0.1364,
+        0.9089
+      ],
+      "wine_bottle_1_main": [
+        -0.2129,
+        -0.0492,
+        0.8989
+      ],
+      "plate_1_main": [
+        0.0484,
+        -0.0249,
+        0.9025
+      ]
+    }
+  },
+  "36": {
+    "init_state_sha256": "2387061475a9ec7d5cf3d5c4d8b6fde4de09374b159debe4c131b0cb05f97b02",
+    "xyz_m": {
+      "akita_black_bowl_1_main": [
+        -0.0805,
+        0.007,
+        0.8984
+      ],
+      "cream_cheese_1_main": [
+        -0.0687,
+        0.1494,
+        0.9089
+      ],
+      "wine_bottle_1_main": [
+        -0.2143,
+        -0.0613,
+        0.8989
+      ],
+      "plate_1_main": [
+        0.0587,
+        -0.0327,
+        0.9025
+      ]
+    }
+  },
+  "37": {
+    "init_state_sha256": "984c930455c1bf88bc4dac0b35dd68a9a99c7b2dbf54c6cc5d3fe15404451d71",
+    "xyz_m": {
+      "akita_black_bowl_1_main": [
+        -0.0783,
+        -0.0068,
+        0.8984
+      ],
+      "cream_cheese_1_main": [
+        -0.0392,
+        0.1308,
+        0.9089
+      ],
+      "wine_bottle_1_main": [
+        -0.1983,
+        -0.0639,
+        0.8989
+      ],
+      "plate_1_main": [
+        0.0433,
+        -0.0346,
+        0.9025
+      ]
+    }
+  },
+  "38": {
+    "init_state_sha256": "486460600f4e2a42c4f09ffe62111f393909aac9dfdd2460e250c0e18347ece6",
+    "xyz_m": {
+      "akita_black_bowl_1_main": [
+        -0.0767,
+        0.0028,
+        0.8984
+      ],
+      "cream_cheese_1_main": [
+        -0.0622,
+        0.1265,
+        0.9089
+      ],
+      "wine_bottle_1_main": [
+        -0.2051,
+        -0.0408,
+        0.8989
+      ],
+      "plate_1_main": [
+        0.0589,
+        -0.0312,
+        0.9025
+      ]
+    }
+  },
+  "39": {
+    "init_state_sha256": "0a7a28a77ebc61b7b92fe70bc85d8eb1251391e4144978520dee44bb9d6a760c",
+    "xyz_m": {
+      "akita_black_bowl_1_main": [
+        -0.0778,
+        -0.0025,
+        0.8984
+      ],
+      "cream_cheese_1_main": [
+        -0.0311,
+        0.1204,
+        0.9089
+      ],
+      "wine_bottle_1_main": [
+        -0.2068,
+        -0.0425,
+        0.8989
+      ],
+      "plate_1_main": [
+        0.038,
+        -0.0119,
+        0.9025
+      ]
+    }
+  },
+  "40": {
+    "init_state_sha256": "3e7e537d1dde8a7a76b49e4a9597afa678e5628c357989780b4722955205aef3",
+    "xyz_m": {
+      "akita_black_bowl_1_main": [
+        -0.0771,
+        -0.0056,
+        0.8984
+      ],
+      "cream_cheese_1_main": [
+        -0.0509,
+        0.1478,
+        0.9089
+      ],
+      "wine_bottle_1_main": [
+        -0.1869,
+        -0.049,
+        0.8989
+      ],
+      "plate_1_main": [
+        0.0416,
+        -0.0133,
+        0.9025
+      ]
+    }
+  },
+  "41": {
+    "init_state_sha256": "54a8003414245eb419fce492d232f8c507222ecd0c751826a4632bd6e82aa7d0",
+    "xyz_m": {
+      "akita_black_bowl_1_main": [
+        -0.099,
+        0.0109,
+        0.8984
+      ],
+      "cream_cheese_1_main": [
+        -0.0353,
+        0.1204,
+        0.9089
+      ],
+      "wine_bottle_1_main": [
+        -0.1897,
+        -0.0595,
+        0.8989
+      ],
+      "plate_1_main": [
+        0.0531,
+        -0.0141,
+        0.9025
+      ]
+    }
+  },
+  "42": {
+    "init_state_sha256": "8ef384cd293938878d18094359a6e1c95ecefdc4fa7f438095f61ca01878861a",
+    "xyz_m": {
+      "akita_black_bowl_1_main": [
+        -0.0983,
+        -0.0027,
+        0.8984
+      ],
+      "cream_cheese_1_main": [
+        -0.0511,
+        0.118,
+        0.9089
+      ],
+      "wine_bottle_1_main": [
+        -0.1919,
+        -0.0507,
+        0.8989
+      ],
+      "plate_1_main": [
+        0.038,
+        -0.0245,
+        0.9025
+      ]
+    }
+  },
+  "43": {
+    "init_state_sha256": "726b22b3e062687a4bbab0da121b13818d73c22c078ebe24c5b7306a67f0bb70",
+    "xyz_m": {
+      "akita_black_bowl_1_main": [
+        -0.0951,
+        0.0006,
+        0.8984
+      ],
+      "cream_cheese_1_main": [
+        -0.0542,
+        0.1305,
+        0.9089
+      ],
+      "wine_bottle_1_main": [
+        -0.2051,
+        -0.0366,
+        0.8989
+      ],
+      "plate_1_main": [
+        0.0464,
+        -0.0074,
+        0.9025
+      ]
+    }
+  },
+  "44": {
+    "init_state_sha256": "e3eca49ff99423fdcb00b32069126cecf00eea36f16c9d5bf863ca9bb07288d7",
+    "xyz_m": {
+      "akita_black_bowl_1_main": [
+        -0.0764,
+        0.0094,
+        0.8984
+      ],
+      "cream_cheese_1_main": [
+        -0.0527,
+        0.1171,
+        0.9089
+      ],
+      "wine_bottle_1_main": [
+        -0.1993,
+        -0.0377,
+        0.8989
+      ],
+      "plate_1_main": [
+        0.0629,
+        -0.029,
+        0.9025
+      ]
+    }
+  },
+  "45": {
+    "init_state_sha256": "92f71b8a7627e3d9f33f8042ca27a39b22ecf6b32563bd0ca55de3d308b83bd3",
+    "xyz_m": {
+      "akita_black_bowl_1_main": [
+        -0.0776,
+        0.001,
+        0.8984
+      ],
+      "cream_cheese_1_main": [
+        -0.0415,
+        0.1495,
+        0.9089
+      ],
+      "wine_bottle_1_main": [
+        -0.1907,
+        -0.0532,
+        0.8989
+      ],
+      "plate_1_main": [
+        0.055,
+        -0.0289,
+        0.9025
+      ]
+    }
+  },
+  "46": {
+    "init_state_sha256": "e47a1adc861eb973545f7e6ff53b89389fe3f4e23a9e9bbb0c923311e4c56c16",
+    "xyz_m": {
+      "akita_black_bowl_1_main": [
+        -0.0776,
+        -0.0142,
+        0.8984
+      ],
+      "cream_cheese_1_main": [
+        -0.0543,
+        0.1273,
+        0.9089
+      ],
+      "wine_bottle_1_main": [
+        -0.1908,
+        -0.0436,
+        0.8989
+      ],
+      "plate_1_main": [
+        0.0513,
+        -0.0319,
+        0.9025
+      ]
+    }
+  },
+  "47": {
+    "init_state_sha256": "cf3ead1094f235ddb098c9668c44956b0fcf04d419a3a041246223a5340b3566",
+    "xyz_m": {
+      "akita_black_bowl_1_main": [
+        -0.0977,
+        -0.0133,
+        0.8984
+      ],
+      "cream_cheese_1_main": [
+        -0.0344,
+        0.1257,
+        0.9089
+      ],
+      "wine_bottle_1_main": [
+        -0.2022,
+        -0.0431,
+        0.8989
+      ],
+      "plate_1_main": [
+        0.0521,
+        -0.0244,
+        0.9025
+      ]
+    }
+  },
+  "48": {
+    "init_state_sha256": "85bb6fe2dd5f3b626f027d9653a77e3dfd22a455a2167c20796e7245208e07c1",
+    "xyz_m": {
+      "akita_black_bowl_1_main": [
+        -0.0757,
+        0.0037,
+        0.8984
+      ],
+      "cream_cheese_1_main": [
+        -0.0385,
+        0.1302,
+        0.9089
+      ],
+      "wine_bottle_1_main": [
+        -0.2105,
+        -0.0453,
+        0.8989
+      ],
+      "plate_1_main": [
+        0.0583,
+        -0.0293,
+        0.9025
+      ]
+    }
+  },
+  "49": {
+    "init_state_sha256": "5a28434c87642a35f0d44eaf7aec8cebc10008e581f09f26308dab7017e19e7b",
+    "xyz_m": {
+      "akita_black_bowl_1_main": [
+        -0.0984,
+        0.0011,
+        0.8984
+      ],
+      "cream_cheese_1_main": [
+        -0.0344,
+        0.1178,
+        0.9089
+      ],
+      "wine_bottle_1_main": [
+        -0.1957,
+        -0.0529,
+        0.8989
+      ],
+      "plate_1_main": [
+        0.0495,
+        -0.0068,
+        0.9025
+      ]
+    }
+  }
+}

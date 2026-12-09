@@ -1,0 +1,364 @@
+{
+  "suite": "goal",
+  "num_trials": 5,
+  "trial_offset": 3100,
+  "perturbations": {
+    "task": {
+      "per_task": [
+        1.0
+      ],
+      "average": 1.0,
+      "task_details": [
+        {
+          "task_id": 7,
+          "trial_offset": 3100,
+          "task_name": "turn_on_the_stove",
+          "instruction": "Turn off the stove",
+          "prompts": [
+            "flat stove",
+            "stove",
+            "stove burner",
+            "stove knob"
+          ],
+          "pick": "flat_stove",
+          "place": "none",
+          "success_rate": 1.0,
+          "trials": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "trial_meta": [
+            {
+              "trial": 0,
+              "visual_skill": "stove",
+              "stove_fin_visible": true,
+              "visual_fin_m": [
+                -0.4191196868267559,
+                0.206930202803361,
+                0.9603923167418381
+              ],
+              "visual_axis": [
+                -0.9996704984330343,
+                0.025668941595800934
+              ],
+              "observed_off_angle_rad": 0.025671761286268035,
+              "commanded_clockwise_rad": 0.5,
+              "success": true,
+              "terminal_state": {
+                "joints": {
+                  "robot0_joint1": 0.17549,
+                  "robot0_joint2": -0.02303,
+                  "robot0_joint3": 0.58445,
+                  "robot0_joint4": -3.05297,
+                  "robot0_joint5": 0.12522,
+                  "robot0_joint6": 3.03204,
+                  "robot0_joint7": 1.94643,
+                  "gripper0_finger_joint1": 0.03998,
+                  "gripper0_finger_joint2": -0.03995,
+                  "wooden_cabinet_1_top_level": 0.0,
+                  "wooden_cabinet_1_middle_level": 0.0,
+                  "wooden_cabinet_1_bottom_level": 0.0,
+                  "flat_stove_1_button": -0.00406
+                },
+                "bodies": {
+                  "akita_black_bowl_1_main": [
+                    -0.0925,
+                    0.0144,
+                    0.8984
+                  ],
+                  "cream_cheese_1_main": [
+                    -0.0666,
+                    0.1133,
+                    0.9089
+                  ],
+                  "wine_bottle_1_main": [
+                    -0.2102,
+                    -0.0533,
+                    0.8989
+                  ],
+                  "plate_1_main": [
+                    0.0425,
+                    -0.0143,
+                    0.9025
+                  ]
+                }
+              },
+              "t_plan_s": 0.0,
+              "n_llm_calls": 0,
+              "t_perception_s": 0.0,
+              "n_detect_calls": 0,
+              "n_sam3_prompts": 0,
+              "t_wall_s": 4.21,
+              "sim_steps": 231,
+              "sim_time_s": 11.55
+            },
+            {
+              "trial": 1,
+              "visual_skill": "stove",
+              "stove_fin_visible": true,
+              "visual_fin_m": [
+                -0.42770761865736273,
+                0.21101580312793328,
+                0.9604004653273283
+              ],
+              "visual_axis": [
+                -0.9997710376118516,
+                0.021397952063731882
+              ],
+              "observed_off_angle_rad": 0.02139958532204655,
+              "commanded_clockwise_rad": 0.5,
+              "success": true,
+              "terminal_state": {
+                "joints": {
+                  "robot0_joint1": 0.18724,
+                  "robot0_joint2": -0.0227,
+                  "robot0_joint3": 0.61399,
+                  "robot0_joint4": -3.06781,
+                  "robot0_joint5": 0.15913,
+                  "robot0_joint6": 3.04707,
+                  "robot0_joint7": 1.9502,
+                  "gripper0_finger_joint1": 0.03998,
+                  "gripper0_finger_joint2": -0.03995,
+                  "wooden_cabinet_1_top_level": 0.0,
+                  "wooden_cabinet_1_middle_level": 0.0,
+                  "wooden_cabinet_1_bottom_level": 0.0,
+                  "flat_stove_1_button": -0.00428
+                },
+                "bodies": {
+                  "akita_black_bowl_1_main": [
+                    -0.0839,
+                    0.0123,
+                    0.8984
+                  ],
+                  "cream_cheese_1_main": [
+                    -0.0464,
+                    0.1395,
+                    0.9089
+                  ],
+                  "wine_bottle_1_main": [
+                    -0.2132,
+                    -0.057,
+                    0.8989
+                  ],
+                  "plate_1_main": [
+                    0.0393,
+                    -0.0119,
+                    0.9025
+                  ]
+                }
+              },
+              "t_plan_s": 0.0,
+              "n_llm_calls": 0,
+              "t_perception_s": 0.0,
+              "n_detect_calls": 0,
+              "n_sam3_prompts": 0,
+              "t_wall_s": 4.11,
+              "sim_steps": 224,
+              "sim_time_s": 11.2
+            },
+            {
+              "trial": 2,
+              "visual_skill": "stove",
+              "stove_fin_visible": true,
+              "visual_fin_m": [
+                -0.43178668401963416,
+                0.20854657955713693,
+                0.9604033026638291
+              ],
+              "visual_axis": [
+                -0.999728347127924,
+                0.02330733680343932
+              ],
+              "observed_off_angle_rad": 0.023309447534458565,
+              "commanded_clockwise_rad": 0.5,
+              "success": true,
+              "terminal_state": {
+                "joints": {
+                  "robot0_joint1": 0.18371,
+                  "robot0_joint2": -0.0236,
+                  "robot0_joint3": 0.60659,
+                  "robot0_joint4": -3.06554,
+                  "robot0_joint5": 0.15037,
+                  "robot0_joint6": 3.04444,
+                  "robot0_joint7": 1.94972,
+                  "gripper0_finger_joint1": 0.03997,
+                  "gripper0_finger_joint2": -0.03995,
+                  "wooden_cabinet_1_top_level": 0.0,
+                  "wooden_cabinet_1_middle_level": 0.0,
+                  "wooden_cabinet_1_bottom_level": 0.0,
+                  "flat_stove_1_button": -0.00428
+                },
+                "bodies": {
+                  "akita_black_bowl_1_main": [
+                    -0.0829,
+                    0.001,
+                    0.8984
+                  ],
+                  "cream_cheese_1_main": [
+                    -0.0407,
+                    0.1381,
+                    0.9089
+                  ],
+                  "wine_bottle_1_main": [
+                    -0.1963,
+                    -0.0373,
+                    0.8989
+                  ],
+                  "plate_1_main": [
+                    0.058,
+                    -0.0152,
+                    0.9025
+                  ]
+                }
+              },
+              "t_plan_s": 0.0,
+              "n_llm_calls": 0,
+              "t_perception_s": 0.0,
+              "n_detect_calls": 0,
+              "n_sam3_prompts": 0,
+              "t_wall_s": 4.02,
+              "sim_steps": 219,
+              "sim_time_s": 10.95
+            },
+            {
+              "trial": 3,
+              "visual_skill": "stove",
+              "stove_fin_visible": true,
+              "visual_fin_m": [
+                -0.4193630163071984,
+                0.20375824322617223,
+                0.9603935968602711
+              ],
+              "visual_axis": [
+                -0.9995104938407527,
+                0.031285343249107464
+              ],
+              "observed_off_angle_rad": 0.031290449038253926,
+              "commanded_clockwise_rad": 0.5,
+              "success": true,
+              "terminal_state": {
+                "joints": {
+                  "robot0_joint1": 0.1777,
+                  "robot0_joint2": -0.01958,
+                  "robot0_joint3": 0.58283,
+                  "robot0_joint4": -3.0659,
+                  "robot0_joint5": 0.13182,
+                  "robot0_joint6": 3.04775,
+                  "robot0_joint7": 1.94661,
+                  "gripper0_finger_joint1": 0.03998,
+                  "gripper0_finger_joint2": -0.03995,
+                  "wooden_cabinet_1_top_level": 0.0,
+                  "wooden_cabinet_1_middle_level": 0.0,
+                  "wooden_cabinet_1_bottom_level": 0.0,
+                  "flat_stove_1_button": -0.00396
+                },
+                "bodies": {
+                  "akita_black_bowl_1_main": [
+                    -0.0874,
+                    0.0126,
+                    0.8984
+                  ],
+                  "cream_cheese_1_main": [
+                    -0.0654,
+                    0.1106,
+                    0.9089
+                  ],
+                  "wine_bottle_1_main": [
+                    -0.2082,
+                    -0.0396,
+                    0.8989
+                  ],
+                  "plate_1_main": [
+                    0.0485,
+                    -0.0238,
+                    0.9025
+                  ]
+                }
+              },
+              "t_plan_s": 0.0,
+              "n_llm_calls": 0,
+              "t_perception_s": 0.0,
+              "n_detect_calls": 0,
+              "n_sam3_prompts": 0,
+              "t_wall_s": 4.4,
+              "sim_steps": 245,
+              "sim_time_s": 12.25
+            },
+            {
+              "trial": 4,
+              "visual_skill": "stove",
+              "stove_fin_visible": true,
+              "visual_fin_m": [
+                -0.41739962887985466,
+                0.2070034711066258,
+                0.9603902285435313
+              ],
+              "visual_axis": [
+                -0.9998536003413871,
+                0.017110753471603596
+              ],
+              "observed_off_angle_rad": 0.01711158852331678,
+              "commanded_clockwise_rad": 0.5,
+              "success": true,
+              "terminal_state": {
+                "joints": {
+                  "robot0_joint1": 0.17601,
+                  "robot0_joint2": -0.02079,
+                  "robot0_joint3": 0.57382,
+                  "robot0_joint4": -3.06455,
+                  "robot0_joint5": 0.13323,
+                  "robot0_joint6": 3.04508,
+                  "robot0_joint7": 1.92024,
+                  "gripper0_finger_joint1": 0.03997,
+                  "gripper0_finger_joint2": -0.03995,
+                  "wooden_cabinet_1_top_level": 0.0,
+                  "wooden_cabinet_1_middle_level": 0.0,
+                  "wooden_cabinet_1_bottom_level": 0.0,
+                  "flat_stove_1_button": -0.00432
+                },
+                "bodies": {
+                  "akita_black_bowl_1_main": [
+                    -0.0963,
+                    -0.0106,
+                    0.8984
+                  ],
+                  "cream_cheese_1_main": [
+                    -0.033,
+                    0.1414,
+                    0.9089
+                  ],
+                  "wine_bottle_1_main": [
+                    -0.2064,
+                    -0.058,
+                    0.8989
+                  ],
+                  "plate_1_main": [
+                    0.0389,
+                    -0.0215,
+                    0.9025
+                  ]
+                }
+              },
+              "t_plan_s": 0.0,
+              "n_llm_calls": 0,
+              "t_perception_s": 0.0,
+              "n_detect_calls": 0,
+              "n_sam3_prompts": 0,
+              "t_wall_s": 4.07,
+              "sim_steps": 222,
+              "sim_time_s": 11.1
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "visual_skills": [
+    "bowl",
+    "rack",
+    "stove"
+  ]
+}

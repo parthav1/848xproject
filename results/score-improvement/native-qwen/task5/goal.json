@@ -1,0 +1,3012 @@
+{
+  "suite": "goal",
+  "num_trials": 25,
+  "trial_offset": 25,
+  "perturbations": {
+    "task": {
+      "per_task": [
+        0.68
+      ],
+      "average": 0.68,
+      "task_details": [
+        {
+          "task_id": 5,
+          "trial_offset": 25,
+          "task_name": "push_the_plate_to_the_front_of_the_stove",
+          "instruction": "Push the cream cheese to the front of the stove",
+          "prompts": [
+            "cream cheese",
+            "small blue box",
+            "blue carton",
+            "stove knob",
+            "stove",
+            "flat stove"
+          ],
+          "pick": "cream_cheese",
+          "place": "main_table_stove_front",
+          "success_rate": 0.68,
+          "trials": [
+            true,
+            true,
+            false,
+            false,
+            true,
+            false,
+            false,
+            true,
+            true,
+            false,
+            false,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false
+          ],
+          "trial_meta": [
+            {
+              "trial": 0,
+              "selected_prompts": [
+                "cream cheese",
+                "small blue box",
+                "stove knob",
+                "stove"
+              ],
+              "wrist_verify": [
+                {
+                  "name": "cream cheese",
+                  "agent_conf": 0.05,
+                  "n_cands": 1,
+                  "reply": "The image shows a single crop labeled \"1\". The object in the crop is a blue rectangular package with a circular logo. The text on the package is blurry and not clearly legible, but it does not appear to say \"cream cheese\". It looks more like a box of tea or a similar product (possibly Lipton or a similar brand, given the blue color and oval logo).\n\nSince the label is not clearly readable as \"cream cheese\", and there are no other crops provided, we must conclude that none of the shown items is identifiable as cream cheese based on the visible labels.\n\nANSWER: 0",
+                  "answer": 0
+                }
+              ],
+              "instance_disambig": [
+                {
+                  "label": "cream cheese",
+                  "n_instances": 1,
+                  "how": "geometry:skipped (one instance)"
+                }
+              ],
+              "bt_yaml": "task: Push the cream cheese to the front of the stove\nlabel_corrections:\n  cream cheese: small blue box\ntree:\n  type: sequence\n  children:\n  - type: push_object\n    params:\n      keypoint_label: small blue box\n      target_label: stove\n      force_limit: 15\nverify:\n  all:\n  - pred: near\n    obj: small blue box\n    target: stove\n    max_dist_m: 0.25\n",
+              "planner": "openai:MIRALABS/Qwen3.8-27B-W4A16-AutoRound",
+              "step_events": [
+                {
+                  "i": 0,
+                  "type": "push_object",
+                  "label": "small blue box",
+                  "t0": 1796764336.3185074,
+                  "step0": 12,
+                  "t1": 1796764355.22785,
+                  "step1": 492,
+                  "ok": true
+                }
+              ],
+              "tree_runs": [
+                {
+                  "reattempts": 0,
+                  "no_handler": [],
+                  "ok": true
+                }
+              ],
+              "final_binding": {
+                "stove knob": [
+                  -0.38976648361419675,
+                  0.20465984098233853,
+                  0.9550117641576811
+                ],
+                "stove": [
+                  -0.22141404692889827,
+                  0.2073379247915358,
+                  0.9263485303296197
+                ],
+                "cream cheese": [
+                  -0.0291169211536626,
+                  0.1371269412111385,
+                  0.919012093473704
+                ],
+                "small blue box": [
+                  -0.0291169211536626,
+                  0.1371269412111385,
+                  0.919012093473704
+                ]
+              },
+              "success": true,
+              "terminal_state": {
+                "joints": {
+                  "robot0_joint1": 0.12465,
+                  "robot0_joint2": 0.37617,
+                  "robot0_joint3": 0.20583,
+                  "robot0_joint4": -2.17306,
+                  "robot0_joint5": -0.09388,
+                  "robot0_joint6": 2.48618,
+                  "robot0_joint7": 1.18052,
+                  "gripper0_finger_joint1": 0.03999,
+                  "gripper0_finger_joint2": -0.03998,
+                  "wooden_cabinet_1_top_level": 0.0,
+                  "wooden_cabinet_1_middle_level": 0.0,
+                  "wooden_cabinet_1_bottom_level": 0.0,
+                  "flat_stove_1_button": 0.0
+                },
+                "bodies": {
+                  "akita_black_bowl_1_main": [
+                    -0.077,
+                    -0.0243,
+                    0.8984
+                  ],
+                  "cream_cheese_1_main": [
+                    -0.0297,
+                    0.214,
+                    0.9089
+                  ],
+                  "wine_bottle_1_main": [
+                    -0.1898,
+                    -0.0367,
+                    0.8989
+                  ],
+                  "plate_1_main": [
+                    0.0595,
+                    -0.0317,
+                    0.9025
+                  ]
+                }
+              },
+              "t_plan_s": 31.015,
+              "n_llm_calls": 3,
+              "t_perception_s": 13.35,
+              "n_detect_calls": 22,
+              "n_sam3_prompts": 75,
+              "t_wall_s": 62.02,
+              "sim_steps": 522,
+              "sim_time_s": 26.1
+            },
+            {
+              "trial": 1,
+              "selected_prompts": [
+                "cream cheese",
+                "small blue box",
+                "stove knob",
+                "stove"
+              ],
+              "wrist_verify": [
+                {
+                  "name": "cream cheese",
+                  "agent_conf": 0.05,
+                  "n_cands": 1,
+                  "reply": "be a brand of cream cheese (possibly Philadelphia or similar, given the blue packaging and oval logo). However, since the label is not clearly readable as \"cream cheese\" or any specific brand name that definitively identifies it as such, and the instruction says to read printed labels \u2014 which we cannot do reliably here \u2014 we must conclude that none of the crops (only one is shown) can be confirmed as cream cheese based on readable labels.\n\nTherefore, following the instruction to use 0 if none of them is the cream cheese (due to inability to confirm via readable label), the answer is:\n\nANSWER: 0",
+                  "answer": 0
+                }
+              ],
+              "instance_disambig": [
+                {
+                  "label": "cream cheese",
+                  "n_instances": 1,
+                  "how": "geometry:skipped (one instance)"
+                }
+              ],
+              "bt_yaml": "task: Push the cream cheese to the front of the stove\nlabel_corrections:\n  cream cheese: small blue box\ntree:\n  type: sequence\n  children:\n  - type: push_object\n    params:\n      keypoint_label: small blue box\n      target_label: stove\n      force_limit: 15\nverify:\n  all:\n  - pred: near\n    obj: small blue box\n    target: stove\n    max_dist_m: 0.25\n",
+              "planner": "openai:MIRALABS/Qwen3.8-27B-W4A16-AutoRound",
+              "step_events": [
+                {
+                  "i": 0,
+                  "type": "push_object",
+                  "label": "small blue box",
+                  "t0": 1796764378.2552593,
+                  "step0": 12,
+                  "t1": 1796764384.8244424,
+                  "step1": 241,
+                  "ok": true
+                }
+              ],
+              "tree_runs": [
+                {
+                  "reattempts": 0,
+                  "no_handler": [],
+                  "ok": true
+                }
+              ],
+              "final_binding": {
+                "stove knob": [
+                  -0.40299307884869295,
+                  0.21459178244641453,
+                  0.9603755314420661
+                ],
+                "stove": [
+                  -0.2379831469872965,
+                  0.21611199831432315,
+                  0.9263670700625961
+                ],
+                "cream cheese": [
+                  -0.03628118483215376,
+                  0.13484049043289248,
+                  0.9190201955442714
+                ],
+                "small blue box": [
+                  -0.03628118483215376,
+                  0.13484049043289248,
+                  0.9190201955442714
+                ]
+              },
+              "success": true,
+              "terminal_state": {
+                "joints": {
+                  "robot0_joint1": 0.12878,
+                  "robot0_joint2": 0.43346,
+                  "robot0_joint3": 0.18943,
+                  "robot0_joint4": -2.10313,
+                  "robot0_joint5": -0.10016,
+                  "robot0_joint6": 2.47265,
+                  "robot0_joint7": 1.16956,
+                  "gripper0_finger_joint1": 0.04,
+                  "gripper0_finger_joint2": -0.04,
+                  "wooden_cabinet_1_top_level": 0.0,
+                  "wooden_cabinet_1_middle_level": 0.0,
+                  "wooden_cabinet_1_bottom_level": 0.0,
+                  "flat_stove_1_button": 0.0
+                },
+                "bodies": {
+                  "akita_black_bowl_1_main": [
+                    -0.0865,
+                    -0.0031,
+                    0.8984
+                  ],
+                  "cream_cheese_1_main": [
+                    -0.0753,
+                    0.2132,
+                    0.9089
+                  ],
+                  "wine_bottle_1_main": [
+                    -0.1923,
+                    -0.0528,
+                    0.8989
+                  ],
+                  "plate_1_main": [
+                    0.0536,
+                    -0.0293,
+                    0.9025
+                  ]
+                }
+              },
+              "t_plan_s": 15.499,
+              "n_llm_calls": 3,
+              "t_perception_s": 8.384,
+              "n_detect_calls": 17,
+              "n_sam3_prompts": 55,
+              "t_wall_s": 28.14,
+              "sim_steps": 271,
+              "sim_time_s": 13.55
+            },
+            {
+              "trial": 2,
+              "selected_prompts": [
+                "cream cheese",
+                "small blue box",
+                "stove knob",
+                "stove"
+              ],
+              "wrist_verify": [
+                {
+                  "name": "cream cheese",
+                  "agent_conf": 0.05,
+                  "n_cands": 1,
+                  "reply": "The image shows a single crop labeled \"1\". The object in the crop is a blue box with a circular logo, which appears to be a package of butter (likely from a brand like Land O'Lakes or similar, given the blue and white color scheme and shape). There is no visible text that clearly says \"cream cheese\". The packaging style is more typical for butter.\n\nSince the instruction is to read printed labels on the packages, and the label on this package does not clearly say \"cream cheese\" (it looks like a butter package), we must conclude that none of the shown items is cream cheese.\n\nANSWER: 0",
+                  "answer": 0
+                }
+              ],
+              "instance_disambig": [
+                {
+                  "label": "cream cheese",
+                  "n_instances": 1,
+                  "how": "geometry:skipped (one instance)"
+                }
+              ],
+              "validator_actions": [
+                {
+                  "event": "track_strongest_phrase",
+                  "from": "cream cheese",
+                  "to": "small blue box",
+                  "key": "keypoint_label"
+                }
+              ],
+              "bt_yaml": "task: Push the cream cheese to the front of the stove\nlabel_corrections:\n  small blue box: cream cheese\ntree:\n  type: sequence\n  children:\n  - type: push_object\n    params:\n      keypoint_label: cream cheese\n      target_label: stove\n      force_limit: 15\n",
+              "planner": "openai:MIRALABS/Qwen3.8-27B-W4A16-AutoRound",
+              "step_events": [
+                {
+                  "i": 0,
+                  "type": "push_object",
+                  "label": "small blue box",
+                  "t0": 1796764401.3585415,
+                  "step0": 12,
+                  "t1": 1796764407.697536,
+                  "step1": 154,
+                  "ok": true
+                }
+              ],
+              "tree_runs": [
+                {
+                  "reattempts": 0,
+                  "no_handler": [],
+                  "ok": true
+                }
+              ],
+              "final_binding": {
+                "stove knob": [
+                  -0.40268708638443784,
+                  0.197079857668835,
+                  0.9603736849463926
+                ],
+                "stove": [
+                  -0.23798314550249489,
+                  0.19827396623720375,
+                  0.9263690254782856
+                ],
+                "cream cheese": [
+                  -0.041513627764527994,
+                  0.12253797102227304,
+                  0.9190236792520938
+                ],
+                "small blue box": [
+                  -0.041513627764527994,
+                  0.12253797102227304,
+                  0.9190236792520938
+                ]
+              },
+              "success": false,
+              "terminal_state": {
+                "joints": {
+                  "robot0_joint1": 0.14811,
+                  "robot0_joint2": 0.55572,
+                  "robot0_joint3": 0.17422,
+                  "robot0_joint4": -1.9061,
+                  "robot0_joint5": -0.11038,
+                  "robot0_joint6": 2.39786,
+                  "robot0_joint7": 1.16844,
+                  "gripper0_finger_joint1": 0.04,
+                  "gripper0_finger_joint2": -0.03996,
+                  "wooden_cabinet_1_top_level": 0.0,
+                  "wooden_cabinet_1_middle_level": 0.0,
+                  "wooden_cabinet_1_bottom_level": 0.0,
+                  "flat_stove_1_button": 0.0
+                },
+                "bodies": {
+                  "akita_black_bowl_1_main": [
+                    -0.0975,
+                    0.0281,
+                    0.8984
+                  ],
+                  "cream_cheese_1_main": [
+                    -0.1005,
+                    0.2086,
+                    0.9089
+                  ],
+                  "wine_bottle_1_main": [
+                    -0.194,
+                    -0.0458,
+                    0.8989
+                  ],
+                  "plate_1_main": [
+                    0.0638,
+                    -0.0158,
+                    0.9025
+                  ]
+                }
+              },
+              "t_plan_s": 11.509,
+              "n_llm_calls": 3,
+              "t_perception_s": 6.48,
+              "n_detect_calls": 12,
+              "n_sam3_prompts": 35,
+              "t_wall_s": 22.44,
+              "sim_steps": 184,
+              "sim_time_s": 9.2
+            },
+            {
+              "trial": 3,
+              "selected_prompts": [
+                "cream cheese",
+                "small blue box",
+                "stove knob",
+                "stove"
+              ],
+              "wrist_verify": [
+                {
+                  "name": "cream cheese",
+                  "agent_conf": 0.05,
+                  "n_cands": 1,
+                  "reply": "The image shows a single crop labeled \"1\". The object in the crop is a blue box with a white oval logo. The text on the box is blurry but appears to say \"Philadelphia\", which is a well-known brand of cream cheese.\n\nTherefore, the cream cheese is in crop 1.\n\nANSWER: 1",
+                  "answer": 1,
+                  "kept_agentview": true
+                }
+              ],
+              "instance_disambig": [
+                {
+                  "label": "cream cheese",
+                  "n_instances": 1,
+                  "how": "geometry:skipped (one instance)"
+                }
+              ],
+              "bt_yaml": "task: Push the cream cheese to the front of the stove\nlabel_corrections:\n  cream cheese: small blue box\ntree:\n  type: sequence\n  children:\n  - type: push_object\n    params:\n      keypoint_label: small blue box\n      target_label: stove\n      force_limit: 15\n",
+              "planner": "openai:MIRALABS/Qwen3.8-27B-W4A16-AutoRound",
+              "step_events": [
+                {
+                  "i": 0,
+                  "type": "push_object",
+                  "label": "small blue box",
+                  "t0": 1796764427.3541837,
+                  "step0": 12,
+                  "t1": 1796764433.0983508,
+                  "step1": 123,
+                  "ok": true
+                }
+              ],
+              "tree_runs": [
+                {
+                  "reattempts": 0,
+                  "no_handler": [],
+                  "ok": true
+                }
+              ],
+              "final_binding": {
+                "stove knob": [
+                  -0.3900531346108884,
+                  0.21106358979462872,
+                  0.9496627635699045
+                ],
+                "stove": [
+                  -0.22916274658459296,
+                  0.21315486399624703,
+                  0.9263631445857565
+                ],
+                "cream cheese": [
+                  -0.02918430545031825,
+                  0.12766260097147647,
+                  0.919013121836373
+                ],
+                "small blue box": [
+                  -0.02918430545031825,
+                  0.12766260097147647,
+                  0.919013121836373
+                ]
+              },
+              "success": false,
+              "terminal_state": {
+                "joints": {
+                  "robot0_joint1": 0.15548,
+                  "robot0_joint2": 0.58489,
+                  "robot0_joint3": 0.17429,
+                  "robot0_joint4": -1.85209,
+                  "robot0_joint5": -0.1133,
+                  "robot0_joint6": 2.37271,
+                  "robot0_joint7": 1.17358,
+                  "gripper0_finger_joint1": 0.04,
+                  "gripper0_finger_joint2": -0.03996,
+                  "wooden_cabinet_1_top_level": 0.0,
+                  "wooden_cabinet_1_middle_level": 0.0,
+                  "wooden_cabinet_1_bottom_level": 0.0,
+                  "flat_stove_1_button": 0.0
+                },
+                "bodies": {
+                  "akita_black_bowl_1_main": [
+                    -0.0863,
+                    0.004,
+                    0.8984
+                  ],
+                  "cream_cheese_1_main": [
+                    -0.091,
+                    0.2221,
+                    0.9089
+                  ],
+                  "wine_bottle_1_main": [
+                    -0.2007,
+                    -0.0373,
+                    0.8989
+                  ],
+                  "plate_1_main": [
+                    0.044,
+                    -0.0162,
+                    0.9025
+                  ]
+                }
+              },
+              "t_plan_s": 12.127,
+              "n_llm_calls": 3,
+              "t_perception_s": 8.569,
+              "n_detect_calls": 12,
+              "n_sam3_prompts": 35,
+              "t_wall_s": 24.4,
+              "sim_steps": 153,
+              "sim_time_s": 7.65
+            },
+            {
+              "trial": 4,
+              "selected_prompts": [
+                "cream cheese",
+                "small blue box",
+                "stove knob",
+                "stove"
+              ],
+              "wrist_verify": [
+                {
+                  "name": "cream cheese",
+                  "agent_conf": 0.05,
+                  "n_cands": 1,
+                  "reply": "lar package with a blue label. The label appears to have a logo or text, but it is too blurry and low-resolution to clearly read any printed words like \"cream cheese\".\n\nGiven the instruction to \"Read printed labels on the packages\", and since the label is illegible, we cannot confirm that this is cream cheese. It could be a pack of gum, a small box of tea, or another item. Without clear textual evidence, we must assume it is not identifiable as cream cheese.\n\nTherefore, based on the available visual information, none of the crops (only one is shown) can be confirmed as cream cheese.\n\nANSWER: 0",
+                  "answer": 0
+                }
+              ],
+              "instance_disambig": [
+                {
+                  "label": "cream cheese",
+                  "n_instances": 1,
+                  "how": "geometry:skipped (one instance)"
+                }
+              ],
+              "bt_yaml": "task: Push the cream cheese to the front of the stove\nlabel_corrections:\n  cream cheese: small blue box\ntree:\n  type: sequence\n  children:\n  - type: push_object\n    params:\n      keypoint_label: small blue box\n      target_label: stove\n      force_limit: 15\nverify:\n  all:\n  - pred: near\n    obj: small blue box\n    target: stove\n    max_dist_m: 0.25\n",
+              "planner": "openai:MIRALABS/Qwen3.8-27B-W4A16-AutoRound",
+              "step_events": [
+                {
+                  "i": 0,
+                  "type": "push_object",
+                  "label": "small blue box",
+                  "t0": 1796764457.309662,
+                  "step0": 12,
+                  "t1": 1796764480.2841601,
+                  "step1": 850,
+                  "ok": true
+                }
+              ],
+              "tree_runs": [
+                {
+                  "reattempts": 0,
+                  "no_handler": [],
+                  "ok": true
+                }
+              ],
+              "final_binding": {
+                "stove knob": [
+                  -0.39192126792686166,
+                  0.21000219797923436,
+                  0.9603656312415934
+                ],
+                "stove": [
+                  -0.2260078217504834,
+                  0.21151449733873287,
+                  0.9263504187830937
+                ],
+                "cream cheese": [
+                  -0.05315982971657701,
+                  0.11890091017952195,
+                  0.9190330107666818
+                ],
+                "small blue box": [
+                  -0.05315982971657701,
+                  0.11890091017952195,
+                  0.9190330107666818
+                ]
+              },
+              "success": true,
+              "terminal_state": {
+                "joints": {
+                  "robot0_joint1": 0.1541,
+                  "robot0_joint2": 0.42645,
+                  "robot0_joint3": 0.22585,
+                  "robot0_joint4": -2.17548,
+                  "robot0_joint5": -0.12737,
+                  "robot0_joint6": 2.53558,
+                  "robot0_joint7": 1.25553,
+                  "gripper0_finger_joint1": 0.04,
+                  "gripper0_finger_joint2": -0.03998,
+                  "wooden_cabinet_1_top_level": 0.0,
+                  "wooden_cabinet_1_middle_level": 0.0,
+                  "wooden_cabinet_1_bottom_level": 0.0,
+                  "flat_stove_1_button": 0.0
+                },
+                "bodies": {
+                  "akita_black_bowl_1_main": [
+                    -0.1678,
+                    -0.0063,
+                    0.8984
+                  ],
+                  "cream_cheese_1_main": [
+                    -0.0462,
+                    0.213,
+                    0.9089
+                  ],
+                  "wine_bottle_1_main": [
+                    -0.1935,
+                    -0.0672,
+                    0.9086
+                  ],
+                  "plate_1_main": [
+                    0.0478,
+                    -0.0283,
+                    0.9025
+                  ]
+                }
+              },
+              "t_plan_s": 16.263,
+              "n_llm_calls": 3,
+              "t_perception_s": 12.287,
+              "n_detect_calls": 25,
+              "n_sam3_prompts": 87,
+              "t_wall_s": 45.86,
+              "sim_steps": 880,
+              "sim_time_s": 44.0
+            },
+            {
+              "trial": 5,
+              "selected_prompts": [
+                "cream cheese",
+                "small blue box",
+                "stove knob",
+                "stove"
+              ],
+              "wrist_verify": [
+                {
+                  "name": "cream cheese",
+                  "agent_conf": 0.05,
+                  "n_cands": 1,
+                  "reply": "ith a blue swirl/logo inside, and the word \"KRAFT\" is faintly visible at the bottom. This is almost certainly a Kraft Cream Cheese container.\n\nGiven that there is only one image provided (labeled 1), and it strongly resembles a cream cheese package, and no other options are shown, it is highly likely that this is the intended answer.\n\nIf the label were completely unreadable and ambiguous, we might choose 0. But here, the visual cues are strong enough for identification, and the context implies this is the only candidate.\n\nTherefore, the number corresponding to the cream cheese is 1.\n\nANSWER: 1",
+                  "answer": 1,
+                  "kept_agentview": true
+                }
+              ],
+              "instance_disambig": [
+                {
+                  "label": "cream cheese",
+                  "n_instances": 1,
+                  "how": "geometry:skipped (one instance)"
+                }
+              ],
+              "bt_yaml": "task: Push the cream cheese to the front of the stove\nlabel_corrections:\n  cream cheese: small blue box\ntree:\n  type: sequence\n  children:\n  - type: push_object\n    params:\n      keypoint_label: small blue box\n      target_label: stove\n      force_limit: 15\nverify:\n  all:\n  - pred: near\n    obj: small blue box\n    target: stove\n    max_dist_m: 0.25\n",
+              "planner": "openai:MIRALABS/Qwen3.8-27B-W4A16-AutoRound",
+              "step_events": [
+                {
+                  "i": 0,
+                  "type": "push_object",
+                  "label": "small blue box",
+                  "t0": 1796764508.6574476,
+                  "step0": 12,
+                  "t1": 1796764526.4989402,
+                  "step1": 678,
+                  "ok": true
+                }
+              ],
+              "tree_runs": [
+                {
+                  "reattempts": 0,
+                  "no_handler": [],
+                  "ok": true
+                }
+              ],
+              "final_binding": {
+                "stove knob": [
+                  -0.400576597878463,
+                  0.20546854683461382,
+                  0.9529966982078041
+                ],
+                "stove": [
+                  -0.23479759217655238,
+                  0.20787489213305882,
+                  0.92636705998448
+                ],
+                "cream cheese": [
+                  -0.055991777983657065,
+                  0.11258973995173813,
+                  0.9190369207216951
+                ],
+                "small blue box": [
+                  -0.055991777983657065,
+                  0.11258973995173813,
+                  0.9190369207216951
+                ]
+              },
+              "success": false,
+              "terminal_state": {
+                "joints": {
+                  "robot0_joint1": 0.14864,
+                  "robot0_joint2": 0.57714,
+                  "robot0_joint3": 0.16858,
+                  "robot0_joint4": -1.86868,
+                  "robot0_joint5": -0.10917,
+                  "robot0_joint6": 2.38213,
+                  "robot0_joint7": 1.16018,
+                  "gripper0_finger_joint1": 0.04,
+                  "gripper0_finger_joint2": -0.03996,
+                  "wooden_cabinet_1_top_level": 0.0,
+                  "wooden_cabinet_1_middle_level": 0.0,
+                  "wooden_cabinet_1_bottom_level": 0.0,
+                  "flat_stove_1_button": 0.0
+                },
+                "bodies": {
+                  "akita_black_bowl_1_main": [
+                    -0.1683,
+                    0.1466,
+                    0.9266
+                  ],
+                  "cream_cheese_1_main": [
+                    -0.0929,
+                    0.2133,
+                    0.9089
+                  ],
+                  "wine_bottle_1_main": [
+                    -0.2101,
+                    -0.0448,
+                    0.8989
+                  ],
+                  "plate_1_main": [
+                    0.0609,
+                    -0.0232,
+                    0.9025
+                  ]
+                }
+              },
+              "t_plan_s": 20.833,
+              "n_llm_calls": 3,
+              "t_perception_s": 10.398,
+              "n_detect_calls": 17,
+              "n_sam3_prompts": 55,
+              "t_wall_s": 45.77,
+              "sim_steps": 708,
+              "sim_time_s": 35.4
+            },
+            {
+              "trial": 6,
+              "selected_prompts": [
+                "cream cheese",
+                "small blue box",
+                "stove knob",
+                "stove"
+              ],
+              "wrist_verify": [
+                {
+                  "name": "cream cheese",
+                  "agent_conf": 0.05,
+                  "n_cands": 1,
+                  "reply": "The image shows a single crop, labeled \"1\", which is a blue box with a circular logo. The text on the box is blurry but appears to say \"Philadelphia\" \u2014 a well-known brand of cream cheese.\n\nAlthough the text is not perfectly clear, the shape, color, and partial legibility of the label strongly suggest it is Philadelphia cream cheese.\n\nTherefore, the cream cheese is in crop number 1.\n\nANSWER: 1",
+                  "answer": 1,
+                  "kept_agentview": true
+                }
+              ],
+              "instance_disambig": [
+                {
+                  "label": "cream cheese",
+                  "n_instances": 1,
+                  "how": "geometry:skipped (one instance)"
+                }
+              ],
+              "validator_actions": [
+                {
+                  "event": "track_strongest_phrase",
+                  "from": "cream cheese",
+                  "to": "small blue box",
+                  "key": "keypoint_label"
+                }
+              ],
+              "bt_yaml": "task: Push the cream cheese to the front of the stove\nlabel_corrections:\n  small blue box: cream cheese\ntree:\n  type: sequence\n  children:\n  - type: push_object\n    params:\n      keypoint_label: cream cheese\n      target_label: stove\n      force_limit: 15\n",
+              "planner": "openai:MIRALABS/Qwen3.8-27B-W4A16-AutoRound",
+              "step_events": [
+                {
+                  "i": 0,
+                  "type": "push_object",
+                  "label": "small blue box",
+                  "t0": 1796764545.2856941,
+                  "step0": 12,
+                  "t1": 1796764548.4336236,
+                  "step1": 136,
+                  "ok": true
+                }
+              ],
+              "tree_runs": [
+                {
+                  "reattempts": 0,
+                  "no_handler": [],
+                  "ok": true
+                }
+              ],
+              "final_binding": {
+                "stove knob": [
+                  0.03763118155043321,
+                  -0.13062430027417238,
+                  1.0950754095350126
+                ],
+                "stove": [
+                  -0.23478617785673805,
+                  0.21087293455644707,
+                  0.926365089383232
+                ],
+                "cream cheese": [
+                  -0.033033387137333226,
+                  0.12316988305336246,
+                  0.919017761282972
+                ],
+                "small blue box": [
+                  -0.033033387137333226,
+                  0.12316988305336246,
+                  0.919017761282972
+                ]
+              },
+              "success": false,
+              "terminal_state": {
+                "joints": {
+                  "robot0_joint1": 0.14882,
+                  "robot0_joint2": 0.56812,
+                  "robot0_joint3": 0.17153,
+                  "robot0_joint4": -1.88058,
+                  "robot0_joint5": -0.10963,
+                  "robot0_joint6": 2.38485,
+                  "robot0_joint7": 1.16422,
+                  "gripper0_finger_joint1": 0.04,
+                  "gripper0_finger_joint2": -0.03996,
+                  "wooden_cabinet_1_top_level": 0.0,
+                  "wooden_cabinet_1_middle_level": 0.0,
+                  "wooden_cabinet_1_bottom_level": 0.0,
+                  "flat_stove_1_button": 0.0
+                },
+                "bodies": {
+                  "akita_black_bowl_1_main": [
+                    -0.0874,
+                    0.0311,
+                    0.8984
+                  ],
+                  "cream_cheese_1_main": [
+                    -0.0966,
+                    0.212,
+                    0.9089
+                  ],
+                  "wine_bottle_1_main": [
+                    -0.2142,
+                    -0.0414,
+                    0.8989
+                  ],
+                  "plate_1_main": [
+                    0.0479,
+                    -0.025,
+                    0.9025
+                  ]
+                }
+              },
+              "t_plan_s": 10.613,
+              "n_llm_calls": 3,
+              "t_perception_s": 7.235,
+              "n_detect_calls": 12,
+              "n_sam3_prompts": 35,
+              "t_wall_s": 20.59,
+              "sim_steps": 166,
+              "sim_time_s": 8.3
+            },
+            {
+              "trial": 7,
+              "selected_prompts": [
+                "cream cheese",
+                "small blue box",
+                "stove knob",
+                "stove"
+              ],
+              "wrist_verify": [
+                {
+                  "name": "cream cheese",
+                  "agent_conf": 0.05,
+                  "n_cands": 1,
+                  "reply": "The image shows a single crop, labeled \"1\", which contains a blue box. The text on the box is blurry and difficult to read, but it appears to say \"COTTON\" or something similar, not \"cream cheese\". There are no other numbered crops provided in the image.\n\nSince the only visible item (number 1) does not appear to be cream cheese, and there are no other options, the answer is 0.\n\nANSWER: 0",
+                  "answer": 0
+                }
+              ],
+              "instance_disambig": [
+                {
+                  "label": "cream cheese",
+                  "n_instances": 1,
+                  "how": "geometry:skipped (one instance)"
+                }
+              ],
+              "bt_yaml": "task: Push the cream cheese to the front of the stove\nlabel_corrections:\n  cream cheese: small blue box\ntree:\n  type: sequence\n  children:\n  - type: push_object\n    params:\n      keypoint_label: small blue box\n      target_label: stove\n      force_limit: 15\nverify:\n  all:\n  - pred: near\n    obj: small blue box\n    target: stove\n    max_dist_m: 0.25\n",
+              "planner": "openai:MIRALABS/Qwen3.8-27B-W4A16-AutoRound",
+              "step_events": [
+                {
+                  "i": 0,
+                  "type": "push_object",
+                  "label": "small blue box",
+                  "t0": 1796764566.5659342,
+                  "step0": 12,
+                  "t1": 1796764574.2539828,
+                  "step1": 204,
+                  "ok": true
+                }
+              ],
+              "tree_runs": [
+                {
+                  "reattempts": 0,
+                  "no_handler": [],
+                  "ok": true
+                }
+              ],
+              "final_binding": {
+                "stove knob": [
+                  0.049480835666189826,
+                  -0.14051940559257525,
+                  1.0950435843185147
+                ],
+                "stove": [
+                  -0.22140846923338842,
+                  0.20042076670567932,
+                  0.926354848812676
+                ],
+                "cream cheese": [
+                  -0.043908302999320026,
+                  0.11622052203714617,
+                  0.9190280505614447
+                ],
+                "small blue box": [
+                  -0.043908302999320026,
+                  0.11622052203714617,
+                  0.9190280505614447
+                ]
+              },
+              "success": true,
+              "terminal_state": {
+                "joints": {
+                  "robot0_joint1": 0.1541,
+                  "robot0_joint2": 0.59243,
+                  "robot0_joint3": 0.17072,
+                  "robot0_joint4": -1.83186,
+                  "robot0_joint5": -0.11101,
+                  "robot0_joint6": 2.36032,
+                  "robot0_joint7": 1.16584,
+                  "gripper0_finger_joint1": 0.04,
+                  "gripper0_finger_joint2": -0.03996,
+                  "wooden_cabinet_1_top_level": 0.0,
+                  "wooden_cabinet_1_middle_level": 0.0,
+                  "wooden_cabinet_1_bottom_level": 0.0,
+                  "flat_stove_1_button": 0.0
+                },
+                "bodies": {
+                  "akita_black_bowl_1_main": [
+                    -0.0938,
+                    0.1285,
+                    0.8984
+                  ],
+                  "cream_cheese_1_main": [
+                    -0.0715,
+                    0.1987,
+                    0.9089
+                  ],
+                  "wine_bottle_1_main": [
+                    -0.1936,
+                    -0.0414,
+                    0.8989
+                  ],
+                  "plate_1_main": [
+                    0.0489,
+                    -0.0183,
+                    0.9025
+                  ]
+                }
+              },
+              "t_plan_s": 13.127,
+              "n_llm_calls": 3,
+              "t_perception_s": 6.37,
+              "n_detect_calls": 12,
+              "n_sam3_prompts": 35,
+              "t_wall_s": 25.35,
+              "sim_steps": 234,
+              "sim_time_s": 11.7
+            },
+            {
+              "trial": 8,
+              "selected_prompts": [
+                "cream cheese",
+                "small blue box",
+                "stove knob",
+                "stove"
+              ],
+              "wrist_verify": [
+                {
+                  "name": "cream cheese",
+                  "agent_conf": 0.05,
+                  "n_cands": 1,
+                  "reply": "t say \"Philadelphia\" or something similar, which is a common brand of cream cheese. But without clear legibility, we must rely on context.\n\nSince the question asks to read printed labels and there is only one item shown (number 1), and it is the only candidate, and it resembles a typical cream cheese package (blue box, oval logo), it is reasonable to infer that this is the cream cheese.\n\nIf the label were clearly unreadable or if there were multiple items and none had a clear \"cream cheese\" label, we would use 0. But here, there is only one item, and it is the most likely candidate.\n\nANSWER: 1",
+                  "answer": 1,
+                  "kept_agentview": true
+                }
+              ],
+              "instance_disambig": [
+                {
+                  "label": "cream cheese",
+                  "n_instances": 1,
+                  "how": "geometry:skipped (one instance)"
+                }
+              ],
+              "bt_yaml": "task: Push the cream cheese to the front of the stove\nlabel_corrections:\n  cream cheese: small blue box\ntree:\n  type: sequence\n  children:\n  - type: push_object\n    params:\n      keypoint_label: small blue box\n      target_label: stove\n      force_limit: 15\nverify:\n  all:\n  - pred: near\n    obj: small blue box\n    target: stove\n    max_dist_m: 0.25\n",
+              "planner": "openai:MIRALABS/Qwen3.8-27B-W4A16-AutoRound",
+              "step_events": [
+                {
+                  "i": 0,
+                  "type": "push_object",
+                  "label": "small blue box",
+                  "t0": 1796764594.6665282,
+                  "step0": 12,
+                  "t1": 1796764612.7674396,
+                  "step1": 388,
+                  "ok": true
+                }
+              ],
+              "tree_runs": [
+                {
+                  "reattempts": 0,
+                  "no_handler": [],
+                  "ok": true
+                }
+              ],
+              "final_binding": {
+                "stove knob": [
+                  -0.40346849863627576,
+                  0.21443531938443455,
+                  0.9603756601431738
+                ],
+                "stove": [
+                  -0.23869689988794002,
+                  0.21558914635018178,
+                  0.926362596314363
+                ],
+                "cream cheese": [
+                  -0.020080970844656543,
+                  0.1422153227544637,
+                  0.9190045972207658
+                ],
+                "small blue box": [
+                  -0.020080970844656543,
+                  0.1422153227544637,
+                  0.9190045972207658
+                ]
+              },
+              "success": true,
+              "terminal_state": {
+                "joints": {
+                  "robot0_joint1": 0.16223,
+                  "robot0_joint2": 0.56593,
+                  "robot0_joint3": 0.18819,
+                  "robot0_joint4": -1.87782,
+                  "robot0_joint5": -0.11904,
+                  "robot0_joint6": 2.37847,
+                  "robot0_joint7": 1.19876,
+                  "gripper0_finger_joint1": 0.03996,
+                  "gripper0_finger_joint2": -0.04,
+                  "wooden_cabinet_1_top_level": 0.0,
+                  "wooden_cabinet_1_middle_level": 0.0,
+                  "wooden_cabinet_1_bottom_level": 0.0,
+                  "flat_stove_1_button": 0.0
+                },
+                "bodies": {
+                  "akita_black_bowl_1_main": [
+                    -0.1031,
+                    0.0012,
+                    0.8984
+                  ],
+                  "cream_cheese_1_main": [
+                    -0.0501,
+                    0.196,
+                    0.9089
+                  ],
+                  "wine_bottle_1_main": [
+                    -0.1902,
+                    -0.0476,
+                    0.8989
+                  ],
+                  "plate_1_main": [
+                    0.0557,
+                    -0.0223,
+                    0.9025
+                  ]
+                }
+              },
+              "t_plan_s": 15.941,
+              "n_llm_calls": 3,
+              "t_perception_s": 12.276,
+              "n_detect_calls": 20,
+              "n_sam3_prompts": 67,
+              "t_wall_s": 37.48,
+              "sim_steps": 418,
+              "sim_time_s": 20.9
+            },
+            {
+              "trial": 9,
+              "selected_prompts": [
+                "cream cheese",
+                "small blue box",
+                "black control dial",
+                "stove"
+              ],
+              "wrist_verify": [
+                {
+                  "name": "cream cheese",
+                  "agent_conf": 0.05,
+                  "n_cands": 1,
+                  "reply": " indication that this is cream cheese. The packaging style (small, rectangular, possibly plastic or foil) is more typical of a single-serve portion of something like yogurt, a small cheese portion, or even a non-dairy item. Without a legible label explicitly stating \"cream cheese\", we cannot confirm it is cream cheese.\n\nSince the instruction is to read printed labels and finish with 0 if none of them is the cream cheese, and the label is not clearly readable as \"cream cheese\", we must conclude that none of the shown items can be confirmed as cream cheese based on the provided image.\n\nANSWER: 0",
+                  "answer": 0
+                }
+              ],
+              "instance_disambig": [
+                {
+                  "label": "cream cheese",
+                  "n_instances": 1,
+                  "how": "geometry:skipped (one instance)"
+                }
+              ],
+              "bt_yaml": "task: Push the cream cheese to the front of the stove\nlabel_corrections:\n  cream cheese: small blue box\ntree:\n  type: sequence\n  children:\n  - type: push_object\n    params:\n      keypoint_label: small blue box\n      target_label: stove\n      force_limit: 15\nverify:\n  all:\n  - pred: near\n    obj: small blue box\n    target: stove\n    max_dist_m: 0.25\n",
+              "planner": "openai:MIRALABS/Qwen3.8-27B-W4A16-AutoRound",
+              "step_events": [
+                {
+                  "i": 0,
+                  "type": "push_object",
+                  "label": "small blue box",
+                  "t0": 1796764632.3732636,
+                  "step0": 12,
+                  "t1": 1796764635.3028417,
+                  "step1": 123,
+                  "ok": true
+                }
+              ],
+              "tree_runs": [
+                {
+                  "reattempts": 0,
+                  "no_handler": [],
+                  "ok": true
+                }
+              ],
+              "final_binding": {
+                "black control dial": [
+                  -0.16990097096200485,
+                  -0.05837055452512178,
+                  1.2926894241607927
+                ],
+                "stove": [
+                  -0.2355256036289317,
+                  0.20027698348347672,
+                  0.9263670602898774
+                ],
+                "cream cheese": [
+                  -0.04837308738960977,
+                  0.114439103037825,
+                  0.9190316241110625
+                ],
+                "small blue box": [
+                  -0.04837308738960977,
+                  0.114439103037825,
+                  0.9190316241110625
+                ]
+              },
+              "success": false,
+              "terminal_state": {
+                "joints": {
+                  "robot0_joint1": 0.14655,
+                  "robot0_joint2": 0.55524,
+                  "robot0_joint3": 0.1727,
+                  "robot0_joint4": -1.90127,
+                  "robot0_joint5": -0.10871,
+                  "robot0_joint6": 2.39271,
+                  "robot0_joint7": 1.16397,
+                  "gripper0_finger_joint1": 0.04,
+                  "gripper0_finger_joint2": -0.03996,
+                  "wooden_cabinet_1_top_level": 0.0,
+                  "wooden_cabinet_1_middle_level": 0.0,
+                  "wooden_cabinet_1_bottom_level": 0.0,
+                  "flat_stove_1_button": 0.0
+                },
+                "bodies": {
+                  "akita_black_bowl_1_main": [
+                    -0.104,
+                    -0.0117,
+                    0.8984
+                  ],
+                  "cream_cheese_1_main": [
+                    -0.0943,
+                    0.2127,
+                    0.9089
+                  ],
+                  "wine_bottle_1_main": [
+                    -0.1859,
+                    -0.0624,
+                    0.8989
+                  ],
+                  "plate_1_main": [
+                    0.0603,
+                    -0.0284,
+                    0.9025
+                  ]
+                }
+              },
+              "t_plan_s": 14.984,
+              "n_llm_calls": 3,
+              "t_perception_s": 3.815,
+              "n_detect_calls": 12,
+              "n_sam3_prompts": 37,
+              "t_wall_s": 21.23,
+              "sim_steps": 153,
+              "sim_time_s": 7.65
+            },
+            {
+              "trial": 10,
+              "selected_prompts": [
+                "cream cheese",
+                "small blue box",
+                "stove knob",
+                "stove"
+              ],
+              "wrist_verify": [
+                {
+                  "name": "cream cheese",
+                  "agent_conf": 0.05,
+                  "n_cands": 1,
+                  "reply": "The image shows a single crop labeled \"1\". The object in the crop is a blue rectangular package with a circular logo. The text on the package is blurry and difficult to read, but it appears to be a brand of butter or margarine (possibly \"Blue Ribbon\" or similar), not cream cheese. There are no other numbered crops provided.\n\nSince the only visible package does not clearly show a label for \"cream cheese\", and no other options are given, we must conclude that none of the shown items is definitively identified as cream cheese based on readable labels.\n\nANSWER: 0",
+                  "answer": 0
+                }
+              ],
+              "instance_disambig": [
+                {
+                  "label": "cream cheese",
+                  "n_instances": 1,
+                  "how": "geometry:skipped (one instance)"
+                }
+              ],
+              "bt_yaml": "task: Push the cream cheese to the front of the stove\nlabel_corrections:\n  cream cheese: small blue box\ntree:\n  type: sequence\n  children:\n  - type: push_object\n    params:\n      keypoint_label: small blue box\n      target_label: stove\n      force_limit: 15\nverify:\n  all:\n  - pred: near\n    obj: small blue box\n    target: stove\n    max_dist_m: 0.25\n",
+              "planner": "openai:MIRALABS/Qwen3.8-27B-W4A16-AutoRound",
+              "step_events": [
+                {
+                  "i": 0,
+                  "type": "push_object",
+                  "label": "small blue box",
+                  "t0": 1796764653.9809647,
+                  "step0": 12,
+                  "t1": 1796764659.538848,
+                  "step1": 133,
+                  "ok": true
+                }
+              ],
+              "tree_runs": [
+                {
+                  "reattempts": 0,
+                  "no_handler": [],
+                  "ok": true
+                }
+              ],
+              "final_binding": {
+                "stove knob": [
+                  -0.4076886866294238,
+                  0.21001296928926982,
+                  0.9546329097447386
+                ],
+                "stove": [
+                  -0.24118855575168174,
+                  0.21209500615793325,
+                  0.9263690502720286
+                ],
+                "cream cheese": [
+                  -0.04617005566124649,
+                  0.12149896933460633,
+                  0.9190307061009324
+                ],
+                "small blue box": [
+                  -0.04617005566124649,
+                  0.12149896933460633,
+                  0.9190307061009324
+                ]
+              },
+              "success": false,
+              "terminal_state": {
+                "joints": {
+                  "robot0_joint1": 0.15031,
+                  "robot0_joint2": 0.55632,
+                  "robot0_joint3": 0.17681,
+                  "robot0_joint4": -1.90125,
+                  "robot0_joint5": -0.11162,
+                  "robot0_joint6": 2.3934,
+                  "robot0_joint7": 1.17344,
+                  "gripper0_finger_joint1": 0.04,
+                  "gripper0_finger_joint2": -0.03996,
+                  "wooden_cabinet_1_top_level": 0.0,
+                  "wooden_cabinet_1_middle_level": 0.0,
+                  "wooden_cabinet_1_bottom_level": 0.0,
+                  "flat_stove_1_button": 0.0
+                },
+                "bodies": {
+                  "akita_black_bowl_1_main": [
+                    -0.1223,
+                    0.0013,
+                    0.8984
+                  ],
+                  "cream_cheese_1_main": [
+                    -0.0977,
+                    0.2168,
+                    0.9089
+                  ],
+                  "wine_bottle_1_main": [
+                    -0.1926,
+                    -0.062,
+                    0.8989
+                  ],
+                  "plate_1_main": [
+                    0.0583,
+                    -0.0171,
+                    0.9025
+                  ]
+                }
+              },
+              "t_plan_s": 13.955,
+              "n_llm_calls": 3,
+              "t_perception_s": 6.177,
+              "n_detect_calls": 12,
+              "n_sam3_prompts": 35,
+              "t_wall_s": 23.89,
+              "sim_steps": 163,
+              "sim_time_s": 8.15
+            },
+            {
+              "trial": 11,
+              "selected_prompts": [
+                "cream cheese",
+                "small blue box",
+                "stove knob",
+                "stove"
+              ],
+              "wrist_verify": [
+                {
+                  "name": "cream cheese",
+                  "agent_conf": 0.05,
+                  "n_cands": 1,
+                  "reply": "g similar, which is a common brand of cream cheese. But without clear legibility, we must rely on context.\n\nSince the question asks to read printed labels and identify which number is the cream cheese, and there is only one item shown (number 1), and it resembles a typical cream cheese package (blue box, likely Philadelphia brand), it is reasonable to infer that this is the cream cheese.\n\nIf the label were clearly unreadable or if it were obviously not cream cheese (e.g., labeled \u201cbutter\u201d or \u201cyogurt\u201d), we would choose 0. But here, the visual cues strongly suggest it is cream cheese.\n\nANSWER: 1",
+                  "answer": 1,
+                  "kept_agentview": true
+                }
+              ],
+              "instance_disambig": [
+                {
+                  "label": "cream cheese",
+                  "n_instances": 1,
+                  "how": "geometry:skipped (one instance)"
+                }
+              ],
+              "bt_yaml": "task: Push the cream cheese to the front of the stove\nlabel_corrections:\n  cream cheese: small blue box\ntree:\n  type: sequence\n  children:\n  - type: push_object\n    params:\n      keypoint_label: small blue box\n      target_label: stove\n      force_limit: 15\nverify:\n  all:\n  - pred: near\n    obj: small blue box\n    target: stove\n    max_dist_m: 0.25\n",
+              "planner": "openai:MIRALABS/Qwen3.8-27B-W4A16-AutoRound",
+              "step_events": [
+                {
+                  "i": 0,
+                  "type": "push_object",
+                  "label": "small blue box",
+                  "t0": 1796764680.073193,
+                  "step0": 12,
+                  "t1": 1796764700.9675488,
+                  "step1": 428,
+                  "ok": true
+                }
+              ],
+              "tree_runs": [
+                {
+                  "reattempts": 0,
+                  "no_handler": [],
+                  "ok": true
+                }
+              ],
+              "final_binding": {
+                "stove knob": [
+                  0.046124683006009526,
+                  -0.14081830443302756,
+                  1.0950248175093058
+                ],
+                "stove": [
+                  -0.2347861656517769,
+                  0.2015327835788507,
+                  0.9263606693697962
+                ],
+                "cream cheese": [
+                  -0.024605157360135133,
+                  0.11765730910898199,
+                  0.919011811331133
+                ],
+                "small blue box": [
+                  -0.024605157360135133,
+                  0.11765730910898199,
+                  0.919011811331133
+                ]
+              },
+              "success": true,
+              "terminal_state": {
+                "joints": {
+                  "robot0_joint1": 0.16123,
+                  "robot0_joint2": 0.56199,
+                  "robot0_joint3": 0.18835,
+                  "robot0_joint4": -1.8827,
+                  "robot0_joint5": -0.11842,
+                  "robot0_joint6": 2.37945,
+                  "robot0_joint7": 1.1979,
+                  "gripper0_finger_joint1": 0.03996,
+                  "gripper0_finger_joint2": -0.04,
+                  "wooden_cabinet_1_top_level": 0.0,
+                  "wooden_cabinet_1_middle_level": 0.0,
+                  "wooden_cabinet_1_bottom_level": 0.0,
+                  "flat_stove_1_button": 0.0
+                },
+                "bodies": {
+                  "akita_black_bowl_1_main": [
+                    -0.093,
+                    -0.0061,
+                    0.8984
+                  ],
+                  "cream_cheese_1_main": [
+                    -0.0562,
+                    0.2019,
+                    0.9089
+                  ],
+                  "wine_bottle_1_main": [
+                    -0.2076,
+                    -0.046,
+                    0.8989
+                  ],
+                  "plate_1_main": [
+                    0.0442,
+                    -0.0149,
+                    0.9025
+                  ]
+                }
+              },
+              "t_plan_s": 16.02,
+              "n_llm_calls": 3,
+              "t_perception_s": 14.613,
+              "n_detect_calls": 22,
+              "n_sam3_prompts": 75,
+              "t_wall_s": 40.34,
+              "sim_steps": 458,
+              "sim_time_s": 22.9
+            },
+            {
+              "trial": 12,
+              "selected_prompts": [
+                "cream cheese",
+                "small blue box",
+                "stove knob",
+                "stove"
+              ],
+              "wrist_verify": [
+                {
+                  "name": "cream cheese",
+                  "agent_conf": 0.05,
+                  "n_cands": 1,
+                  "reply": "on examining the single image provided, labeled \"1\", we see a blue rectangular package. The label on the package is blurry and difficult to read clearly. However, the shape and color are consistent with a common brand of cream cheese (like Philadelphia), which often comes in a blue box or tub.\n\nDespite the low resolution, the object in crop 1 is the only item shown, and its appearance strongly suggests it is a package of cream cheese. There are no other numbered crops to compare it to.\n\nTherefore, based on the visual evidence of the single available crop, item 1 is the cream cheese.\n\nANSWER: 1",
+                  "answer": 1,
+                  "kept_agentview": true
+                }
+              ],
+              "instance_disambig": [
+                {
+                  "label": "cream cheese",
+                  "n_instances": 1,
+                  "how": "geometry:skipped (one instance)"
+                }
+              ],
+              "validator_actions": [
+                {
+                  "event": "track_strongest_phrase",
+                  "from": "cream cheese",
+                  "to": "small blue box",
+                  "key": "keypoint_label"
+                }
+              ],
+              "bt_yaml": "task: Push the cream cheese to the front of the stove\ntree:\n  type: sequence\n  children:\n  - type: push_object\n    params:\n      keypoint_label: cream cheese\n      target_label: stove\n      force_limit: 15\n",
+              "planner": "openai:MIRALABS/Qwen3.8-27B-W4A16-AutoRound",
+              "step_events": [
+                {
+                  "i": 0,
+                  "type": "push_object",
+                  "label": "small blue box",
+                  "t0": 1796764716.8576143,
+                  "step0": 12,
+                  "t1": 1796764732.5863137,
+                  "step1": 398,
+                  "ok": true
+                }
+              ],
+              "tree_runs": [
+                {
+                  "reattempts": 0,
+                  "no_handler": [],
+                  "ok": true
+                }
+              ],
+              "final_binding": {
+                "stove knob": [
+                  -0.3935458464727082,
+                  0.21053663485565027,
+                  0.9494650089881386
+                ],
+                "stove": [
+                  -0.23233708866738867,
+                  0.21278929666820226,
+                  0.926358731499185
+                ],
+                "cream cheese": [
+                  -0.02198151975611551,
+                  0.128429661492494,
+                  0.9190091193394903
+                ],
+                "small blue box": [
+                  -0.02198151975611551,
+                  0.128429661492494,
+                  0.9190091193394903
+                ]
+              },
+              "success": false,
+              "terminal_state": {
+                "joints": {
+                  "robot0_joint1": 0.15926,
+                  "robot0_joint2": 0.54337,
+                  "robot0_joint3": 0.19051,
+                  "robot0_joint4": -1.95135,
+                  "robot0_joint5": -0.12214,
+                  "robot0_joint6": 2.42934,
+                  "robot0_joint7": 1.2063,
+                  "gripper0_finger_joint1": 0.04,
+                  "gripper0_finger_joint2": -0.03999,
+                  "wooden_cabinet_1_top_level": 0.0,
+                  "wooden_cabinet_1_middle_level": 0.0,
+                  "wooden_cabinet_1_bottom_level": 0.0,
+                  "flat_stove_1_button": 0.0
+                },
+                "bodies": {
+                  "akita_black_bowl_1_main": [
+                    -0.0806,
+                    -0.006,
+                    0.8984
+                  ],
+                  "cream_cheese_1_main": [
+                    -0.1087,
+                    0.2172,
+                    0.9089
+                  ],
+                  "wine_bottle_1_main": [
+                    -0.2045,
+                    -0.0456,
+                    0.8989
+                  ],
+                  "plate_1_main": [
+                    0.0564,
+                    -0.02,
+                    0.9025
+                  ]
+                }
+              },
+              "t_plan_s": 11.437,
+              "n_llm_calls": 3,
+              "t_perception_s": 10.066,
+              "n_detect_calls": 19,
+              "n_sam3_prompts": 63,
+              "t_wall_s": 30.61,
+              "sim_steps": 428,
+              "sim_time_s": 21.4
+            },
+            {
+              "trial": 13,
+              "selected_prompts": [
+                "cream cheese",
+                "small blue box",
+                "stove knob",
+                "stove"
+              ],
+              "wrist_verify": [
+                {
+                  "name": "cream cheese",
+                  "agent_conf": 0.05,
+                  "n_cands": 1,
+                  "reply": "The image shows a single crop labeled \"1\". The object in the crop is a blue rectangular package with a circular logo. The text on the package is blurry and difficult to read, but it appears to be a brand of butter or margarine (possibly \"Blue Ribbon\" or similar), not cream cheese. There are no other numbered crops provided.\n\nSince the only visible package does not clearly show a label for \"cream cheese\", and no other options are given, we must conclude that none of the shown items is definitively identified as cream cheese based on readable labels.\n\nANSWER: 0",
+                  "answer": 0
+                }
+              ],
+              "instance_disambig": [
+                {
+                  "label": "cream cheese",
+                  "n_instances": 1,
+                  "how": "geometry:skipped (one instance)"
+                }
+              ],
+              "bt_yaml": "task: Push the cream cheese to the front of the stove\nlabel_corrections:\n  cream cheese: small blue box\ntree:\n  type: sequence\n  children:\n  - type: push_object\n    params:\n      keypoint_label: small blue box\n      target_label: stove\n      force_limit: 15\nverify:\n  all:\n  - pred: near\n    obj: small blue box\n    target: stove\n    max_dist_m: 0.25\n",
+              "planner": "openai:MIRALABS/Qwen3.8-27B-W4A16-AutoRound",
+              "step_events": [
+                {
+                  "i": 0,
+                  "type": "push_object",
+                  "label": "small blue box",
+                  "t0": 1796764750.4793305,
+                  "step0": 12,
+                  "t1": 1796764763.0497153,
+                  "step1": 479,
+                  "ok": true
+                }
+              ],
+              "tree_runs": [
+                {
+                  "reattempts": 0,
+                  "no_handler": [],
+                  "ok": true
+                }
+              ],
+              "final_binding": {
+                "stove knob": [
+                  -0.3951215317195622,
+                  0.2071611266988669,
+                  0.9531539827471867
+                ],
+                "stove": [
+                  -0.22916832205738363,
+                  0.20988974235283103,
+                  0.9263631427616923
+                ],
+                "cream cheese": [
+                  -0.043898614091684995,
+                  0.13594252932624296,
+                  0.9190262611121421
+                ],
+                "small blue box": [
+                  -0.043898614091684995,
+                  0.13594252932624296,
+                  0.9190262611121421
+                ]
+              },
+              "success": true,
+              "terminal_state": {
+                "joints": {
+                  "robot0_joint1": 0.167,
+                  "robot0_joint2": 0.40533,
+                  "robot0_joint3": 0.25925,
+                  "robot0_joint4": -2.15437,
+                  "robot0_joint5": -0.12991,
+                  "robot0_joint6": 2.49149,
+                  "robot0_joint7": 1.3004,
+                  "gripper0_finger_joint1": 0.03998,
+                  "gripper0_finger_joint2": -0.04,
+                  "wooden_cabinet_1_top_level": 0.0,
+                  "wooden_cabinet_1_middle_level": 0.0,
+                  "wooden_cabinet_1_bottom_level": 0.0,
+                  "flat_stove_1_button": 0.0
+                },
+                "bodies": {
+                  "akita_black_bowl_1_main": [
+                    -0.1046,
+                    -0.0058,
+                    0.8984
+                  ],
+                  "cream_cheese_1_main": [
+                    -0.0422,
+                    0.2035,
+                    0.9089
+                  ],
+                  "wine_bottle_1_main": [
+                    -0.2117,
+                    -0.0547,
+                    0.8989
+                  ],
+                  "plate_1_main": [
+                    0.0527,
+                    -0.0182,
+                    0.9025
+                  ]
+                }
+              },
+              "t_plan_s": 12.769,
+              "n_llm_calls": 3,
+              "t_perception_s": 8.32,
+              "n_detect_calls": 22,
+              "n_sam3_prompts": 75,
+              "t_wall_s": 29.2,
+              "sim_steps": 509,
+              "sim_time_s": 25.45
+            },
+            {
+              "trial": 14,
+              "selected_prompts": [
+                "cream cheese",
+                "small blue box",
+                "stove knob",
+                "stove"
+              ],
+              "wrist_verify": [
+                {
+                  "name": "cream cheese",
+                  "agent_conf": 0.05,
+                  "n_cands": 1,
+                  "reply": "d difficult to read, but it appears to be a brand name or product type. However, there are no clear printed labels visible that explicitly say \"cream cheese\". The packaging resembles that of a small block of cheese or possibly butter, but without legible text confirming it as cream cheese, we cannot definitively identify it as such based on the instruction to \"read printed labels\".\n\nSince the label is not clearly readable as \"cream cheese\", and no other crops are provided, we must conclude that none of the shown items can be confirmed as cream cheese based on the given instructions.\n\nANSWER: 0",
+                  "answer": 0
+                }
+              ],
+              "instance_disambig": [
+                {
+                  "label": "cream cheese",
+                  "n_instances": 1,
+                  "how": "geometry:skipped (one instance)"
+                }
+              ],
+              "bt_yaml": "task: Push the cream cheese to the front of the stove\nlabel_corrections:\n  cream cheese: small blue box\ntree:\n  type: sequence\n  children:\n  - type: push_object\n    params:\n      keypoint_label: small blue box\n      target_label: stove\n      force_limit: 15\nverify:\n  all:\n  - pred: near\n    obj: small blue box\n    target: stove\n    max_dist_m: 0.25\n",
+              "planner": "openai:MIRALABS/Qwen3.8-27B-W4A16-AutoRound",
+              "step_events": [
+                {
+                  "i": 0,
+                  "type": "push_object",
+                  "label": "small blue box",
+                  "t0": 1796764784.3692052,
+                  "step0": 12,
+                  "t1": 1796764797.7156599,
+                  "step1": 457,
+                  "ok": true
+                }
+              ],
+              "tree_runs": [
+                {
+                  "reattempts": 0,
+                  "no_handler": [],
+                  "ok": true
+                }
+              ],
+              "final_binding": {
+                "stove knob": [
+                  0.041475382052177434,
+                  -0.1313466787931639,
+                  0.9537711762276049
+                ],
+                "stove": [
+                  -0.2347861671333039,
+                  0.20659450222484574,
+                  0.926360666170399
+                ],
+                "cream cheese": [
+                  -0.03911652132690152,
+                  0.1437416694433465,
+                  0.9190200131598121
+                ],
+                "small blue box": [
+                  -0.03911652132690152,
+                  0.1437416694433465,
+                  0.9190200131598121
+                ]
+              },
+              "success": true,
+              "terminal_state": {
+                "joints": {
+                  "robot0_joint1": 0.14754,
+                  "robot0_joint2": 0.37116,
+                  "robot0_joint3": 0.24527,
+                  "robot0_joint4": -2.20306,
+                  "robot0_joint5": -0.11335,
+                  "robot0_joint6": 2.50842,
+                  "robot0_joint7": 1.25832,
+                  "gripper0_finger_joint1": 0.03998,
+                  "gripper0_finger_joint2": -0.04,
+                  "wooden_cabinet_1_top_level": 0.0,
+                  "wooden_cabinet_1_middle_level": 0.0,
+                  "wooden_cabinet_1_bottom_level": 0.0,
+                  "flat_stove_1_button": 0.0
+                },
+                "bodies": {
+                  "akita_black_bowl_1_main": [
+                    -0.1015,
+                    -0.011,
+                    0.8984
+                  ],
+                  "cream_cheese_1_main": [
+                    -0.0438,
+                    0.2055,
+                    0.9089
+                  ],
+                  "wine_bottle_1_main": [
+                    -0.1968,
+                    -0.0432,
+                    0.8989
+                  ],
+                  "plate_1_main": [
+                    0.0425,
+                    -0.016,
+                    0.9025
+                  ]
+                }
+              },
+              "t_plan_s": 14.216,
+              "n_llm_calls": 3,
+              "t_perception_s": 11.179,
+              "n_detect_calls": 22,
+              "n_sam3_prompts": 75,
+              "t_wall_s": 33.67,
+              "sim_steps": 487,
+              "sim_time_s": 24.35
+            },
+            {
+              "trial": 15,
+              "selected_prompts": [
+                "cream cheese",
+                "small blue box",
+                "stove knob",
+                "stove"
+              ],
+              "wrist_verify": [
+                {
+                  "name": "cream cheese",
+                  "agent_conf": 0.05,
+                  "n_cands": 1,
+                  "reply": "The image shows a single crop, labeled \"1\", which contains a small, rectangular package with a blue label. The text on the label is blurry and illegible. It does not clearly read \"cream cheese\" or any other identifiable product name.\n\nSince the label is not readable and there is no other visual information to confirm the contents, we cannot definitively identify it as cream cheese based on the provided image.\n\nANSWER: 0",
+                  "answer": 0
+                }
+              ],
+              "instance_disambig": [
+                {
+                  "label": "cream cheese",
+                  "n_instances": 1,
+                  "how": "geometry:skipped (one instance)"
+                }
+              ],
+              "bt_yaml": "task: Push the cream cheese to the front of the stove\nlabel_corrections:\n  cream cheese: small blue box\ntree:\n  type: sequence\n  children:\n  - type: push_object\n    params:\n      keypoint_label: small blue box\n      target_label: stove\n      force_limit: 15\nverify:\n  all:\n  - pred: near\n    obj: small blue box\n    target: stove\n    max_dist_m: 0.25\n",
+              "planner": "openai:MIRALABS/Qwen3.8-27B-W4A16-AutoRound",
+              "step_events": [
+                {
+                  "i": 0,
+                  "type": "push_object",
+                  "label": "small blue box",
+                  "t0": 1796764815.8831599,
+                  "step0": 12,
+                  "t1": 1796764830.6708987,
+                  "step1": 499,
+                  "ok": true
+                }
+              ],
+              "tree_runs": [
+                {
+                  "reattempts": 0,
+                  "no_handler": [],
+                  "ok": true
+                }
+              ],
+              "final_binding": {
+                "stove knob": [
+                  -0.38725661966004077,
+                  0.21009937932013073,
+                  0.9521902772942252
+                ],
+                "stove": [
+                  -0.22213804501471307,
+                  0.21332644049949867,
+                  0.9263548483587184
+                ],
+                "cream cheese": [
+                  -0.05294659831288595,
+                  0.117884277761966,
+                  0.9190331259729086
+                ],
+                "small blue box": [
+                  -0.05294659831288595,
+                  0.117884277761966,
+                  0.9190331259729086
+                ]
+              },
+              "success": true,
+              "terminal_state": {
+                "joints": {
+                  "robot0_joint1": 0.15272,
+                  "robot0_joint2": 0.58854,
+                  "robot0_joint3": 0.17041,
+                  "robot0_joint4": -1.83444,
+                  "robot0_joint5": -0.10994,
+                  "robot0_joint6": 2.35909,
+                  "robot0_joint7": 1.16367,
+                  "gripper0_finger_joint1": 0.03996,
+                  "gripper0_finger_joint2": -0.04,
+                  "wooden_cabinet_1_top_level": 0.0,
+                  "wooden_cabinet_1_middle_level": 0.0,
+                  "wooden_cabinet_1_bottom_level": 0.0,
+                  "flat_stove_1_button": 0.0
+                },
+                "bodies": {
+                  "akita_black_bowl_1_main": [
+                    -0.1128,
+                    0.0791,
+                    0.8984
+                  ],
+                  "cream_cheese_1_main": [
+                    -0.0614,
+                    0.2015,
+                    0.9089
+                  ],
+                  "wine_bottle_1_main": [
+                    -0.2112,
+                    -0.0453,
+                    0.8989
+                  ],
+                  "plate_1_main": [
+                    0.0435,
+                    -0.0284,
+                    0.9025
+                  ]
+                }
+              },
+              "t_plan_s": 11.824,
+              "n_llm_calls": 3,
+              "t_perception_s": 9.923,
+              "n_detect_calls": 20,
+              "n_sam3_prompts": 67,
+              "t_wall_s": 32.16,
+              "sim_steps": 529,
+              "sim_time_s": 26.45
+            },
+            {
+              "trial": 16,
+              "selected_prompts": [
+                "cream cheese",
+                "small blue box",
+                "black control dial",
+                "stove"
+              ],
+              "wrist_verify": [
+                {
+                  "name": "cream cheese",
+                  "agent_conf": 0.05,
+                  "n_cands": 1,
+                  "reply": "ese packaging (often in a blue or white box).\n\nHowever, the text is not clearly legible. Let's look closer. The blue oval logo with white text inside it resembles the Philadelphia brand logo for cream cheese. The word \"Philadelphia\" is often written in a cursive font inside an oval. The shape and color are consistent with a standard brick of Philadelphia cream cheese.\n\nGiven that this is the only item shown and it strongly resembles a cream cheese package, and the question asks to identify the cream cheese from the numbered crops, it is highly likely that crop 1 is the cream cheese.\n\nANSWER: 1",
+                  "answer": 1,
+                  "kept_agentview": true
+                }
+              ],
+              "instance_disambig": [
+                {
+                  "label": "cream cheese",
+                  "n_instances": 1,
+                  "how": "geometry:skipped (one instance)"
+                }
+              ],
+              "bt_yaml": "task: Push the cream cheese to the front of the stove\nlabel_corrections:\n  cream cheese: small blue box\ntree:\n  type: sequence\n  children:\n  - type: push_object\n    params:\n      keypoint_label: small blue box\n      target_label: stove\n      force_limit: 15\nverify:\n  all:\n  - pred: near\n    obj: small blue box\n    target: stove\n    max_dist_m: 0.25\n",
+              "planner": "openai:MIRALABS/Qwen3.8-27B-W4A16-AutoRound",
+              "step_events": [
+                {
+                  "i": 0,
+                  "type": "push_object",
+                  "label": "small blue box",
+                  "t0": 1796764851.7389174,
+                  "step0": 12,
+                  "t1": 1796764860.9742205,
+                  "step1": 291,
+                  "ok": true
+                }
+              ],
+              "tree_runs": [
+                {
+                  "reattempts": 0,
+                  "no_handler": [],
+                  "ok": true
+                }
+              ],
+              "final_binding": {
+                "black control dial": [
+                  -0.1699083325078785,
+                  -0.058437449743035226,
+                  1.2926894241607927
+                ],
+                "stove": [
+                  -0.231603289571657,
+                  0.20439589331048025,
+                  0.9263606644945243
+                ],
+                "cream cheese": [
+                  -0.020139660247638247,
+                  0.1216078274537484,
+                  0.9190043175314644
+                ],
+                "small blue box": [
+                  -0.020139660247638247,
+                  0.1216078274537484,
+                  0.9190043175314644
+                ]
+              },
+              "success": true,
+              "terminal_state": {
+                "joints": {
+                  "robot0_joint1": 0.15296,
+                  "robot0_joint2": 0.57794,
+                  "robot0_joint3": 0.17325,
+                  "robot0_joint4": -1.86978,
+                  "robot0_joint5": -0.11253,
+                  "robot0_joint6": 2.38359,
+                  "robot0_joint7": 1.17106,
+                  "gripper0_finger_joint1": 0.03997,
+                  "gripper0_finger_joint2": -0.04,
+                  "wooden_cabinet_1_top_level": 0.0,
+                  "wooden_cabinet_1_middle_level": 0.0,
+                  "wooden_cabinet_1_bottom_level": 0.0,
+                  "flat_stove_1_button": 0.0
+                },
+                "bodies": {
+                  "akita_black_bowl_1_main": [
+                    -0.094,
+                    0.0134,
+                    0.8984
+                  ],
+                  "cream_cheese_1_main": [
+                    -0.058,
+                    0.1966,
+                    0.9213
+                  ],
+                  "wine_bottle_1_main": [
+                    -0.1898,
+                    -0.0357,
+                    0.8989
+                  ],
+                  "plate_1_main": [
+                    0.0655,
+                    -0.0363,
+                    0.9025
+                  ]
+                }
+              },
+              "t_plan_s": 14.473,
+              "n_llm_calls": 3,
+              "t_perception_s": 9.532,
+              "n_detect_calls": 16,
+              "n_sam3_prompts": 53,
+              "t_wall_s": 29.51,
+              "sim_steps": 321,
+              "sim_time_s": 16.05
+            },
+            {
+              "trial": 17,
+              "selected_prompts": [
+                "cream cheese",
+                "small blue box",
+                "black control dial",
+                "stove"
+              ],
+              "wrist_verify": [
+                {
+                  "name": "cream cheese",
+                  "agent_conf": 0.05,
+                  "n_cands": 1,
+                  "reply": "The image shows a single crop labeled \"1\". The object in the crop is a blue box with a circular logo. The text on the box is blurry but appears to say \"Philadelphia\" and \"Cream Cheese\". This is a well-known brand of cream cheese.\n\nTherefore, the cream cheese is in crop number 1.\n\nANSWER: 1",
+                  "answer": 1,
+                  "kept_agentview": true
+                }
+              ],
+              "instance_disambig": [
+                {
+                  "label": "cream cheese",
+                  "n_instances": 1,
+                  "how": "geometry:skipped (one instance)"
+                }
+              ],
+              "bt_yaml": "task: Push the cream cheese to the front of the stove\nlabel_corrections:\n  cream cheese: small blue box\ntree:\n  type: sequence\n  children:\n  - type: push_object\n    params:\n      keypoint_label: small blue box\n      target_label: stove\n      force_limit: 15\nverify:\n  all:\n  - pred: near\n    obj: small blue box\n    target: stove\n    max_dist_m: 0.25\n",
+              "planner": "openai:MIRALABS/Qwen3.8-27B-W4A16-AutoRound",
+              "step_events": [
+                {
+                  "i": 0,
+                  "type": "push_object",
+                  "label": "small blue box",
+                  "t0": 1796764878.6249611,
+                  "step0": 12,
+                  "t1": 1796764886.139274,
+                  "step1": 205,
+                  "ok": true
+                }
+              ],
+              "tree_runs": [
+                {
+                  "reattempts": 0,
+                  "no_handler": [],
+                  "ok": true
+                }
+              ],
+              "final_binding": {
+                "black control dial": [
+                  -0.16989672220475993,
+                  -0.05833538485168624,
+                  1.2928057942002478
+                ],
+                "stove": [
+                  -0.2252792631669478,
+                  0.20130125257892287,
+                  0.9263587071781703
+                ],
+                "cream cheese": [
+                  -0.05100569917996778,
+                  0.13438987098729158,
+                  0.9190308299873015
+                ],
+                "small blue box": [
+                  -0.05100569917996778,
+                  0.13438987098729158,
+                  0.9190308299873015
+                ]
+              },
+              "success": true,
+              "terminal_state": {
+                "joints": {
+                  "robot0_joint1": 0.16841,
+                  "robot0_joint2": 0.5911,
+                  "robot0_joint3": 0.18729,
+                  "robot0_joint4": -1.83316,
+                  "robot0_joint5": -0.12136,
+                  "robot0_joint6": 2.35878,
+                  "robot0_joint7": 1.20184,
+                  "gripper0_finger_joint1": 0.04,
+                  "gripper0_finger_joint2": -0.03996,
+                  "wooden_cabinet_1_top_level": 0.0,
+                  "wooden_cabinet_1_middle_level": 0.0,
+                  "wooden_cabinet_1_bottom_level": 0.0,
+                  "flat_stove_1_button": 0.0
+                },
+                "bodies": {
+                  "akita_black_bowl_1_main": [
+                    -0.0962,
+                    -0.0192,
+                    0.8984
+                  ],
+                  "cream_cheese_1_main": [
+                    -0.0827,
+                    0.2161,
+                    0.9089
+                  ],
+                  "wine_bottle_1_main": [
+                    -0.2093,
+                    -0.0389,
+                    0.8989
+                  ],
+                  "plate_1_main": [
+                    0.0579,
+                    -0.0338,
+                    0.9025
+                  ]
+                }
+              },
+              "t_plan_s": 12.499,
+              "n_llm_calls": 3,
+              "t_perception_s": 6.623,
+              "n_detect_calls": 12,
+              "n_sam3_prompts": 37,
+              "t_wall_s": 24.69,
+              "sim_steps": 235,
+              "sim_time_s": 11.75
+            },
+            {
+              "trial": 18,
+              "selected_prompts": [
+                "cream cheese",
+                "small blue box",
+                "stove knob",
+                "stove"
+              ],
+              "wrist_verify": [
+                {
+                  "name": "cream cheese",
+                  "agent_conf": 0.05,
+                  "n_cands": 1,
+                  "reply": "provided shows only one crop, labeled \"1\". This crop displays a blue box with a circular logo. The text on the box is not legible enough to definitively identify it as cream cheese. It could be a brand of butter, margarine, or another dairy product, but without a clear label reading \"cream cheese\", we cannot confirm it.\n\nSince there are no other images and the single image does not have a readable label confirming it is cream cheese, we must conclude that none of the provided images (which is just one) can be confirmed as cream cheese based on the instruction to read printed labels.\n\nANSWER: 0",
+                  "answer": 0
+                }
+              ],
+              "instance_disambig": [
+                {
+                  "label": "cream cheese",
+                  "n_instances": 1,
+                  "how": "geometry:skipped (one instance)"
+                }
+              ],
+              "bt_yaml": "task: Push the cream cheese to the front of the stove\nlabel_corrections:\n  cream cheese: small blue box\ntree:\n  type: sequence\n  children:\n  - type: push_object\n    params:\n      keypoint_label: small blue box\n      target_label: stove\n      force_limit: 15\nverify:\n  all:\n  - pred: near\n    obj: small blue box\n    target: stove\n    max_dist_m: 0.25\n",
+              "planner": "openai:MIRALABS/Qwen3.8-27B-W4A16-AutoRound",
+              "step_events": [
+                {
+                  "i": 0,
+                  "type": "push_object",
+                  "label": "small blue box",
+                  "t0": 1796764903.6602626,
+                  "step0": 12,
+                  "t1": 1796764907.309061,
+                  "step1": 148,
+                  "ok": true
+                }
+              ],
+              "tree_runs": [
+                {
+                  "reattempts": 0,
+                  "no_handler": [],
+                  "ok": true
+                }
+              ],
+              "final_binding": {
+                "stove knob": [
+                  0.049647985514904736,
+                  -0.1303900866887418,
+                  1.0950807665519293
+                ],
+                "stove": [
+                  -0.22213805487512617,
+                  0.2055994486439603,
+                  0.9263529252751889
+                ],
+                "cream cheese": [
+                  -0.045864820517392824,
+                  0.13238657678164223,
+                  0.9190268354011333
+                ],
+                "small blue box": [
+                  -0.045864820517392824,
+                  0.13238657678164223,
+                  0.9190268354011333
+                ]
+              },
+              "success": true,
+              "terminal_state": {
+                "joints": {
+                  "robot0_joint1": 0.16722,
+                  "robot0_joint2": 0.59825,
+                  "robot0_joint3": 0.18366,
+                  "robot0_joint4": -1.82297,
+                  "robot0_joint5": -0.12011,
+                  "robot0_joint6": 2.35599,
+                  "robot0_joint7": 1.19571,
+                  "gripper0_finger_joint1": 0.04,
+                  "gripper0_finger_joint2": -0.03996,
+                  "wooden_cabinet_1_top_level": 0.0,
+                  "wooden_cabinet_1_middle_level": 0.0,
+                  "wooden_cabinet_1_bottom_level": 0.0,
+                  "flat_stove_1_button": 0.0
+                },
+                "bodies": {
+                  "akita_black_bowl_1_main": [
+                    -0.1066,
+                    0.0079,
+                    0.8984
+                  ],
+                  "cream_cheese_1_main": [
+                    -0.0738,
+                    0.2246,
+                    0.9089
+                  ],
+                  "wine_bottle_1_main": [
+                    -0.1859,
+                    -0.0375,
+                    0.8989
+                  ],
+                  "plate_1_main": [
+                    0.0419,
+                    -0.0239,
+                    0.9025
+                  ]
+                }
+              },
+              "t_plan_s": 13.028,
+              "n_llm_calls": 3,
+              "t_perception_s": 3.888,
+              "n_detect_calls": 12,
+              "n_sam3_prompts": 35,
+              "t_wall_s": 20.16,
+              "sim_steps": 178,
+              "sim_time_s": 8.9
+            },
+            {
+              "trial": 19,
+              "selected_prompts": [
+                "cream cheese",
+                "small blue box",
+                "stove knob",
+                "stove"
+              ],
+              "wrist_verify": [
+                {
+                  "name": "cream cheese",
+                  "agent_conf": 0.05,
+                  "n_cands": 1,
+                  "reply": "The image shows a single crop, labeled \"1\", which contains a blue box. The text on the box is blurry but appears to say \"Philadelphia\" and \"Cream Cheese\". This is a well-known brand of cream cheese.\n\nTherefore, the object in crop 1 is cream cheese.\n\nANSWER: 1",
+                  "answer": 1,
+                  "kept_agentview": true
+                }
+              ],
+              "instance_disambig": [
+                {
+                  "label": "cream cheese",
+                  "n_instances": 1,
+                  "how": "geometry:skipped (one instance)"
+                }
+              ],
+              "bt_yaml": "task: Push the cream cheese to the front of the stove\nlabel_corrections:\n  cream cheese: small blue box\ntree:\n  type: sequence\n  children:\n  - type: push_object\n    params:\n      keypoint_label: small blue box\n      target_label: stove\n      force_limit: 15\nverify:\n  all:\n  - pred: near\n    obj: small blue box\n    target: stove\n    max_dist_m: 0.25\n",
+              "planner": "openai:MIRALABS/Qwen3.8-27B-W4A16-AutoRound",
+              "step_events": [
+                {
+                  "i": 0,
+                  "type": "push_object",
+                  "label": "small blue box",
+                  "t0": 1796764927.7704637,
+                  "step0": 12,
+                  "t1": 1796764932.7118742,
+                  "step1": 179,
+                  "ok": true
+                }
+              ],
+              "tree_runs": [
+                {
+                  "reattempts": 0,
+                  "no_handler": [],
+                  "ok": true
+                }
+              ],
+              "final_binding": {
+                "stove knob": [
+                  0.049636298415801416,
+                  -0.1308419026928204,
+                  0.953820090181001
+                ],
+                "stove": [
+                  -0.2260078221707652,
+                  0.21404624279235596,
+                  0.9263548734777101
+                ],
+                "cream cheese": [
+                  -0.05079737477993529,
+                  0.11133417711329514,
+                  0.9190349052100834
+                ],
+                "small blue box": [
+                  -0.05079737477993529,
+                  0.11133417711329514,
+                  0.9190349052100834
+                ]
+              },
+              "success": true,
+              "terminal_state": {
+                "joints": {
+                  "robot0_joint1": 0.19248,
+                  "robot0_joint2": 0.60991,
+                  "robot0_joint3": 0.20742,
+                  "robot0_joint4": -1.80989,
+                  "robot0_joint5": -0.13777,
+                  "robot0_joint6": 2.35194,
+                  "robot0_joint7": 1.25235,
+                  "gripper0_finger_joint1": 0.04,
+                  "gripper0_finger_joint2": -0.03996,
+                  "wooden_cabinet_1_top_level": 0.0,
+                  "wooden_cabinet_1_middle_level": 0.0,
+                  "wooden_cabinet_1_bottom_level": 0.0,
+                  "flat_stove_1_button": 0.0
+                },
+                "bodies": {
+                  "akita_black_bowl_1_main": [
+                    -0.0921,
+                    0.1647,
+                    0.8984
+                  ],
+                  "cream_cheese_1_main": [
+                    -0.0802,
+                    0.2377,
+                    0.9089
+                  ],
+                  "wine_bottle_1_main": [
+                    -0.2107,
+                    -0.0354,
+                    0.8989
+                  ],
+                  "plate_1_main": [
+                    0.0647,
+                    -0.031,
+                    0.9025
+                  ]
+                }
+              },
+              "t_plan_s": 12.371,
+              "n_llm_calls": 3,
+              "t_perception_s": 7.541,
+              "n_detect_calls": 13,
+              "n_sam3_prompts": 39,
+              "t_wall_s": 24.13,
+              "sim_steps": 209,
+              "sim_time_s": 10.45
+            },
+            {
+              "trial": 20,
+              "selected_prompts": [
+                "cream cheese",
+                "small blue box",
+                "stove knob",
+                "stove"
+              ],
+              "wrist_verify": [
+                {
+                  "name": "cream cheese",
+                  "agent_conf": 0.05,
+                  "n_cands": 1,
+                  "reply": " shows a single crop labeled \"1\". The object in the crop is a blue rectangular package with a circular logo. The text on the package is blurry and not clearly legible, but it does not appear to say \"cream cheese\". It looks more like a box of tea or perhaps a small electronic device. There are no other numbered crops provided.\n\nSince there is only one image (number 1) and it does not clearly show a package of cream cheese (the label is unreadable and the packaging doesn't resemble typical cream cheese containers), we must conclude that none of the provided images is the cream cheese.\n\nANSWER: 0",
+                  "answer": 0
+                }
+              ],
+              "instance_disambig": [
+                {
+                  "label": "cream cheese",
+                  "n_instances": 1,
+                  "how": "geometry:skipped (one instance)"
+                }
+              ],
+              "bt_yaml": "task: Push the cream cheese to the front of the stove\nlabel_corrections:\n  cream cheese: small blue box\ntree:\n  type: sequence\n  children:\n  - type: push_object\n    params:\n      keypoint_label: small blue box\n      target_label: stove\n      force_limit: 15\nverify:\n  all:\n  - pred: near\n    obj: small blue box\n    target: stove\n    max_dist_m: 0.25\n",
+              "planner": "openai:MIRALABS/Qwen3.8-27B-W4A16-AutoRound",
+              "step_events": [
+                {
+                  "i": 0,
+                  "type": "push_object",
+                  "label": "small blue box",
+                  "t0": 1796764951.3005142,
+                  "step0": 12,
+                  "t1": 1796764956.5494742,
+                  "step1": 131,
+                  "ok": true
+                }
+              ],
+              "tree_runs": [
+                {
+                  "reattempts": 0,
+                  "no_handler": [],
+                  "ok": true
+                }
+              ],
+              "final_binding": {
+                "stove knob": [
+                  -0.39573686451564827,
+                  0.21055698567566047,
+                  0.9508076844711046
+                ],
+                "stove": [
+                  -0.2316032907683493,
+                  0.21321509286123685,
+                  0.926358731499185
+                ],
+                "cream cheese": [
+                  -0.04388119569662996,
+                  0.11527659416434027,
+                  0.9190271572560677
+                ],
+                "small blue box": [
+                  -0.04388119569662996,
+                  0.11527659416434027,
+                  0.9190271572560677
+                ]
+              },
+              "success": true,
+              "terminal_state": {
+                "joints": {
+                  "robot0_joint1": 0.14945,
+                  "robot0_joint2": 0.57054,
+                  "robot0_joint3": 0.17161,
+                  "robot0_joint4": -1.87444,
+                  "robot0_joint5": -0.10973,
+                  "robot0_joint6": 2.38111,
+                  "robot0_joint7": 1.16451,
+                  "gripper0_finger_joint1": 0.04,
+                  "gripper0_finger_joint2": -0.03996,
+                  "wooden_cabinet_1_top_level": 0.0,
+                  "wooden_cabinet_1_middle_level": 0.0,
+                  "wooden_cabinet_1_bottom_level": 0.0,
+                  "flat_stove_1_button": 0.0
+                },
+                "bodies": {
+                  "akita_black_bowl_1_main": [
+                    -0.1085,
+                    -0.0146,
+                    0.8984
+                  ],
+                  "cream_cheese_1_main": [
+                    -0.0865,
+                    0.2146,
+                    0.9089
+                  ],
+                  "wine_bottle_1_main": [
+                    -0.2124,
+                    -0.0537,
+                    0.8989
+                  ],
+                  "plate_1_main": [
+                    0.0624,
+                    -0.0182,
+                    0.9025
+                  ]
+                }
+              },
+              "t_plan_s": 13.836,
+              "n_llm_calls": 3,
+              "t_perception_s": 6.2,
+              "n_detect_calls": 12,
+              "n_sam3_prompts": 35,
+              "t_wall_s": 23.4,
+              "sim_steps": 161,
+              "sim_time_s": 8.05
+            },
+            {
+              "trial": 21,
+              "selected_prompts": [
+                "cream cheese",
+                "small blue box",
+                "stove knob",
+                "stove"
+              ],
+              "wrist_verify": [
+                {
+                  "name": "cream cheese",
+                  "agent_conf": 0.05,
+                  "n_cands": 1,
+                  "reply": "The image shows a single crop, labeled \"1\", which contains a blue box with a circular logo. The text on the box is blurry but appears to say \"Philadelphia\" \u2014 a well-known brand of cream cheese.\n\nAlthough the text is not perfectly clear, the shape, color, and partial legibility of the label strongly suggest it is Philadelphia cream cheese.\n\nTherefore, the cream cheese is in crop number 1.\n\nANSWER: 1",
+                  "answer": 1,
+                  "kept_agentview": true
+                }
+              ],
+              "instance_disambig": [
+                {
+                  "label": "cream cheese",
+                  "n_instances": 1,
+                  "how": "geometry:skipped (one instance)"
+                }
+              ],
+              "validator_actions": [
+                {
+                  "event": "track_strongest_phrase",
+                  "from": "cream cheese",
+                  "to": "small blue box",
+                  "key": "keypoint_label"
+                }
+              ],
+              "bt_yaml": "task: Push the cream cheese to the front of the stove\nlabel_corrections:\n  small blue box: cream cheese\ntree:\n  type: sequence\n  children:\n  - type: push_object\n    params:\n      keypoint_label: cream cheese\n      target_label: stove\n      force_limit: 15\nverify:\n  all:\n  - pred: near\n    obj: cream cheese\n    target: stove\n    max_dist_m: 0.25\n",
+              "planner": "openai:MIRALABS/Qwen3.8-27B-W4A16-AutoRound",
+              "step_events": [
+                {
+                  "i": 0,
+                  "type": "push_object",
+                  "label": "small blue box",
+                  "t0": 1796764974.6766865,
+                  "step0": 12,
+                  "t1": 1796764977.899975,
+                  "step1": 139,
+                  "ok": true
+                }
+              ],
+              "tree_runs": [
+                {
+                  "reattempts": 0,
+                  "no_handler": [],
+                  "ok": true
+                }
+              ],
+              "final_binding": {
+                "stove knob": [
+                  -0.39290981969700667,
+                  0.19973916884168286,
+                  0.9510784901815159
+                ],
+                "stove": [
+                  -0.23216126429615802,
+                  0.20224240178507694,
+                  0.9263650689681631
+                ],
+                "cream cheese": [
+                  -0.04853144971213269,
+                  0.1259376349224529,
+                  0.9190312361655175
+                ],
+                "small blue box": [
+                  -0.04853144971213269,
+                  0.1259376349224529,
+                  0.9190312361655175
+                ]
+              },
+              "success": true,
+              "terminal_state": {
+                "joints": {
+                  "robot0_joint1": 0.15563,
+                  "robot0_joint2": 0.56445,
+                  "robot0_joint3": 0.18078,
+                  "robot0_joint4": -1.8834,
+                  "robot0_joint5": -0.11461,
+                  "robot0_joint6": 2.38326,
+                  "robot0_joint7": 1.18296,
+                  "gripper0_finger_joint1": 0.04,
+                  "gripper0_finger_joint2": -0.03996,
+                  "wooden_cabinet_1_top_level": 0.0,
+                  "wooden_cabinet_1_middle_level": 0.0,
+                  "wooden_cabinet_1_bottom_level": 0.0,
+                  "flat_stove_1_button": 0.0
+                },
+                "bodies": {
+                  "akita_black_bowl_1_main": [
+                    -0.1385,
+                    0.07,
+                    0.8984
+                  ],
+                  "cream_cheese_1_main": [
+                    -0.0878,
+                    0.2187,
+                    0.9089
+                  ],
+                  "wine_bottle_1_main": [
+                    -0.1944,
+                    -0.0416,
+                    0.8989
+                  ],
+                  "plate_1_main": [
+                    0.052,
+                    -0.015,
+                    0.9025
+                  ]
+                }
+              },
+              "t_plan_s": 11.833,
+              "n_llm_calls": 3,
+              "t_perception_s": 5.399,
+              "n_detect_calls": 12,
+              "n_sam3_prompts": 35,
+              "t_wall_s": 20.13,
+              "sim_steps": 169,
+              "sim_time_s": 8.45
+            },
+            {
+              "trial": 22,
+              "selected_prompts": [
+                "cream cheese",
+                "small blue box",
+                "stove knob",
+                "stove"
+              ],
+              "wrist_verify": [
+                {
+                  "name": "cream cheese",
+                  "agent_conf": 0.05,
+                  "n_cands": 1,
+                  "reply": " blurry and difficult to read, but it appears to be a brand name or product type. However, there is no clear indication that this is cream cheese. The packaging looks more like a small box of something else, possibly a condiment or a small food item, but not definitively cream cheese.\n\nSince the instruction is to read printed labels on the packages and determine which number is the cream cheese, and the only package shown (number 1) does not clearly identify itself as cream cheese, we must conclude that none of the shown items is definitively cream cheese based on the visible label.\n\nANSWER: 0",
+                  "answer": 0
+                }
+              ],
+              "instance_disambig": [
+                {
+                  "label": "cream cheese",
+                  "n_instances": 1,
+                  "how": "geometry:skipped (one instance)"
+                }
+              ],
+              "bt_yaml": "task: Push the cream cheese to the front of the stove\nlabel_corrections:\n  cream cheese: small blue box\ntree:\n  type: sequence\n  children:\n  - type: push_object\n    params:\n      keypoint_label: small blue box\n      target_label: stove\n      force_limit: 15\nverify:\n  all:\n  - pred: near\n    obj: small blue box\n    target: stove\n    max_dist_m: 0.25\n",
+              "planner": "openai:MIRALABS/Qwen3.8-27B-W4A16-AutoRound",
+              "step_events": [
+                {
+                  "i": 0,
+                  "type": "push_object",
+                  "label": "small blue box",
+                  "t0": 1796764997.9009376,
+                  "step0": 12,
+                  "t1": 1796765004.4460957,
+                  "step1": 253,
+                  "ok": true
+                }
+              ],
+              "tree_runs": [
+                {
+                  "reattempts": 0,
+                  "no_handler": [],
+                  "ok": true
+                }
+              ],
+              "final_binding": {
+                "stove knob": [
+                  -0.3882729568246386,
+                  0.20563159207218207,
+                  0.9515702994964086
+                ],
+                "stove": [
+                  -0.22600782504269074,
+                  0.20781446331572256,
+                  0.9263567234891075
+                ],
+                "cream cheese": [
+                  -0.053582729853517086,
+                  0.12324965806873148,
+                  0.9190365064620485
+                ],
+                "small blue box": [
+                  -0.053582729853517086,
+                  0.12324965806873148,
+                  0.9190365064620485
+                ]
+              },
+              "success": true,
+              "terminal_state": {
+                "joints": {
+                  "robot0_joint1": 0.15906,
+                  "robot0_joint2": 0.58311,
+                  "robot0_joint3": 0.17909,
+                  "robot0_joint4": -1.8492,
+                  "robot0_joint5": -0.11548,
+                  "robot0_joint6": 2.36767,
+                  "robot0_joint7": 1.18266,
+                  "gripper0_finger_joint1": 0.04,
+                  "gripper0_finger_joint2": -0.03996,
+                  "wooden_cabinet_1_top_level": 0.0,
+                  "wooden_cabinet_1_middle_level": 0.0,
+                  "wooden_cabinet_1_bottom_level": 0.0,
+                  "flat_stove_1_button": 0.0
+                },
+                "bodies": {
+                  "akita_black_bowl_1_main": [
+                    -0.1167,
+                    0.1219,
+                    0.9008
+                  ],
+                  "cream_cheese_1_main": [
+                    -0.0777,
+                    0.2001,
+                    0.9089
+                  ],
+                  "wine_bottle_1_main": [
+                    -0.1911,
+                    -0.0503,
+                    0.8989
+                  ],
+                  "plate_1_main": [
+                    0.0424,
+                    -0.0146,
+                    0.9025
+                  ]
+                }
+              },
+              "t_plan_s": 13.746,
+              "n_llm_calls": 3,
+              "t_perception_s": 5.891,
+              "n_detect_calls": 12,
+              "n_sam3_prompts": 35,
+              "t_wall_s": 25.76,
+              "sim_steps": 283,
+              "sim_time_s": 14.15
+            },
+            {
+              "trial": 23,
+              "selected_prompts": [
+                "cream cheese",
+                "small blue box",
+                "stove knob",
+                "stove"
+              ],
+              "wrist_verify": [
+                {
+                  "name": "cream cheese",
+                  "agent_conf": 0.05,
+                  "n_cands": 1,
+                  "reply": "\nIn real-world contexts, people recognize Philadelphia as cream cheese. But per the instruction \u201cRead printed labels\u201d, if we can\u2019t read \u201ccream cheese\u201d on the label, maybe we should say 0.\n\nHowever, looking again at the image \u2014 the logo is the classic Philadelphia cream cheese logo: a blue box with a white oval containing the word \u201cPhiladelphia\u201d in script. While the text is blurry, the design is unmistakable to most people.\n\nGiven that this is likely a test of recognition rather than perfect OCR, and since there\u2019s only one item, and it\u2019s almost certainly cream cheese, I\u2019ll go with 1.\n\nANSWER: 1",
+                  "answer": 1,
+                  "kept_agentview": true
+                }
+              ],
+              "instance_disambig": [
+                {
+                  "label": "cream cheese",
+                  "n_instances": 1,
+                  "how": "geometry:skipped (one instance)"
+                }
+              ],
+              "validator_actions": [
+                {
+                  "event": "track_strongest_phrase",
+                  "from": "cream cheese",
+                  "to": "small blue box",
+                  "key": "keypoint_label"
+                }
+              ],
+              "bt_yaml": "task: Push the cream cheese to the front of the stove\ntree:\n  type: sequence\n  children:\n  - type: push_object\n    params:\n      keypoint_label: cream cheese\n      target_label: stove\n      force_limit: 15\n",
+              "planner": "openai:MIRALABS/Qwen3.8-27B-W4A16-AutoRound",
+              "step_events": [
+                {
+                  "i": 0,
+                  "type": "push_object",
+                  "label": "small blue box",
+                  "t0": 1796765030.107263,
+                  "step0": 12,
+                  "t1": 1796765040.4010854,
+                  "step1": 322,
+                  "ok": true
+                }
+              ],
+              "tree_runs": [
+                {
+                  "reattempts": 0,
+                  "no_handler": [],
+                  "ok": true
+                }
+              ],
+              "final_binding": {
+                "stove knob": [
+                  -0.3885538536292841,
+                  0.20638574964493905,
+                  0.9513307944045273
+                ],
+                "stove": [
+                  -0.22843436220882984,
+                  0.2092197971362393,
+                  0.9263587318031977
+                ],
+                "cream cheese": [
+                  -0.020084628203063004,
+                  0.13782466517257697,
+                  0.9190044561054526
+                ],
+                "small blue box": [
+                  -0.020084628203063004,
+                  0.13782466517257697,
+                  0.9190044561054526
+                ]
+              },
+              "success": true,
+              "terminal_state": {
+                "joints": {
+                  "robot0_joint1": 0.15869,
+                  "robot0_joint2": 0.57392,
+                  "robot0_joint3": 0.18084,
+                  "robot0_joint4": -1.88427,
+                  "robot0_joint5": -0.11786,
+                  "robot0_joint6": 2.39338,
+                  "robot0_joint7": 1.18844,
+                  "gripper0_finger_joint1": 0.04,
+                  "gripper0_finger_joint2": -0.03997,
+                  "wooden_cabinet_1_top_level": 0.0,
+                  "wooden_cabinet_1_middle_level": 0.0,
+                  "wooden_cabinet_1_bottom_level": 0.0,
+                  "flat_stove_1_button": 0.0
+                },
+                "bodies": {
+                  "akita_black_bowl_1_main": [
+                    -0.0848,
+                    0.0097,
+                    0.8984
+                  ],
+                  "cream_cheese_1_main": [
+                    -0.0549,
+                    0.2102,
+                    0.9213
+                  ],
+                  "wine_bottle_1_main": [
+                    -0.2008,
+                    -0.0552,
+                    0.8989
+                  ],
+                  "plate_1_main": [
+                    0.0474,
+                    -0.0178,
+                    0.9025
+                  ]
+                }
+              },
+              "t_plan_s": 20.87,
+              "n_llm_calls": 3,
+              "t_perception_s": 7.637,
+              "n_detect_calls": 16,
+              "n_sam3_prompts": 51,
+              "t_wall_s": 35.28,
+              "sim_steps": 352,
+              "sim_time_s": 17.6
+            },
+            {
+              "trial": 24,
+              "selected_prompts": [
+                "cream cheese",
+                "small blue box",
+                "stove knob",
+                "stove"
+              ],
+              "wrist_verify": [
+                {
+                  "name": "cream cheese",
+                  "agent_conf": 0.05,
+                  "n_cands": 1,
+                  "reply": "The image shows a single crop, labeled \"1\", which contains a blue box. The text on the box is blurry but appears to say \"BUTTER\" or something similar, not \"cream cheese\". There are no other numbered crops provided in the image.\n\nSince the only visible package (number 1) does not clearly show a label for cream cheese, and no other options are presented, we must conclude that none of the shown items is the cream cheese.\n\nANSWER: 0",
+                  "answer": 0
+                }
+              ],
+              "instance_disambig": [
+                {
+                  "label": "cream cheese",
+                  "n_instances": 1,
+                  "how": "geometry:skipped (one instance)"
+                }
+              ],
+              "bt_yaml": "task: Push the cream cheese to the front of the stove\nlabel_corrections:\n  cream cheese: small blue box\ntree:\n  type: sequence\n  children:\n  - type: push_object\n    params:\n      keypoint_label: small blue box\n      target_label: stove\n      force_limit: 15\nverify:\n  all:\n  - pred: near\n    obj: small blue box\n    target: stove\n    max_dist_m: 0.25\n",
+              "planner": "openai:MIRALABS/Qwen3.8-27B-W4A16-AutoRound",
+              "step_events": [
+                {
+                  "i": 0,
+                  "type": "push_object",
+                  "label": "small blue box",
+                  "t0": 1796765057.9599361,
+                  "step0": 12,
+                  "t1": 1796765063.0270674,
+                  "step1": 121,
+                  "ok": true
+                }
+              ],
+              "tree_runs": [
+                {
+                  "reattempts": 0,
+                  "no_handler": [],
+                  "ok": true
+                }
+              ],
+              "final_binding": {
+                "stove knob": [
+                  -0.3962397983526216,
+                  0.21352337084528117,
+                  0.9603688701892822
+                ],
+                "stove": [
+                  -0.23233708852667767,
+                  0.21473156149944217,
+                  0.9263650680540555
+                ],
+                "cream cheese": [
+                  -0.02921613682846086,
+                  0.12907571665728193,
+                  0.919012024728092
+                ],
+                "small blue box": [
+                  -0.02921613682846086,
+                  0.12907571665728193,
+                  0.919012024728092
+                ]
+              },
+              "success": false,
+              "terminal_state": {
+                "joints": {
+                  "robot0_joint1": 0.15466,
+                  "robot0_joint2": 0.5821,
+                  "robot0_joint3": 0.17406,
+                  "robot0_joint4": -1.8605,
+                  "robot0_joint5": -0.11326,
+                  "robot0_joint6": 2.37836,
+                  "robot0_joint7": 1.17322,
+                  "gripper0_finger_joint1": 0.04,
+                  "gripper0_finger_joint2": -0.03996,
+                  "wooden_cabinet_1_top_level": 0.0,
+                  "wooden_cabinet_1_middle_level": 0.0,
+                  "wooden_cabinet_1_bottom_level": 0.0,
+                  "flat_stove_1_button": 0.0
+                },
+                "bodies": {
+                  "akita_black_bowl_1_main": [
+                    -0.0977,
+                    0.0102,
+                    0.8984
+                  ],
+                  "cream_cheese_1_main": [
+                    -0.0955,
+                    0.2237,
+                    0.9089
+                  ],
+                  "wine_bottle_1_main": [
+                    -0.1914,
+                    -0.044,
+                    0.8989
+                  ],
+                  "plate_1_main": [
+                    0.079,
+                    -0.0161,
+                    0.9025
+                  ]
+                }
+              },
+              "t_plan_s": 12.71,
+              "n_llm_calls": 3,
+              "t_perception_s": 6.278,
+              "n_detect_calls": 12,
+              "n_sam3_prompts": 35,
+              "t_wall_s": 22.16,
+              "sim_steps": 151,
+              "sim_time_s": 7.55
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
