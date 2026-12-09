@@ -1,7 +1,19 @@
 # 848xproject
 
 Training-free, language-guided robotic manipulation: from VoxPoser to SPARK. This repository collects the code behind our project.
-Everything here is simulation only and uses local open-weight models (no paid APIs).
+All robot experiments run in simulation. The historical held-out comparison used a local open-weight model. This branch also evaluates SPARK's voxel avoidance map with a metered GPT planner on LIBERO-PRO. [Avoidance results and videos](results/avoidance-gpt/README.md) · [Run instructions](spark/docs/AVOIDANCE.md)
+
+## The 229/250 branch
+
+`spark-229-visual-skills` contains the SPARK implementation that scored **229/250** on the ten LIBERO-PRO Goal tasks. Add `--visual-skills bowl plate_drawer stove rack` to the ordinary runner to enable its four instruction-specific controllers. Five task IDs use those controllers and five use the original Qwen planner. The previous policy scored **141/250** on the same initial states. [Scorecard](results/score-improvement/SCORE.md) · [Side-by-side recordings](results/score-improvement/matched-state25/README.md)
+
+To verify 229 from the published simulator records on a CPU, run:
+
+```bash
+python3 spark/scripts/summarize_visual_skills.py --root results/score-improvement --require-complete
+```
+
+The separate `moving-destination` branch contains the task-independent interruption and recovery experiments. [Dynamic experiment and results](https://github.com/parthav1/848xproject/tree/moving-destination/results/moving-destination)
 
 Hassan's placement study evaluates geometric alignment on the bowl and rack, then moves the bowl halfway through transport to compare visual retargeting with cached and refreshed avoidance maps. [Official results and figures](results/placement_eval/README.md) · [Simulator recordings](results/placement_eval/media/README.md)
 
@@ -29,6 +41,8 @@ All clips are real recorded simulator episodes (annotation labels only are drawn
 | VoxPoser port | SPARK | Ours (part-aware grounding + closed-loop push) |
 |---|---|---|
 | 26/250 | 116/250 | **141/250** |
+
+A follow-up reran all 250 episodes on the same split with four instruction-specific RGB-D skills and the original Qwen planner for other instructions. It scored **229/250 (91.6%)**. The skills accounted for 87 of the 88 additional successes and passed 24/25 trials on five newly sampled layouts. [Follow-up results and simulator recordings](results/score-improvement/README.md)
 
 Per task: [`results/heldout_per_task.csv`](results/heldout_per_task.csv). Paired by state: 26 states where only ours succeeds (t0 6, t3 3, t5 16, t7 1) vs 1 where only SPARK does (t7), sign test p = 4e-7.
 Seven of ten tasks have unchanged aggregate counts; the gain is concentrated in t0, t3 and t5. On t5 the "ours" arm also has part-aware grounding on, so +16 is both changes together.

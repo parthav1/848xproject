@@ -1,0 +1,43 @@
+{
+  "state": 3,
+  "arm": "raised",
+  "target_m": [
+    -0.3528646574871493,
+    -0.03643290222167466,
+    1.0138754774203294
+  ],
+  "start_hand_m": [
+    -0.07413302851604063,
+    -0.03585980812013157,
+    1.0062493598543967
+  ],
+  "start_hash": "e6ab2b5fdc372669b9d1241313d7c1dace66bfec545709b763d83d55baa51b5f",
+  "setup_max_allowed_shift_m": 0.002,
+  "stage_error_m": 0.007752088173233156,
+  "setup_bottle_shift_m": 1.587618925213974e-14,
+  "start_bottle_tilt_deg": 0.000712319475632005,
+  "valid_stage": true,
+  "clean_reach": true,
+  "goal_error_m": 0.0014659110877554954,
+  "end_of_move_hand_m": [
+    -0.3540133751408293,
+    -0.0363818962845341,
+    1.0147847306654183
+  ],
+  "transit_controls": 57,
+  "physics_step_s": 0.002,
+  "transit_physics_steps": 1425,
+  "physics_steps_with_bottle_contact": 0,
+  "contact_during_hold_steps": 0,
+  "contact_geometry_pairs": [],
+  "peak_bottle_displacement_m": 1.5876263553932935e-14,
+  "final_bottle_tilt_deg": 0.000712319475632005,
+  "peak_bottle_tilt_deg": 0.000712319475632005,
+  "requested_height_m": 1.2138754774203293,
+  "waypoint_errors_m": [
+    0.0037384899564221023,
+    0.0034035176416883036
+  ],
+  "avoidance": [],
+  "max_initial_qpos_qvel_diff": 0.0
+}

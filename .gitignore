@@ -1,5 +1,7 @@
 # Size constraint
 RLBench
+/runs/avoidance-gpt-v1/
+/runs/frontier_costs.sqlite*
 
 # Byte-compiled / optimized / DLL files
 __pycache__/

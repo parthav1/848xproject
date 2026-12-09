@@ -1,0 +1,22 @@
+{
+  "state": 1,
+  "arm": "raised",
+  "target_m": [
+    -0.3529292803249223,
+    -0.06130445665806756,
+    1.0138754774203294
+  ],
+  "start_hand_m": [
+    -0.07087745613981664,
+    -0.06043200215373281,
+    1.094313313079274
+  ],
+  "start_hash": "dea23a0db977955bad810b5cd01a3af79e46c8d7e140afdb9ff0353b5c03f659",
+  "setup_max_allowed_shift_m": 0.002,
+  "stage_error_m": 0.08046873035436868,
+  "setup_bottle_shift_m": 1.5876213513987997e-14,
+  "start_bottle_tilt_deg": 0.000712319475632005,
+  "valid_stage": false,
+  "clean_reach": false,
+  "max_initial_qpos_qvel_diff": 0.0
+}

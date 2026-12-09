@@ -5,7 +5,21 @@ VoxPoser-style voxel map built from the same depth frames SPARK already uses. Th
 place then follows a path that keeps clear of obstacles. Keypoints still decide the goal. Everything is off unless
 you pass `--avoidance`, and with the flag off a run is identical to the baseline, prompt included.
 
-Design spec: the team's `spark_avoidance_spec.md` (steps 2-7 are implemented; step 8, the distractor evaluation, is not).
+The standard benchmark uses the original LIBERO-PRO scenes. The development distractor test places an existing bottle in the approach to the plate on task 1. [GPT/SAM3 results, videos and costs](../../results/avoidance-gpt/README.md)
+
+## Run the metered evaluation on UMIACS
+
+From `/fs/nexus-projects/Drone_VO/848x` on this branch, the following commands use the prepared simulator, real SAM3 masks and GPT-6.2 Sol. The Slurm jobs load the project's `.env` key. Completed episodes are reused.
+
+```bash
+sbatch --array=1,2,8,9 spark/slurm/avoidance_ab.sbatch
+sbatch --array=1 --export=ALL,SCENE=clutter,OFF=0,N=3 spark/slurm/avoidance_ab.sbatch
+PYTHONPATH=spark/src python3 -m spark_bench.frontier_openai --costs
+```
+
+Standard runs cover Goal tasks 1, 2, 8 and 9 on states 0–4 in both arms (40 episodes). The bottle test covers task 1 on states 0–2 (six episodes). Both arms use `--push-servo --iou-dedupe`, the branch's default task hints and perception prompts, and strict terminal scoring. The map-on arm adds `--avoidance`, which enables path planning and describes the path options in the GPT prompt. Each episode generates a fresh plan. The historical 250-episode benchmark used a different prompt configuration and different states.
+
+The shared ledger enforces a **$3.75 cumulative avoidance cap** and a **$5 cumulative project cap**, including prior GPT tests. Raw scores, frames and maps are under `runs/avoidance-gpt-v1/{standard,clutter}/{base,avoid}/taskN/stateS/`. To use another prepared checkout, export `SPARK_CHECKOUT`, install the complete `spark/src/` overlay after applying the historical patch, and set up its simulator environment as below.
 
 ## 1. Install into your SPARK tree
 
@@ -37,7 +51,7 @@ export SPARK_LLM_MODEL=<GPT model>       # must accept image input and temperatu
 bash scripts/run_avoidance.sh 1 0 5      # task 1, states 0-4, arms "base avoid"
 ```
 
-On Slurm (one array index per task; edit the account / partition / path at the top first):
+On Slurm, the project launcher uses the metered configuration above. For the four pick/place tasks:
 
 ```bash
 sbatch --export=ALL --array=1,2,8,9 spark/slurm/avoidance_ab.sbatch      # pick/place tasks, states 0-4
@@ -92,8 +106,7 @@ Other flags: `--avoidance-resolution`, `--avoidance-w-avoid` (0 = shortest path 
 - The planned path protects the hand (plus the held object as a sphere), not the arm.
 - Faces no camera sees count as free space unless `--avoidance-unknown-as-occupied`.
 - Mid-motion scene-diff monitoring covers only the last segment of a planned move.
-- In the unmodified LIBERO-PRO scenes the straight line to the target was never blocked (probe: 0/36). Gains, if any,
-  should come from cluttered scenes; the distractor evaluation of spec step 8 (with GPT and SAM3) is not built yet.
-  The smoke test's distractor (12 episodes, no LLM) is only a first sign.
+- In the unmodified LIBERO-PRO scenes the straight line to the target was never blocked in the original 36-case probe.
+  The native `--avoidance-distractor` fixture places the existing wine bottle along the hand-to-plate approach before the policy observes the scene. The bowl and plate occupy the midpoint in some states. A deterministic search for clear tabletop space placed the bottle 20% of the way along the projected approach in all three states, with lateral offsets of 0, 0 and −1 cm. It settled for 20 control steps. Simulator state sets up and measures the scene; SAM3 supplies the policy's object masks. Contact telemetry samples robot–bottle contact at control-step boundaries and can miss shorter contacts.
 - The held object is a sphere around the hand; a long object (wine bottle) hangs below it.
 - A plan takes 0.04-0.6 s on these scenes (pure-Python A*); a wall-like obstacle across the workspace can take ~7 s.

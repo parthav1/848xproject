@@ -1,0 +1,17 @@
+{
+  "task": 2,
+  "state": 25,
+  "instruction": "put the wine bottle in the bowl",
+  "init_state_sha256": "ea0d743e1ea83b9a0d5b705f535d489e4f5eb5e547b107e3e4cfc9c615e2f8f7",
+  "horizon": 2000,
+  "historical_success": false,
+  "skill_success": true,
+  "historical_controls": 1009,
+  "skill_controls": 204,
+  "skill_fingerprint": "d2e7383fb1dd9155377b4a552476c23301c5b21a43e8785349cc6e61a52ad43d",
+  "frame_selection": "Simultaneous control time; preceding captured frame; terminal frames held.",
+  "first_shown_step": 12,
+  "control_steps_per_frame": 4,
+  "fps": 12,
+  "openai_cost_usd": 0
+}

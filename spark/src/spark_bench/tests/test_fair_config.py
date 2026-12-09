@@ -9,7 +9,7 @@ KEPT = {
     'trace_dir', 'trace_frames',
     # perception arms (headline: adaptive + wrist verify + relation bind; language-only control)
     'use_gemini_prompts', 'no_bddl_hints', 'adaptive_prompts', 'adaptive_k', 'iou_dedupe', 'vote_places', 'language_only',
-    'wrist_verify', 'relation_bind',
+    'wrist_verify', 'relation_bind', 'visual_skills',
     # verify-and-adapt arm of the fixed-plan displacement result (LIBERO-Dyn: --event-captures --scene-diff
     # --layered-recovery)
     'pre_close_retarget_min_cm', 'event_captures', 'scene_diff', 'retarget_max_cm', 'scene_diff_moved_cm',
@@ -30,7 +30,7 @@ KEPT = {
     # dense avoidance map for the free-space moves (libero_pro/avoidance/, docs/AVOIDANCE.md)
     'avoidance', 'avoidance_prompt', 'avoidance_resolution', 'avoidance_margin', 'avoidance_w_avoid',
     'avoidance_planner', 'avoidance_unknown_as_occupied', 'avoidance_on_fail', 'avoidance_waypoint_steps',
-    'avoidance_log_dir',
+    'avoidance_log_dir', 'avoidance_distractor',
 }
 
 

@@ -1,0 +1,25 @@
+{
+  "task": 7,
+  "state": 32,
+  "instruction": "Turn off the stove",
+  "policy": "stove",
+  "fingerprint": "c1c6061574be0c82daafb42e2a923a7252bc2a0337f4a84571b0f5ee26bc1bc3",
+  "init_state_sha256": "8b8ce0e80d3626e087754a3273cbcf837ef0e6bc6cd48db0f0c9e27c8673334b",
+  "success": true,
+  "controls": 236,
+  "details": {
+    "visual_skill": "stove",
+    "stove_fin_visible": true,
+    "visual_fin_m": [
+      -0.41325893653411294,
+      0.2016239029877038,
+      0.960382233528389
+    ],
+    "visual_axis": [
+      -0.9997110344200034,
+      0.02403846207407606
+    ],
+    "observed_off_angle_rad": 0.024040777771118318,
+    "commanded_clockwise_rad": 0.5
+  }
+}

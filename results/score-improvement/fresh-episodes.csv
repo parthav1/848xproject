@@ -1,0 +1,251 @@
+task,state,success,source,controls,llm_calls,error,file
+0,25,True,new native Qwen,238,2,,results/score-improvement/native-qwen/task0/goal.json
+0,26,True,new native Qwen,240,2,,results/score-improvement/native-qwen/task0/goal.json
+0,27,True,new native Qwen,243,2,,results/score-improvement/native-qwen/task0/goal.json
+0,28,True,new native Qwen,237,2,,results/score-improvement/native-qwen/task0/goal.json
+0,29,True,new native Qwen,245,2,,results/score-improvement/native-qwen/task0/goal.json
+0,30,True,new native Qwen,242,2,,results/score-improvement/native-qwen/task0/goal.json
+0,31,True,new native Qwen,252,2,,results/score-improvement/native-qwen/task0/goal.json
+0,32,True,new native Qwen,239,2,,results/score-improvement/native-qwen/task0/goal.json
+0,33,True,new native Qwen,239,2,,results/score-improvement/native-qwen/task0/goal.json
+0,34,True,new native Qwen,239,2,,results/score-improvement/native-qwen/task0/goal.json
+0,35,True,new native Qwen,240,2,,results/score-improvement/native-qwen/task0/goal.json
+0,36,True,new native Qwen,241,2,,results/score-improvement/native-qwen/task0/goal.json
+0,37,True,new native Qwen,250,2,,results/score-improvement/native-qwen/task0/goal.json
+0,38,True,new native Qwen,243,2,,results/score-improvement/native-qwen/task0/goal.json
+0,39,True,new native Qwen,252,2,,results/score-improvement/native-qwen/task0/goal.json
+0,40,True,new native Qwen,249,2,,results/score-improvement/native-qwen/task0/goal.json
+0,41,True,new native Qwen,238,2,,results/score-improvement/native-qwen/task0/goal.json
+0,42,True,new native Qwen,237,2,,results/score-improvement/native-qwen/task0/goal.json
+0,43,True,new native Qwen,244,2,,results/score-improvement/native-qwen/task0/goal.json
+0,44,True,new native Qwen,241,2,,results/score-improvement/native-qwen/task0/goal.json
+0,45,True,new native Qwen,245,2,,results/score-improvement/native-qwen/task0/goal.json
+0,46,True,new native Qwen,238,2,,results/score-improvement/native-qwen/task0/goal.json
+0,47,True,new native Qwen,240,2,,results/score-improvement/native-qwen/task0/goal.json
+0,48,True,new native Qwen,245,2,,results/score-improvement/native-qwen/task0/goal.json
+0,49,True,new native Qwen,239,2,,results/score-improvement/native-qwen/task0/goal.json
+1,25,True,new native Qwen,557,2,,results/score-improvement/native-qwen/task1/goal.json
+1,26,True,new native Qwen,1081,2,,results/score-improvement/native-qwen/task1/goal.json
+1,27,True,new native Qwen,579,2,,results/score-improvement/native-qwen/task1/goal.json
+1,28,True,new native Qwen,557,2,,results/score-improvement/native-qwen/task1/goal.json
+1,29,True,new native Qwen,1081,2,,results/score-improvement/native-qwen/task1/goal.json
+1,30,True,new native Qwen,573,2,,results/score-improvement/native-qwen/task1/goal.json
+1,31,True,new native Qwen,555,2,,results/score-improvement/native-qwen/task1/goal.json
+1,32,True,new native Qwen,550,2,,results/score-improvement/native-qwen/task1/goal.json
+1,33,True,new native Qwen,1085,2,,results/score-improvement/native-qwen/task1/goal.json
+1,34,True,new native Qwen,568,2,,results/score-improvement/native-qwen/task1/goal.json
+1,35,True,new native Qwen,569,2,,results/score-improvement/native-qwen/task1/goal.json
+1,36,True,new native Qwen,1085,2,,results/score-improvement/native-qwen/task1/goal.json
+1,37,True,new native Qwen,579,2,,results/score-improvement/native-qwen/task1/goal.json
+1,38,True,new native Qwen,571,2,,results/score-improvement/native-qwen/task1/goal.json
+1,39,True,new native Qwen,565,2,,results/score-improvement/native-qwen/task1/goal.json
+1,40,True,new native Qwen,581,2,,results/score-improvement/native-qwen/task1/goal.json
+1,41,True,new native Qwen,574,2,,results/score-improvement/native-qwen/task1/goal.json
+1,42,True,new native Qwen,571,2,,results/score-improvement/native-qwen/task1/goal.json
+1,43,True,new native Qwen,552,2,,results/score-improvement/native-qwen/task1/goal.json
+1,44,True,new native Qwen,575,2,,results/score-improvement/native-qwen/task1/goal.json
+1,45,True,new native Qwen,908,2,,results/score-improvement/native-qwen/task1/goal.json
+1,46,True,new native Qwen,567,2,,results/score-improvement/native-qwen/task1/goal.json
+1,47,True,new native Qwen,1067,2,,results/score-improvement/native-qwen/task1/goal.json
+1,48,True,new native Qwen,555,2,,results/score-improvement/native-qwen/task1/goal.json
+1,49,True,new native Qwen,1076,2,,results/score-improvement/native-qwen/task1/goal.json
+2,25,True,new native visual skill,204,0,,results/score-improvement/native-skills/task2/goal.json
+2,26,True,new native visual skill,204,0,,results/score-improvement/native-skills/task2/goal.json
+2,27,True,new native visual skill,205,0,,results/score-improvement/native-skills/task2/goal.json
+2,28,True,new native visual skill,214,0,,results/score-improvement/native-skills/task2/goal.json
+2,29,True,new native visual skill,210,0,,results/score-improvement/native-skills/task2/goal.json
+2,30,True,new native visual skill,207,0,,results/score-improvement/native-skills/task2/goal.json
+2,31,True,new native visual skill,209,0,,results/score-improvement/native-skills/task2/goal.json
+2,32,True,new native visual skill,211,0,,results/score-improvement/native-skills/task2/goal.json
+2,33,True,new native visual skill,201,0,,results/score-improvement/native-skills/task2/goal.json
+2,34,True,new native visual skill,204,0,,results/score-improvement/native-skills/task2/goal.json
+2,35,True,new native visual skill,210,0,,results/score-improvement/native-skills/task2/goal.json
+2,36,True,new native visual skill,204,0,,results/score-improvement/native-skills/task2/goal.json
+2,37,True,new native visual skill,205,0,,results/score-improvement/native-skills/task2/goal.json
+2,38,True,new native visual skill,206,0,,results/score-improvement/native-skills/task2/goal.json
+2,39,True,new native visual skill,215,0,,results/score-improvement/native-skills/task2/goal.json
+2,40,True,new native visual skill,211,0,,results/score-improvement/native-skills/task2/goal.json
+2,41,True,new native visual skill,207,0,,results/score-improvement/native-skills/task2/goal.json
+2,42,True,new native visual skill,204,0,,results/score-improvement/native-skills/task2/goal.json
+2,43,True,new native visual skill,213,0,,results/score-improvement/native-skills/task2/goal.json
+2,44,True,new native visual skill,206,0,,results/score-improvement/native-skills/task2/goal.json
+2,45,True,new native visual skill,209,0,,results/score-improvement/native-skills/task2/goal.json
+2,46,True,new native visual skill,206,0,,results/score-improvement/native-skills/task2/goal.json
+2,47,True,new native visual skill,209,0,,results/score-improvement/native-skills/task2/goal.json
+2,48,True,new native visual skill,211,0,,results/score-improvement/native-skills/task2/goal.json
+2,49,True,new native visual skill,210,0,,results/score-improvement/native-skills/task2/goal.json
+3,25,True,new native Qwen,1070,3,,results/score-improvement/native-qwen/task3/goal.json
+3,26,True,new native Qwen,1059,3,,results/score-improvement/native-qwen/task3/goal.json
+3,27,True,new native Qwen,1057,3,,results/score-improvement/native-qwen/task3/goal.json
+3,28,True,new native Qwen,1220,3,,results/score-improvement/native-qwen/task3/goal.json
+3,29,True,new native Qwen,1267,3,,results/score-improvement/native-qwen/task3/goal.json
+3,30,True,new native Qwen,1058,3,,results/score-improvement/native-qwen/task3/goal.json
+3,31,True,new native Qwen,1064,3,,results/score-improvement/native-qwen/task3/goal.json
+3,32,True,new native Qwen,1055,3,,results/score-improvement/native-qwen/task3/goal.json
+3,33,True,new native Qwen,1063,3,,results/score-improvement/native-qwen/task3/goal.json
+3,34,True,new native Qwen,1052,3,,results/score-improvement/native-qwen/task3/goal.json
+3,35,True,new native Qwen,1239,3,,results/score-improvement/native-qwen/task3/goal.json
+3,36,True,new native Qwen,1057,3,,results/score-improvement/native-qwen/task3/goal.json
+3,37,True,new native Qwen,1074,3,,results/score-improvement/native-qwen/task3/goal.json
+3,38,True,new native Qwen,1058,3,,results/score-improvement/native-qwen/task3/goal.json
+3,39,True,new native Qwen,1183,3,,results/score-improvement/native-qwen/task3/goal.json
+3,40,True,new native Qwen,1056,3,,results/score-improvement/native-qwen/task3/goal.json
+3,41,True,new native Qwen,1065,3,,results/score-improvement/native-qwen/task3/goal.json
+3,42,True,new native Qwen,1055,3,,results/score-improvement/native-qwen/task3/goal.json
+3,43,True,new native Qwen,1052,3,,results/score-improvement/native-qwen/task3/goal.json
+3,44,True,new native Qwen,1187,3,,results/score-improvement/native-qwen/task3/goal.json
+3,45,True,new native Qwen,1058,3,,results/score-improvement/native-qwen/task3/goal.json
+3,46,True,new native Qwen,1053,3,,results/score-improvement/native-qwen/task3/goal.json
+3,47,True,new native Qwen,1060,3,,results/score-improvement/native-qwen/task3/goal.json
+3,48,True,new native Qwen,1060,3,,results/score-improvement/native-qwen/task3/goal.json
+3,49,True,new native Qwen,1057,3,,results/score-improvement/native-qwen/task3/goal.json
+4,25,True,new native visual skill,312,0,,results/score-improvement/native-skills/task4/goal.json
+4,26,True,new native visual skill,433,0,,results/score-improvement/native-skills/task4/goal.json
+4,27,True,new native visual skill,440,0,,results/score-improvement/native-skills/task4/goal.json
+4,28,True,new native visual skill,308,0,,results/score-improvement/native-skills/task4/goal.json
+4,29,False,new native visual skill,1079,0,,results/score-improvement/native-skills/task4/goal.json
+4,30,True,new native visual skill,317,0,,results/score-improvement/native-skills/task4/goal.json
+4,31,True,new native visual skill,378,0,,results/score-improvement/native-skills/task4/goal.json
+4,32,True,new native visual skill,289,0,,results/score-improvement/native-skills/task4/goal.json
+4,33,True,new native visual skill,377,0,,results/score-improvement/native-skills/task4/goal.json
+4,34,True,new native visual skill,305,0,,results/score-improvement/native-skills/task4/goal.json
+4,35,True,new native visual skill,478,0,,results/score-improvement/native-skills/task4/goal.json
+4,36,True,new native visual skill,441,0,,results/score-improvement/native-skills/task4/goal.json
+4,37,True,new native visual skill,352,0,,results/score-improvement/native-skills/task4/goal.json
+4,38,True,new native visual skill,374,0,,results/score-improvement/native-skills/task4/goal.json
+4,39,True,new native visual skill,387,0,,results/score-improvement/native-skills/task4/goal.json
+4,40,False,new native visual skill,1087,0,,results/score-improvement/native-skills/task4/goal.json
+4,41,True,new native visual skill,296,0,,results/score-improvement/native-skills/task4/goal.json
+4,42,True,new native visual skill,306,0,,results/score-improvement/native-skills/task4/goal.json
+4,43,False,new native visual skill,1076,0,,results/score-improvement/native-skills/task4/goal.json
+4,44,True,new native visual skill,442,0,,results/score-improvement/native-skills/task4/goal.json
+4,45,False,new native visual skill,1078,0,,results/score-improvement/native-skills/task4/goal.json
+4,46,True,new native visual skill,381,0,,results/score-improvement/native-skills/task4/goal.json
+4,47,False,new native visual skill,293,0,,results/score-improvement/native-skills/task4/goal.json
+4,48,True,new native visual skill,295,0,,results/score-improvement/native-skills/task4/goal.json
+4,49,True,new native visual skill,298,0,,results/score-improvement/native-skills/task4/goal.json
+5,25,True,new native Qwen,532,3,,results/score-improvement/native-qwen/task5/goal.json
+5,26,True,new native Qwen,281,3,,results/score-improvement/native-qwen/task5/goal.json
+5,27,False,new native Qwen,194,3,,results/score-improvement/native-qwen/task5/goal.json
+5,28,False,new native Qwen,163,3,,results/score-improvement/native-qwen/task5/goal.json
+5,29,True,new native Qwen,890,3,,results/score-improvement/native-qwen/task5/goal.json
+5,30,False,new native Qwen,718,3,,results/score-improvement/native-qwen/task5/goal.json
+5,31,False,new native Qwen,176,3,,results/score-improvement/native-qwen/task5/goal.json
+5,32,True,new native Qwen,244,3,,results/score-improvement/native-qwen/task5/goal.json
+5,33,True,new native Qwen,428,3,,results/score-improvement/native-qwen/task5/goal.json
+5,34,False,new native Qwen,163,3,,results/score-improvement/native-qwen/task5/goal.json
+5,35,False,new native Qwen,173,3,,results/score-improvement/native-qwen/task5/goal.json
+5,36,True,new native Qwen,468,3,,results/score-improvement/native-qwen/task5/goal.json
+5,37,False,new native Qwen,438,3,,results/score-improvement/native-qwen/task5/goal.json
+5,38,True,new native Qwen,519,3,,results/score-improvement/native-qwen/task5/goal.json
+5,39,True,new native Qwen,497,3,,results/score-improvement/native-qwen/task5/goal.json
+5,40,True,new native Qwen,539,3,,results/score-improvement/native-qwen/task5/goal.json
+5,41,True,new native Qwen,331,3,,results/score-improvement/native-qwen/task5/goal.json
+5,42,True,new native Qwen,245,3,,results/score-improvement/native-qwen/task5/goal.json
+5,43,True,new native Qwen,188,3,,results/score-improvement/native-qwen/task5/goal.json
+5,44,True,new native Qwen,219,3,,results/score-improvement/native-qwen/task5/goal.json
+5,45,True,new native Qwen,171,3,,results/score-improvement/native-qwen/task5/goal.json
+5,46,True,new native Qwen,179,3,,results/score-improvement/native-qwen/task5/goal.json
+5,47,True,new native Qwen,293,3,,results/score-improvement/native-qwen/task5/goal.json
+5,48,True,new native Qwen,362,3,,results/score-improvement/native-qwen/task5/goal.json
+5,49,False,new native Qwen,161,3,,results/score-improvement/native-qwen/task5/goal.json
+6,25,True,new native visual skill,210,0,,results/score-improvement/native-skills/task6/goal.json
+6,26,True,new native visual skill,210,0,,results/score-improvement/native-skills/task6/goal.json
+6,27,True,new native visual skill,209,0,,results/score-improvement/native-skills/task6/goal.json
+6,28,True,new native visual skill,215,0,,results/score-improvement/native-skills/task6/goal.json
+6,29,True,new native visual skill,216,0,,results/score-improvement/native-skills/task6/goal.json
+6,30,True,new native visual skill,216,0,,results/score-improvement/native-skills/task6/goal.json
+6,31,True,new native visual skill,212,0,,results/score-improvement/native-skills/task6/goal.json
+6,32,True,new native visual skill,208,0,,results/score-improvement/native-skills/task6/goal.json
+6,33,True,new native visual skill,211,0,,results/score-improvement/native-skills/task6/goal.json
+6,34,True,new native visual skill,221,0,,results/score-improvement/native-skills/task6/goal.json
+6,35,True,new native visual skill,203,0,,results/score-improvement/native-skills/task6/goal.json
+6,36,True,new native visual skill,213,0,,results/score-improvement/native-skills/task6/goal.json
+6,37,True,new native visual skill,208,0,,results/score-improvement/native-skills/task6/goal.json
+6,38,True,new native visual skill,206,0,,results/score-improvement/native-skills/task6/goal.json
+6,39,True,new native visual skill,211,0,,results/score-improvement/native-skills/task6/goal.json
+6,40,True,new native visual skill,203,0,,results/score-improvement/native-skills/task6/goal.json
+6,41,True,new native visual skill,207,0,,results/score-improvement/native-skills/task6/goal.json
+6,42,True,new native visual skill,209,0,,results/score-improvement/native-skills/task6/goal.json
+6,43,True,new native visual skill,209,0,,results/score-improvement/native-skills/task6/goal.json
+6,44,False,new native visual skill,223,0,,results/score-improvement/native-skills/task6/goal.json
+6,45,True,new native visual skill,204,0,,results/score-improvement/native-skills/task6/goal.json
+6,46,True,new native visual skill,203,0,,results/score-improvement/native-skills/task6/goal.json
+6,47,True,new native visual skill,205,0,,results/score-improvement/native-skills/task6/goal.json
+6,48,True,new native visual skill,213,0,,results/score-improvement/native-skills/task6/goal.json
+6,49,True,new native visual skill,210,0,,results/score-improvement/native-skills/task6/goal.json
+7,25,True,new native visual skill,227,0,,results/score-improvement/native-skills/task7/goal.json
+7,26,True,new native visual skill,238,0,,results/score-improvement/native-skills/task7/goal.json
+7,27,True,new native visual skill,240,0,,results/score-improvement/native-skills/task7/goal.json
+7,28,True,new native visual skill,250,0,,results/score-improvement/native-skills/task7/goal.json
+7,29,True,new native visual skill,234,0,,results/score-improvement/native-skills/task7/goal.json
+7,30,True,new native visual skill,247,0,,results/score-improvement/native-skills/task7/goal.json
+7,31,True,new native visual skill,247,0,,results/score-improvement/native-skills/task7/goal.json
+7,32,True,new native visual skill,236,0,,results/score-improvement/native-skills/task7/goal.json
+7,33,True,new native visual skill,235,0,,results/score-improvement/native-skills/task7/goal.json
+7,34,True,new native visual skill,235,0,,results/score-improvement/native-skills/task7/goal.json
+7,35,True,new native visual skill,235,0,,results/score-improvement/native-skills/task7/goal.json
+7,36,True,new native visual skill,235,0,,results/score-improvement/native-skills/task7/goal.json
+7,37,True,new native visual skill,242,0,,results/score-improvement/native-skills/task7/goal.json
+7,38,True,new native visual skill,237,0,,results/score-improvement/native-skills/task7/goal.json
+7,39,True,new native visual skill,238,0,,results/score-improvement/native-skills/task7/goal.json
+7,40,True,new native visual skill,260,0,,results/score-improvement/native-skills/task7/goal.json
+7,41,True,new native visual skill,249,0,,results/score-improvement/native-skills/task7/goal.json
+7,42,True,new native visual skill,262,0,,results/score-improvement/native-skills/task7/goal.json
+7,43,True,new native visual skill,245,0,,results/score-improvement/native-skills/task7/goal.json
+7,44,True,new native visual skill,242,0,,results/score-improvement/native-skills/task7/goal.json
+7,45,True,new native visual skill,232,0,,results/score-improvement/native-skills/task7/goal.json
+7,46,True,new native visual skill,230,0,,results/score-improvement/native-skills/task7/goal.json
+7,47,True,new native visual skill,236,0,,results/score-improvement/native-skills/task7/goal.json
+7,48,True,new native visual skill,239,0,,results/score-improvement/native-skills/task7/goal.json
+7,49,True,new native visual skill,249,0,,results/score-improvement/native-skills/task7/goal.json
+8,25,True,new native Qwen,1070,2,,results/score-improvement/native-qwen/task8/goal.json
+8,26,False,new native Qwen,1451,2,,results/score-improvement/native-qwen/task8/goal.json
+8,27,True,new native Qwen,1746,3,,results/score-improvement/native-qwen/task8/goal.json
+8,28,True,new native Qwen,1018,2,,results/score-improvement/native-qwen/task8/goal.json
+8,29,True,new native Qwen,777,2,,results/score-improvement/native-qwen/task8/goal.json
+8,30,False,new native Qwen,753,2,,results/score-improvement/native-qwen/task8/goal.json
+8,31,True,new native Qwen,1105,2,,results/score-improvement/native-qwen/task8/goal.json
+8,32,True,new native Qwen,686,2,,results/score-improvement/native-qwen/task8/goal.json
+8,33,True,new native Qwen,1753,3,,results/score-improvement/native-qwen/task8/goal.json
+8,34,True,new native Qwen,752,2,,results/score-improvement/native-qwen/task8/goal.json
+8,35,True,new native Qwen,781,2,,results/score-improvement/native-qwen/task8/goal.json
+8,36,False,new native Qwen,1204,2,,results/score-improvement/native-qwen/task8/goal.json
+8,37,True,new native Qwen,1099,2,,results/score-improvement/native-qwen/task8/goal.json
+8,38,True,new native Qwen,1103,2,,results/score-improvement/native-qwen/task8/goal.json
+8,39,True,new native Qwen,2000,3,executing action in terminated episode,results/score-improvement/native-qwen/task8/goal.json
+8,40,True,new native Qwen,740,2,,results/score-improvement/native-qwen/task8/goal.json
+8,41,True,new native Qwen,739,2,,results/score-improvement/native-qwen/task8/goal.json
+8,42,True,new native Qwen,682,2,,results/score-improvement/native-qwen/task8/goal.json
+8,43,True,new native Qwen,776,2,,results/score-improvement/native-qwen/task8/goal.json
+8,44,True,new native Qwen,1100,2,,results/score-improvement/native-qwen/task8/goal.json
+8,45,False,new native Qwen,2000,4,,results/score-improvement/native-qwen/task8/goal.json
+8,46,True,new native Qwen,742,2,,results/score-improvement/native-qwen/task8/goal.json
+8,47,True,new native Qwen,1108,2,,results/score-improvement/native-qwen/task8/goal.json
+8,48,True,new native Qwen,1016,2,,results/score-improvement/native-qwen/task8/goal.json
+8,49,True,new native Qwen,1100,2,,results/score-improvement/native-qwen/task8/goal.json
+9,25,False,new native visual skill,371,0,,results/score-improvement/native-skills/task9/goal.json
+9,26,True,new native visual skill,356,0,,results/score-improvement/native-skills/task9/goal.json
+9,27,True,new native visual skill,359,0,,results/score-improvement/native-skills/task9/goal.json
+9,28,True,new native visual skill,368,0,,results/score-improvement/native-skills/task9/goal.json
+9,29,True,new native visual skill,360,0,,results/score-improvement/native-skills/task9/goal.json
+9,30,True,new native visual skill,364,0,,results/score-improvement/native-skills/task9/goal.json
+9,31,True,new native visual skill,355,0,,results/score-improvement/native-skills/task9/goal.json
+9,32,True,new native visual skill,361,0,,results/score-improvement/native-skills/task9/goal.json
+9,33,True,new native visual skill,363,0,,results/score-improvement/native-skills/task9/goal.json
+9,34,True,new native visual skill,365,0,,results/score-improvement/native-skills/task9/goal.json
+9,35,False,new native visual skill,364,0,,results/score-improvement/native-skills/task9/goal.json
+9,36,True,new native visual skill,365,0,,results/score-improvement/native-skills/task9/goal.json
+9,37,True,new native visual skill,363,0,,results/score-improvement/native-skills/task9/goal.json
+9,38,True,new native visual skill,364,0,,results/score-improvement/native-skills/task9/goal.json
+9,39,True,new native visual skill,368,0,,results/score-improvement/native-skills/task9/goal.json
+9,40,True,new native visual skill,364,0,,results/score-improvement/native-skills/task9/goal.json
+9,41,True,new native visual skill,361,0,,results/score-improvement/native-skills/task9/goal.json
+9,42,True,new native visual skill,365,0,,results/score-improvement/native-skills/task9/goal.json
+9,43,True,new native visual skill,358,0,,results/score-improvement/native-skills/task9/goal.json
+9,44,True,new native visual skill,356,0,,results/score-improvement/native-skills/task9/goal.json
+9,45,False,new native visual skill,368,0,,results/score-improvement/native-skills/task9/goal.json
+9,46,True,new native visual skill,359,0,,results/score-improvement/native-skills/task9/goal.json
+9,47,True,new native visual skill,366,0,,results/score-improvement/native-skills/task9/goal.json
+9,48,True,new native visual skill,368,0,,results/score-improvement/native-skills/task9/goal.json
+9,49,True,new native visual skill,362,0,,results/score-improvement/native-skills/task9/goal.json

@@ -1,0 +1,49 @@
+{
+  "state": 2,
+  "arm": "direct",
+  "target_m": [
+    -0.332886548187703,
+    -0.03636323236071302,
+    1.0138754774203294
+  ],
+  "start_hand_m": [
+    -0.05448561315619426,
+    -0.03583883427920692,
+    1.0062911260260208
+  ],
+  "start_hash": "17488a7af9874a16dc2ba8569ad58c04a0d89af65222ef91ce040a9b0fa95a59",
+  "setup_max_allowed_shift_m": 0.002,
+  "stage_error_m": 0.007768808672743438,
+  "setup_bottle_shift_m": 1.5876195317605278e-14,
+  "start_bottle_tilt_deg": 0.000712319475632005,
+  "valid_stage": true,
+  "clean_reach": false,
+  "goal_error_m": 0.0048105065650030695,
+  "end_of_move_hand_m": [
+    -0.337670302301436,
+    -0.03588669383007353,
+    1.0140474687576002
+  ],
+  "transit_controls": 25,
+  "physics_step_s": 0.002,
+  "transit_physics_steps": 625,
+  "physics_steps_with_bottle_contact": 17,
+  "contact_during_hold_steps": 0,
+  "contact_geometry_pairs": [
+    [
+      "gripper0_hand_collision",
+      "wine_bottle_1_g11"
+    ],
+    [
+      "gripper0_hand_collision",
+      "wine_bottle_1_g10"
+    ]
+  ],
+  "peak_bottle_displacement_m": 0.039484807804833315,
+  "final_bottle_tilt_deg": 90.02140870534991,
+  "peak_bottle_tilt_deg": 99.19628649791247,
+  "requested_height_m": null,
+  "waypoint_errors_m": [],
+  "avoidance": [],
+  "max_initial_qpos_qvel_diff": 0.0
+}

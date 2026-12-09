@@ -431,6 +431,12 @@ def run_spark_on_libero_env(env, prompts: list, instruction: str,
         return True
 
     obs, _, _, _ = env.step(np.zeros(7))
+    if getattr(cfg, 'visual_skills', ()):
+        from spark_bench.libero_pro import visual_skills
+        skill = visual_skills.route(instruction, cfg.visual_skills)
+        if skill:
+            return visual_skills.execute(skill, env, obs, cfg, instruction,
+                                         trial_meta if trial_meta is not None else {})
     rgb_raw = noise.view_obs(obs, cfg).get('agentview_image')
     if rgb_raw is None:
         return False

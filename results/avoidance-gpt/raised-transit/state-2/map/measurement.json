@@ -1,0 +1,134 @@
+{
+  "state": 2,
+  "arm": "map",
+  "target_m": [
+    -0.332886548187703,
+    -0.03636323236071302,
+    1.0138754774203294
+  ],
+  "start_hand_m": [
+    -0.05448561315619426,
+    -0.03583883427920692,
+    1.0062911260260208
+  ],
+  "start_hash": "17488a7af9874a16dc2ba8569ad58c04a0d89af65222ef91ce040a9b0fa95a59",
+  "setup_max_allowed_shift_m": 0.002,
+  "stage_error_m": 0.007768808672743438,
+  "setup_bottle_shift_m": 1.5876195317605278e-14,
+  "start_bottle_tilt_deg": 0.000712319475632005,
+  "valid_stage": true,
+  "clean_reach": false,
+  "goal_error_m": 0.001148387431537885,
+  "end_of_move_hand_m": [
+    -0.3334578062389454,
+    -0.03537523141145032,
+    1.01374775876053
+  ],
+  "transit_controls": 32,
+  "physics_step_s": 0.002,
+  "transit_physics_steps": 800,
+  "physics_steps_with_bottle_contact": 106,
+  "contact_during_hold_steps": 0,
+  "contact_geometry_pairs": [
+    [
+      "gripper0_hand_collision",
+      "wine_bottle_1_g4"
+    ],
+    [
+      "gripper0_hand_collision",
+      "wine_bottle_1_g8"
+    ],
+    [
+      "gripper0_hand_collision",
+      "wine_bottle_1_g9"
+    ],
+    [
+      "gripper0_hand_collision",
+      "wine_bottle_1_g10"
+    ],
+    [
+      "gripper0_hand_collision",
+      "wine_bottle_1_g11"
+    ],
+    [
+      "gripper0_hand_collision",
+      "wine_bottle_1_g12"
+    ],
+    [
+      "gripper0_hand_collision",
+      "wine_bottle_1_g13"
+    ],
+    [
+      "gripper0_hand_collision",
+      "wine_bottle_1_g6"
+    ],
+    [
+      "gripper0_hand_collision",
+      "wine_bottle_1_g7"
+    ],
+    [
+      "gripper0_hand_collision",
+      "wine_bottle_1_g14"
+    ]
+  ],
+  "peak_bottle_displacement_m": 0.03915854615738227,
+  "final_bottle_tilt_deg": 90.02140870534993,
+  "peak_bottle_tilt_deg": 98.9782123614189,
+  "requested_height_m": null,
+  "waypoint_errors_m": [],
+  "avoidance": [
+    {
+      "i": 0,
+      "step": null,
+      "label": null,
+      "target_key": null,
+      "held": null,
+      "held_radius": null,
+      "avoid": "all",
+      "margin": null,
+      "start": [
+        -0.0545,
+        -0.0358,
+        1.0063
+      ],
+      "target": [
+        -0.3329,
+        -0.0364,
+        1.0139
+      ],
+      "build_s": 0.253,
+      "start_clearance": 0.087,
+      "path_found": true,
+      "reason": null,
+      "n_waypoints": 9,
+      "min_clearance": 0.0812,
+      "max_cost": 0.0,
+      "length": 0.2873,
+      "plan_time_s": 0.0735,
+      "n_expanded": 479,
+      "escape_used": false,
+      "map": {
+        "shape": [
+          100,
+          100,
+          100
+        ],
+        "voxel_size": [
+          0.0075,
+          0.008,
+          0.006
+        ],
+        "occupied": 5338,
+        "blocked": 121004,
+        "unknown": null,
+        "r_hard": 0.04,
+        "table_z": 0.8999396953132794,
+        "avoid": "all",
+        "target_labels": [],
+        "held_label": null,
+        "n_obstacle_points": 23569
+      }
+    }
+  ],
+  "max_initial_qpos_qvel_diff": 0.0
+}

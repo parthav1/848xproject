@@ -44,6 +44,8 @@ class FairConfig:
     adaptive_k: int = 3
     iou_dedupe: bool = False
     """Merge adaptive-prompt phrases by best-mask IoU >= 0.5 instead of centroid distance < 30 px (keeps a part beside its whole)."""
+    visual_skills: tuple[str, ...] = ()
+    """Use these optional camera-guided skills on matching instructions. Other instructions use the standard pipeline."""
     vote_places: bool = False
     """Bind all phrases of the place object to one location chosen by phrase-and-view vote (as picks are bound across views)."""
     language_only: bool = False
@@ -154,6 +156,8 @@ class FairConfig:
     phys_drawer_damping: float = 0.0
     """Damping (N s/m) added to every cabinet drawer joint: changes how hard a drawer is to pull."""
     # dense avoidance map (libero_pro/avoidance; spec: hybrid keypoint + voxel planning). All off by default.
+    avoidance_distractor: bool = False
+    """Place the existing wine bottle between the hand and plate in goal/task 1, official states 0–2."""
     avoidance: bool = False
     """Plan the free-space move of every pick and place (to the hover point above the target) through a voxel
     avoidance map built from the perception call's agentview + wrist depth, instead of a straight line. Contact
