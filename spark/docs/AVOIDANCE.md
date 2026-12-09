@@ -1,4 +1,4 @@
-# Dense avoidance maps for SPARK: how to run
+# Voxel avoidance in SPARK
 
 SPARK picks *where* to act from keypoints, but it moves to them in a straight line. `--avoidance` adds a
 VoxPoser-style voxel map built from the same depth frames SPARK already uses. The free-space move of each pick and
@@ -7,65 +7,22 @@ you pass `--avoidance`, and with the flag off a run is identical to the baseline
 
 The standard benchmark uses the original LIBERO-PRO scenes. The development distractor test places an existing bottle in the approach to the plate on task 1. [GPT/SAM3 results, videos and costs](../../results/avoidance-gpt/README.md)
 
-## Run the metered evaluation on UMIACS
+## Run the comparison
 
-From `/fs/nexus-projects/Drone_VO/848x` on this branch, the following commands use the prepared simulator, real SAM3 masks and GPT-6.2 Sol. The Slurm jobs load the project's `.env` key. Completed episodes are reused.
+Set `SPARK_CHECKOUT` to the absolute path of the prepared runtime and configure the shared ledger before submitting jobs from the project root. [Simulator setup](../REPRODUCE.md#build-the-simulator-checkout), [API key and cost ledger](../REPRODUCE.md#configure-api-runs)
 
 ```bash
+export SPARK_CHECKOUT=/absolute/path/to/spark-runtime
+python3 spark/src/spark_bench/frontier_openai.py --costs
 sbatch --array=1,2,8,9 spark/slurm/avoidance_ab.sbatch
 sbatch --array=1 --export=ALL,SCENE=clutter,OFF=0,N=3 spark/slurm/avoidance_ab.sbatch
-PYTHONPATH=spark/src python3 -m spark_bench.frontier_openai --costs
 ```
 
-Standard runs cover Goal tasks 1, 2, 8 and 9 on states 0–4 in both arms (40 episodes). The bottle test covers task 1 on states 0–2 (six episodes). Both arms use `--push-servo --iou-dedupe`, the branch's default task hints and perception prompts, and strict terminal scoring. The map-on arm adds `--avoidance`, which enables path planning and describes the path options in the GPT prompt. Each episode generates a fresh plan. The historical 250-episode benchmark used a different prompt configuration and different states.
+The standard comparison covers tasks 1, 2, 8 and 9 on states 0–4. The obstacle fixture covers task 1 on states 0–2. Both policies use the push servo and mask deduplication. The map policy also enables path planning and describes the path options in the GPT prompt. Each episode generates a fresh plan and is scored at the final state. The 250-episode Qwen benchmark used different states and prompts.
 
-The shared ledger enforces a **$3.75 cumulative avoidance cap** and a **$5 cumulative project cap**, including prior GPT tests. Raw scores, frames and maps are under `runs/avoidance-gpt-v1/{standard,clutter}/{base,avoid}/taskN/stateS/`. To use another prepared checkout, export `SPARK_CHECKOUT`, install the complete `spark/src/` overlay after applying the historical patch, and set up its simulator environment as below.
+The avoidance jobs share a $3.75 cap. The project counted earlier frontier tests toward the original $5 budget. Scores and maps for new runs go under `runs/avoidance-gpt-v1/`. To change which policies run, the launcher accepts `ARMS` with `base`, `avoid`, and `avoid_np` (map enabled without the prompt change).
 
-## 1. Install into your SPARK tree
-
-Your tree is upstream `CWRU-AISM/sparkbot` @ `7940daa` with our earlier changes. Either:
-
-- **apply the patch** to a clean upstream checkout: `git apply spark/spark_changes_vs_upstream.patch`, or
-- **copy the files** from this repo over your tree (`spark/src/...` -> `src/...`, `spark/scripts/run_avoidance.sh` ->
-  `scripts/`). New: `src/spark_bench/libero_pro/avoidance/`, `src/spark_bench/libero_pro/planning/llm.py` (upstream
-  file, 10 added lines), three `tests/test_avoidance_*.py`. Changed: `fair/config.py`, `fair/execution.py`,
-  `libero_pro/executor.py`, `libero_pro/perception/detect.py`, `libero_pro/primitives/keypoint.py`,
-  `libero_pro/primitives/_common.py`.
-
-No new packages are needed (numpy, scipy and matplotlib are already in the environment). Check:
-
-```bash
-source scripts/env.sh
-python -m pytest -q src/spark_bench/tests/test_avoidance_map.py src/spark_bench/tests/test_avoidance_planner.py \
-    src/spark_bench/tests/test_avoidance_integration.py        # 46 passed
-```
-
-## 2. Run with GPT as the planner
-
-SPARK's LLM client already supports OpenAI. `scripts/run_avoidance.sh` sets the backend and runs the arms on the
-same states:
-
-```bash
-export OPENAI_API_KEY=sk-...
-export SPARK_LLM_MODEL=<GPT model>       # must accept image input and temperature=0 (the planner sends both)
-bash scripts/run_avoidance.sh 1 0 5      # task 1, states 0-4, arms "base avoid"
-```
-
-On Slurm, the project launcher uses the metered configuration above. For the four pick/place tasks:
-
-```bash
-sbatch --export=ALL --array=1,2,8,9 spark/slurm/avoidance_ab.sbatch      # pick/place tasks, states 0-4
-```
-
-Arms: `base` = the flags of our final comparison (`--push-servo --iou-dedupe`); `avoid` = base + `--avoidance`;
-`avoid_np` = avoid without telling the planner about the new slots. Use development states (0-24) while
-trying things, and keep the held-out 25-49 for a final comparison.
-
-`env.sh` points `OPENAI_BASE_URL` at a local vLLM server; the script overrides it with
-`https://api.openai.com/v1` (or `$SPARK_OPENAI_BASE_URL`). If the API rejects `temperature`, choose a model that
-accepts it. The planner calls `generate_score(..., temperature=0.0)` in `planning/llm.py`.
-
-## 3. What the flag changes
+## What the flag changes
 
 | | |
 |---|---|
@@ -80,7 +37,7 @@ Other flags: `--avoidance-resolution`, `--avoidance-w-avoid` (0 = shortest path 
 `--avoidance-planner greedy` (VoxPoser-style descent, ablation), `--avoidance-unknown-as-occupied` (ablation),
 `--avoidance-waypoint-steps`.
 
-## 4. What we checked (simulator only, no GPT, no SAM3)
+## Simulator checks
 
 - Unit tests: 46 (A* on synthetic grids, map builder on ray-cast scenes, wrist labelling, prompt note, executor
   dispatch: off = original move, waypoints when on, abort / direct fallback on no path).
@@ -98,10 +55,8 @@ Other flags: `--avoidance-resolution`, `--avoidance-w-avoid` (0 = shortest path 
   either arm; every planned move found a path in 0.04-0.4 s. Tasks 2 and 8 fail at the wine-bottle grasp in both
   arms (scripted plan). The first run of this test found three bugs, all fixed (map ceiling below the wine-rack
   hover, held-object radius inflated by table points, two upstream tests using executor doubles).
-- Full `spark_bench` test suite: same failures with and without the avoidance changes (5 VoxPoser tests need `plotly`;
-  2 `test_recovery_options` tests fail when the `SPARK_*` run variables are exported).
 
-## 5. Known limits
+## Known limits
 
 - The planned path protects the hand (plus the held object as a sphere), not the arm.
 - Faces no camera sees count as free space unless `--avoidance-unknown-as-occupied`.

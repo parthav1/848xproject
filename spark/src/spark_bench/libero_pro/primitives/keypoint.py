@@ -114,7 +114,7 @@ def handle(executor, params: dict) -> None:
     target[2] = max(target[2], 0.005)
 
     if executor.holding:
-        mode = getattr(executor.cfg, 'placement_mode', 'original')
+        mode = getattr(getattr(executor, 'cfg', None), 'placement_mode', 'original')
         if mode != 'original' and not is_wipe_target and ('rack' in lbl or 'bowl' in lbl):
             pts = _mask_pts(executor, det)
             support = support_point(pts, det.position_3d[2], lbl) if pts is not None else None
@@ -519,7 +519,7 @@ def _do_pick(executor, label: str, det, target: np.ndarray,
         _do_plate_rim_pinch(executor, target, pts=pts)
     else:
         _do_top_down_pick(executor, target)
-        if (getattr(executor.cfg, 'placement_mode', 'original') == 'controlled'
+        if (getattr(getattr(executor, 'cfg', None), 'placement_mode', 'original') == 'controlled'
                 and pts is not None and len(pts) > 50 and not executor.pick_failed):
             # Before closing, estimate how far the object base will hang below
             # the EE. Both values are available to the policy in Strict mode.

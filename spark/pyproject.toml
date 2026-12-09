@@ -43,6 +43,8 @@ bench = [
     "scipy==1.18.1",
     "pyyaml==6.0.3",
     "openai==3.22.0",
+    # VoxPoser on LIBERO
+    "transforms3d==0.4.2",
     # LIBERO
     "bddl==3.6.0",
     "easydict==1.13",

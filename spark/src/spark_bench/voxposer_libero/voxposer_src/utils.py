@@ -1,7 +1,6 @@
 import os
 import numpy as np
 import numpy as np
-import plotly.graph_objects as go
 import datetime
 from transforms3d.quaternions import mat2quat
 
@@ -174,6 +173,7 @@ def pointat2quat(pointat):
 
 def visualize_points(point_cloud, point_colors=None, show=True):
     """visualize point clouds using plotly"""
+    import plotly.graph_objects as go
     if point_colors is None:
         point_colors = point_cloud[:, 2]
     fig = go.Figure(data=[go.Scatter3d(x=point_cloud[:, 0], y=point_cloud[:, 1], z=point_cloud[:, 2],
