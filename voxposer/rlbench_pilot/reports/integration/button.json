@@ -1,0 +1,31 @@
+{
+  "task": "PushButton",
+  "seed": 1,
+  "variation": 0,
+  "status": "completed",
+  "phase": "finished",
+  "success": false,
+  "action_count": 38,
+  "sim_only": false,
+  "arm_action_errors": [],
+  "instruction": "push the maroon button",
+  "object_names": [
+    "button"
+  ],
+  "initial_success": false,
+  "camera_shape": [
+    128,
+    128,
+    3
+  ],
+  "model": "Qwen/Qwen2.5-Coder-14B-Instruct",
+  "frozen_trace_sha256": "6e7212045738a340378406e60229ad3f2ab79e2ee3cc94d307697eb260604918",
+  "whole_arm_plans": [
+    {
+      "controller": "upstream",
+      "reason": "object manipulation, absent target, or explicit rotation/speed/gripper map"
+    }
+  ],
+  "final_success": false,
+  "elapsed_seconds": 18.87062193499878
+}

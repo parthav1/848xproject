@@ -1,0 +1,7 @@
+model,run,seed,status,final_success,reached,actions,tomato1_max_m,tomato2_max_m,physics_ticks_recorded,error
+Qwen/Qwen2.5-Coder-14B-Instruct,native-trash-qwen-8679415,0,completed,1,1,64,0.0,0.0,504,
+Qwen/Qwen2.5-Coder-14B-Instruct,native-trash-qwen-8679415,1,completed,1,1,62,0.0,0.0,558,
+Qwen/Qwen2.5-Coder-14B-Instruct,native-trash-qwen-8679415,2,completed,1,1,55,0.0,0.0,456,
+gpt-6.2-sol,native-trash-frontier-8679416,0,completed,1,1,65,0.0,0.0,505,
+gpt-6.2-sol,native-trash-frontier-8679416,1,error,0,0,0,0.0,0.0,0,"IndexError: only integers, slices (`:`), ellipsis (`...`), numpy.newaxis (`None`) and integer or boolean arrays are valid indices"
+gpt-6.2-sol,native-trash-frontier-8679416,2,error,0,0,31,0.0,0.0,289,AssertionError: Unknown object name: bin opening

@@ -1,0 +1,38 @@
+[
+  {
+    "model": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "revision": "aedcc2d42b622764e023cf882b6652e646b95671",
+    "dtype": "bfloat16",
+    "quantization": null,
+    "gpu": "NVIDIA L40S",
+    "torch": "2.8.0+cu128",
+    "vllm": "0.11.0",
+    "max_model_len": 8192,
+    "variation": 0,
+    "episode_timeout": 300
+  },
+  {
+    "model": "Qwen/Qwen2.5-Coder-32B-Instruct-AWQ",
+    "revision": "1ed0a6145da0ce550c628e8e8b678f51e695995d",
+    "dtype": "half",
+    "quantization": "awq_marlin",
+    "gpu": "NVIDIA L40S",
+    "torch": "2.8.0+cu128",
+    "vllm": "0.11.0",
+    "max_model_len": 8192,
+    "variation": 0,
+    "episode_timeout": 300
+  },
+  {
+    "model": "Qwen/Qwen3-Coder-30B-A3B-Instruct-FP8",
+    "revision": "dcaee4d4dfc5ee71ad501f01f530e5652438fde0",
+    "dtype": "bfloat16",
+    "quantization": "fp8",
+    "gpu": "NVIDIA L40S",
+    "torch": "2.8.0+cu128",
+    "vllm": "0.11.0",
+    "max_model_len": 8192,
+    "variation": 0,
+    "episode_timeout": 300
+  }
+]

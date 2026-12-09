@@ -1,0 +1,11 @@
+{
+  "project_cap_usd": 5.0,
+  "by_state": {
+    "metered": {
+      "calls": 220,
+      "usd": 0.4757013
+    }
+  },
+  "metered_usd": 0.4757013,
+  "reserved_usd": 0
+}

@@ -1,0 +1,41 @@
+trial,seed,obstacles,method,status,exit_code,final_success,collision_free_success,arm_contact,gripper_contact,links,clutter_volume_m3,spacing_m,arm_action_errors,error,physics_ticks,map_replans
+0,0,0,original,completed,0,1,1,False,False,,0,,0,,225,0
+1,0,0,off-the-shelf,completed,0,1,1,False,False,,0,,0,,225,0
+2,0,2,original,completed,0,1,1,False,False,,0.0012159534365719295,0.33469780241316427,0,,217,0
+3,0,2,off-the-shelf,completed,0,1,1,False,False,,0.0012159534365719295,0.33469780241316427,0,,217,0
+4,0,4,original,completed,0,1,0,True,False,Panda_link5_respondable,0.002650844465172532,0.10890083601936659,0,,221,0
+5,0,4,off-the-shelf,completed,0,1,0,True,False,Panda_link5_respondable,0.002650844465172532,0.10890083601936659,0,,251,0
+6,0,4,shift-resume,completed,0,0,0,True,False,Panda_link5_respondable,0.002650844465172532,0.10890083601936659,0,,309,0
+7,0,4,shift-refresh,completed,0,0,0,True,False,Panda_link5_respondable,0.002650844465172532,0.10890083601936659,0,,344,1
+8,1,0,original,completed,0,0,0,False,False,,0,,0,,398,0
+9,1,0,off-the-shelf,completed,0,0,0,False,False,,0,,0,,398,0
+10,1,2,original,completed,0,1,1,False,False,,0.0012159534365719295,0.5650976676723999,0,,293,0
+11,1,2,off-the-shelf,completed,0,1,1,False,False,,0.0012159534365719295,0.5650976676723999,0,,293,0
+12,1,4,original,completed,0,1,0,True,False,Panda_link5_respondable,0.002650844465172532,0.1415723782822924,0,,278,0
+13,1,4,off-the-shelf,completed,0,0,0,False,False,,0.002650844465172532,0.1415723782822924,0,,351,0
+14,1,4,shift-resume,completed,0,0,0,True,False,Panda_link5_respondable,0.002650844465172532,0.1415723782822924,0,,392,0
+15,1,4,shift-refresh,completed,0,0,0,True,False,Panda_link5_respondable Panda_link6_respondable,0.002650844465172532,0.1415723782822924,0,,411,1
+16,2,0,original,completed,0,1,1,False,False,,0,,0,,226,0
+17,2,0,off-the-shelf,completed,0,1,1,False,False,,0,,0,,226,0
+18,2,2,original,completed,0,1,1,False,False,,0.0012159534365719295,0.2351402042164634,0,,225,0
+19,2,2,off-the-shelf,completed,0,1,1,False,False,,0.0012159534365719295,0.2351402042164634,0,,225,0
+20,2,4,original,completed,0,1,0,True,False,Panda_link5_respondable Panda_link6_respondable,0.002650844465172532,0.21559848133098403,0,,247,0
+21,2,4,off-the-shelf,completed,0,1,0,True,False,Panda_link6_respondable,0.002650844465172532,0.21559848133098403,0,,265,0
+22,2,4,shift-resume,completed,0,0,0,True,False,Panda_link5_respondable Panda_link6_respondable,0.002650844465172532,0.21559848133098403,0,,331,0
+23,2,4,shift-refresh,completed,0,1,1,False,False,,0.002650844465172532,0.21559848133098403,0,,231,1
+32,4,0,original,completed,0,1,1,False,False,,0,,0,,195,0
+33,4,0,off-the-shelf,completed,0,1,1,False,False,,0,,0,,195,0
+34,4,2,original,completed,0,1,1,False,False,,0.0012159534365719295,0.1286350212545276,0,,199,0
+35,4,2,off-the-shelf,completed,0,1,1,False,False,,0.0012159534365719295,0.1286350212545276,0,,199,0
+36,4,4,original,completed,0,1,0,True,False,Panda_link3_respondable Panda_link5_respondable,0.0028725152428098278,0.1286350212545276,0,,195,0
+37,4,4,off-the-shelf,completed,0,1,0,True,False,Panda_link5_respondable,0.0028725152428098278,0.1286350212545276,0,,204,0
+38,4,4,shift-resume,completed,0,0,0,True,False,Panda_link3_respondable Panda_link4_respondable Panda_link5_respondable,0.0028725152428098278,0.1286350212545276,0,,267,0
+39,4,4,shift-refresh,completed,0,0,0,True,False,Panda_link5_respondable,0.0028725152428098278,0.1286350212545276,0,,385,1
+40,5,0,original,completed,0,1,1,False,False,,0,,0,,215,0
+41,5,0,off-the-shelf,completed,0,1,1,False,False,,0,,0,,215,0
+42,5,2,original,completed,0,1,1,False,False,,0.0012159534365719295,0.2100844651947208,0,,217,0
+43,5,2,off-the-shelf,completed,0,1,1,False,False,,0.0012159534365719295,0.2100844651947208,0,,217,0
+44,5,4,original,completed,0,0,0,True,False,Panda_link4_respondable Panda_link5_respondable,0.002650844465172532,0.2100844651947208,0,,288,0
+45,5,4,off-the-shelf,completed,0,1,1,False,False,,0.002650844465172532,0.2100844651947208,0,,286,0
+46,5,4,shift-resume,completed,0,0,0,True,False,Panda_link4_respondable Panda_link5_respondable,0.002650844465172532,0.2100844651947208,0,,300,0
+47,5,4,shift-refresh,completed,0,1,1,False,False,,0.002650844465172532,0.2100844651947208,0,,253,1

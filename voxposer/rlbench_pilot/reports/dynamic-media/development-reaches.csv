@@ -1,0 +1,347 @@
+run,seed,condition,controller,status,success,arm_collision,final_error_m,error
+dynamic,1,obstacle,replan,completed,True,False,,
+dynamic,2,obstacle,replan,error,False,False,,"Traceback (most recent call last):
+  File ""/fs/nexus-projects/Drone_VO/848x/tools/dynamic_episode.py"", line 252, in main
+    run(pr,args,out,data)
+  File ""/fs/nexus-projects/Drone_VO/848x/tools/dynamic_episode.py"", line 160, in run
+    raise RuntimeError(f""No qualifying scene in {args.scene_attempts} draws"")
+RuntimeError: No qualifying scene in 1 draws
+"
+dynamic,3,obstacle,replan,completed,True,False,,
+dynamic,4,obstacle,replan,error,False,False,,"Traceback (most recent call last):
+  File ""/fs/nexus-projects/Drone_VO/848x/tools/dynamic_episode.py"", line 252, in main
+    run(pr,args,out,data)
+  File ""/fs/nexus-projects/Drone_VO/848x/tools/dynamic_episode.py"", line 160, in run
+    raise RuntimeError(f""No qualifying scene in {args.scene_attempts} draws"")
+RuntimeError: No qualifying scene in 1 draws
+"
+dynamic,5,obstacle,replan,error,False,False,,"Traceback (most recent call last):
+  File ""/fs/nexus-projects/Drone_VO/848x/tools/dynamic_episode.py"", line 252, in main
+    run(pr,args,out,data)
+  File ""/fs/nexus-projects/Drone_VO/848x/tools/dynamic_episode.py"", line 160, in run
+    raise RuntimeError(f""No qualifying scene in {args.scene_attempts} draws"")
+RuntimeError: No qualifying scene in 1 draws
+"
+dynamic,6,obstacle,replan,error,False,False,,"Traceback (most recent call last):
+  File ""/fs/nexus-projects/Drone_VO/848x/tools/dynamic_episode.py"", line 252, in main
+    run(pr,args,out,data)
+  File ""/fs/nexus-projects/Drone_VO/848x/tools/dynamic_episode.py"", line 160, in run
+    raise RuntimeError(f""No qualifying scene in {args.scene_attempts} draws"")
+RuntimeError: No qualifying scene in 1 draws
+"
+dynamic,1,obstacle,resume,completed,False,True,,
+dynamic,2,obstacle,resume,error,False,False,,"Traceback (most recent call last):
+  File ""/fs/nexus-projects/Drone_VO/848x/tools/dynamic_episode.py"", line 298, in main
+  File ""/fs/nexus-projects/Drone_VO/848x/tools/dynamic_episode.py"", line 210, in run
+    max_time_ms=8, trials_per_goal=2)
+  File ""/fs/nexus-projects/Drone_VO/848x/tools/dynamic_episode.py"", line 128, in place_challenge
+    q0 = np.asarray(arm.get_joint_positions())
+RuntimeError: No qualifying link-only disturbance for this scene
+"
+dynamic,3,obstacle,resume,completed,False,True,,
+dynamic,4,obstacle,resume,error,False,False,,"Traceback (most recent call last):
+  File ""/fs/nexus-projects/Drone_VO/848x/tools/dynamic_episode.py"", line 252, in main
+    run(pr,args,out,data)
+  File ""/fs/nexus-projects/Drone_VO/848x/tools/dynamic_episode.py"", line 160, in run
+    raise RuntimeError(f""No qualifying scene in {args.scene_attempts} draws"")
+RuntimeError: No qualifying scene in 1 draws
+"
+dynamic,5,obstacle,resume,error,False,False,,"Traceback (most recent call last):
+  File ""/fs/nexus-projects/Drone_VO/848x/tools/dynamic_episode.py"", line 252, in main
+    run(pr,args,out,data)
+  File ""/fs/nexus-projects/Drone_VO/848x/tools/dynamic_episode.py"", line 160, in run
+    raise RuntimeError(f""No qualifying scene in {args.scene_attempts} draws"")
+RuntimeError: No qualifying scene in 1 draws
+"
+dynamic,6,obstacle,resume,error,False,False,,"Traceback (most recent call last):
+  File ""/fs/nexus-projects/Drone_VO/848x/tools/dynamic_episode.py"", line 252, in main
+    run(pr,args,out,data)
+  File ""/fs/nexus-projects/Drone_VO/848x/tools/dynamic_episode.py"", line 160, in run
+    raise RuntimeError(f""No qualifying scene in {args.scene_attempts} draws"")
+RuntimeError: No qualifying scene in 1 draws
+"
+dynamic,1,obstacle,standard,completed,True,False,,
+dynamic,2,obstacle,standard,error,False,False,,"Traceback (most recent call last):
+  File ""/fs/nexus-projects/Drone_VO/848x/tools/dynamic_episode.py"", line 252, in main
+    run(pr,args,out,data)
+  File ""/fs/nexus-projects/Drone_VO/848x/tools/dynamic_episode.py"", line 160, in run
+    raise RuntimeError(f""No qualifying scene in {args.scene_attempts} draws"")
+RuntimeError: No qualifying scene in 1 draws
+"
+dynamic,3,obstacle,standard,completed,True,False,,
+dynamic,4,obstacle,standard,error,False,False,,"Traceback (most recent call last):
+  File ""/fs/nexus-projects/Drone_VO/848x/tools/dynamic_episode.py"", line 252, in main
+    run(pr,args,out,data)
+  File ""/fs/nexus-projects/Drone_VO/848x/tools/dynamic_episode.py"", line 160, in run
+    raise RuntimeError(f""No qualifying scene in {args.scene_attempts} draws"")
+RuntimeError: No qualifying scene in 1 draws
+"
+dynamic,5,obstacle,standard,error,False,False,,"Traceback (most recent call last):
+  File ""/fs/nexus-projects/Drone_VO/848x/tools/dynamic_episode.py"", line 252, in main
+    run(pr,args,out,data)
+  File ""/fs/nexus-projects/Drone_VO/848x/tools/dynamic_episode.py"", line 160, in run
+    raise RuntimeError(f""No qualifying scene in {args.scene_attempts} draws"")
+RuntimeError: No qualifying scene in 1 draws
+"
+dynamic,6,obstacle,standard,error,False,False,,"Traceback (most recent call last):
+  File ""/fs/nexus-projects/Drone_VO/848x/tools/dynamic_episode.py"", line 252, in main
+    run(pr,args,out,data)
+  File ""/fs/nexus-projects/Drone_VO/848x/tools/dynamic_episode.py"", line 160, in run
+    raise RuntimeError(f""No qualifying scene in {args.scene_attempts} draws"")
+RuntimeError: No qualifying scene in 1 draws
+"
+dynamic,1,pause,replan,completed,True,False,,
+dynamic,2,pause,replan,error,False,False,,"Traceback (most recent call last):
+  File ""/fs/nexus-projects/Drone_VO/848x/tools/dynamic_episode.py"", line 298, in main
+    run(pr,args,out,data)
+  File ""/fs/nexus-projects/Drone_VO/848x/tools/dynamic_episode.py"", line 210, in run
+    target_position, parked, tip_gap = place_challenge(arm, obstacle, nominal, pause, home)
+  File ""/fs/nexus-projects/Drone_VO/848x/tools/dynamic_episode.py"", line 128, in place_challenge
+    raise RuntimeError(""No qualifying link-only disturbance for this scene"")
+RuntimeError: No qualifying link-only disturbance for this scene
+"
+dynamic,3,pause,replan,completed,True,False,,
+dynamic,4,pause,replan,error,False,False,,"Traceback (most recent call last):
+  File ""/fs/nexus-projects/Drone_VO/848x/tools/dynamic_episode.py"", line 298, in main
+    run(pr,args,out,data)
+  File ""/fs/nexus-projects/Drone_VO/848x/tools/dynamic_episode.py"", line 208, in run
+    nominal = map_to_joints(arm, cart, quat)
+  File ""/fs/nexus-projects/Drone_VO/848x/tools/dynamic_episode.py"", line 83, in map_to_joints
+    segment = arm.get_linear_path(waypoint, quaternion=quaternion,
+  File ""/fs/nexus-projects/Drone_VO/848x/.venv-client/lib64/python3.9/site-packages/pyrep/robots/arms/arm.py"", line 339, in get_linear_path
+    raise ConfigurationPathError('Could not create path.')
+pyrep.errors.ConfigurationPathError: Could not create path.
+"
+dynamic,5,pause,replan,error,False,False,,"Traceback (most recent call last):
+  File ""/fs/nexus-projects/Drone_VO/848x/tools/dynamic_episode.py"", line 298, in main
+    run(pr,args,out,data)
+  File ""/fs/nexus-projects/Drone_VO/848x/tools/dynamic_episode.py"", line 208, in run
+    nominal = map_to_joints(arm, cart, quat)
+  File ""/fs/nexus-projects/Drone_VO/848x/tools/dynamic_episode.py"", line 83, in map_to_joints
+    segment = arm.get_linear_path(waypoint, quaternion=quaternion,
+  File ""/fs/nexus-projects/Drone_VO/848x/.venv-client/lib64/python3.9/site-packages/pyrep/robots/arms/arm.py"", line 339, in get_linear_path
+    raise ConfigurationPathError('Could not create path.')
+pyrep.errors.ConfigurationPathError: Could not create path.
+"
+dynamic,6,pause,replan,error,False,False,,"Traceback (most recent call last):
+  File ""/fs/nexus-projects/Drone_VO/848x/tools/dynamic_episode.py"", line 298, in main
+    run(pr,args,out,data)
+  File ""/fs/nexus-projects/Drone_VO/848x/tools/dynamic_episode.py"", line 210, in run
+    target_position, parked, tip_gap = place_challenge(arm, obstacle, nominal, pause, home)
+  File ""/fs/nexus-projects/Drone_VO/848x/tools/dynamic_episode.py"", line 128, in place_challenge
+    raise RuntimeError(""No qualifying link-only disturbance for this scene"")
+RuntimeError: No qualifying link-only disturbance for this scene
+"
+dynamic,1,pause,resume,completed,True,False,,
+dynamic,2,pause,resume,error,False,False,,"Traceback (most recent call last):
+  File ""/fs/nexus-projects/Drone_VO/848x/tools/dynamic_episode.py"", line 298, in main
+    run(pr,args,out,data)
+  File ""/fs/nexus-projects/Drone_VO/848x/tools/dynamic_episode.py"", line 210, in run
+    target_position, parked, tip_gap = place_challenge(arm, obstacle, nominal, pause, home)
+  File ""/fs/nexus-projects/Drone_VO/848x/tools/dynamic_episode.py"", line 128, in place_challenge
+    raise RuntimeError(""No qualifying link-only disturbance for this scene"")
+RuntimeError: No qualifying link-only disturbance for this scene
+"
+dynamic,3,pause,resume,completed,True,False,,
+dynamic,4,pause,resume,error,False,False,,"Traceback (most recent call last):
+  File ""/fs/nexus-projects/Drone_VO/848x/tools/dynamic_episode.py"", line 298, in main
+    run(pr,args,out,data)
+  File ""/fs/nexus-projects/Drone_VO/848x/tools/dynamic_episode.py"", line 208, in run
+    nominal = map_to_joints(arm, cart, quat)
+  File ""/fs/nexus-projects/Drone_VO/848x/tools/dynamic_episode.py"", line 83, in map_to_joints
+    segment = arm.get_linear_path(waypoint, quaternion=quaternion,
+  File ""/fs/nexus-projects/Drone_VO/848x/.venv-client/lib64/python3.9/site-packages/pyrep/robots/arms/arm.py"", line 339, in get_linear_path
+    raise ConfigurationPathError('Could not create path.')
+pyrep.errors.ConfigurationPathError: Could not create path.
+"
+dynamic,5,pause,resume,error,False,False,,"Traceback (most recent call last):
+  File ""/fs/nexus-projects/Drone_VO/848x/tools/dynamic_episode.py"", line 298, in main
+    run(pr,args,out,data)
+  File ""/fs/nexus-projects/Drone_VO/848x/tools/dynamic_episode.py"", line 208, in run
+    nominal = map_to_joints(arm, cart, quat)
+  File ""/fs/nexus-projects/Drone_VO/848x/tools/dynamic_episode.py"", line 83, in map_to_joints
+    segment = arm.get_linear_path(waypoint, quaternion=quaternion,
+  File ""/fs/nexus-projects/Drone_VO/848x/.venv-client/lib64/python3.9/site-packages/pyrep/robots/arms/arm.py"", line 339, in get_linear_path
+    raise ConfigurationPathError('Could not create path.')
+pyrep.errors.ConfigurationPathError: Could not create path.
+"
+dynamic,6,pause,resume,error,False,False,,"Traceback (most recent call last):
+  File ""/fs/nexus-projects/Drone_VO/848x/tools/dynamic_episode.py"", line 298, in main
+    run(pr,args,out,data)
+  File ""/fs/nexus-projects/Drone_VO/848x/tools/dynamic_episode.py"", line 210, in run
+    target_position, parked, tip_gap = place_challenge(arm, obstacle, nominal, pause, home)
+  File ""/fs/nexus-projects/Drone_VO/848x/tools/dynamic_episode.py"", line 128, in place_challenge
+    raise RuntimeError(""No qualifying link-only disturbance for this scene"")
+RuntimeError: No qualifying link-only disturbance for this scene
+"
+dynamic,1,pause,standard,completed,True,False,,
+dynamic,2,pause,standard,error,False,False,,"Traceback (most recent call last):
+  File ""/fs/nexus-projects/Drone_VO/848x/tools/dynamic_episode.py"", line 298, in main
+    run(pr,args,out,data)
+  File ""/fs/nexus-projects/Drone_VO/848x/tools/dynamic_episode.py"", line 210, in run
+    target_position, parked, tip_gap = place_challenge(arm, obstacle, nominal, pause, home)
+  File ""/fs/nexus-projects/Drone_VO/848x/tools/dynamic_episode.py"", line 128, in place_challenge
+    raise RuntimeError(""No qualifying link-only disturbance for this scene"")
+RuntimeError: No qualifying link-only disturbance for this scene
+"
+dynamic,3,pause,standard,completed,True,False,,
+dynamic,4,pause,standard,error,False,False,,"Traceback (most recent call last):
+  File ""/fs/nexus-projects/Drone_VO/848x/tools/dynamic_episode.py"", line 298, in main
+    run(pr,args,out,data)
+  File ""/fs/nexus-projects/Drone_VO/848x/tools/dynamic_episode.py"", line 208, in run
+    nominal = map_to_joints(arm, cart, quat)
+  File ""/fs/nexus-projects/Drone_VO/848x/tools/dynamic_episode.py"", line 83, in map_to_joints
+    segment = arm.get_linear_path(waypoint, quaternion=quaternion,
+  File ""/fs/nexus-projects/Drone_VO/848x/.venv-client/lib64/python3.9/site-packages/pyrep/robots/arms/arm.py"", line 339, in get_linear_path
+    raise ConfigurationPathError('Could not create path.')
+pyrep.errors.ConfigurationPathError: Could not create path.
+"
+dynamic,5,pause,standard,error,False,False,,"Traceback (most recent call last):
+  File ""/fs/nexus-projects/Drone_VO/848x/tools/dynamic_episode.py"", line 298, in main
+    run(pr,args,out,data)
+  File ""/fs/nexus-projects/Drone_VO/848x/tools/dynamic_episode.py"", line 208, in run
+    nominal = map_to_joints(arm, cart, quat)
+  File ""/fs/nexus-projects/Drone_VO/848x/tools/dynamic_episode.py"", line 83, in map_to_joints
+    segment = arm.get_linear_path(waypoint, quaternion=quaternion,
+  File ""/fs/nexus-projects/Drone_VO/848x/.venv-client/lib64/python3.9/site-packages/pyrep/robots/arms/arm.py"", line 339, in get_linear_path
+    raise ConfigurationPathError('Could not create path.')
+pyrep.errors.ConfigurationPathError: Could not create path.
+"
+dynamic,6,pause,standard,error,False,False,,"Traceback (most recent call last):
+  File ""/fs/nexus-projects/Drone_VO/848x/tools/dynamic_episode.py"", line 298, in main
+    run(pr,args,out,data)
+  File ""/fs/nexus-projects/Drone_VO/848x/tools/dynamic_episode.py"", line 210, in run
+    target_position, parked, tip_gap = place_challenge(arm, obstacle, nominal, pause, home)
+  File ""/fs/nexus-projects/Drone_VO/848x/tools/dynamic_episode.py"", line 128, in place_challenge
+    raise RuntimeError(""No qualifying link-only disturbance for this scene"")
+RuntimeError: No qualifying link-only disturbance for this scene
+"
+dynamic,1,uninterrupted,replan,completed,True,False,,
+dynamic,2,uninterrupted,replan,error,False,False,,"Traceback (most recent call last):
+  File ""/fs/nexus-projects/Drone_VO/848x/tools/dynamic_episode.py"", line 298, in main
+    run(pr,args,out,data)
+  File ""/fs/nexus-projects/Drone_VO/848x/tools/dynamic_episode.py"", line 210, in run
+    target_position, parked, tip_gap = place_challenge(arm, obstacle, nominal, pause, home)
+  File ""/fs/nexus-projects/Drone_VO/848x/tools/dynamic_episode.py"", line 128, in place_challenge
+    raise RuntimeError(""No qualifying link-only disturbance for this scene"")
+RuntimeError: No qualifying link-only disturbance for this scene
+"
+dynamic,3,uninterrupted,replan,completed,True,False,,
+dynamic,4,uninterrupted,replan,error,False,False,,"Traceback (most recent call last):
+  File ""/fs/nexus-projects/Drone_VO/848x/tools/dynamic_episode.py"", line 298, in main
+    run(pr,args,out,data)
+  File ""/fs/nexus-projects/Drone_VO/848x/tools/dynamic_episode.py"", line 208, in run
+    nominal = map_to_joints(arm, cart, quat)
+  File ""/fs/nexus-projects/Drone_VO/848x/tools/dynamic_episode.py"", line 83, in map_to_joints
+    segment = arm.get_linear_path(waypoint, quaternion=quaternion,
+  File ""/fs/nexus-projects/Drone_VO/848x/.venv-client/lib64/python3.9/site-packages/pyrep/robots/arms/arm.py"", line 339, in get_linear_path
+    raise ConfigurationPathError('Could not create path.')
+pyrep.errors.ConfigurationPathError: Could not create path.
+"
+dynamic,5,uninterrupted,replan,error,False,False,,"Traceback (most recent call last):
+  File ""/fs/nexus-projects/Drone_VO/848x/tools/dynamic_episode.py"", line 298, in main
+    run(pr,args,out,data)
+  File ""/fs/nexus-projects/Drone_VO/848x/tools/dynamic_episode.py"", line 208, in run
+    nominal = map_to_joints(arm, cart, quat)
+  File ""/fs/nexus-projects/Drone_VO/848x/tools/dynamic_episode.py"", line 83, in map_to_joints
+    segment = arm.get_linear_path(waypoint, quaternion=quaternion,
+  File ""/fs/nexus-projects/Drone_VO/848x/.venv-client/lib64/python3.9/site-packages/pyrep/robots/arms/arm.py"", line 339, in get_linear_path
+    raise ConfigurationPathError('Could not create path.')
+pyrep.errors.ConfigurationPathError: Could not create path.
+"
+dynamic,6,uninterrupted,replan,error,False,False,,"Traceback (most recent call last):
+  File ""/fs/nexus-projects/Drone_VO/848x/tools/dynamic_episode.py"", line 298, in main
+    run(pr,args,out,data)
+  File ""/fs/nexus-projects/Drone_VO/848x/tools/dynamic_episode.py"", line 210, in run
+    target_position, parked, tip_gap = place_challenge(arm, obstacle, nominal, pause, home)
+  File ""/fs/nexus-projects/Drone_VO/848x/tools/dynamic_episode.py"", line 128, in place_challenge
+    raise RuntimeError(""No qualifying link-only disturbance for this scene"")
+RuntimeError: No qualifying link-only disturbance for this scene
+"
+dynamic,1,uninterrupted,resume,completed,True,False,,
+dynamic,2,uninterrupted,resume,error,False,False,,"Traceback (most recent call last):
+  File ""/fs/nexus-projects/Drone_VO/848x/tools/dynamic_episode.py"", line 298, in main
+    run(pr,args,out,data)
+  File ""/fs/nexus-projects/Drone_VO/848x/tools/dynamic_episode.py"", line 210, in run
+    target_position, parked, tip_gap = place_challenge(arm, obstacle, nominal, pause, home)
+  File ""/fs/nexus-projects/Drone_VO/848x/tools/dynamic_episode.py"", line 128, in place_challenge
+    raise RuntimeError(""No qualifying link-only disturbance for this scene"")
+RuntimeError: No qualifying link-only disturbance for this scene
+"
+dynamic,3,uninterrupted,resume,completed,True,False,,
+dynamic,4,uninterrupted,resume,error,False,False,,"Traceback (most recent call last):
+  File ""/fs/nexus-projects/Drone_VO/848x/tools/dynamic_episode.py"", line 298, in main
+    run(pr,args,out,data)
+  File ""/fs/nexus-projects/Drone_VO/848x/tools/dynamic_episode.py"", line 208, in run
+    nominal = map_to_joints(arm, cart, quat)
+  File ""/fs/nexus-projects/Drone_VO/848x/tools/dynamic_episode.py"", line 83, in map_to_joints
+    segment = arm.get_linear_path(waypoint, quaternion=quaternion,
+  File ""/fs/nexus-projects/Drone_VO/848x/.venv-client/lib64/python3.9/site-packages/pyrep/robots/arms/arm.py"", line 339, in get_linear_path
+    raise ConfigurationPathError('Could not create path.')
+pyrep.errors.ConfigurationPathError: Could not create path.
+"
+dynamic,5,uninterrupted,resume,error,False,False,,"Traceback (most recent call last):
+  File ""/fs/nexus-projects/Drone_VO/848x/tools/dynamic_episode.py"", line 298, in main
+    run(pr,args,out,data)
+  File ""/fs/nexus-projects/Drone_VO/848x/tools/dynamic_episode.py"", line 208, in run
+    nominal = map_to_joints(arm, cart, quat)
+  File ""/fs/nexus-projects/Drone_VO/848x/tools/dynamic_episode.py"", line 83, in map_to_joints
+    segment = arm.get_linear_path(waypoint, quaternion=quaternion,
+  File ""/fs/nexus-projects/Drone_VO/848x/.venv-client/lib64/python3.9/site-packages/pyrep/robots/arms/arm.py"", line 339, in get_linear_path
+    raise ConfigurationPathError('Could not create path.')
+pyrep.errors.ConfigurationPathError: Could not create path.
+"
+dynamic,6,uninterrupted,resume,error,False,False,,"Traceback (most recent call last):
+  File ""/fs/nexus-projects/Drone_VO/848x/tools/dynamic_episode.py"", line 298, in main
+    run(pr,args,out,data)
+  File ""/fs/nexus-projects/Drone_VO/848x/tools/dynamic_episode.py"", line 210, in run
+    target_position, parked, tip_gap = place_challenge(arm, obstacle, nominal, pause, home)
+  File ""/fs/nexus-projects/Drone_VO/848x/tools/dynamic_episode.py"", line 128, in place_challenge
+    raise RuntimeError(""No qualifying link-only disturbance for this scene"")
+RuntimeError: No qualifying link-only disturbance for this scene
+"
+dynamic,1,uninterrupted,standard,completed,True,False,,
+dynamic,2,uninterrupted,standard,error,False,False,,"Traceback (most recent call last):
+  File ""/fs/nexus-projects/Drone_VO/848x/tools/dynamic_episode.py"", line 298, in main
+    run(pr,args,out,data)
+  File ""/fs/nexus-projects/Drone_VO/848x/tools/dynamic_episode.py"", line 210, in run
+    target_position, parked, tip_gap = place_challenge(arm, obstacle, nominal, pause, home)
+  File ""/fs/nexus-projects/Drone_VO/848x/tools/dynamic_episode.py"", line 128, in place_challenge
+    raise RuntimeError(""No qualifying link-only disturbance for this scene"")
+RuntimeError: No qualifying link-only disturbance for this scene
+"
+dynamic,3,uninterrupted,standard,completed,True,False,,
+dynamic,4,uninterrupted,standard,error,False,False,,"Traceback (most recent call last):
+  File ""/fs/nexus-projects/Drone_VO/848x/tools/dynamic_episode.py"", line 298, in main
+    run(pr,args,out,data)
+  File ""/fs/nexus-projects/Drone_VO/848x/tools/dynamic_episode.py"", line 208, in run
+    nominal = map_to_joints(arm, cart, quat)
+  File ""/fs/nexus-projects/Drone_VO/848x/tools/dynamic_episode.py"", line 83, in map_to_joints
+    segment = arm.get_linear_path(waypoint, quaternion=quaternion,
+  File ""/fs/nexus-projects/Drone_VO/848x/.venv-client/lib64/python3.9/site-packages/pyrep/robots/arms/arm.py"", line 339, in get_linear_path
+    raise ConfigurationPathError('Could not create path.')
+pyrep.errors.ConfigurationPathError: Could not create path.
+"
+dynamic,5,uninterrupted,standard,error,False,False,,"Traceback (most recent call last):
+  File ""/fs/nexus-projects/Drone_VO/848x/tools/dynamic_episode.py"", line 298, in main
+    run(pr,args,out,data)
+  File ""/fs/nexus-projects/Drone_VO/848x/tools/dynamic_episode.py"", line 208, in run
+    nominal = map_to_joints(arm, cart, quat)
+  File ""/fs/nexus-projects/Drone_VO/848x/tools/dynamic_episode.py"", line 83, in map_to_joints
+    segment = arm.get_linear_path(waypoint, quaternion=quaternion,
+  File ""/fs/nexus-projects/Drone_VO/848x/.venv-client/lib64/python3.9/site-packages/pyrep/robots/arms/arm.py"", line 339, in get_linear_path
+    raise ConfigurationPathError('Could not create path.')
+pyrep.errors.ConfigurationPathError: Could not create path.
+"
+dynamic,6,uninterrupted,standard,error,False,False,,"Traceback (most recent call last):
+  File ""/fs/nexus-projects/Drone_VO/848x/tools/dynamic_episode.py"", line 298, in main
+    run(pr,args,out,data)
+  File ""/fs/nexus-projects/Drone_VO/848x/tools/dynamic_episode.py"", line 210, in run
+    target_position, parked, tip_gap = place_challenge(arm, obstacle, nominal, pause, home)
+  File ""/fs/nexus-projects/Drone_VO/848x/tools/dynamic_episode.py"", line 128, in place_challenge
+    raise RuntimeError(""No qualifying link-only disturbance for this scene"")
+RuntimeError: No qualifying link-only disturbance for this scene
+"
+dynamic-demo,0,obstacle,replan,completed,True,False,,
+dynamic-demo,0,obstacle,resume,completed,False,True,,
+dynamic-demo,0,obstacle,standard,completed,True,False,,

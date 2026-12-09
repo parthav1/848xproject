@@ -1,0 +1,2 @@
+# Unified-diff context lines retain the original file whitespace.
+*.patch whitespace=-blank-at-eol

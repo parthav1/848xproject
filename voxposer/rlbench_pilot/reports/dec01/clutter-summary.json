@@ -1,0 +1,90 @@
+[
+  {
+    "count": 0,
+    "method": "original",
+    "attempted": 5,
+    "completed": 5,
+    "final_success": 4,
+    "collision_free_success": 4,
+    "arm_contact": 0,
+    "gripper_contact": 0,
+    "unknown_arm_contact": 0
+  },
+  {
+    "count": 0,
+    "method": "off-the-shelf",
+    "attempted": 5,
+    "completed": 5,
+    "final_success": 4,
+    "collision_free_success": 4,
+    "arm_contact": 0,
+    "gripper_contact": 0,
+    "unknown_arm_contact": 0
+  },
+  {
+    "count": 2,
+    "method": "original",
+    "attempted": 5,
+    "completed": 5,
+    "final_success": 5,
+    "collision_free_success": 5,
+    "arm_contact": 0,
+    "gripper_contact": 0,
+    "unknown_arm_contact": 0
+  },
+  {
+    "count": 2,
+    "method": "off-the-shelf",
+    "attempted": 5,
+    "completed": 5,
+    "final_success": 5,
+    "collision_free_success": 5,
+    "arm_contact": 0,
+    "gripper_contact": 0,
+    "unknown_arm_contact": 0
+  },
+  {
+    "count": 4,
+    "method": "original",
+    "attempted": 5,
+    "completed": 5,
+    "final_success": 4,
+    "collision_free_success": 0,
+    "arm_contact": 5,
+    "gripper_contact": 0,
+    "unknown_arm_contact": 0
+  },
+  {
+    "count": 4,
+    "method": "off-the-shelf",
+    "attempted": 5,
+    "completed": 5,
+    "final_success": 4,
+    "collision_free_success": 1,
+    "arm_contact": 3,
+    "gripper_contact": 0,
+    "unknown_arm_contact": 0
+  },
+  {
+    "count": 4,
+    "method": "shift-resume",
+    "attempted": 5,
+    "completed": 5,
+    "final_success": 0,
+    "collision_free_success": 0,
+    "arm_contact": 5,
+    "gripper_contact": 0,
+    "unknown_arm_contact": 0
+  },
+  {
+    "count": 4,
+    "method": "shift-refresh",
+    "attempted": 5,
+    "completed": 5,
+    "final_success": 2,
+    "collision_free_success": 2,
+    "arm_contact": 3,
+    "gripper_contact": 0,
+    "unknown_arm_contact": 0
+  }
+]

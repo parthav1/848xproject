@@ -1,0 +1,57 @@
+{
+  "task": "TakeLidOffSaucepan",
+  "seed": 0,
+  "variation": 0,
+  "status": "completed",
+  "phase": "finished",
+  "success": true,
+  "action_count": 33,
+  "sim_only": false,
+  "arm_action_errors": [],
+  "instruction": "take lid off the saucepan",
+  "object_names": [
+    "saucepan",
+    "saucepan_lid"
+  ],
+  "initial_success": false,
+  "camera_shape": [
+    128,
+    128,
+    3
+  ],
+  "model": "Qwen/Qwen2.5-Coder-14B-Instruct",
+  "frozen_trace_sha256": "830d3db5d9c5cf7d5489e469c38953695528f24f78702f1bc0974918b5f2ee57",
+  "whole_arm_plans": [
+    {
+      "controller": "upstream",
+      "reason": "object manipulation, absent target, or explicit rotation/speed/gripper map"
+    },
+    {
+      "controller": "whole-arm",
+      "attempt": 0,
+      "physics_steps": 75,
+      "start_xyz": [
+        0.26241427659988403,
+        -0.1260637640953064,
+        0.9584962129592896
+      ],
+      "target_xyz": [
+        0.3089761734008789,
+        -0.12570708990097046,
+        1.08640456199646
+      ],
+      "target_voxels": 1,
+      "avoidance_voxels": 6453,
+      "candidates": 67,
+      "viable": 46,
+      "cost": 0.10933005348425004,
+      "final_error_m": 0.0009382270845460204
+    },
+    {
+      "controller": "upstream",
+      "reason": "object manipulation, absent target, or explicit rotation/speed/gripper map"
+    }
+  ],
+  "final_success": false,
+  "elapsed_seconds": 30.092736597987823
+}

@@ -1,0 +1,66 @@
+diff --git a/src/envs/rlbench_env.py b/src/envs/rlbench_env.py
+index 01355e9..fb83edb 100644
+--- a/src/envs/rlbench_env.py
++++ b/src/envs/rlbench_env.py
+@@ -22,6 +22,7 @@ class CustomMoveArmThenGripper(MoveArmThenGripper):
+     def __init__(self, **kwargs):
+         super().__init__(**kwargs)
+         self._prev_arm_action = None
++        self.arm_action_errors = []
+ 
+     def action(self, scene, action):
+         arm_act_size = np.prod(self.arm_action_mode.action_shape(scene))
+@@ -34,12 +35,13 @@ class CustomMoveArmThenGripper(MoveArmThenGripper):
+             try:
+                 self.arm_action_mode.action(scene, arm_action)
+             except Exception as e:
++                self.arm_action_errors.append(str(e))
+                 print(f'{bcolors.FAIL}[rlbench_env.py] Ignoring failed arm action; Exception: "{str(e)}"{bcolors.ENDC}')
+             self.gripper_action_mode.action(scene, ee_action)
+         self._prev_arm_action = arm_action.copy()
+ 
+ class VoxPoserRLBench():
+-    def __init__(self, visualizer=None):
++    def __init__(self, visualizer=None, headless=False):
+         """
+         Initializes the VoxPoserRLBench environment.
+ 
+@@ -48,7 +50,7 @@ class VoxPoserRLBench():
+         """
+         action_mode = CustomMoveArmThenGripper(arm_action_mode=EndEffectorPoseViaPlanning(),
+                                         gripper_action_mode=Discrete())
+-        self.rlbench_env = Environment(action_mode)
++        self.rlbench_env = Environment(action_mode, headless=headless)
+         self.rlbench_env.launch()
+         self.task = None
+ 
+@@ -217,7 +219,7 @@ class VoxPoserRLBench():
+ 
+         return points, colors
+ 
+-    def reset(self):
++    def reset(self, variation=None):
+         """
+         Resets the environment and the task. Also updates the visualizer.
+ 
+@@ -225,7 +227,12 @@ class VoxPoserRLBench():
+             tuple: A tuple containing task descriptions and initial observations.
+         """
+         assert self.task is not None, "Please load a task first"
+-        self.task.sample_variation()
++        if variation is None:
++            self.task.sample_variation()
++        else:
++            self.task.set_variation(variation)
++        self.rlbench_env._action_mode._prev_arm_action = None
++        self.rlbench_env._action_mode.arm_action_errors.clear()
+         descriptions, obs = self.task.reset()
+         obs = self._process_obs(obs)
+         self.init_obs = obs
+@@ -394,4 +401,4 @@ class VoxPoserRLBench():
+         quat_wxyz = action[3:7]
+         quat_xyzw = np.concatenate([quat_wxyz[1:], quat_wxyz[:1]])
+         action[3:7] = quat_xyzw
+-        return action
+\ No newline at end of file
++        return action

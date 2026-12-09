@@ -1,0 +1,5 @@
+# Separate Python 3.11 environment; do not install into the RLBench environment.
+vllm==0.11.0
+# Keep this older vLLM release on the dependency API generations it targets.
+transformers>=4.55.2,<5
+openai>=1.99.1,<2

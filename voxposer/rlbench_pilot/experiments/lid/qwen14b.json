@@ -1,0 +1,20 @@
+{
+  "model": "Qwen/Qwen2.5-Coder-14B-Instruct",
+  "temperature": 0,
+  "max_tokens": 512,
+  "trace_sha256": "830d3db5d9c5cf7d5489e469c38953695528f24f78702f1bc0974918b5f2ee57",
+  "programs": {
+    "ce4ae54b437ff7ddbc46da7e49713a221de3e990296d06063786a289f43c192b": "composer(\"grasp the saucepan_lid\")\ncomposer(\"back to default pose\")\ncomposer(\"move to 10cm above the saucepan\")\ncomposer(\"open gripper\")\ncomposer(\"back to default pose\")\n# done",
+    "ceb51cbe16a5c6dea60a9a4283d9fa2af53a440c289abfdb3b5a7ba4c4153cc8": "movable = parse_query_obj('gripper')\naffordance_map = get_affordance_map('a point at the center of the saucepan_lid')\ngripper_map = get_gripper_map('open everywhere except 1cm around the saucepan_lid')\nexecute(movable, affordance_map=affordance_map, gripper_map=gripper_map)",
+    "4bb0a042b8a799b8e64c040d75b2e8ce0746fe059dfbc9a66a1deb7e5252f63f": "gripper = detect('gripper')\nret_val = gripper",
+    "7f574dc93e53dece87aa6fea755db09a1907d31aa7658858bcc7272311c2ebf0": "affordance_map = get_empty_affordance_map()\nsaucepan_lid = parse_query_obj('saucepan_lid')\nx, y, z = saucepan_lid.position\naffordance_map[x, y, z] = 1\nret_val = affordance_map",
+    "60a337d2cc25e7ea3c742bff9d632a5a1e114b29730996b80b84499a5fd0c45b": "gripper_map = get_empty_gripper_map()\n# open everywhere\ngripper_map[:, :, :] = 1\n# close when 1cm around the saucepan_lid\nsaucepan_lid = parse_query_obj('saucepan_lid')\nset_voxel_by_radius(gripper_map, saucepan_lid.position, radius_cm=1, value=0)\nret_val = gripper_map",
+    "973b751accff105765d73a4d9958d491e8929119db955f0db01047b32927f465": "saucepan_lid = detect('saucepan_lid')\nret_val = saucepan_lid",
+    "9004c14eb2daf791fd52c911730dccdda161efebaee42450ea3caa5e939e1e47": "reset_to_default_pose()",
+    "6662bb2003b9040f0150a1a2d31addb5155d4cc82822d92163477fc68efe9a68": "movable = parse_query_obj('gripper')\naffordance_map = get_affordance_map('a point 10cm above the saucepan')\nexecute(movable, affordance_map=affordance_map)",
+    "0a9c30c49ecfbbacf480bc23a46bcc265418399c0b01ccd2f90f27ca5ba3597c": "affordance_map = get_empty_affordance_map()\nsaucepan = parse_query_obj('saucepan')\n(min_x, min_y, min_z), (max_x, max_y, max_z) = saucepan.aabb\ncenter_x, center_y, center_z = saucepan.position\n# 10cm above so we add to z-axis\nx = center_x\ny = center_y\nz = max_z + cm2index(10, 'z')\naffordance_map[x, y, z] = 1\nret_val = affordance_map",
+    "c4eb0d470e22679589d375ea1d143e18174c91c71bf479e6284f790e57fcec0d": "saucepan = detect('saucepan')\nret_val = saucepan",
+    "6117d260ca5555c33614e22fed25e289d69250bcc43944a221e7dfc694043b12": "movable = parse_query_obj('gripper')\ngripper_map = get_gripper_map('open everywhere')\nexecute(movable, gripper_map=gripper_map)",
+    "d884db04bd2d4c59f2c9314d6092e85da07c7420cf80f1d4dd82e6b3a53d4b97": "gripper_map = get_empty_gripper_map()\n# open everywhere\ngripper_map[:, :, :] = 1\nret_val = gripper_map"
+  }
+}
