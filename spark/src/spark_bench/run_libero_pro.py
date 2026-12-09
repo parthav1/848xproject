@@ -12,6 +12,7 @@ with the same arguments resumes from.
 from __future__ import annotations
 
 import json
+import hashlib
 import logging
 import os
 import time
@@ -85,14 +86,17 @@ def run_trial(env, init_states, trial: int, task_info: dict, cfg: FairConfig) ->
         env.reset()
         # No reset after this (LIBERO's own eval order): a reset re-samples the placements from the seeded
         # RNG, 0.8-3.4 cm off the official initial state.
-        env.set_init_state(init_states[idx % len(init_states)])
+        starting_state = init_states[idx % len(init_states)]
+        trial_meta['official_reset_sha256'] = hashlib.sha256(np.asarray(starting_state).tobytes()).hexdigest()
+        env.set_init_state(starting_state)
         if cfg.dev_placements:
             env.reset()   # placements re-sampled from the seeded RNG
         if cfg.phys_friction != 1.0 or cfg.phys_drawer_damping != 0.0:
             trial_meta['phys'] = _scale_physics(env, cfg.phys_friction, cfg.phys_drawer_damping)
         for _ in range(10):
             env.step(np.zeros(7))
-        if cfg.trace_dir:   # analysis record; the executor never reads it
+        trace_state = os.getenv('SPARK_PLACEMENT_TRACE_STATE')
+        if cfg.trace_dir and (not trace_state or idx == int(trace_state)):
             from spark_bench.dyn.trace import TrialTrace
             trace = TrialTrace(env, Path(cfg.trace_dir) / f'T{idx}.npz', task_info.get('pick', ''),
                                task_info.get('place', ''), trial_meta, frame_stride=cfg.trace_frames)

@@ -118,6 +118,10 @@ def handle(executor, params: dict) -> None:
         if mode != 'original' and not is_wipe_target and ('rack' in lbl or 'bowl' in lbl):
             pts = _mask_pts(executor, det)
             support = support_point(pts, det.position_3d[2], lbl) if pts is not None else None
+            executor.trial_meta.setdefault('placement_estimates', []).append({
+                'label': lbl, 'mode': mode, 'mask_points': 0 if pts is None else len(pts),
+                'support_xyz': None if support is None else support.tolist(),
+            })
             if support is not None:
                 target = support + offset
                 target[2] = max(target[2], 0.005)
