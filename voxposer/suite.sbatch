@@ -9,29 +9,34 @@
 #SBATCH --mem=48G
 #SBATCH --gres=gpu:l40s:1
 #SBATCH --time=01:00:00
-#SBATCH --output=/fs/gamma-projects/FFD3D/Junhui/vox_research/runs/slurm/%x-%j.log
+#SBATCH --output=%x-%j.log
 # Usage: sbatch [--gres=gpu:rtxa6000:1] suite.sbatch <run_dir> [episode_list] [sim_workers]
-# Same job submitted on several GPU types: the first to start cancels the pending copies.
+# Set CANCEL_SIBLINGS=1 only when submitting redundant copies with the same unique job name.
 # Resumable: episodes with result.json are skipped, so resubmit with the same run_dir.
 # sim_workers (default 1) CoppeliaSim processes share the one vLLM server.
 # LLM=none (environment): no vLLM server, for --replay episode lists (CPU-only job).
 # REPO (environment): repository or worktree whose committed HEAD is run.
-# LLM=qwen3coder30b / qwen32bawq: weights staged to node-local /scratch1 per job; give 2 x L40S/A6000 or 1 B200 for the 30B.
+# LLM=qwen3coder30b / qwen32bawq: set QWEN30B_PATH or QWEN32B_PATH to use a local checkpoint.
 # LLM2 (environment): a second model on the job's other GPU(s), passed to run_voxposer as --endpoint2 (verify channel iv).
 # MAX_NUM_SEQS (environment): e.g. 1 = non-batched vLLM server for live LLM calls in recovery (decisions.md 22).
-scancel -u "$USER" -n "$SLURM_JOB_NAME" -t PENDING
 set -euo pipefail
-# Siblings that start at the same moment all pass scancel (and could all pass a stale claim below):
-# only the lowest running job id of this name continues.
-first=$(squeue -h -u "$USER" -n "$SLURM_JOB_NAME" -t RUNNING -o %i | sort -n | head -1)
-if [[ "$first" != "$SLURM_JOB_ID" ]]; then echo "sibling job $first of this name is running; exiting"; exit 0; fi
-REPO=${REPO:-/fs/gamma-projects/FFD3D/Junhui/vox_research}
+if [[ ${CANCEL_SIBLINGS:-0} == 1 ]]; then
+ scancel -u "$USER" -n "$SLURM_JOB_NAME" -t PENDING
+ # If siblings start together, only the lowest active job id proceeds.
+ first=$(squeue -h -u "$USER" -n "$SLURM_JOB_NAME" -t RUNNING -o %i | sort -n | head -1)
+ if [[ "$first" != "$SLURM_JOB_ID" ]]; then
+  echo "Sibling job $first is already running"
+  exit 0
+ fi
+fi
+REPO=${REPO:-$(git -C "${SLURM_SUBMIT_DIR:-$PWD}" rev-parse --show-toplevel)/voxposer}
+REPO=$(realpath "$REPO")
 LLM=${LLM:-qwen14b}
 RUN=${1:?usage: sbatch suite.sbatch <run_dir> [episode_list]}
 EPISODES=${2:-$REPO/suites/e2e_small.txt}
 WORKERS=${3:-1}
-SERVE=/fs/gamma-projects/FFD3D/Junhui/vllm/.pixi/envs/default/bin
-PY=/fs/gamma-projects/FFD3D/Junhui/.pixi/envs/default/bin/python
+VLLM=${VLLM_BIN:-$REPO/rlbench_pilot/.venv-llm/bin/vllm}
+PY=${SIM_PYTHON:-$REPO/rlbench_pilot/.venv-client/bin/python}
 mkdir -p "$RUN"
 # Copies that start at the same moment both pass scancel: the first to create the claim dir runs.
 if ! mkdir "$RUN/claim" 2>/dev/null; then
@@ -51,41 +56,27 @@ mkdir -p "$CODE/voxposer_src/cache"
 cp "$EPISODES" "$RUN/episodes.txt"
 gpu=$( [[ "$LLM" == none ]] && echo none || nvidia-smi --query-gpu=name --format=csv,noheader | head -1)
 echo "$SLURM_JOB_ID $(hostname) ${CUDA_VISIBLE_DEVICES:-} $gpu cpus=$SLURM_CPUS_PER_TASK workers=$WORKERS llm=$LLM" >> "$RUN/jobs.txt"
-export HF_HOME=/fs/nexus-projects/AD_dashrecon/world-model-phucnda-wm/robotics_dynamic_checkin/model_cache  # existing cache, read-only
-export HF_HUB_OFFLINE=1
-export COPPELIASIM_ROOT=/fs/gamma-projects/FFD3D/Junhui/CoppeliaSim
+export HF_HUB_OFFLINE=${HF_HUB_OFFLINE:-1}
+export COPPELIASIM_ROOT=${COPPELIASIM_ROOT:-$REPO/rlbench_pilot/external/CoppeliaSim}
 export LD_LIBRARY_PATH="$COPPELIASIM_ROOT:${LD_LIBRARY_PATH:-}"
 export QT_QPA_PLATFORM_PLUGIN_PATH="$COPPELIASIM_ROOT"
 export PYTHONDONTWRITEBYTECODE=1
 export VLLM_USE_FLASHINFER_SAMPLER=0
 ulimit -c 0
 PORT=$((21000 + SLURM_JOB_ID % 10000))
-# Weights: 14B from the HF cache; the others are copied from nexusgamma00:/scratch1/YOUR_USERNAME/models to node-local
-# /scratch1 for this job only and deleted at exit (shared /fs/gamma-projects holds no weights).
-STAGE=/scratch1/YOUR_USERNAME/vox_models_$SLURM_JOB_ID
-KEY=/fs/nexus-projects/AD_dashrecon/world-model-phucnda-wm/waymo_setup_20261027/access/id_ed25519
 servers=()
-trap 'kill "${servers[@]}" 2>/dev/null || true; rm -rf "$STAGE"' EXIT
+trap 'if (( ${#servers[@]} )); then kill "${servers[@]}" 2>/dev/null || true; fi' EXIT
 serve() {   # serve <llm> <port> <gpu ids, comma-separated> <log suffix>; tensor parallel = number of gpus
  local llm=$1 port=$2 gpus=$3 sfx=$4 src name dtype rev=()
  case "$llm" in
   qwen14b) src=Qwen/Qwen2.5-Coder-14B-Instruct; name=Qwen2.5-Coder-14B-Instruct; dtype=bfloat16
            rev=(--revision aedcc2d42b622764e023cf882b6652e646b95671);;
-  qwen3coder30b) src=Qwen3-Coder-30B-A3B-Instruct; name=Qwen3-Coder-30B-A3B-Instruct; dtype=bfloat16;;
-  qwen32bawq) src=Qwen2.5-Coder-32B-Instruct-AWQ; name=Qwen2.5-Coder-32B-Instruct-AWQ; dtype=float16;;  # AWQ 4-bit, fp16 activations
+  qwen3coder30b) src=${QWEN30B_PATH:-Qwen/Qwen3-Coder-30B-A3B-Instruct}; name=Qwen3-Coder-30B-A3B-Instruct; dtype=bfloat16;;
+  qwen32bawq) src=${QWEN32B_PATH:-Qwen/Qwen2.5-Coder-32B-Instruct-AWQ}; name=Qwen2.5-Coder-32B-Instruct-AWQ; dtype=float16;;  # AWQ 4-bit, fp16 activations
   *) echo "unknown LLM=$llm"; exit 1;;
  esac
- if [[ "$llm" != qwen14b ]]; then
-  mkdir -p "$STAGE"
-  local t0=$(date +%s) f
-  for f in "$src" "$src.revision"; do
-   rsync -a -e "ssh -i $KEY -o BatchMode=yes -o StrictHostKeyChecking=no" "nexusgamma00:/scratch1/YOUR_USERNAME/models/$f" "$STAGE/"
-  done
-  echo "staged $src rev $(cat "$STAGE/$src.revision") to node-local $STAGE in $(( $(date +%s) - t0 )) s" >> "$RUN/jobs.txt"
-  src="$STAGE/$src"
- fi
  local t1=$(date +%s)
- CUDA_VISIBLE_DEVICES=$gpus "$SERVE/vllm" serve "$src" "${rev[@]}" \
+ CUDA_VISIBLE_DEVICES=$gpus "$VLLM" serve "$src" "${rev[@]}" \
   --served-model-name "$name" --dtype "$dtype" \
   --tensor-parallel-size $(( $(tr -cd , <<< "$gpus" | wc -c) + 1 )) --max-model-len 16384 --gpu-memory-utilization .90 \
   --enforce-eager ${MAX_NUM_SEQS:+--max-num-seqs "$MAX_NUM_SEQS"} \

@@ -1,6 +1,8 @@
 """One row per instance: success@end, success_ever, undo, outcome, error, steps, LLM requests served/missed."""
 import json, os, sys
-W = '/fs/gamma-projects/FFD3D/Junhui/final_sprint_20261204/exp2_planner'
+from pathlib import Path
+
+W = Path(__file__).resolve().parents[1]
 run = sys.argv[1]
 rows = []
 for inst in json.load(open(f'{W}/instances.json')):

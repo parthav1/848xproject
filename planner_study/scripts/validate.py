@@ -1,7 +1,9 @@
 """Static check of a program set: JSON format, and every LMP call in generated code has a string-literal query that
 the set answers (else the replay would raise ReplayCacheMiss). No repair."""
 import ast, json, sys
-W = '/fs/gamma-projects/FFD3D/Junhui/final_sprint_20261204/exp2_planner'
+from pathlib import Path
+
+W = Path(__file__).resolve().parents[1]
 CALL = {'composer': 'composer_ui', 'parse_query_obj': 'parse_query_obj', 'get_affordance_map': 'get_affordance_map',
         'get_avoidance_map': 'get_avoidance_map', 'get_rotation_map': 'get_rotation_map',
         'get_velocity_map': 'get_velocity_map', 'get_gripper_map': 'get_gripper_map'}
@@ -28,4 +30,6 @@ for inst in json.load(open(f'{W}/instances.json')):
     out[inst['name']] = issues
     print(inst['name'], 'VALID' if not issues else issues)
 print('valid', sum(not v for v in out.values()), '/', len(out))
-json.dump(out, open(f"{sys.argv[1]}/validation.json", 'w'), indent=1)
+if len(sys.argv) > 2:
+    Path(sys.argv[2]).write_text(json.dumps(out, indent=1) + '\n')
+sys.exit(any(out.values()))

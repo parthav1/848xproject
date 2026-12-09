@@ -1,9 +1,10 @@
 """Program bank <-> VoxPoser DiskCache. Rebuilds the exact chat request VoxPoser's LMP sends
 (voxposer_src/LMP.py build_prompt + _cached_api_call), so a (lmp, query, code) list becomes an llm_cache/
 that run_voxposer.py --replay serves without any LLM."""
-import json, pickle, hashlib, os
+import ast, json, pickle, hashlib, os
+from pathlib import Path
 import yaml
-VP = '/fs/gamma-projects/FFD3D/Junhui/vox_research/voxposer_src'
+VP = Path(__file__).resolve().parents[2] / 'voxposer' / 'voxposer_src'
 CFG = yaml.safe_load(open(f'{VP}/configs/rlbench_config.yaml'))['lmp_config']['lmps']
 CFG_NAME = {'plan_ui': 'planner', 'composer_ui': 'composer'}   # request-log name -> config name
 SYSTEM = "You are a helpful assistant that pays attention to the user's instructions and writes good python code for operating a robot arm in a tabletop environment."
@@ -60,7 +61,7 @@ def read_episode(ep):
         key, val = pickle.load(open(f"{ep}/llm_cache/{r['key_sha1']}.pkl", 'rb'))
         u2 = key['messages'][3]['content']
         if u2.startswith('objects = ['):
-            objects = eval(u2.split('\n')[0][len('objects = '):])
+            objects = ast.literal_eval(u2.split('\n')[0][len('objects = '):])
         q = u2.split('\n')[-1]
         assert q.startswith('# Query: ') and q.endswith('.'), q
         if r['key_sha1'] in done:

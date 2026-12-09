@@ -1,9 +1,16 @@
 """Collect, per LMP, the fixed request template (stop, temperature, max_tokens, system, user1, assistant1)
 from every E1 v2 program bank, and check it is identical across episodes."""
-import json, pickle, glob, os, sys
+import json, os, pickle, sys
+from pathlib import Path
+
+if len(sys.argv) != 3:
+    sys.exit('Usage: extract_templates.py OUTPUT_JSON SOURCE_RUNS_DIR')
 out = sys.argv[1]
+logs = sorted(Path(sys.argv[2]).glob('20261126_e1v2_s*/*/llm_requests.json'))
+if not logs:
+    sys.exit(f'No E1 v2 request logs under {sys.argv[2]}')
 tmpl = {}
-for ep in sorted(glob.glob('/fs/gamma-projects/FFD3D/Junhui/vox_research/runs/20261126_e1v2_s*/*/llm_requests.json')):
+for ep in logs:
     d = os.path.dirname(ep)
     for r in json.load(open(ep)):
         key, val = pickle.load(open(f"{d}/llm_cache/{r['key_sha1']}.pkl", 'rb'))
