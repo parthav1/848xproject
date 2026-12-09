@@ -1,0 +1,103 @@
+"""Cost accounting across crashes/concurrent workers and multimodal request conversion."""
+
+from concurrent.futures import ThreadPoolExecutor
+from contextlib import closing
+import sqlite3
+
+import pytest
+
+from spark_bench import frontier_openai as api
+
+
+@pytest.fixture
+def ledger(tmp_path, monkeypatch):
+    path = tmp_path / "frontier_costs.sqlite"
+    monkeypatch.setattr(api, "LEDGER", path)
+    monkeypatch.setenv("OPENAI_API_KEY", "test-fixture")
+    with closing(sqlite3.connect(path)) as db, db:
+        db.execute(api.SCHEMA)
+        db.execute("INSERT INTO calls VALUES (?,?,?,?,?,?,?,?,?,?)", (
+            "history", 1., "earlier-RLBench", "seed0", "h", api.MODEL,
+            "metered", 475701300, "{}", "old-response"))
+    return path
+
+
+def test_vision_and_ledger(ledger, monkeypatch):
+    url = "data:image/png;base64,ZmFrZQ=="
+    seen = []
+    usage = {"input_tokens": 950, "input_tokens_details": {"cached_tokens": 50, "cache_write_tokens": 10},
+             "output_tokens": 20}
+
+    def fake(path, payload, key, deadline):
+        seen.append((path, payload))
+        if path:
+            return 200, {"input_tokens": 950}
+        return 200, {"id":"result", "model":api.MODEL, "status":"completed", "usage":usage,
+                     "output":[{"type":"message","content":[{"type":"output_text","text":"MOVE\n#END"}]}]}
+
+    monkeypatch.setattr(api, "_post", fake)
+    answer = api.request_frontier([{"role":"user","content":[{"type":"text","text":"Move the blue cup"},
+        {"type":"image_url","image_url":{"url":url,"detail":"high"}}]}], stop=["\n#END"])
+    assert answer["content"] == "MOVE"
+    assert seen[0][0] == "/input_tokens" and seen[1][0] == ""
+    assert seen[0][1]["input"] == seen[1][1]["input"]
+    assert seen[1][1]["input"][0]["content"][1] == {"type":"input_image","image_url":url,"detail":"high"}
+    charge = (890*2000 + 50*100 + 10*2500 + 20*10000) / 1e9
+    assert answer["cost_usd"] == charge
+    assert api.spend_summary()["metered_usd"] == pytest.approx(.4757013 + charge)
+    assert api.spend_summary()["pilot_metered_usd"] == charge
+
+
+def test_uncertain_transport_keeps_reservation(ledger, monkeypatch):
+    def disconnect(path, payload, key, deadline):
+        if path:
+            return 200, {"input_tokens":100}
+        raise TimeoutError("disconnected")
+    monkeypatch.setattr(api, "_post", disconnect)
+    with pytest.raises(TimeoutError):
+        api.request_frontier([{"role":"user","content":"hello"}])
+    assert api.spend_summary()["pilot_reserved_usd"] > 0
+
+
+def test_atomic_pilot_cap_crosses_run_labels(ledger):
+    def try_reserve(label):
+        try:
+            return api._reserve(140_000_000, label, "episode0", "abc")
+        except RuntimeError:
+            return None
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        assert sum(bool(call) for call in pool.map(try_reserve, ["runA","runB"])) == 1
+    with pytest.raises(RuntimeError):
+        api._reserve(120_000_000, "runC", "episode0", "def")
+
+
+def test_project_cap_includes_earlier_methods(ledger):
+    with closing(sqlite3.connect(ledger)) as db, db:
+        db.execute("UPDATE calls SET amount_nano=4999999999 WHERE id='history'")
+    with pytest.raises(RuntimeError):
+        api._reserve(2, "new", "episode0", "abc")
+
+
+def test_bad_endpoint_source_and_model_never_make_requests(ledger, monkeypatch):
+    def unreachable(*args):
+        pytest.fail("unexpected network access")
+    monkeypatch.setattr(api, "_post", unreachable)
+    with pytest.raises(ValueError):
+        api.request_frontier([], model="gpt-unpriced")
+    with pytest.raises(ValueError):
+        api.request_frontier([{"role":"user","content":[{"type":"image_url",
+                                                         "image_url":{"url":"https://other.example/image.jpg"}}]}])
+
+
+def test_explicit_init_preserves_existing_database(ledger, monkeypatch, tmp_path):
+    with pytest.raises(FileExistsError):
+        api.initialize_ledger()
+    assert api.spend_summary()["metered_usd"] == .4757013
+    monkeypatch.setattr(api, "LEDGER", tmp_path / "new" / "costs.sqlite")
+    api.initialize_ledger()
+    assert api.spend_summary()["metered_usd"] == 0
+
+
+def test_omitted_cache_write_usage_prices_remaining_input_at_upper_bound():
+    assert api._price({"input_tokens":530,"input_tokens_details":{"cached_tokens":30},
+                       "output_tokens":10}) == 500*2500+30*100+10*10000

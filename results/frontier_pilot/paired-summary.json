@@ -1,0 +1,248 @@
+{
+  "run": "frontier-8724505-task5-state0",
+  "generated_utc": "2026-12-04T19:55:13.793317+00:00",
+  "source_ledger": "runs/frontier_costs.sqlite",
+  "cumulative_as_of_export": {
+    "project": {
+      "metered_usd": 0.6055003,
+      "upper_bound_usd": 0.0,
+      "reserved_usd": 0.0,
+      "rows_by_status": {
+        "metered": 225
+      }
+    },
+    "spark_pilot": {
+      "metered_usd": 0.129799,
+      "upper_bound_usd": 0.0,
+      "reserved_usd": 0.0,
+      "rows_by_status": {
+        "metered": 5
+      }
+    },
+    "selected_run": {
+      "metered_usd": 0.087583,
+      "upper_bound_usd": 0.0,
+      "reserved_usd": 0.0,
+      "rows_by_status": {
+        "metered": 4
+      }
+    },
+    "all_spark_runs_by_purpose": [
+      {
+        "run": "drawer-state0-vision",
+        "purpose": "bt_generation",
+        "state": "metered",
+        "calls": 1,
+        "usd": 0.042216
+      },
+      {
+        "run": "frontier-8724505-task5-state0/adapted",
+        "purpose": "adaptive_variants",
+        "state": "metered",
+        "calls": 1,
+        "usd": 0.001578
+      },
+      {
+        "run": "frontier-8724505-task5-state0/adapted",
+        "purpose": "bt_generation",
+        "state": "metered",
+        "calls": 1,
+        "usd": 0.0422085
+      },
+      {
+        "run": "frontier-8724505-task5-state0/stock",
+        "purpose": "adaptive_variants",
+        "state": "metered",
+        "calls": 1,
+        "usd": 0.001588
+      },
+      {
+        "run": "frontier-8724505-task5-state0/stock",
+        "purpose": "bt_generation",
+        "state": "metered",
+        "calls": 1,
+        "usd": 0.0422085
+      }
+    ]
+  },
+  "arms": [
+    {
+      "arm": "stock",
+      "planner": "openai_frontier:gpt-6.2-sol",
+      "task_id": 5,
+      "instruction": "Push the cream cheese to the front of the stove",
+      "task_name": "push_the_plate_to_the_front_of_the_stove",
+      "state": 0,
+      "terminal_success": false,
+      "metrics": {
+        "t_wall_s": 31.67,
+        "sim_steps": 381,
+        "sim_time_s": 19.05,
+        "n_llm_calls": 2,
+        "n_detect_calls": 11,
+        "n_sam3_prompts": 33,
+        "t_perception_s": 5.056,
+        "t_plan_s": 5.763
+      },
+      "generated_plan_yaml": "task: Push the cream cheese carton to the front of the stove\ntree:\n  type: sequence\n  children:\n  - type: push_object\n    params:\n      keypoint_label: cream cheese carton\n      target_label: stove\n      force_limit: 8.0\n",
+      "executed_actions": [
+        {
+          "i": 0,
+          "type": "push_object",
+          "label": "cream cheese carton",
+          "step0": 12,
+          "step1": 351,
+          "ok": true
+        }
+      ],
+      "tree_runs": [
+        {
+          "reattempts": 0,
+          "no_handler": [],
+          "ok": true
+        }
+      ],
+      "trace_notes": [
+        {
+          "attempt": 0,
+          "idx": -1,
+          "type": "attempt_start",
+          "label": null
+        },
+        {
+          "attempt": 0,
+          "idx": 0,
+          "type": "push_object",
+          "label": "cream cheese carton"
+        },
+        {
+          "attempt": 0,
+          "idx": -1,
+          "type": "between_attempts",
+          "label": null
+        }
+      ],
+      "sampled_images": 190,
+      "final_image_control_step": 390,
+      "final_simulator_step": 391,
+      "costs_by_purpose": [
+        {
+          "purpose": "adaptive_variants",
+          "rows_by_status": {
+            "metered": 1
+          },
+          "metered_usd": 0.001588,
+          "upper_bound_usd": 0.0,
+          "reserved_usd": 0.0
+        },
+        {
+          "purpose": "bt_generation",
+          "rows_by_status": {
+            "metered": 1
+          },
+          "metered_usd": 0.0422085,
+          "upper_bound_usd": 0.0,
+          "reserved_usd": 0.0
+        }
+      ],
+      "score_source": "runs/frontier-8724505-task5-state0/stock/goal.json",
+      "score_sha256": "1d931c4ebd59da5f19eec48381a29cc73202fa7937a94e24a8b68decea67c471",
+      "trace_source": "runs/frontier-8724505-task5-state0/stock/trace/T0.npz",
+      "trace_sha256": "4a6507ea2723529ee82f1571c1a572347e4c951ebb052fa0bd5cc087e0e7aec2",
+      "last_image_sha256": "a6aad11c7c62c11eecf12081bbf8b7c813570e38392820b8b065a813414c0ec5"
+    },
+    {
+      "arm": "adapted",
+      "planner": "openai_frontier:gpt-6.2-sol",
+      "task_id": 5,
+      "instruction": "Push the cream cheese to the front of the stove",
+      "task_name": "push_the_plate_to_the_front_of_the_stove",
+      "state": 0,
+      "terminal_success": true,
+      "metrics": {
+        "t_wall_s": 37.84,
+        "sim_steps": 411,
+        "sim_time_s": 20.55,
+        "n_llm_calls": 2,
+        "n_detect_calls": 27,
+        "n_sam3_prompts": 81,
+        "t_perception_s": 12.144,
+        "t_plan_s": 5.619
+      },
+      "generated_plan_yaml": "task: Push the cream cheese box to the front of the stove.\ntree:\n  type: sequence\n  children:\n  - type: push_object\n    params:\n      keypoint_label: blue dairy box\n      target_label: stove\n      force_limit: 8.0\n",
+      "executed_actions": [
+        {
+          "i": 0,
+          "type": "push_object",
+          "label": "blue dairy box",
+          "step0": 12,
+          "step1": 381,
+          "ok": true
+        }
+      ],
+      "tree_runs": [
+        {
+          "reattempts": 0,
+          "no_handler": [],
+          "ok": true
+        }
+      ],
+      "trace_notes": [
+        {
+          "attempt": 0,
+          "idx": -1,
+          "type": "attempt_start",
+          "label": null
+        },
+        {
+          "attempt": 0,
+          "idx": 0,
+          "type": "push_object",
+          "label": "blue dairy box"
+        },
+        {
+          "attempt": 0,
+          "idx": -1,
+          "type": "between_attempts",
+          "label": null
+        }
+      ],
+      "sampled_images": 205,
+      "final_image_control_step": 420,
+      "final_simulator_step": 421,
+      "costs_by_purpose": [
+        {
+          "purpose": "adaptive_variants",
+          "rows_by_status": {
+            "metered": 1
+          },
+          "metered_usd": 0.001578,
+          "upper_bound_usd": 0.0,
+          "reserved_usd": 0.0
+        },
+        {
+          "purpose": "bt_generation",
+          "rows_by_status": {
+            "metered": 1
+          },
+          "metered_usd": 0.0422085,
+          "upper_bound_usd": 0.0,
+          "reserved_usd": 0.0
+        }
+      ],
+      "score_source": "runs/frontier-8724505-task5-state0/adapted/goal.json",
+      "score_sha256": "de16b91e5759117a07d8c0be870e266165d6fbe3329399fc3249cc0eb0287864",
+      "trace_source": "runs/frontier-8724505-task5-state0/adapted/trace/T0.npz",
+      "trace_sha256": "6dd3bfed0c73b8a6a433fdc429cc06163c5b9c80de2f1c690776fbe45b2d5410",
+      "last_image_sha256": "d13d46c9af1c2aa247444b1b702b37bfe2ec59ce704ddee0862cebe5672a42bc"
+    }
+  ],
+  "media": {
+    "image": "last-recorded-frames.png",
+    "video": "comparison.mp4",
+    "fps": 12,
+    "frames": 205,
+    "start_control_step": 12,
+    "last_control_step": 420
+  }
+}

@@ -1,5 +1,7 @@
 # Size constraint
 RLBench
+/runs/frontier-*-task*-state*/
+/runs/frontier_costs.sqlite*
 
 # Byte-compiled / optimized / DLL files
 __pycache__/

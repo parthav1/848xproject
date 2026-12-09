@@ -1,14 +1,14 @@
 # 848xproject
 
 Training-free, language-guided robotic manipulation: from VoxPoser to SPARK. This repository collects the code behind our project.
-Everything here is simulation only and uses local open-weight models (no paid APIs).
+All robot experiments run in simulation. The held-out SPARK comparison used a local open-weight planner. An optional metered OpenAI backend runs the same SPARK pipeline with GPT-6.2 Sol.
 
 ## Story in one paragraph
 
 We first explored VoxPoser (dependency-scoped recovery, whole-arm collision-aware timing, planner quality) and RoboStream (occlusion memory).
 We then chose SPARK (Sequential Planning via Anchored Robotic Keypoints) as the backbone and kept two changes that held up on held-out
 LIBERO-PRO Goal states under the Strict protocol: **part-aware grounding** (`--iou-dedupe`) and an **object-centric closed-loop push** (`--push-servo`).
-On 250 held-out episodes (states 25-49): our VoxPoser port 26, SPARK 116, ours 141.
+Across 250 held-out episodes per method (states 25–49), our VoxPoser port solved 26, SPARK solved 116, and our modified SPARK solved 141. Those are the local-model results. The frontier pilot asks whether the same controllers work when GPT supplies the language and vision decisions. See the [pilot protocol, results and cost](spark/docs/FRONTIER_PILOT.md).
 
 ## Layout
 
@@ -75,7 +75,7 @@ TakeLidOffSaucepan seed 1: the LLM writes `grasp the saucepan` instead of the li
 ## SPARK: how to reproduce
 
 1. Clone upstream SPARK at `7940daa` and its submodules (`deployment/spark_scripts/gitmodules.txt`: LIBERO, LIBERO-PRO, SAM3; apply `deployment/spark_scripts/sam3.patch`).
-2. Apply `spark/spark_changes_vs_upstream.patch`, or copy the files under `spark/src`, `spark/scripts`, `spark/analysis` over the upstream tree.
+2. Apply `spark/spark_changes_vs_upstream.patch`, or copy the files under `spark/src`, `spark/scripts`, `spark/analysis` over the upstream tree. To enable OpenAI on a checkout built from the original patch, also install the two files listed in the [frontier instructions](spark/docs/FRONTIER_PILOT.md).
 3. Set up the environment with `deployment/spark_scripts/setup.sh`, serve the planner with `serve_planner.sh` (Qwen3.8-27B W4A16 in our runs), and run an evaluation with the Slurm examples in `spark/slurm/`.
    Final held-out comparison: `spark/slurm/sprint16__official_eval.sbatch` (states 0-4) and `sprint16__r3_*.sbatch` (states 25-49); flags are default-off.
 4. Strict protocol: `SPARK_NO_ORACLE=1` (set by default in `fair/__init__.py`); simulator ground truth and the official success predicate never influence a decision.

@@ -1,0 +1,69 @@
+{
+  "task_id": 0,
+  "state": 0,
+  "instruction": "open the bottom drawer of the cabinet",
+  "image": "agentview.png",
+  "labels": [
+    "drawer handle",
+    "drawer handle_2",
+    "drawer handle_3",
+    "bottom drawer",
+    "drawer"
+  ],
+  "detections": {
+    "drawer handle": {
+      "confidence": 0.8359375,
+      "position_3d": [
+        0.06000017664218815,
+        -0.1323886687620645,
+        0.9538043413232089
+      ]
+    },
+    "drawer handle_2": {
+      "confidence": 0.80078125,
+      "position_3d": [
+        0.05806797527347651,
+        -0.1326295163868817,
+        1.0225996857886257
+      ]
+    },
+    "drawer handle_3": {
+      "confidence": 0.78515625,
+      "position_3d": [
+        0.05238765367298581,
+        -0.1339688908593656,
+        1.0950081041178619
+      ]
+    },
+    "bottom drawer": {
+      "confidence": 0.1796875,
+      "position_3d": [
+        0.09900419682247052,
+        -0.15681176990158935,
+        1.061782875927185
+      ]
+    },
+    "drawer": {
+      "confidence": 0.23828125,
+      "position_3d": [
+        0.07479635654244376,
+        -0.24708128969068172,
+        1.127534904261992
+      ]
+    }
+  },
+  "concepts": [
+    "bottom drawer handle",
+    "bottom drawer",
+    "drawer handle",
+    "drawer"
+  ],
+  "selected_prompts": [
+    "drawer handle",
+    "bottom drawer",
+    "drawer"
+  ],
+  "deduplication": "iou",
+  "provenance": "Recorded development state. Fixed concept prompts, real SAM3 and SPARK detections from reset RGB-D; no generated prompt variants or simulated task outcomes provided to planner.",
+  "frame_sha256": "86c509d2ee62fa6bce6f2f9af4fb4e7df44720c1e476b23a20d3e7cfc24b9b42"
+}

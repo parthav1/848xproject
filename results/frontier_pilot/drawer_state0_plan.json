@@ -1,0 +1,60 @@
+{
+  "fixture": "iou.json",
+  "fixture_sha256": "60486e1017be028c6edb85af3feb888aad51da7d7abf31c4d388bed004d73684",
+  "instruction": "open the bottom drawer of the cabinet",
+  "labels": [
+    "drawer handle",
+    "drawer handle_2",
+    "drawer handle_3",
+    "bottom drawer",
+    "drawer"
+  ],
+  "provenance": "Recorded development state. Fixed concept prompts, real SAM3 and SPARK detections from reset RGB-D; no generated prompt variants or simulated task outcomes provided to planner.",
+  "image_sha256": "86c509d2ee62fa6bce6f2f9af4fb4e7df44720c1e476b23a20d3e7cfc24b9b42",
+  "mode": "live_planner_check",
+  "task_id": 0,
+  "state": 0,
+  "prompt_variant": "",
+  "skillset": "",
+  "score": {
+    "task": "Open the bottom drawer of the cabinet.",
+    "tree": {
+      "type": "sequence",
+      "children": [
+        {
+          "type": "open_drawer",
+          "params": {
+            "keypoint_label": "drawer handle",
+            "pull_direction": [
+              0,
+              1,
+              0
+            ],
+            "pull_distance": 0.15,
+            "grasp_force": 40
+          }
+        }
+      ]
+    },
+    "__raw_yaml": "task: Open the bottom drawer of the cabinet.\ntree:\n  type: sequence\n  children:\n  - type: open_drawer\n    params:\n      keypoint_label: drawer handle\n      pull_direction:\n      - 0\n      - 1\n      - 0\n      pull_distance: 0.15\n      grasp_force: 40\n",
+    "__planner": "openai_frontier:gpt-6.2-sol"
+  },
+  "valid_plan": true,
+  "issues": [],
+  "unknown_labels": [],
+  "actions": [
+    {
+      "type": "open_drawer",
+      "params": {
+        "keypoint_label": "drawer handle",
+        "pull_direction": [
+          0,
+          1,
+          0
+        ],
+        "pull_distance": 0.15,
+        "grasp_force": 40
+      }
+    }
+  ]
+}
