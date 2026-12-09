@@ -84,6 +84,8 @@ TakeLidOffSaucepan seed 1: the LLM writes `grasp the saucepan` instead of the li
 Key code: `spark/src/spark_bench/libero_pro/perception/prompts.py` (mask-IoU dedupe), `primitives/push.py` and `primitives/_common.py` (closed-loop push),
 `fair/config.py` (flags). Full reports: `spark/docs/FINAL_REPORT.md`, `spark/docs/RESEARCH_LOG.md`.
 
+See [the placement evaluation guide](spark/docs/PLACEMENT_EVAL.md) for the baseline reproduction, static placement ablations and moving-bowl Slurm arrays.
+
 ## VoxPoser: how to reproduce
 
 See `deployment/RLBENCH_VOXPOSER_SETUP.md` (RLBench, CoppeliaSim 4.1, VoxPoser clone, vLLM), `voxposer/EVAL_PROTOCOL.md` and `voxposer/README.md`.

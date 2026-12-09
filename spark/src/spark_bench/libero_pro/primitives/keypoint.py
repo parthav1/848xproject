@@ -364,8 +364,14 @@ def _do_place(executor, target: np.ndarray, lbl: str, flat: Optional[bool] = Non
     # caught mid-flight rather than after the descend.
     above = place_target.copy()
     above[2] = safe_z
-    transit(executor, above, False, steps=600, label=lbl, monitored=True)   # cfg.avoidance: planned
-    shift = getattr(executor, 'monitor_shift', 0.0)
+    checkpoint = getattr(executor.env, '_bowl_shift_checkpoint', None)
+    if checkpoint is not None and 'bowl' in lbl:
+        from spark_bench.libero_pro.primitives.bowl_transit import bowl_transit
+        shift = bowl_transit(executor, above, lbl, checkpoint)
+        executor.last_place_target += shift
+    else:
+        transit(executor, above, False, steps=600, label=lbl, monitored=True)   # cfg.avoidance: planned
+        shift = getattr(executor, 'monitor_shift', 0.0)
     place_target = place_target + shift   # a mid-flight retarget moved the hover point
     # Step 3: descend to place
     if contact_z is None:

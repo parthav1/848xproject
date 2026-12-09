@@ -82,12 +82,25 @@ class AvoidanceContext:
         self.planner = PathPlanner(self.cfg)
         self.builder: Optional[AvoidanceMapBuilder] = None
         self.build_error: Optional[str] = None
+        self.fresh_agentview = None
         self.n = 0
         log_dir = getattr(executor.cfg, 'avoidance_log_dir', '') or ''
         self.log_dir = Path(log_dir) if log_dir else None
 
     # ---- map ---------------------------------------------------------------------------------------------------
+    def refresh_from_agentview(self, fresh) -> None:
+        """Rebuild on the next plan using synchronized depth and masks from one camera."""
+        self.fresh_agentview = fresh
+        self.builder = None
+        self.build_error = None
+
     def _frames(self) -> list[CameraFrame]:
+        if self.fresh_agentview is not None:
+            fresh = self.fresh_agentview
+            masks = {k: np.asarray(d.mask) > 0 for k, d in fresh.det_map.items()
+                     if np.shape(getattr(d, 'mask', None)) == np.shape(fresh.depth)}
+            return [CameraFrame(depth=fresh.depth, cam_pos=fresh.cam.pos, cam_mat=fresh.cam.mat,
+                                fovy=fresh.cam.fovy, masks=masks, name='agentview_midplace')]
         ex = self.ex
         frames = []
         if ex.depth is not None and ex.cam_pos is not None:
@@ -133,7 +146,8 @@ class AvoidanceContext:
         if b is None:
             return DIRECT
         ex = self.ex
-        det_map = getattr(ex, 'det_map_plan', None) or ex.det_map
+        det_map = (self.fresh_agentview.det_map if self.fresh_agentview is not None
+                   else getattr(ex, 'det_map_plan', None) or ex.det_map)
         if isinstance(avoid, (list, tuple)):
             avoid = [k for k in (resolve_label(det_map, a) for a in avoid) if k]
         elif not isinstance(avoid, str) or avoid.lower() != 'all':

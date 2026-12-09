@@ -21,6 +21,7 @@ import numpy as np
 import tyro
 
 from spark_bench.fair import timing
+from spark_bench.fair.bowl_shift import bowl_shift
 from spark_bench.fair.config import FairConfig
 from spark_bench.fair.env import ProSuite, check_upstream_libero, get_perturbation_suite, make_env
 from spark_bench.fair.execution import run_spark_on_libero_env
@@ -102,11 +103,12 @@ def run_trial(env, init_states, trial: int, task_info: dict, cfg: FairConfig) ->
             trial_meta['noise'] = noise_rec
         timing.reset()
         t0, s0 = time.perf_counter(), int(env.env.timestep)
-        success = run_spark_on_libero_env(
-            env, task_info['prompts'], task_info['instruction'],
-            task_info.get('pick', ''), task_info.get('place', ''), cfg, trial_meta=trial_meta,
-            picks=task_info.get('picks') or None, places=task_info.get('places') or None,
-            pick_counts=task_info.get('pick_counts') or None)
+        with bowl_shift(env, cfg.bowl_shift_cm, trial_meta):
+            success = run_spark_on_libero_env(
+                env, task_info['prompts'], task_info['instruction'],
+                task_info.get('pick', ''), task_info.get('place', ''), cfg, trial_meta=trial_meta,
+                picks=task_info.get('picks') or None, places=task_info.get('places') or None,
+                pick_counts=task_info.get('pick_counts') or None)
         trial_meta['success'] = bool(success)
     except Exception as e:  # noqa: BLE001 - one broken trial is a failed trial, not a failed run
         log.warning("trial %d error: %s", trial, e)
@@ -135,6 +137,15 @@ def run_trial(env, init_states, trial: int, task_info: dict, cfg: FairConfig) ->
 
 
 def run_suite(cfg: FairConfig) -> None:
+    if cfg.bowl_shift_cm is not None:
+        if (cfg.suite, cfg.perturbation) != ('goal', 'task') or cfg.only_task_id not in (2, 6):
+            raise ValueError('--bowl-shift-cm requires LIBERO-PRO Goal task 2 or 6')
+        if not -10.0 <= cfg.bowl_shift_cm <= 10.0:
+            raise ValueError('--bowl-shift-cm must be between -10 and 10')
+    elif cfg.bowl_retarget or cfg.avoidance_refresh_at_midplace:
+        raise ValueError('Midplace refresh requires --bowl-shift-cm (pass 0 for a static control)')
+    if cfg.avoidance_refresh_at_midplace and not (cfg.avoidance and cfg.bowl_retarget):
+        raise ValueError('Map refresh requires --avoidance and --bowl-retarget')
     if cfg.dev_placements and cfg.trial_offset < 1000:
         raise ValueError("--dev-placements needs --trial-offset >= 1000")
     if noise.active(cfg) and not cfg.dev_placements:

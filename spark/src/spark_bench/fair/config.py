@@ -106,6 +106,12 @@ class FairConfig:
     (a leaning / tall container's top band is displaced from the surface an object rests on)."""
     placement_mode: Literal['original', 'geometry', 'controlled'] = 'original'
     """Rack/bowl placement ablation: fit the support region, with optional guarded final descent."""
+    bowl_shift_cm: Optional[float] = None
+    """Goal t2/t6 stress test: scripted world-Y bowl displacement halfway through transport. 0 is the paired static control."""
+    bowl_retarget: bool = False
+    """Reobserve the bowl at the transport checkpoint and shift the placement aim from RGB-D."""
+    avoidance_refresh_at_midplace: bool = False
+    """Rebuild the avoidance map from the post-checkpoint agentview RGB-D observation."""
     object_servo: bool = False
     """Round 2 (with relation_place): the pre-release centring loop servoes the OBSERVED held object (its re-detected
     mask centroid vs the container region) instead of the end-effector xy; the corrective EE move equals the object

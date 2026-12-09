@@ -1,11 +1,10 @@
-"""RGB-D support estimates for rack and bowl placement."""
+"""RGB-D support region estimates for rack and bowl placement."""
 from typing import Optional
 
 import numpy as np
 
 
 def support_point(points: np.ndarray, anchor_z: float, label: str) -> Optional[np.ndarray]:
-    """Estimate the support aim in world XYZ, or abstain on incomplete geometry."""
     points = points[np.isfinite(points).all(axis=1)]
     # See-through rack slats can put background/floor points in the mask.
     points = points[np.abs(points[:, 2] - anchor_z) < 0.15]
