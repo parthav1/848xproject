@@ -58,6 +58,8 @@ In a separate test across four object pairs, we paused the arm and shifted the d
 | [Planner replay](planner_study/README.md) and [frontier models](spark/docs/FRONTIER_PILOT.md) | Claude programs solved 8/12 RLBench cases selected from six Qwen successes and six failures. On one matched LIBERO push, both Qwen and GPT failed with stock SPARK and succeeded with camera-guided pushing. |
 | [RoboStream memory](robostream/REPORT.md) | While a box hid a stationary block for 21 frames, RoboStream's memory returned no position. The last visible depth estimate located the block within 2.83 cm. |
 
+OpenAI usage across the RLBench trials, SPARK pilot, avoidance runs and moving-destination studies totaled **$7.35 for 458 requests**. [RLBench ledger](voxposer/rlbench_pilot/reports/dec01/costs.json), [SPARK pilot](spark/docs/FRONTIER_PILOT.md), [avoidance receipts](results/avoidance-gpt/api-usage.csv), [moving-destination receipts](results/moving-destination/frontier-receipts.csv)
+
 ## Running the experiments
 
 Check all 1,050 placement outcomes from the recorded simulator results with Python 3:
