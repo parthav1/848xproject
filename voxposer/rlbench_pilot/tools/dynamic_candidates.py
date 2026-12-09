@@ -73,4 +73,3 @@ def select_candidate(arm, ref, costs, to_voxel, seed, obstacle=None):
                 if score < best_cost:
                     best, best_cost = path, score
     return best, dict(candidates=len(offsets), viable=viable, cost=float(best_cost) if best is not None else None)
-
