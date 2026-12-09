@@ -16,6 +16,12 @@ The cluster adapter adds passive reset hashes, measurements of the bowl and tabl
 
 The recorded examples were selected in advance. The moving-bowl videos use state 25 of tasks 2 and 6, including the frozen, cached-map and refreshed-map runs. The static rack comparison uses state 25 of task 9. Evidence is shown regardless of success.
 
+## Execution on the cluster
+
+The three narrow-task baseline groups and all 22 placement and dynamic groups ran on RTX A5000 simulator workers with L40S GPUs serving the pinned Qwen model. The other 17 baseline groups ran Qwen and simulation together on RTX A6000 or L40S GPUs. A development rerun across the two configurations produced the same t2 reset, plan outcome, bowl shift, and camera correction, with a five-control difference in episode length.
+
+Two planner allocations reached their time limit after workers had saved 1,008 official terminal results. The three unfinished groups resumed from their per-state checkpoints with the same simulator and model hardware. The remaining 42 trials used a new L40S allocation. A model health check brackets each new rollout, so an interrupted attempt is rerun before it can contribute a score. The [per-episode job record](audit/rollout-jobs.csv) identifies the simulator and planner allocations that produced each terminal outcome.
+
 From the root of the evaluation checkout on UMIACS, these commands use the cached runtime at `../848x`. For a different installation, set `PLACEMENT_BASE_RUNTIME` to its root.
 
 ```bash

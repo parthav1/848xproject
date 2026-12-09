@@ -1,0 +1,578 @@
+{
+  "suite": "goal",
+  "num_trials": 1,
+  "trial_offset": 0,
+  "perturbations": {
+    "task": {
+      "per_task": [
+        0.0
+      ],
+      "average": 0.0,
+      "task_details": [
+        {
+          "task_id": 9,
+          "trial_offset": 0,
+          "task_name": "put_the_wine_bottle_on_the_rack",
+          "instruction": "Put the cream cheese on the rack",
+          "prompts": [
+            "cream cheese",
+            "small blue box",
+            "blue carton",
+            "wine rack",
+            "wooden rack",
+            "rack"
+          ],
+          "pick": "cream_cheese",
+          "place": "wine_rack",
+          "success_rate": 0.0,
+          "trials": [
+            false
+          ],
+          "trial_meta": [
+            {
+              "trial": 0,
+              "official_reset_sha256": "b43b628b6299dbff54a912315790aa3c1878fed58475c8a44e12f909b7e6e9f3",
+              "selected_prompts": [
+                "cream cheese",
+                "small blue box",
+                "rack"
+              ],
+              "wrist_verify": [
+                {
+                  "name": "cream cheese",
+                  "agent_conf": 0.05,
+                  "n_cands": 1,
+                  "reply": "\nLet's consider the possibility that the text is actually readable. It looks like \"Philadelphia\". The 'P' is visible. The 'h' and 'i' are somewhat visible. The rest is a blur.\n\nIf I have to choose between 1 and 0, and the object is visually a Philadelphia cream cheese box, 1 is the most logical choice for a human-like interpretation, assuming the \"read\" instruction is a guide to look for text, not a strict OCR requirement that fails on blur.\n\nLet's try to interpret the text. It looks like \"Philadelphia\". Philadelphia is a brand of cream cheese. Therefore, the object is cream cheese.\n\nANSWER: 1",
+                  "answer": 1,
+                  "kept_agentview": true
+                }
+              ],
+              "instance_disambig": [
+                {
+                  "label": "cream cheese",
+                  "n_instances": 1,
+                  "how": "geometry:skipped (one instance)"
+                }
+              ],
+              "bt_yaml": "task: Put the cream cheese on the rack\nlabel_corrections:\n  cream cheese: small blue box\ntree:\n  type: sequence\n  children:\n  - type: retry\n    params:\n      max_attempts: 2\n    children:\n    - type: sequence\n      children:\n      - type: move_to_keypoint\n        params:\n          keypoint_label: small blue box\n          offset_z: 0\n      - type: grasp\n        params:\n          force: 60\n          target_width: 0.03\n      - type: verify_grasp\n        params: {}\n  - type: move_relative\n    params:\n      dz: 0.2\n  - type: fallback\n    children:\n    - type: sequence\n      children:\n      - type: move_to_keypoint\n        params:\n          keypoint_label: rack\n          offset_z: 0.08\n      - type: release\n        params:\n          tilt_angle: 0\n      - type: verify_placed\n        params:\n          obj: small blue box\n          container: rack\n    - type: sequence\n      children:\n      - type: search_keypoint\n        params:\n          keypoint_label: small blue box\n      - type: move_to_keypoint\n        params:\n          keypoint_label: small blue box\n          offset_z: 0\n      - type: grasp\n        params:\n          force: 60\n          target_width: 0.03\n      - type: move_relative\n        params:\n          dz: 0.2\n      - type: move_to_keypoint\n        params:\n          keypoint_label: rack\n          offset_z: 0.08\n      - type: release\n        params:\n          tilt_angle: 0\nverify:\n  all:\n  - pred: inside\n    obj: small blue box\n    container: rack\n  - pred: held\n    obj: small blue box\n    value: false\n  min_conf: 0.35\n  require_two_views: false\n",
+              "planner": "openai:MIRALABS/Qwen3.8-27B-W4A16-AutoRound",
+              "step_events": [
+                {
+                  "i": 0,
+                  "type": "move_to_keypoint",
+                  "label": "small blue box",
+                  "t0": 1796777390.1782596,
+                  "step0": 12,
+                  "t1": 1796777390.6728373,
+                  "step1": 42,
+                  "ok": true
+                },
+                {
+                  "i": 1,
+                  "type": "grasp",
+                  "label": null,
+                  "t0": 1796777390.672892,
+                  "step0": 42,
+                  "t1": 1796777395.485452,
+                  "step1": 342,
+                  "ok": true
+                },
+                {
+                  "i": 3,
+                  "type": "move_relative",
+                  "label": null,
+                  "t0": 1796777395.4858718,
+                  "step0": 342,
+                  "t1": 1796777395.7357864,
+                  "step1": 358,
+                  "ok": true
+                },
+                {
+                  "i": 4,
+                  "type": "move_to_keypoint",
+                  "label": "rack",
+                  "t0": 1796777395.9256306,
+                  "step0": 359,
+                  "t1": 1796777396.9829535,
+                  "step1": 426,
+                  "ok": true
+                },
+                {
+                  "i": 5,
+                  "type": "release",
+                  "label": null,
+                  "t0": 1796777396.983007,
+                  "step0": 426,
+                  "t1": 1796777398.4029875,
+                  "step1": 519,
+                  "ok": true
+                },
+                {
+                  "i": 8,
+                  "type": "move_to_keypoint",
+                  "label": "small blue box",
+                  "t0": 1796777399.550609,
+                  "step0": 532,
+                  "t1": 1796777401.1164544,
+                  "step1": 637,
+                  "ok": true
+                },
+                {
+                  "i": 9,
+                  "type": "grasp",
+                  "label": null,
+                  "t0": 1796777401.116498,
+                  "step0": 637,
+                  "t1": 1796777405.6848946,
+                  "step1": 937,
+                  "ok": false
+                },
+                {
+                  "i": 0,
+                  "type": "move_to_keypoint",
+                  "label": "small blue box",
+                  "t0": 1796777435.434592,
+                  "step0": 966,
+                  "t1": 1796777436.967216,
+                  "step1": 1067,
+                  "ok": true
+                },
+                {
+                  "i": 1,
+                  "type": "grasp",
+                  "label": null,
+                  "t0": 1796777436.967259,
+                  "step0": 1067,
+                  "t1": 1796777441.633443,
+                  "step1": 1367,
+                  "ok": false
+                },
+                {
+                  "i": 2,
+                  "type": "move_to_keypoint",
+                  "label": "small blue box",
+                  "t0": 1796777441.942201,
+                  "step0": 1376,
+                  "t1": 1796777443.383112,
+                  "step1": 1473,
+                  "ok": true
+                },
+                {
+                  "i": 3,
+                  "type": "grasp",
+                  "label": null,
+                  "t0": 1796777443.3831544,
+                  "step0": 1473,
+                  "t1": 1796777447.8770003,
+                  "step1": 1773,
+                  "ok": false
+                },
+                {
+                  "i": 0,
+                  "type": "move_to_keypoint",
+                  "label": "small blue box",
+                  "t0": 1796777472.7143815,
+                  "step0": 1802,
+                  "t1": 1796777474.1988583,
+                  "step1": 1902,
+                  "ok": true
+                },
+                {
+                  "i": 1,
+                  "type": "grasp",
+                  "label": null,
+                  "t0": 1796777474.1989,
+                  "step0": 1902,
+                  "t1": 1796777475.6403105,
+                  "step1": 2000,
+                  "ok": false
+                },
+                {
+                  "i": 2,
+                  "type": "move_to_keypoint",
+                  "label": "small blue box",
+                  "t0": 1796777475.640749,
+                  "step0": 2000,
+                  "t1": 1796777475.6430006,
+                  "step1": 2000,
+                  "ok": true
+                },
+                {
+                  "i": 3,
+                  "type": "grasp",
+                  "label": null,
+                  "t0": 1796777475.6430295,
+                  "step0": 2000,
+                  "t1": 1796777475.643075,
+                  "step1": 2000,
+                  "ok": false
+                }
+              ],
+              "grasp_outcomes": [
+                {
+                  "outcome": "secured",
+                  "final_aperture_m": 0.04254,
+                  "plateau_aperture_m": 0.04254,
+                  "commanded_aperture_m": 0.0,
+                  "n_samples": 300,
+                  "t": 1796777395.485429,
+                  "label": "small blue box",
+                  "is_retry": false
+                },
+                {
+                  "outcome": "empty_close",
+                  "final_aperture_m": 0.001,
+                  "plateau_aperture_m": 0.00121,
+                  "commanded_aperture_m": 0.0,
+                  "n_samples": 300,
+                  "t": 1796777405.6848602,
+                  "label": "small blue box",
+                  "is_retry": false
+                },
+                {
+                  "outcome": "empty_close",
+                  "label": "small blue box",
+                  "is_retry": false,
+                  "motion_fix": true,
+                  "final_aperture_m": 0.0009997951018231059
+                },
+                {
+                  "outcome": "empty_close",
+                  "final_aperture_m": 0.001,
+                  "plateau_aperture_m": 0.00157,
+                  "commanded_aperture_m": 0.0,
+                  "n_samples": 300,
+                  "t": 1796777441.6334112,
+                  "label": "small blue box",
+                  "is_retry": false
+                },
+                {
+                  "outcome": "empty_close",
+                  "label": "small blue box",
+                  "is_retry": false,
+                  "motion_fix": true,
+                  "final_aperture_m": 0.0009997747863967376
+                },
+                {
+                  "outcome": "empty_close",
+                  "final_aperture_m": 0.001,
+                  "plateau_aperture_m": 0.00121,
+                  "commanded_aperture_m": 0.0,
+                  "n_samples": 300,
+                  "t": 1796777447.8769681,
+                  "label": "small blue box",
+                  "is_retry": false
+                },
+                {
+                  "outcome": "empty_close",
+                  "label": "small blue box",
+                  "is_retry": false,
+                  "motion_fix": true,
+                  "final_aperture_m": 0.0009997911484929548
+                },
+                {
+                  "outcome": "empty_close",
+                  "final_aperture_m": 0.001,
+                  "plateau_aperture_m": 0.00121,
+                  "commanded_aperture_m": 0.0,
+                  "n_samples": 98,
+                  "t": 1796777475.6402824,
+                  "label": "small blue box",
+                  "is_retry": false
+                },
+                {
+                  "outcome": "empty_close",
+                  "label": "small blue box",
+                  "is_retry": false,
+                  "motion_fix": true,
+                  "final_aperture_m": 0.000999791386724022
+                },
+                {
+                  "outcome": "unknown",
+                  "final_aperture_m": NaN,
+                  "plateau_aperture_m": NaN,
+                  "commanded_aperture_m": 0.0,
+                  "n_samples": 0,
+                  "t": 1796777475.643058,
+                  "label": "small blue box",
+                  "is_retry": false
+                },
+                {
+                  "outcome": "empty_close",
+                  "label": "small blue box",
+                  "is_retry": false,
+                  "motion_fix": true,
+                  "final_aperture_m": 0.000999791386724022
+                }
+              ],
+              "pc_events": [
+                {
+                  "check": "verify_grasp",
+                  "status": "pass",
+                  "reason": "aperture",
+                  "truth": {
+                    "held_bodies": [
+                      "cream_cheese_1_main"
+                    ],
+                    "pick_body": "cream_cheese_1_main",
+                    "pick_xyz": [
+                      -0.0498,
+                      0.1257,
+                      0.9098
+                    ],
+                    "predicate": false
+                  },
+                  "t": 1796777395.4858434,
+                  "step": 342,
+                  "aperture_m": 0.04254,
+                  "telemetry": "secured"
+                },
+                {
+                  "check": "verify_placed",
+                  "status": "fail",
+                  "reason": "seen only outside target",
+                  "truth": {
+                    "held_bodies": [],
+                    "pick_body": "cream_cheese_1_main",
+                    "pick_xyz": [
+                      -0.2289,
+                      -0.1866,
+                      1.1601
+                    ],
+                    "predicate": true
+                  },
+                  "t": 1796777398.8385155,
+                  "step": 521,
+                  "obj": "small blue box",
+                  "container": "rack",
+                  "aperture_before_m": 0.04253852628095667,
+                  "aperture_after_m": 0.07934267400983865,
+                  "seen": [
+                    [
+                      "agentview",
+                      "small blue box",
+                      0.86,
+                      [
+                        -0.209,
+                        -0.185,
+                        1.169
+                      ]
+                    ],
+                    [
+                      "wrist",
+                      "small blue box",
+                      0.46,
+                      [
+                        -0.223,
+                        -0.186,
+                        1.169
+                      ]
+                    ]
+                  ],
+                  "footprint": [
+                    [
+                      -0.217,
+                      -0.276
+                    ],
+                    [
+                      0.137,
+                      0.082
+                    ]
+                  ]
+                },
+                {
+                  "check": "search_keypoint",
+                  "status": "pass",
+                  "reason": "in view",
+                  "truth": {
+                    "held_bodies": [],
+                    "pick_body": "cream_cheese_1_main",
+                    "pick_xyz": [
+                      -0.2289,
+                      -0.1866,
+                      1.1601
+                    ],
+                    "predicate": true
+                  },
+                  "t": 1796777399.3602912,
+                  "step": 531,
+                  "found": true,
+                  "camera": "agentview",
+                  "label_seen": "small blue box",
+                  "new_xyz": [
+                    -0.2091,
+                    -0.1856,
+                    1.1686
+                  ],
+                  "moved_cm": 36.3
+                }
+              ],
+              "placement_estimates": [
+                {
+                  "label": "rack",
+                  "mode": "controlled",
+                  "mask_points": 11205,
+                  "support_xyz": [
+                    -0.21721549332410828,
+                    -0.18631403179284797,
+                    1.1389010671733497
+                  ]
+                }
+              ],
+              "pick_anchor": [
+                -0.2093,
+                -0.1855,
+                1.1685
+              ],
+              "tree_runs": [
+                {
+                  "reattempts": 1,
+                  "no_handler": [],
+                  "ok": false
+                },
+                {
+                  "reattempts": 1,
+                  "no_handler": [],
+                  "ok": false
+                },
+                {
+                  "reattempts": 1,
+                  "no_handler": [],
+                  "ok": false
+                }
+              ],
+              "final_binding": {
+                "small blue box": [
+                  -0.20927928476078272,
+                  -0.18549315243090825,
+                  1.1685454170439473
+                ],
+                "rack": [
+                  -0.2365879548243749,
+                  -0.27759645778149317,
+                  1.205721067625866
+                ]
+              },
+              "replan_events": [
+                {
+                  "attempt": 0,
+                  "action": "replan",
+                  "t": 1796777405.992926,
+                  "step": 957,
+                  "t_resume": 1796777435.4343574,
+                  "step_resume": 966
+                },
+                {
+                  "attempt": 1,
+                  "action": "replan",
+                  "t": 1796777448.184417,
+                  "step": 1793,
+                  "t_resume": 1796777472.7141578,
+                  "step_resume": 1802
+                }
+              ],
+              "validator_actions_recovery": [
+                {
+                  "event": "invalid_labels_detected",
+                  "invalid": [
+                    "cream cheese",
+                    "cream cheese",
+                    "cream cheese"
+                  ]
+                },
+                {
+                  "event": "retry_triggered",
+                  "unresolved": [
+                    "cream cheese",
+                    "cream cheese",
+                    "cream cheese"
+                  ]
+                },
+                {
+                  "event": "retry_clean"
+                },
+                {
+                  "event": "invalid_labels_detected",
+                  "invalid": [
+                    "cream cheese",
+                    "cream cheese",
+                    "cream cheese"
+                  ]
+                },
+                {
+                  "event": "retry_triggered",
+                  "unresolved": [
+                    "cream cheese",
+                    "cream cheese",
+                    "cream cheese"
+                  ]
+                },
+                {
+                  "event": "retry_clean"
+                }
+              ],
+              "bt_yaml_recovery": [
+                {
+                  "planner": "openai:MIRALABS/Qwen3.8-27B-W4A16-AutoRound",
+                  "bt_yaml": "task: Put the cream cheese on the rack\nlabel_corrections:\n  small blue box: cream cheese\ntree:\n  type: sequence\n  children:\n  - type: retry\n    params:\n      max_attempts: 2\n    children:\n    - type: sequence\n      children:\n      - type: move_to_keypoint\n        params:\n          keypoint_label: small blue box\n          offset_z: 0\n      - type: grasp\n        params:\n          force: 20\n          target_width: 0.03\n      - type: verify_grasp\n        params: {}\n  - type: move_relative\n    params:\n      dz: 0.2\n  - type: fallback\n    children:\n    - type: sequence\n      children:\n      - type: move_to_keypoint\n        params:\n          keypoint_label: rack\n          offset_z: 0.08\n      - type: release\n        params:\n          tilt_angle: 0\n      - type: verify_placed\n        params:\n          obj: small blue box\n          container: rack\n    - type: sequence\n      children:\n      - type: search_keypoint\n        params:\n          keypoint_label: small blue box\n      - type: move_to_keypoint\n        params:\n          keypoint_label: small blue box\n          offset_z: 0\n      - type: grasp\n        params:\n          force: 20\n          target_width: 0.03\n      - type: move_relative\n        params:\n          dz: 0.2\n      - type: move_to_keypoint\n        params:\n          keypoint_label: rack\n          offset_z: 0.08\n      - type: release\n        params:\n          tilt_angle: 0\nverify:\n  all:\n  - pred: inside\n    obj: small blue box\n    container: rack\n  - pred: held\n    obj: small blue box\n    value: false\n  min_conf: 0.35\n  require_two_views: false\n"
+                },
+                {
+                  "planner": "openai:MIRALABS/Qwen3.8-27B-W4A16-AutoRound",
+                  "bt_yaml": "task: Put the cream cheese on the rack\nlabel_corrections:\n  small blue box: cream cheese\ntree:\n  type: sequence\n  children:\n  - type: retry\n    params:\n      max_attempts: 2\n    children:\n    - type: sequence\n      children:\n      - type: move_to_keypoint\n        params:\n          keypoint_label: small blue box\n          offset_z: 0\n      - type: grasp\n        params:\n          force: 25\n          target_width: 0.035\n      - type: verify_grasp\n        params: {}\n  - type: move_relative\n    params:\n      dz: 0.2\n  - type: fallback\n    children:\n    - type: sequence\n      children:\n      - type: move_to_keypoint\n        params:\n          keypoint_label: rack\n          offset_z: 0.08\n      - type: release\n        params:\n          tilt_angle: 0\n      - type: verify_placed\n        params:\n          obj: small blue box\n          container: rack\n    - type: sequence\n      children:\n      - type: search_keypoint\n        params:\n          keypoint_label: small blue box\n      - type: move_to_keypoint\n        params:\n          keypoint_label: small blue box\n          offset_z: 0\n      - type: grasp\n        params:\n          force: 25\n          target_width: 0.035\n      - type: move_relative\n        params:\n          dz: 0.2\n      - type: move_to_keypoint\n        params:\n          keypoint_label: rack\n          offset_z: 0.08\n      - type: release\n        params:\n          tilt_angle: 0\nverify:\n  all:\n  - pred: inside\n    obj: small blue box\n    container: rack\n  - pred: held\n    obj: small blue box\n    value: false\n  min_conf: 0.35\n  require_two_views: false\n"
+                }
+              ],
+              "success": false,
+              "terminal_state": {
+                "joints": {
+                  "robot0_joint1": -0.08372,
+                  "robot0_joint2": -0.07096,
+                  "robot0_joint3": -0.30043,
+                  "robot0_joint4": -2.31773,
+                  "robot0_joint5": -0.05237,
+                  "robot0_joint6": 2.19685,
+                  "robot0_joint7": 0.43454,
+                  "gripper0_finger_joint1": 0.0005,
+                  "gripper0_finger_joint2": -0.0005,
+                  "wooden_cabinet_1_top_level": 0.0,
+                  "wooden_cabinet_1_middle_level": 0.0,
+                  "wooden_cabinet_1_bottom_level": 0.0,
+                  "flat_stove_1_button": 0.0
+                },
+                "bodies": {
+                  "akita_black_bowl_1_main": [
+                    -0.0803,
+                    0.0022,
+                    0.8984
+                  ],
+                  "cream_cheese_1_main": [
+                    -0.2406,
+                    -0.0978,
+                    0.9089
+                  ],
+                  "wine_bottle_1_main": [
+                    -0.1895,
+                    -0.0492,
+                    0.8989
+                  ],
+                  "plate_1_main": [
+                    0.0413,
+                    -0.0242,
+                    0.9025
+                  ]
+                }
+              },
+              "t_plan_s": 86.248,
+              "n_llm_calls": 7,
+              "t_perception_s": 5.258,
+              "n_detect_calls": 18,
+              "n_sam3_prompts": 48,
+              "t_wall_s": 134.39,
+              "sim_steps": 1990,
+              "sim_time_s": 99.5
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

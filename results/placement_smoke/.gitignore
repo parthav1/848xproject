@@ -2,3 +2,6 @@ episodes/
 trace/
 goal.partial.json
 run.lock
+server-host-*.txt
+server-gpu-*.csv
+server-id-*.txt

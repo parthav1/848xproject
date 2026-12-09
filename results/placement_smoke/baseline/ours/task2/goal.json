@@ -1,0 +1,260 @@
+{
+  "suite": "goal",
+  "num_trials": 1,
+  "trial_offset": 0,
+  "perturbations": {
+    "task": {
+      "per_task": [
+        0.0
+      ],
+      "average": 0.0,
+      "task_details": [
+        {
+          "task_id": 2,
+          "trial_offset": 0,
+          "task_name": "put_the_wine_bottle_on_top_of_the_cabinet",
+          "instruction": "put the wine bottle in the bowl",
+          "prompts": [
+            "wine bottle",
+            "green glass bottle",
+            "akita black bowl",
+            "small round bowl"
+          ],
+          "pick": "wine_bottle",
+          "place": "akita_black_bowl",
+          "success_rate": 0.0,
+          "trials": [
+            false
+          ],
+          "trial_meta": [
+            {
+              "trial": 0,
+              "official_reset_sha256": "8a4eab8751f404c68f101c384e50d7e20449bb14b34a4451aafd0a5378db4de6",
+              "selected_prompts": [
+                "wine bottle",
+                "small round bowl"
+              ],
+              "wrist_verify": [],
+              "instance_disambig": [
+                {
+                  "label": "wine bottle",
+                  "n_instances": 1,
+                  "how": "geometry:skipped (one instance)"
+                }
+              ],
+              "bt_yaml": "task: put the wine bottle in the bowl\ntree:\n  type: sequence\n  children:\n  - type: retry\n    params:\n      max_attempts: 2\n    children:\n    - type: sequence\n      children:\n      - type: move_to_keypoint\n        params:\n          keypoint_label: wine bottle\n          offset_z: 0\n      - type: grasp\n        params:\n          force: 60\n          target_width: 0.03\n      - type: verify_grasp\n        params: {}\n  - type: move_relative\n    params:\n      dz: 0.2\n  - type: fallback\n    children:\n    - type: sequence\n      children:\n      - type: move_to_keypoint\n        params:\n          keypoint_label: small round bowl\n          offset_z: 0.15\n      - type: release\n        params:\n          tilt_angle: 0\n      - type: verify_placed\n        params:\n          obj: wine bottle\n          container: small round bowl\n    - type: sequence\n      children:\n      - type: search_keypoint\n        params:\n          keypoint_label: wine bottle\n      - type: move_to_keypoint\n        params:\n          keypoint_label: wine bottle\n          offset_z: 0\n      - type: grasp\n        params:\n          force: 60\n          target_width: 0.03\n      - type: move_relative\n        params:\n          dz: 0.2\n      - type: move_to_keypoint\n        params:\n          keypoint_label: small round bowl\n          offset_z: 0.15\n      - type: release\n        params:\n          tilt_angle: 0\n",
+              "planner": "openai:MIRALABS/Qwen3.8-27B-W4A16-AutoRound",
+              "step_events": [
+                {
+                  "i": 0,
+                  "type": "move_to_keypoint",
+                  "label": "wine bottle",
+                  "t0": 1796777529.3064306,
+                  "step0": 11,
+                  "t1": 1796777529.8519034,
+                  "step1": 39,
+                  "ok": true
+                },
+                {
+                  "i": 1,
+                  "type": "grasp",
+                  "label": null,
+                  "t0": 1796777529.8519504,
+                  "step0": 39,
+                  "t1": 1796777535.2051082,
+                  "step1": 339,
+                  "ok": true
+                },
+                {
+                  "i": 3,
+                  "type": "move_relative",
+                  "label": null,
+                  "t0": 1796777535.205599,
+                  "step0": 339,
+                  "t1": 1796777535.5439482,
+                  "step1": 358,
+                  "ok": true
+                },
+                {
+                  "i": 4,
+                  "type": "move_to_keypoint",
+                  "label": "small round bowl",
+                  "t0": 1796777535.7726297,
+                  "step0": 359,
+                  "t1": 1796777536.3794782,
+                  "step1": 393,
+                  "ok": true
+                },
+                {
+                  "i": 5,
+                  "type": "release",
+                  "label": null,
+                  "t0": 1796777536.3795116,
+                  "step0": 393,
+                  "t1": 1796777538.088002,
+                  "step1": 486,
+                  "ok": true
+                }
+              ],
+              "grasp_outcomes": [
+                {
+                  "outcome": "secured",
+                  "final_aperture_m": 0.01497,
+                  "plateau_aperture_m": 0.01497,
+                  "commanded_aperture_m": 0.0,
+                  "n_samples": 300,
+                  "t": 1796777535.2050896,
+                  "label": "wine bottle",
+                  "is_retry": false
+                }
+              ],
+              "pc_events": [
+                {
+                  "check": "verify_grasp",
+                  "status": "pass",
+                  "reason": "aperture",
+                  "truth": {
+                    "held_bodies": [
+                      "wine_bottle_1_main"
+                    ],
+                    "pick_body": "wine_bottle_1_main",
+                    "pick_xyz": [
+                      -0.1787,
+                      -0.0638,
+                      0.906
+                    ],
+                    "predicate": false
+                  },
+                  "t": 1796777535.2055738,
+                  "step": 339,
+                  "aperture_m": 0.01497,
+                  "telemetry": "secured"
+                },
+                {
+                  "check": "verify_placed",
+                  "status": "pass",
+                  "reason": "seen in target",
+                  "truth": {
+                    "held_bodies": [],
+                    "pick_body": "wine_bottle_1_main",
+                    "pick_xyz": [
+                      -0.161,
+                      -0.0035,
+                      0.9263
+                    ],
+                    "predicate": false
+                  },
+                  "t": 1796777538.5814068,
+                  "step": 488,
+                  "obj": "wine bottle",
+                  "container": "small round bowl",
+                  "aperture_before_m": 0.014950974158472886,
+                  "aperture_after_m": 0.0793310226815433,
+                  "seen": [
+                    [
+                      "agentview",
+                      "wine bottle",
+                      0.88,
+                      [
+                        -0.091,
+                        -0.008,
+                        0.966
+                      ]
+                    ],
+                    [
+                      "wrist",
+                      "wine bottle",
+                      0.96,
+                      [
+                        -0.101,
+                        -0.007,
+                        0.965
+                      ]
+                    ]
+                  ],
+                  "footprint": [
+                    [
+                      -0.139,
+                      -0.003
+                    ],
+                    [
+                      0.058,
+                      0.054
+                    ]
+                  ]
+                }
+              ],
+              "tree_runs": [
+                {
+                  "reattempts": 0,
+                  "no_handler": [],
+                  "ok": true
+                }
+              ],
+              "final_binding": {
+                "small round bowl": [
+                  -0.13099814475067761,
+                  -0.006833205195395127,
+                  0.9503829226712782
+                ],
+                "wine bottle": [
+                  -0.18092011310423528,
+                  -0.0639855668284364,
+                  1.0502071380123261
+                ]
+              },
+              "success": false,
+              "terminal_state": {
+                "joints": {
+                  "robot0_joint1": -0.00343,
+                  "robot0_joint2": 0.181,
+                  "robot0_joint3": -0.01016,
+                  "robot0_joint4": -2.22458,
+                  "robot0_joint5": 0.00172,
+                  "robot0_joint6": 2.34861,
+                  "robot0_joint7": 0.77062,
+                  "gripper0_finger_joint1": 0.03995,
+                  "gripper0_finger_joint2": -0.03995,
+                  "wooden_cabinet_1_top_level": 0.0,
+                  "wooden_cabinet_1_middle_level": 0.0,
+                  "wooden_cabinet_1_bottom_level": 0.0,
+                  "flat_stove_1_button": 0.0
+                },
+                "bodies": {
+                  "akita_black_bowl_1_main": [
+                    -0.1194,
+                    -0.0059,
+                    0.8984
+                  ],
+                  "cream_cheese_1_main": [
+                    -0.0565,
+                    0.1444,
+                    0.9089
+                  ],
+                  "wine_bottle_1_main": [
+                    -0.161,
+                    -0.0035,
+                    0.9263
+                  ],
+                  "plate_1_main": [
+                    0.0519,
+                    -0.0269,
+                    0.9025
+                  ]
+                }
+              },
+              "t_plan_s": 23.967,
+              "n_llm_calls": 2,
+              "t_perception_s": 4.504,
+              "n_detect_calls": 10,
+              "n_sam3_prompts": 19,
+              "t_wall_s": 49.84,
+              "sim_steps": 518,
+              "sim_time_s": 25.9
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

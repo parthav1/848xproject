@@ -145,12 +145,14 @@ def compare(left, right, tasks, left_arm, right_arm):
         return None
     gain = sum(not row['success'] and b[k]['success'] for k, row in a.items())
     loss = sum(row['success'] and not b[k]['success'] for k, row in a.items())
-    trees = [(r['plan_sha256'], b[k]['plan_sha256']) for k, r in a.items()
-             if r['plan_sha256'] and b[k]['plan_sha256']]
+    recorded = [k for k in a if a[k]['plan_sha256'] and b[k]['plan_sha256']]
+    same_plan = [k for k in recorded if a[k]['plan_sha256'] == b[k]['plan_sha256']]
     return dict(first=left_arm, second=right_arm, tasks=','.join(map(str, tasks)),
                 matched=len(a), first_success=sum(r['success'] for r in a.values()),
                 second_success=sum(r['success'] for r in b.values()), gains=gain, losses=loss,
-                both_plans_recorded=len(trees), exact_plan_text_matches=sum(x == y for x, y in trees))
+                both_plans_recorded=len(recorded), exact_plan_text_matches=len(same_plan),
+                same_plan_first_success=sum(a[k]['success'] for k in same_plan),
+                same_plan_second_success=sum(b[k]['success'] for k in same_plan))
 
 
 def summarize(group, tasks, rows):
@@ -225,6 +227,7 @@ def audit(root: Path, offset: int, n: int, shift_cm: float, reset_manifest: Path
 
 def write_report(root, report, episodes, offset, n, shift_cm):
     scores = {(r['group'], r['tasks']): r for r in report['scores']}
+    pairs = {(r['first'], r['second'], r['tasks']): r for r in report['paired']}
     def cell(arm, tasks):
         r = scores[arm, tasks]
         return f"{r['successes']}/{r['episodes']}"
@@ -250,6 +253,23 @@ def write_report(root, report, episodes, offset, n, shift_cm):
     narrow = ','.join(map(str, NARROW))
     combined = [sum(by_task(arm, t) for t in NARROW) for arm in groups]
     lines.append('| All three | ' + ' | '.join(f'{s}/{n*3}' for s in combined) + ' |')
+    geometry_pair = pairs[BASELINE[1], PLACEMENT[0], narrow]
+    descent_pair = pairs[PLACEMENT[0], PLACEMENT[1], narrow]
+    other = scores[BASELINE[1], tasks]['successes'] - geometry_pair['first_success']
+    composite = other + geometry_pair['second_success']
+    lines += ['', 'The controller fits the bowl rim and estimates its interior support height from RGB-D. '
+              'For the rack, it selects a point on the lower visible slats. The destination label chooses the rule. '
+              f"Across matched starts, alignment gained **{geometry_pair['gains']}** placements and lost "
+              f"**{geometry_pair['losses']}** relative to the fresh baseline. Among the "
+              f"{geometry_pair['exact_plan_text_matches']} starts with byte-identical initial plans, "
+              f"the baseline succeeded {geometry_pair['same_plan_first_success']} times and alignment "
+              f"succeeded {geometry_pair['same_plan_second_success']} times. Adding controlled descent gained "
+              f"{descent_pair['gains']} and lost {descent_pair['losses']} relative to alignment alone. "
+              '[Paired outcomes](audit/paired.csv) · [Static bowl recordings selected after scoring](media/static-bowl-examples.md)',
+              '', f"For comparison with the historical 250-trial number, combining the **{geometry_pair['second_success']}/{len(NARROW)*n}** "
+              f"measured geometry successes with the **{other}/{(10-len(NARROW))*n}** measured baseline successes "
+              f"on the other seven tasks gives **{composite}/{10*n}**. This is a composite across runs. "
+              'The geometry policy itself was evaluated on the three target tasks.']
     lines += ['', 'The software can fall back when the masked point cloud does not support a geometry estimate. '
               f"Geometry was actually used in **{scores[PLACEMENT[0], narrow]['support_estimated']}/{n*3}** "
               f"geometry-only episodes and **{scores[PLACEMENT[1], narrow]['support_estimated']}/{n*3}** "
@@ -270,11 +290,12 @@ def write_report(root, report, episodes, offset, n, shift_cm):
         m = scores[moving, '2,6']
         lines.append(f"| {label} | {cell(stationary, '2,6')} | {cell(moving, '2,6')} | "
                      f"{m['physically_shifted']} | {m['visual_retargets']} | {m['actual_midplace_fusions']} |")
-    pairs = report['paired']
-    def get_pair(a, b, selection):
-        return next(r for r in pairs if (r['first'], r['second'], r['tasks']) == (a, b, selection))
-    moved_pair = get_pair('dynamic/moving/retarget_cached_map', 'dynamic/moving/retarget_fresh_map', '2,6')
-    lines += ['', f"On moved-bowl assignments, replacing the cached map with a fresh map gained "
+    direct_pair = pairs['dynamic/moving/frozen_direct', 'dynamic/moving/retarget_direct', '2,6']
+    moved_pair = pairs['dynamic/moving/retarget_cached_map', 'dynamic/moving/retarget_fresh_map', '2,6']
+    lines += ['', f"With direct transit, updating the destination from camera observations gained "
+              f"**{direct_pair['gains']}** paired successes and lost **{direct_pair['losses']}** on moved-bowl "
+              "assignments. [Preselected moving-bowl video](media/moving-t6-s25/comparison.mp4)",
+              '', f"On moved-bowl assignments, replacing the cached map with a fresh map gained "
               f"**{moved_pair['gains']}** paired successes and lost **{moved_pair['losses']}**. "
               f"Both arms recorded their initial plan on {moved_pair['both_plans_recorded']} matched starts; "
               f"{moved_pair['exact_plan_text_matches']} had byte-identical plan text. The comparisons pair "
@@ -296,11 +317,21 @@ def write_report(root, report, episodes, offset, n, shift_cm):
                  f"**{final_away}/{len(final)}** checks. We use a relative drop because the bowl origin sits near "
                  "the bottom of the mesh. These endpoint diagnostics cannot detect every transient collision. "
                  "[Group and per-task diagnostics](audit/groups.csv)")
+    cached = [r for r in episodes if r['group'] == 'dynamic/moving/retarget_cached_map' and r['shift_y_cm']]
+    refreshed = [r for r in episodes if r['group'] == 'dynamic/moving/retarget_fresh_map' and r['shift_y_cm']]
+    def overlaps(rows):
+        return sum(r['deepest_other_contact_m'] is not None and r['deepest_other_contact_m'] < -.005 for r in rows)
+    lines += ['', f"The simulator moves the bowl instantaneously. Immediately afterward, MuJoCo recorded "
+              f"more than 5 mm of overlap with a non-table object in **{overlaps(cached)}/{len(cached)}** "
+              f"applied shifts with the cached map and **{overlaps(refreshed)}/{len(refreshed)}** with the "
+              "refreshed map. Contact resolution can move the objects again during later controls. "
+              "The reported success counts include these cases."]
     errors = [r for r in episodes if r['infrastructure_review']]
     if errors:
         lines += ['', f"**Execution errors needing review:** {len(errors)} episodes. The native runner counted "
                   "them in the denominator. See the runner_error column before interpreting success differences."]
-    lines += ['', 'All language model requests used the local Qwen server. OpenAI API spend was **$0**.']
+    lines += ['', 'All language model requests used the pinned local Qwen server. OpenAI API spend was **$0**. '
+              '[Presentation figure (PDF)](media/terminal-success.pdf) · [Preselected recordings](media/README.md)']
     (root / 'README.md').write_text('\n'.join(lines) + '\n')
 
 

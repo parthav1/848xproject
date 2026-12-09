@@ -1,0 +1,10 @@
+group,tasks,episodes,successes,support_estimated,descent_used,checkpoints,physically_shifted,visual_retargets,map_refresh_requests,episodes_with_map_fusion,actual_midplace_fusions,with_checkpoint_geometry,checkpoint_center_outside_table_xy,terminal_center_outside_table_xy,terminal_origin_dropped_over_2cm,median_first_correction_error_cm,runner_errors_to_review
+baseline/ours,2,1,0,0,0,0,0,0,0,0,0,0,0,0,0,,0
+placement/geometry,2,1,1,1,0,0,0,0,0,0,0,0,0,0,0,,0
+placement/controlled,9,1,0,1,0,0,0,0,0,0,0,0,0,0,0,,0
+dynamic/moving/frozen_direct,2,1,0,1,1,1,1,0,0,0,0,1,0,0,0,6.0,0
+dynamic/moving/retarget_direct,2,1,1,1,1,1,1,1,0,0,0,1,0,0,0,0.224,0
+dynamic/moving/retarget_cached_map,2,1,1,1,1,1,1,1,0,1,0,1,0,0,0,0.244,0
+dynamic/moving/retarget_fresh_map,"2,6",2,2,2,2,2,2,2,2,2,2,2,0,0,0,0.214,0
+dynamic/moving/retarget_fresh_map,2,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0.244,0
+dynamic/moving/retarget_fresh_map,6,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0.184,0

@@ -222,5 +222,5 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 
-# Per-job private TLS credentials and local model request data
-/runs/placement/shared-*/
+# Placement job logs, private credentials, and transient planner requests
+/runs/placement/

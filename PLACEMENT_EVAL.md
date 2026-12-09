@@ -1,5 +1,7 @@
 # Static placement and moving destinations
 
+The cluster evaluation, per-episode scores, and videos are available in the [results report](results/placement_eval/README.md). To check the recorded outcomes without a GPU, run `python3 spark/analysis/audit_placement.py results/placement_eval --require-complete` from the repository root. Use a separate output directory for a new experiment.
+
 Use the prepared upstream SPARK runtime with LIBERO-PRO, SAM3 weights and the project overlay. Follow the root README's reproduction setup, then copy the **current** `spark/src/` over the runtime's `src/`. The archived patch alone predates these changes. Use the existing `scripts/env.sh` and `scripts/serve_planner.sh` inside that runtime. For the original baseline comparison, use the pinned Qwen planner and the same software and asset revisions as the reported runs.
 
 From this repository on the cluster, set `SPARK_RUNTIME` to the absolute path of that checkout. Supply the Slurm account and partition for your cluster if they are required. By default, each array job starts its own local planner. To share a compatible planner endpoint, export `OPENAI_BASE_URL` and `SPARK_LLM_MODEL` before submission.
