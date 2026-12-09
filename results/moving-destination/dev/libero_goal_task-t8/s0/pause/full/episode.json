@@ -1,0 +1,285 @@
+{
+  "case": "dev/libero_goal_task-t8/s0",
+  "state": 0,
+  "init_sha256": "ca3b12ba7f0195950507d1d17ffb10d81600afd7a567355503b9a65d82e318dd",
+  "instruction": "Put the wine bottle on the plate",
+  "condition": "pause",
+  "arm": "full",
+  "preregistered": true,
+  "success": false,
+  "steps": 635,
+  "terminal_error": null,
+  "scene": {
+    "seed": 0,
+    "shifted": false,
+    "source": "wine_bottle_1",
+    "recipient": "plate_1",
+    "initial_source_xyz": [
+      -0.21473616370571086,
+      -0.04468721499264696,
+      0.8988754774203294
+    ],
+    "initial_recipient_xyz": [
+      0.04777819033274917,
+      -0.019415978386449734,
+      0.9025063385293991
+    ],
+    "eligible": true,
+    "candidate_count": 2,
+    "planned_delta_xy_m": [
+      0.07320213165251874,
+      -0.056938681029701836
+    ],
+    "triggered": true,
+    "applied": false,
+    "control_before": 371,
+    "recipient_before_xyz": [
+      0.04777819033274917,
+      -0.019415978386449737,
+      0.902506338529415
+    ],
+    "source_rise_m": 0.4872556880270005,
+    "source_finger_contact": [
+      "left_finger",
+      "right_finger"
+    ],
+    "bilateral_finger_contact": true,
+    "control_after": 379,
+    "recipient_after_xyz": [
+      0.04777819033274917,
+      -0.019415978386449737,
+      0.902506338529415
+    ],
+    "actual_delta_xy_m": [
+      0.0,
+      0.0
+    ],
+    "final_source_xyz": [
+      0.009139219950054796,
+      -0.059996418939594696,
+      0.9442219391677006
+    ],
+    "final_recipient_xyz": [
+      0.04777936989371918,
+      -0.019413859725868277,
+      0.9025073561551412
+    ]
+  },
+  "policy": {
+    "interrupted": true,
+    "destination_label": "plate",
+    "held_label": "wine bottle",
+    "remaining_plan": {
+      "task": "Resume transport and place the held wine bottle on the plate.",
+      "tree": {
+        "type": "sequence",
+        "children": [
+          {
+            "type": "verify_grasp",
+            "params": {}
+          },
+          {
+            "type": "move_to_keypoint",
+            "params": {
+              "keypoint_label": "plate",
+              "offset_z": 0.04
+            }
+          },
+          {
+            "type": "release",
+            "params": {
+              "tilt_angle": 0,
+              "retract_z": 0.08
+            }
+          },
+          {
+            "type": "verify_placed",
+            "params": {
+              "obj": "wine bottle",
+              "container": "plate",
+              "relation": "on"
+            }
+          }
+        ]
+      },
+      "__raw_yaml": "task: Resume transport and place the held wine bottle on the plate.\ntree:\n  type: sequence\n  children:\n  - type: verify_grasp\n    params: {}\n  - type: move_to_keypoint\n    params:\n      keypoint_label: plate\n      offset_z: 0.04\n  - type: release\n    params:\n      tilt_angle: 0\n      retract_z: 0.08\n  - type: verify_placed\n    params:\n      obj: wine bottle\n      container: plate\n      relation: 'on'\n",
+      "__planner": "openai_frontier:gpt-6.2-sol"
+    }
+  },
+  "native": {
+    "step_events": [
+      {
+        "i": 0,
+        "type": "move_to_keypoint",
+        "label": "wine bottle",
+        "t0": 1796768758.742972,
+        "step0": 11,
+        "t1": 1796768759.1312308,
+        "step1": 27,
+        "ok": true
+      },
+      {
+        "i": 1,
+        "type": "grasp",
+        "label": null,
+        "t0": 1796768759.131274,
+        "step0": 27,
+        "t1": 1796768766.8095815,
+        "step1": 327,
+        "ok": true
+      },
+      {
+        "i": 3,
+        "type": "move_relative",
+        "label": null,
+        "t0": 1796768766.8101494,
+        "step0": 327,
+        "t1": 1796768767.3118525,
+        "step1": 346,
+        "ok": true
+      },
+      {
+        "i": 4,
+        "type": "move_to_keypoint",
+        "label": "plate",
+        "t0": 1796768767.6741025,
+        "step0": 347,
+        "t1": 1796768768.5208445,
+        "step1": 379,
+        "ok": true
+      },
+      {
+        "i": 1,
+        "type": "move_to_keypoint",
+        "label": "plate",
+        "t0": 1796768771.866717,
+        "step0": 379,
+        "t1": 1796768774.9046595,
+        "step1": 499,
+        "ok": true
+      },
+      {
+        "i": 2,
+        "type": "release",
+        "label": null,
+        "t0": 1796768774.9047089,
+        "step0": 499,
+        "t1": 1796768777.312692,
+        "step1": 593,
+        "ok": true
+      }
+    ],
+    "grasp_outcomes": [
+      {
+        "outcome": "secured",
+        "final_aperture_m": 0.01323,
+        "plateau_aperture_m": 0.01492,
+        "commanded_aperture_m": 0.0,
+        "n_samples": 300,
+        "t": 1796768766.809561,
+        "label": "wine bottle",
+        "is_retry": false
+      }
+    ],
+    "pc_events": [
+      {
+        "check": "verify_grasp",
+        "status": "pass",
+        "reason": "aperture",
+        "truth": {
+          "held_bodies": [
+            "wine_bottle_1_main"
+          ],
+          "pick_body": null,
+          "predicate": false
+        },
+        "t": 1796768766.8101208,
+        "step": 327,
+        "aperture_m": 0.0121,
+        "telemetry": "secured"
+      },
+      {
+        "check": "verify_grasp",
+        "status": "pass",
+        "reason": "aperture",
+        "truth": {
+          "held_bodies": [
+            "wine_bottle_1_main"
+          ],
+          "pick_body": null,
+          "predicate": false
+        },
+        "t": 1796768771.8666885,
+        "step": 379,
+        "aperture_m": 0.0121,
+        "telemetry": "secured"
+      },
+      {
+        "check": "verify_placed",
+        "status": "pass",
+        "reason": "seen in target",
+        "truth": {
+          "held_bodies": [],
+          "pick_body": null,
+          "predicate": false
+        },
+        "t": 1796768778.057933,
+        "step": 595,
+        "obj": "wine bottle",
+        "container": "plate",
+        "aperture_before_m": 0.01210134042115011,
+        "aperture_after_m": 0.07935959486912375,
+        "seen": [
+          [
+            "agentview",
+            "wine bottle",
+            0.93,
+            [
+              -0.003,
+              -0.066,
+              0.963
+            ]
+          ],
+          [
+            "wrist",
+            "wine bottle",
+            0.95,
+            [
+              -0.026,
+              -0.065,
+              0.962
+            ]
+          ]
+        ],
+        "footprint": [
+          [
+            0.046,
+            -0.02
+          ],
+          [
+            0.065,
+            0.065
+          ]
+        ]
+      }
+    ],
+    "prefix_actions_sha256": "5679095a9ab7750d8275e042180298cf4dc427a77db4c247b551b2a1412d660f",
+    "prefix_qpos_sha256_6dp": "95e4cd3c0c9b7338ce580c95b49f41c09a6a3884ca036f146fd2c5c3674801d1",
+    "prefix_step": 371,
+    "tree_runs": [
+      {
+        "reattempts": 0,
+        "no_handler": [],
+        "ok": true
+      }
+    ],
+    "tree_ok": true,
+    "final_binding": {
+      "plate": [
+        0.04507852093607012,
+        -0.020326817323526626,
+        0.9100183401440676
+      ]
+    }
+  }
+}

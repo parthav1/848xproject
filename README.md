@@ -17,6 +17,9 @@ The separate `moving-destination` branch contains the task-independent interrupt
 
 Hassan's placement study evaluates geometric alignment on the bowl and rack, then moves the bowl halfway through transport to compare visual retargeting with cached and refreshed avoidance maps. [Official results and figures](results/placement_eval/README.md) · [Simulator recordings](results/placement_eval/media/README.md)
 
+
+This branch tests interruption recovery on LIBERO. The experiments share the same initial plan, move a destination during a transfer, and compare native SPARK, camera tracking and model-based replanning. [Moving-destination experiment and recordings](results/moving-destination/README.md) · [Evidence for the paper and presentation](spark/docs/PRESENTATION_EVIDENCE.md)
+
 ## Story in one paragraph
 
 We first explored VoxPoser (dependency-scoped recovery, whole-arm collision-aware timing, planner quality) and RoboStream (occlusion memory).

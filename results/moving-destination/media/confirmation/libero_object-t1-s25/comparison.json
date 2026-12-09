@@ -1,0 +1,54 @@
+{
+  "case": "confirm/libero_object-t1/s25",
+  "instruction": "Pick the cream cheese and place it in the basket",
+  "condition": "shift",
+  "state": 25,
+  "init_sha256": "d5d2feb4d1c1e0ca1b5d0a8128625c9fd459fc4131075ecbba86988f413febfd",
+  "synchronization": "Shared simulation control clock, latest real RGB frame at or before each control.",
+  "arms": [
+    {
+      "arm": "stale",
+      "success": false,
+      "final_control": 583,
+      "frames": 59,
+      "interrupted": true,
+      "shift_applied": true,
+      "pause_start": 387,
+      "pause_end": 395,
+      "prefix_actions_sha256": "e10ea281a824ad6c889d8cf6e45540bfe335f8d674fcb2cc1e5a9c9a804c39ac"
+    },
+    {
+      "arm": "native",
+      "success": true,
+      "final_control": 602,
+      "frames": 61,
+      "interrupted": true,
+      "shift_applied": true,
+      "pause_start": 387,
+      "pause_end": 395,
+      "prefix_actions_sha256": "e10ea281a824ad6c889d8cf6e45540bfe335f8d674fcb2cc1e5a9c9a804c39ac"
+    },
+    {
+      "arm": "track",
+      "success": true,
+      "final_control": 579,
+      "frames": 58,
+      "interrupted": true,
+      "shift_applied": true,
+      "pause_start": 387,
+      "pause_end": 395,
+      "prefix_actions_sha256": "e10ea281a824ad6c889d8cf6e45540bfe335f8d674fcb2cc1e5a9c9a804c39ac"
+    },
+    {
+      "arm": "sol",
+      "success": true,
+      "final_control": 579,
+      "frames": 58,
+      "interrupted": true,
+      "shift_applied": true,
+      "pause_start": 387,
+      "pause_end": 395,
+      "prefix_actions_sha256": "e10ea281a824ad6c889d8cf6e45540bfe335f8d674fcb2cc1e5a9c9a804c39ac"
+    }
+  ]
+}

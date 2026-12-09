@@ -1,0 +1,7 @@
+# Raw simulator frames and model-input images remain in this workspace.
+# Portable evidence includes rendered clips, episode records and response receipts.
+frames/
+worker.lock
+*.lock
+before.png
+after.png

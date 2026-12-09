@@ -1,0 +1,242 @@
+{
+  "case": "confirm/libero_object-t1/s26",
+  "state": 26,
+  "init_sha256": "f2271d8d57cfb1259db4f6d01786835c8813004c52a00c4364bf1dbe166947bb",
+  "instruction": "Pick the cream cheese and place it in the basket",
+  "condition": "shift",
+  "arm": "full",
+  "preregistered": true,
+  "success": true,
+  "steps": 710,
+  "terminal_error": null,
+  "scene": {
+    "seed": 26,
+    "shifted": true,
+    "source": "cream_cheese_1",
+    "recipient": "basket_1",
+    "initial_source_xyz": [
+      0.04629586860109541,
+      -0.10112686824961434,
+      0.008921477418608107
+    ],
+    "initial_recipient_xyz": [
+      -0.004567315019735753,
+      0.24594819478438296,
+      -0.004582345326538246
+    ],
+    "eligible": true,
+    "candidate_count": 1,
+    "planned_delta_xy_m": [
+      0.06943227616826758,
+      0.056999503162266624
+    ],
+    "triggered": true,
+    "applied": true,
+    "control_before": 386,
+    "recipient_before_xyz": [
+      -0.00456731501973579,
+      0.24594819478438296,
+      -0.004582345326536153
+    ],
+    "source_rise_m": 0.46775826360962136,
+    "source_finger_contact": [
+      "left_finger",
+      "right_finger"
+    ],
+    "bilateral_finger_contact": true,
+    "control_after": 394,
+    "recipient_after_xyz": [
+      0.0648649611485318,
+      0.30294769794664955,
+      -0.004582345326536153
+    ],
+    "actual_delta_xy_m": [
+      0.06943227616826758,
+      0.056999503162266596
+    ],
+    "final_source_xyz": [
+      0.07345947042480984,
+      0.3047874985257579,
+      0.02592072593758742
+    ],
+    "final_recipient_xyz": [
+      0.0648649548831606,
+      0.3029476987291539,
+      -0.004583006092688318
+    ]
+  },
+  "policy": {
+    "interrupted": true,
+    "destination_label": "basket",
+    "held_label": "cream cheese",
+    "remaining_plan": {
+      "task": "Resume transport of the already-held cream cheese and place it in the basket.",
+      "tree": {
+        "type": "sequence",
+        "children": [
+          {
+            "type": "verify_grasp",
+            "params": {}
+          },
+          {
+            "type": "retry",
+            "params": {
+              "max_attempts": 2
+            },
+            "children": [
+              {
+                "type": "move_to_keypoint",
+                "params": {
+                  "keypoint_label": "basket",
+                  "offset_z": 0.15
+                }
+              }
+            ]
+          },
+          {
+            "type": "release",
+            "params": {
+              "tilt_angle": 0.0,
+              "retract_z": 0.08
+            }
+          }
+        ]
+      },
+      "__raw_yaml": "task: Resume transport of the already-held cream cheese and place it in the basket.\ntree:\n  type: sequence\n  children:\n  - type: verify_grasp\n    params: {}\n  - type: retry\n    params:\n      max_attempts: 2\n    children:\n    - type: move_to_keypoint\n      params:\n        keypoint_label: basket\n        offset_z: 0.15\n  - type: release\n    params:\n      tilt_angle: 0.0\n      retract_z: 0.08\n",
+      "__planner": "openai_frontier:gpt-6.2-sol"
+    }
+  },
+  "native": {
+    "step_events": [
+      {
+        "i": 0,
+        "type": "move_to_keypoint",
+        "label": "cream cheese",
+        "t0": 1796769145.5584586,
+        "step0": 11,
+        "t1": 1796769146.0511885,
+        "step1": 47,
+        "ok": true
+      },
+      {
+        "i": 1,
+        "type": "grasp",
+        "label": null,
+        "t0": 1796769146.0512226,
+        "step0": 47,
+        "t1": 1796769150.6311767,
+        "step1": 347,
+        "ok": true
+      },
+      {
+        "i": 3,
+        "type": "move_relative",
+        "label": null,
+        "t0": 1796769150.6316419,
+        "step0": 347,
+        "t1": 1796769150.8653622,
+        "step1": 363,
+        "ok": true
+      },
+      {
+        "i": 4,
+        "type": "move_to_keypoint",
+        "label": "basket",
+        "t0": 1796769151.2248926,
+        "step0": 364,
+        "t1": 1796769151.649232,
+        "step1": 394,
+        "ok": true
+      },
+      {
+        "i": 1,
+        "type": "move_to_keypoint",
+        "label": "basket",
+        "t0": 1796769159.8577528,
+        "step0": 394,
+        "t1": 1796769162.3610091,
+        "step1": 577,
+        "ok": true
+      },
+      {
+        "i": 2,
+        "type": "release",
+        "label": null,
+        "t0": 1796769162.361075,
+        "step0": 577,
+        "t1": 1796769163.6443,
+        "step1": 670,
+        "ok": true
+      }
+    ],
+    "grasp_outcomes": [
+      {
+        "outcome": "secured",
+        "final_aperture_m": 0.04254,
+        "plateau_aperture_m": 0.04254,
+        "commanded_aperture_m": 0.0,
+        "n_samples": 300,
+        "t": 1796769150.6311378,
+        "label": "cream cheese",
+        "is_retry": false
+      }
+    ],
+    "pc_events": [
+      {
+        "check": "verify_grasp",
+        "status": "pass",
+        "reason": "aperture",
+        "truth": {
+          "held_bodies": [
+            "cream_cheese_1_main"
+          ],
+          "pick_body": null,
+          "predicate": false
+        },
+        "t": 1796769150.6315851,
+        "step": 347,
+        "aperture_m": 0.04254,
+        "telemetry": "secured"
+      },
+      {
+        "check": "verify_grasp",
+        "status": "pass",
+        "reason": "aperture",
+        "truth": {
+          "held_bodies": [
+            "cream_cheese_1_main"
+          ],
+          "pick_body": null,
+          "predicate": false
+        },
+        "t": 1796769159.8577254,
+        "step": 394,
+        "aperture_m": 0.04254,
+        "telemetry": "secured"
+      }
+    ],
+    "prefix_actions_sha256": "52d76bcd4effea601a41346996012b6aee26811c048fec6214efe1640a451f14",
+    "prefix_qpos_sha256_6dp": "059a4ec0eaea5b7de53945d85564dc229214dfab7b2f01be707e83e40fed9a29",
+    "prefix_step": 386,
+    "tree_runs": [
+      {
+        "reattempts": 0,
+        "no_handler": [],
+        "ok": true
+      }
+    ],
+    "tree_ok": true,
+    "final_binding": {
+      "woven basket": [
+        0.13732788797507361,
+        0.29582886572202505,
+        0.1091368724850434
+      ],
+      "basket": [
+        0.07914670057884932,
+        0.30432169121328134,
+        0.1405419110200376
+      ]
+    }
+  }
+}

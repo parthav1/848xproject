@@ -1,0 +1,294 @@
+{
+  "case": "confirm/libero_90-t71/s26",
+  "state": 26,
+  "init_sha256": "8dfcf8a4e62ec875fd8b6f59c96a29ed950115560dff91fab0b609839ac2a8b3",
+  "instruction": "put the red mug on the plate",
+  "condition": "shift",
+  "arm": "sol",
+  "preregistered": true,
+  "success": false,
+  "steps": 1092,
+  "terminal_error": null,
+  "scene": {
+    "seed": 26,
+    "shifted": true,
+    "source": "red_coffee_mug_1",
+    "recipient": "plate_1",
+    "initial_source_xyz": [
+      -0.1932019891517178,
+      -0.011915008016861562,
+      0.43859909799305935
+    ],
+    "initial_recipient_xyz": [
+      0.1652092108763424,
+      0.0014829443795763549,
+      0.43927290817462056
+    ],
+    "eligible": true,
+    "candidate_count": 1,
+    "planned_delta_xy_m": [
+      0.06943227616826758,
+      0.056999503162266624
+    ],
+    "triggered": true,
+    "applied": true,
+    "control_before": 383,
+    "recipient_before_xyz": [
+      0.1652092108763424,
+      0.0014829443795768818,
+      0.43927290817462056
+    ],
+    "source_rise_m": 0.4654993515276428,
+    "source_finger_contact": [
+      "left_finger",
+      "right_finger"
+    ],
+    "bilateral_finger_contact": true,
+    "control_after": 391,
+    "recipient_after_xyz": [
+      0.23464148764556803,
+      0.0584824473451996,
+      0.43927291118056416
+    ],
+    "actual_delta_xy_m": [
+      0.06943227676922561,
+      0.056999502965622714
+    ],
+    "final_source_xyz": [
+      0.19464244566366165,
+      -0.028609556143696396,
+      0.47631762063818606
+    ],
+    "final_recipient_xyz": [
+      0.2424999143978385,
+      0.05875390598364064,
+      0.44234915550304843
+    ]
+  },
+  "policy": {
+    "interrupted": true,
+    "arm": "frontier",
+    "destination_label": "plate",
+    "held_label": "red mug handle",
+    "nominal_target_m": [
+      0.1651549016366895,
+      -0.054879907231835084,
+      0.8009838138919765
+    ],
+    "before_pixel": [
+      320,
+      421
+    ],
+    "after_pixel": [
+      377.649,
+      474.21
+    ],
+    "estimated_delta_m": [
+      0.06841377117040781,
+      0.058845870183659416,
+      0.0
+    ]
+  },
+  "native": {
+    "step_events": [
+      {
+        "i": 0,
+        "type": "move_to_keypoint",
+        "label": "red mug handle",
+        "t0": 1796769495.4795227,
+        "step0": 11,
+        "t1": 1796769495.8646111,
+        "step1": 39,
+        "ok": true
+      },
+      {
+        "i": 1,
+        "type": "grasp",
+        "label": null,
+        "t0": 1796769495.8646424,
+        "step0": 39,
+        "t1": 1796769500.3579662,
+        "step1": 339,
+        "ok": true
+      },
+      {
+        "i": 3,
+        "type": "move_relative",
+        "label": null,
+        "t0": 1796769500.358314,
+        "step0": 339,
+        "t1": 1796769500.6328783,
+        "step1": 358,
+        "ok": true
+      },
+      {
+        "i": 4,
+        "type": "move_to_keypoint",
+        "label": "plate",
+        "t0": 1796769500.9519918,
+        "step0": 359,
+        "t1": 1796769504.9044292,
+        "step1": 501,
+        "ok": true
+      },
+      {
+        "i": 5,
+        "type": "release",
+        "label": null,
+        "t0": 1796769504.9044697,
+        "step0": 501,
+        "t1": 1796769506.2210655,
+        "step1": 594,
+        "ok": true
+      },
+      {
+        "i": 7,
+        "type": "move_to_keypoint",
+        "label": "red mug handle",
+        "t0": 1796769507.3610387,
+        "step0": 611,
+        "t1": 1796769509.6036024,
+        "step1": 752,
+        "ok": true
+      },
+      {
+        "i": 8,
+        "type": "grasp",
+        "label": null,
+        "t0": 1796769509.6036363,
+        "step0": 752,
+        "t1": 1796769513.8571591,
+        "step1": 1052,
+        "ok": false
+      }
+    ],
+    "grasp_outcomes": [
+      {
+        "outcome": "secured",
+        "final_aperture_m": 0.01019,
+        "plateau_aperture_m": 0.01236,
+        "commanded_aperture_m": 0.0,
+        "n_samples": 300,
+        "t": 1796769500.3579528,
+        "label": "red mug handle",
+        "is_retry": false
+      },
+      {
+        "outcome": "slip",
+        "final_aperture_m": 0.001,
+        "plateau_aperture_m": 0.01902,
+        "commanded_aperture_m": 0.0,
+        "n_samples": 300,
+        "t": 1796769513.8571348,
+        "label": "red mug handle",
+        "is_retry": false
+      },
+      {
+        "outcome": "empty_close",
+        "label": "red mug handle",
+        "is_retry": false,
+        "motion_fix": true,
+        "final_aperture_m": 0.0009997930873846587
+      }
+    ],
+    "pc_events": [
+      {
+        "check": "verify_grasp",
+        "status": "pass",
+        "reason": "aperture",
+        "truth": {
+          "held_bodies": [
+            "red_coffee_mug_1_main"
+          ],
+          "pick_body": null,
+          "predicate": false
+        },
+        "t": 1796769500.3582919,
+        "step": 339,
+        "aperture_m": 0.01017,
+        "telemetry": "secured"
+      },
+      {
+        "check": "verify_placed",
+        "status": "fail",
+        "reason": "seen only outside target",
+        "truth": {
+          "held_bodies": [],
+          "pick_body": null,
+          "predicate": false
+        },
+        "t": 1796769506.8598237,
+        "step": 596,
+        "obj": "red mug",
+        "container": "plate",
+        "aperture_before_m": 0.010065568589752048,
+        "aperture_after_m": 0.07932875779069491,
+        "seen": [
+          [
+            "agentview",
+            "red mug",
+            0.74,
+            [
+              0.255,
+              -0.023,
+              0.518
+            ]
+          ],
+          [
+            "wrist",
+            "red mug",
+            0.96,
+            [
+              0.271,
+              -0.037,
+              0.524
+            ]
+          ]
+        ],
+        "footprint": [
+          [
+            0.213,
+            0.07
+          ],
+          [
+            0.065,
+            0.065
+          ]
+        ]
+      }
+    ],
+    "prefix_actions_sha256": "f934e429e2771208f887f34fda9608346b163f7bbca1b17f1a208b44f41e061e",
+    "prefix_qpos_sha256_6dp": "e8a183d409f3de3a9c0aa40a2443638996aadac6dbabddf9ce40c23871837844",
+    "prefix_step": 383,
+    "pick_anchor": [
+      0.2714,
+      -0.0803,
+      0.5098
+    ],
+    "tree_runs": [
+      {
+        "reattempts": 1,
+        "no_handler": [],
+        "ok": false
+      }
+    ],
+    "tree_ok": false,
+    "final_binding": {
+      "red mug": [
+        -0.18521312821318497,
+        0.0014880095928850525,
+        0.571785034341539
+      ],
+      "red mug handle": [
+        -0.18544518943958982,
+        -0.05523707808001835,
+        0.5575506728569787
+      ],
+      "plate": [
+        0.16512924781486177,
+        0.0011180823831200377,
+        0.44659453985060493
+      ]
+    }
+  }
+}

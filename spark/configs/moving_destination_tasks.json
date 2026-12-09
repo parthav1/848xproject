@@ -1,0 +1,67 @@
+{
+  "cases": [
+    {
+      "base_suite": "libero_goal",
+      "data_suite": "libero_goal_task",
+      "perturbation": "task",
+      "task_id": 8,
+      "instruction": "Put the wine bottle on the plate",
+      "development_states": [
+        0,
+        1
+      ],
+      "evaluation_states": [
+        25,
+        26,
+        27,
+        28,
+        29
+      ]
+    },
+    {
+      "base_suite": "libero_goal",
+      "data_suite": "libero_goal",
+      "perturbation": "base",
+      "task_id": 6,
+      "instruction": "Put the cream cheese on the bowl",
+      "development_states": [],
+      "evaluation_states": [
+        25,
+        26,
+        27,
+        28,
+        29
+      ]
+    },
+    {
+      "base_suite": "libero_object",
+      "data_suite": "libero_object",
+      "perturbation": "base",
+      "task_id": 1,
+      "instruction": "Pick the cream cheese and place it in the basket",
+      "development_states": [],
+      "evaluation_states": [
+        25,
+        26,
+        27,
+        28,
+        29
+      ]
+    },
+    {
+      "base_suite": "libero_90",
+      "data_suite": "libero_90",
+      "perturbation": "base",
+      "task_id": 71,
+      "instruction": "put the red mug on the plate",
+      "development_states": [],
+      "evaluation_states": [
+        25,
+        26,
+        27,
+        28,
+        29
+      ]
+    }
+  ]
+}

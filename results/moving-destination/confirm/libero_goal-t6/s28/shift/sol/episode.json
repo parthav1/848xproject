@@ -1,0 +1,378 @@
+{
+  "case": "confirm/libero_goal-t6/s28",
+  "state": 28,
+  "init_sha256": "424077c695937c1af90aeaddd525304e592fb9f9ee2e6af061e3c0ce1536bd23",
+  "instruction": "Put the cream cheese on the bowl",
+  "condition": "shift",
+  "arm": "sol",
+  "preregistered": true,
+  "success": true,
+  "steps": 1055,
+  "terminal_error": null,
+  "scene": {
+    "seed": 28,
+    "shifted": true,
+    "source": "cream_cheese_1",
+    "recipient": "akita_black_bowl_1",
+    "initial_source_xyz": [
+      -0.060357199183653114,
+      0.1318775638781812,
+      0.9089214774186073
+    ],
+    "initial_recipient_xyz": [
+      -0.08630247570434497,
+      0.008715302908985086,
+      0.8984070750980622
+    ],
+    "eligible": true,
+    "candidate_count": 2,
+    "planned_delta_xy_m": [
+      -0.09178381950031175,
+      0.03149361038168601
+    ],
+    "triggered": true,
+    "applied": true,
+    "control_before": 375,
+    "recipient_before_xyz": [
+      -0.08558329048028929,
+      0.006576469287796028,
+      0.8984070750980836
+    ],
+    "source_rise_m": 0.3779560348799037,
+    "source_finger_contact": [
+      "left_finger",
+      "right_finger"
+    ],
+    "bilateral_finger_contact": true,
+    "control_after": 383,
+    "recipient_after_xyz": [
+      -0.17736710998060104,
+      0.03807007966948203,
+      0.8984070750980836
+    ],
+    "actual_delta_xy_m": [
+      -0.09178381950031175,
+      0.03149361038168601
+    ],
+    "final_source_xyz": [
+      -0.19043745987852218,
+      0.06058191389977146,
+      0.9466294259975503
+    ],
+    "final_recipient_xyz": [
+      -0.18150905863450426,
+      0.0707765112313809,
+      0.8984036617509222
+    ]
+  },
+  "policy": {
+    "interrupted": true,
+    "arm": "frontier",
+    "destination_label": "bowl",
+    "held_label": "cream cheese package",
+    "nominal_target_m": [
+      -0.11251753771601747,
+      0.006567756614118808,
+      1.0927302028256207
+    ],
+    "before_pixel": [
+      324,
+      271
+    ],
+    "after_pixel": [
+      340.587,
+      237.105
+    ],
+    "estimated_delta_m": [
+      -0.09761078026463299,
+      0.03252310733071556,
+      0.0
+    ]
+  },
+  "native": {
+    "step_events": [
+      {
+        "i": 0,
+        "type": "move_to_keypoint",
+        "label": "cream cheese package",
+        "t0": 1796769137.7239127,
+        "step0": 11,
+        "t1": 1796769138.321105,
+        "step1": 41,
+        "ok": true
+      },
+      {
+        "i": 1,
+        "type": "grasp",
+        "label": null,
+        "t0": 1796769138.321145,
+        "step0": 41,
+        "t1": 1796769144.4250789,
+        "step1": 341,
+        "ok": true
+      },
+      {
+        "i": 3,
+        "type": "move_relative",
+        "label": null,
+        "t0": 1796769144.4254851,
+        "step0": 341,
+        "t1": 1796769144.7541876,
+        "step1": 357,
+        "ok": true
+      },
+      {
+        "i": 4,
+        "type": "move_to_keypoint",
+        "label": "bowl",
+        "t0": 1796769145.0786326,
+        "step0": 358,
+        "t1": 1796769147.985613,
+        "step1": 413,
+        "ok": true
+      },
+      {
+        "i": 5,
+        "type": "release",
+        "label": null,
+        "t0": 1796769147.9856617,
+        "step0": 413,
+        "t1": 1796769149.9223814,
+        "step1": 506,
+        "ok": true
+      },
+      {
+        "i": 8,
+        "type": "move_to_keypoint",
+        "label": "cream cheese package",
+        "t0": 1796769151.7953537,
+        "step0": 518,
+        "t1": 1796769152.8862824,
+        "step1": 557,
+        "ok": true
+      },
+      {
+        "i": 9,
+        "type": "grasp",
+        "label": null,
+        "t0": 1796769152.8863237,
+        "step0": 557,
+        "t1": 1796769159.678995,
+        "step1": 857,
+        "ok": true
+      },
+      {
+        "i": 11,
+        "type": "move_relative",
+        "label": null,
+        "t0": 1796769159.6795702,
+        "step0": 857,
+        "t1": 1796769160.0718207,
+        "step1": 876,
+        "ok": true
+      },
+      {
+        "i": 12,
+        "type": "move_to_keypoint",
+        "label": "bowl",
+        "t0": 1796769160.397007,
+        "step0": 877,
+        "t1": 1796769161.2514782,
+        "step1": 918,
+        "ok": true
+      },
+      {
+        "i": 13,
+        "type": "release",
+        "label": null,
+        "t0": 1796769161.2515247,
+        "step0": 918,
+        "t1": 1796769163.2003145,
+        "step1": 1013,
+        "ok": true
+      }
+    ],
+    "grasp_outcomes": [
+      {
+        "outcome": "secured",
+        "final_aperture_m": 0.04254,
+        "plateau_aperture_m": 0.04253,
+        "commanded_aperture_m": 0.0,
+        "n_samples": 300,
+        "t": 1796769144.4250593,
+        "label": "cream cheese package",
+        "is_retry": false
+      },
+      {
+        "outcome": "secured",
+        "final_aperture_m": 0.03383,
+        "plateau_aperture_m": 0.03654,
+        "commanded_aperture_m": 0.0,
+        "n_samples": 300,
+        "t": 1796769159.6789725,
+        "label": "cream cheese package",
+        "is_retry": false
+      }
+    ],
+    "pc_events": [
+      {
+        "check": "verify_grasp",
+        "status": "pass",
+        "reason": "aperture",
+        "truth": {
+          "held_bodies": [
+            "cream_cheese_1_main"
+          ],
+          "pick_body": null,
+          "predicate": false
+        },
+        "t": 1796769144.4254596,
+        "step": 341,
+        "aperture_m": 0.04254,
+        "telemetry": "secured"
+      },
+      {
+        "check": "verify_placed",
+        "status": "fail",
+        "reason": "seen only outside target",
+        "truth": {
+          "held_bodies": [],
+          "pick_body": null,
+          "predicate": false
+        },
+        "t": 1796769150.622972,
+        "step": 508,
+        "obj": "cream cheese package",
+        "container": "bowl",
+        "aperture_before_m": 0.04253954366688807,
+        "aperture_after_m": 0.0793373638340539,
+        "seen": [
+          [
+            "wrist",
+            "cream cheese package",
+            0.76,
+            [
+              -0.225,
+              0.038,
+              0.944
+            ]
+          ]
+        ],
+        "footprint": [
+          [
+            -0.161,
+            0.038
+          ],
+          [
+            0.058,
+            0.055
+          ]
+        ]
+      },
+      {
+        "check": "search_keypoint",
+        "status": "pass",
+        "reason": "in view",
+        "truth": {
+          "held_bodies": [],
+          "pick_body": null,
+          "predicate": false
+        },
+        "t": 1796769151.4582126,
+        "step": 517,
+        "found": true,
+        "camera": "wrist",
+        "label_seen": "cream cheese package",
+        "new_xyz": [
+          -0.2249,
+          0.0373,
+          0.9439
+        ],
+        "moved_cm": 18.8
+      },
+      {
+        "check": "verify_grasp",
+        "status": "pass",
+        "reason": "aperture",
+        "truth": {
+          "held_bodies": [
+            "cream_cheese_1_main",
+            "table"
+          ],
+          "pick_body": null,
+          "predicate": false
+        },
+        "t": 1796769159.6795456,
+        "step": 857,
+        "aperture_m": 0.03378,
+        "telemetry": "secured"
+      },
+      {
+        "check": "verify_placed",
+        "status": "pass",
+        "reason": "seen in target",
+        "truth": {
+          "held_bodies": [],
+          "pick_body": null,
+          "predicate": true
+        },
+        "t": 1796769163.8853412,
+        "step": 1015,
+        "obj": "cream cheese package",
+        "container": "bowl",
+        "aperture_before_m": 0.02845699400172225,
+        "aperture_after_m": 0.07940832492707128,
+        "seen": [
+          [
+            "wrist",
+            "cream cheese package",
+            0.33,
+            [
+              -0.195,
+              0.065,
+              0.986
+            ]
+          ]
+        ],
+        "footprint": [
+          [
+            -0.199,
+            0.081
+          ],
+          [
+            0.088,
+            0.056
+          ]
+        ]
+      }
+    ],
+    "prefix_actions_sha256": "bffd1b15fb2bb6f071e5c2720132052202c1bb5e52f10e933d21a0fa09ca391b",
+    "prefix_qpos_sha256_6dp": "f58d728dae6c8d1707548e65f09035b053c9914b39c067f3a8fdfbd165d6a0a6",
+    "prefix_step": 375,
+    "tree_runs": [
+      {
+        "reattempts": 1,
+        "no_handler": [],
+        "ok": true
+      }
+    ],
+    "tree_ok": true,
+    "final_binding": {
+      "cream cheese package": [
+        -0.22486593543379824,
+        0.03728586586712984,
+        0.9439351101225902
+      ],
+      "bowl": [
+        -0.11320333643884622,
+        0.008308583687880355,
+        0.9503513342045585
+      ],
+      "cream cheese": [
+        -0.06079073615681928,
+        0.1293680291183114,
+        0.9178590808948999
+      ]
+    }
+  }
+}

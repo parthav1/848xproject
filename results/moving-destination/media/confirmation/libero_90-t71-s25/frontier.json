@@ -1,0 +1,43 @@
+{
+  "case": "confirm/libero_90-t71/s25",
+  "instruction": "put the red mug on the plate",
+  "condition": "shift",
+  "state": 25,
+  "init_sha256": "5ed22f4e4905b087b4276dcbdd3a32a48783d6be8eaa839c4ea43caef64abf68",
+  "synchronization": "Shared simulation control clock, latest real RGB frame at or before each control.",
+  "arms": [
+    {
+      "arm": "sol",
+      "success": false,
+      "final_control": 1543,
+      "frames": 154,
+      "interrupted": true,
+      "shift_applied": true,
+      "pause_start": 712,
+      "pause_end": 720,
+      "prefix_actions_sha256": "e7ee7168012c18e63a3231d7a1cc5de9359e5bd6630c32af7b609a6a3b892eb7"
+    },
+    {
+      "arm": "astra",
+      "success": false,
+      "final_control": 1313,
+      "frames": 132,
+      "interrupted": true,
+      "shift_applied": true,
+      "pause_start": 712,
+      "pause_end": 720,
+      "prefix_actions_sha256": "e7ee7168012c18e63a3231d7a1cc5de9359e5bd6630c32af7b609a6a3b892eb7"
+    },
+    {
+      "arm": "full",
+      "success": true,
+      "final_control": 972,
+      "frames": 97,
+      "interrupted": true,
+      "shift_applied": true,
+      "pause_start": 712,
+      "pause_end": 720,
+      "prefix_actions_sha256": "e7ee7168012c18e63a3231d7a1cc5de9359e5bd6630c32af7b609a6a3b892eb7"
+    }
+  ]
+}

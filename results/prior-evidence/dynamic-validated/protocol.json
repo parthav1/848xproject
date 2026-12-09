@@ -1,0 +1,26 @@
+{
+  "seeds": [
+    101,
+    102,
+    103,
+    104,
+    105,
+    106
+  ],
+  "frame_seeds": [
+    101
+  ],
+  "methods": [
+    "resume",
+    "standard",
+    "replan"
+  ],
+  "conditions": [
+    "uninterrupted",
+    "pause",
+    "obstacle"
+  ],
+  "timeout_s": 180,
+  "workers": 2,
+  "scene_attempts": 16
+}

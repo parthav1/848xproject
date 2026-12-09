@@ -1,0 +1,164 @@
+{
+  "instruction": "Put the wine bottle on the plate",
+  "prompts": [
+    "wine bottle neck",
+    "wine bottle",
+    "plate"
+  ],
+  "keys": [
+    "plate",
+    "wine bottle",
+    "wine bottle neck"
+  ],
+  "init_sha256": "c47878b0d11adbc50d4483bf72a97ba4ba7041cdb145bcbb209a5e376395844e",
+  "plan": {
+    "task": "Put the wine bottle upright on the plate.",
+    "tree": {
+      "type": "sequence",
+      "children": [
+        {
+          "type": "retry",
+          "params": {
+            "max_attempts": 2
+          },
+          "children": [
+            {
+              "type": "sequence",
+              "children": [
+                {
+                  "type": "move_to_keypoint",
+                  "params": {
+                    "keypoint_label": "wine bottle neck",
+                    "offset_z": 0,
+                    "grasp_strategy": "topdown"
+                  }
+                },
+                {
+                  "type": "grasp",
+                  "params": {
+                    "force": 80,
+                    "target_width": 0.024
+                  }
+                },
+                {
+                  "type": "verify_grasp",
+                  "params": {}
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "move_relative",
+          "params": {
+            "dz": 0.2
+          }
+        },
+        {
+          "type": "fallback",
+          "children": [
+            {
+              "type": "sequence",
+              "children": [
+                {
+                  "type": "move_to_keypoint",
+                  "params": {
+                    "keypoint_label": "plate",
+                    "offset_z": 0.04
+                  }
+                },
+                {
+                  "type": "release",
+                  "params": {
+                    "tilt_angle": 0,
+                    "retract_z": 0.08
+                  }
+                },
+                {
+                  "type": "verify_placed",
+                  "params": {
+                    "obj": "wine bottle",
+                    "container": "plate",
+                    "relation": "on"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "sequence",
+              "children": [
+                {
+                  "type": "search_keypoint",
+                  "params": {
+                    "keypoint_label": "wine bottle neck",
+                    "search_radius": 0.06,
+                    "num_loops": 2
+                  }
+                },
+                {
+                  "type": "sequence",
+                  "children": [
+                    {
+                      "type": "move_to_keypoint",
+                      "params": {
+                        "keypoint_label": "wine bottle neck",
+                        "offset_z": 0,
+                        "grasp_strategy": "topdown"
+                      }
+                    },
+                    {
+                      "type": "grasp",
+                      "params": {
+                        "force": 80,
+                        "target_width": 0.024
+                      }
+                    },
+                    {
+                      "type": "verify_grasp",
+                      "params": {}
+                    }
+                  ]
+                },
+                {
+                  "type": "move_relative",
+                  "params": {
+                    "dz": 0.2
+                  }
+                },
+                {
+                  "type": "sequence",
+                  "children": [
+                    {
+                      "type": "move_to_keypoint",
+                      "params": {
+                        "keypoint_label": "plate",
+                        "offset_z": 0.04
+                      }
+                    },
+                    {
+                      "type": "release",
+                      "params": {
+                        "tilt_angle": 0,
+                        "retract_z": 0.08
+                      }
+                    },
+                    {
+                      "type": "verify_placed",
+                      "params": {
+                        "obj": "wine bottle",
+                        "container": "plate",
+                        "relation": "on"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "__raw_yaml": "task: Put the wine bottle upright on the plate.\ntree:\n  type: sequence\n  children:\n  - type: retry\n    params:\n      max_attempts: 2\n    children:\n    - &id001\n      type: sequence\n      children:\n      - type: move_to_keypoint\n        params:\n          keypoint_label: wine bottle neck\n          offset_z: 0\n          grasp_strategy: topdown\n      - type: grasp\n        params:\n          force: 80\n          target_width: 0.024\n      - type: verify_grasp\n  - &id002\n    type: move_relative\n    params:\n      dz: 0.2\n  - type: fallback\n    children:\n    - &id003\n      type: sequence\n      children:\n      - type: move_to_keypoint\n        params:\n          keypoint_label: plate\n          offset_z: 0.04\n      - type: release\n        params:\n          tilt_angle: 0\n          retract_z: 0.08\n      - type: verify_placed\n        params:\n          obj: wine bottle\n          container: plate\n          relation: 'on'\n    - type: sequence\n      children:\n      - type: search_keypoint\n        params:\n          keypoint_label: wine bottle neck\n          search_radius: 0.06\n          num_loops: 2\n      - *id001\n      - *id002\n      - *id003\n",
+    "__planner": "openai_frontier:gpt-6.2-sol"
+  }
+}

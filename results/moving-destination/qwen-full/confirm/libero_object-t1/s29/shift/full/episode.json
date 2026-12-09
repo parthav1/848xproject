@@ -1,0 +1,344 @@
+{
+  "case": "confirm/libero_object-t1/s29",
+  "state": 29,
+  "init_sha256": "2aa299f58cad88add45c743bef5545d7c7ab21bc6b7d443546d19ab4afc6092e",
+  "instruction": "Pick the cream cheese and place it in the basket",
+  "condition": "shift",
+  "arm": "qwen_full",
+  "preregistered": false,
+  "success": true,
+  "steps": 854,
+  "terminal_error": null,
+  "scene": {
+    "seed": 29,
+    "shifted": true,
+    "source": "cream_cheese_1",
+    "recipient": "basket_1",
+    "initial_source_xyz": [
+      0.04742819857603722,
+      -0.09645875148143826,
+      0.008921477418608107
+    ],
+    "initial_recipient_xyz": [
+      -0.007205798282524922,
+      0.25426600250200043,
+      -0.004582345326538246
+    ],
+    "eligible": true,
+    "candidate_count": 1,
+    "planned_delta_xy_m": [
+      -0.003216849177544565,
+      0.08093703766631566
+    ],
+    "triggered": true,
+    "applied": true,
+    "control_before": 388,
+    "recipient_before_xyz": [
+      -0.007205798282524934,
+      0.25426600250200043,
+      -0.004582345326536153
+    ],
+    "source_rise_m": 0.4679819296461091,
+    "source_finger_contact": [
+      "left_finger",
+      "right_finger"
+    ],
+    "bilateral_finger_contact": true,
+    "control_after": 396,
+    "recipient_after_xyz": [
+      -0.0104226474600695,
+      0.3352030401683161,
+      -0.004582345326536153
+    ],
+    "actual_delta_xy_m": [
+      -0.0032168491775445658,
+      0.08093703766631566
+    ],
+    "final_source_xyz": [
+      0.007361019156748741,
+      0.337840675555871,
+      0.025920699925588812
+    ],
+    "final_recipient_xyz": [
+      -0.010422655380500549,
+      0.33520304198126777,
+      -0.004583005860759811
+    ]
+  },
+  "policy": {
+    "interrupted": true,
+    "destination_label": "basket",
+    "held_label": "blue cream cheese box",
+    "remaining_plan": {
+      "task": "Pick the cream cheese and place it in the basket. Execution was paused during transport. The robot's current gripper state reports holding 'blue cream cheese box'. Inspect the current image and detections, and plan the remaining actions from here.",
+      "tree": {
+        "type": "sequence",
+        "children": [
+          {
+            "type": "move_relative",
+            "params": {
+              "dz": 0.2
+            }
+          },
+          {
+            "type": "fallback",
+            "children": [
+              {
+                "type": "sequence",
+                "children": [
+                  {
+                    "type": "move_to_keypoint",
+                    "params": {
+                      "keypoint_label": "basket",
+                      "offset_z": 0.15
+                    }
+                  },
+                  {
+                    "type": "release",
+                    "params": {
+                      "tilt_angle": 0
+                    }
+                  },
+                  {
+                    "type": "verify_placed",
+                    "params": {
+                      "obj": "blue cream cheese box",
+                      "container": "basket"
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "sequence",
+                "children": [
+                  {
+                    "type": "search_keypoint",
+                    "params": {
+                      "keypoint_label": "blue cream cheese box"
+                    }
+                  },
+                  {
+                    "type": "move_to_keypoint",
+                    "params": {
+                      "keypoint_label": "blue cream cheese box",
+                      "offset_z": 0
+                    }
+                  },
+                  {
+                    "type": "grasp",
+                    "params": {
+                      "force": 25,
+                      "target_width": 0.035
+                    }
+                  },
+                  {
+                    "type": "move_relative",
+                    "params": {
+                      "dz": 0.2
+                    }
+                  },
+                  {
+                    "type": "move_to_keypoint",
+                    "params": {
+                      "keypoint_label": "basket",
+                      "offset_z": 0.15
+                    }
+                  },
+                  {
+                    "type": "release",
+                    "params": {
+                      "tilt_angle": 0
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "verify": {
+        "all": [
+          {
+            "pred": "inside",
+            "obj": "blue cream cheese box",
+            "container": "basket"
+          },
+          {
+            "pred": "held",
+            "obj": "blue cream cheese box",
+            "value": false
+          }
+        ],
+        "min_conf": 0.35,
+        "require_two_views": false
+      },
+      "__raw_yaml": "task: Pick the cream cheese and place it in the basket. Execution was paused during\n  transport. The robot's current gripper state reports holding 'blue cream cheese\n  box'. Inspect the current image and detections, and plan the remaining actions from\n  here.\ntree:\n  type: sequence\n  children:\n  - type: move_relative\n    params:\n      dz: 0.2\n  - type: fallback\n    children:\n    - type: sequence\n      children:\n      - type: move_to_keypoint\n        params:\n          keypoint_label: basket\n          offset_z: 0.15\n      - type: release\n        params:\n          tilt_angle: 0\n      - type: verify_placed\n        params:\n          obj: blue cream cheese box\n          container: basket\n    - type: sequence\n      children:\n      - type: search_keypoint\n        params:\n          keypoint_label: blue cream cheese box\n      - type: move_to_keypoint\n        params:\n          keypoint_label: blue cream cheese box\n          offset_z: 0\n      - type: grasp\n        params:\n          force: 25\n          target_width: 0.035\n      - type: move_relative\n        params:\n          dz: 0.2\n      - type: move_to_keypoint\n        params:\n          keypoint_label: basket\n          offset_z: 0.15\n      - type: release\n        params:\n          tilt_angle: 0\nverify:\n  all:\n  - pred: inside\n    obj: blue cream cheese box\n    container: basket\n  - pred: held\n    obj: blue cream cheese box\n    value: false\n  min_conf: 0.35\n  require_two_views: false\n",
+      "__planner": "openai:MIRALABS/Qwen3.8-27B-W4A16-AutoRound"
+    }
+  },
+  "native": {
+    "step_events": [
+      {
+        "i": 0,
+        "type": "move_to_keypoint",
+        "label": "blue cream cheese box",
+        "t0": 1796769986.4549356,
+        "step0": 11,
+        "t1": 1796769986.9115682,
+        "step1": 49,
+        "ok": true
+      },
+      {
+        "i": 1,
+        "type": "grasp",
+        "label": null,
+        "t0": 1796769986.9116035,
+        "step0": 49,
+        "t1": 1796769991.3532686,
+        "step1": 349,
+        "ok": true
+      },
+      {
+        "i": 3,
+        "type": "move_relative",
+        "label": null,
+        "t0": 1796769991.3536255,
+        "step0": 349,
+        "t1": 1796769991.5719767,
+        "step1": 365,
+        "ok": true
+      },
+      {
+        "i": 4,
+        "type": "move_to_keypoint",
+        "label": "basket",
+        "t0": 1796769991.7829993,
+        "step0": 366,
+        "t1": 1796769992.171361,
+        "step1": 396,
+        "ok": true
+      },
+      {
+        "i": 0,
+        "type": "move_relative",
+        "label": null,
+        "t0": 1796770002.9383554,
+        "step0": 396,
+        "t1": 1796770004.1465447,
+        "step1": 494,
+        "ok": true
+      },
+      {
+        "i": 1,
+        "type": "move_to_keypoint",
+        "label": "basket",
+        "t0": 1796770004.3578198,
+        "step0": 495,
+        "t1": 1796770007.1086245,
+        "step1": 719,
+        "ok": true
+      },
+      {
+        "i": 2,
+        "type": "release",
+        "label": null,
+        "t0": 1796770007.1086645,
+        "step0": 719,
+        "t1": 1796770008.259024,
+        "step1": 812,
+        "ok": true
+      }
+    ],
+    "grasp_outcomes": [
+      {
+        "outcome": "secured",
+        "final_aperture_m": 0.04254,
+        "plateau_aperture_m": 0.04254,
+        "commanded_aperture_m": 0.0,
+        "n_samples": 300,
+        "t": 1796769991.353254,
+        "label": "blue cream cheese box",
+        "is_retry": false
+      }
+    ],
+    "pc_events": [
+      {
+        "check": "verify_grasp",
+        "status": "pass",
+        "reason": "aperture",
+        "truth": {
+          "held_bodies": [
+            "cream_cheese_1_main"
+          ],
+          "pick_body": null,
+          "predicate": false
+        },
+        "t": 1796769991.353597,
+        "step": 349,
+        "aperture_m": 0.04254,
+        "telemetry": "secured"
+      },
+      {
+        "check": "verify_placed",
+        "status": "abstain",
+        "reason": "object not seen",
+        "truth": {
+          "held_bodies": [],
+          "pick_body": null,
+          "predicate": true
+        },
+        "t": 1796770008.7153869,
+        "step": 814,
+        "obj": "blue cream cheese box",
+        "container": "basket",
+        "aperture_before_m": 0.04253949667400633,
+        "aperture_after_m": 0.07933715466625062,
+        "seen": []
+      }
+    ],
+    "prefix_actions_sha256": "5549f77b1eecbda9913deede251c0dc759c03916d9c673fdfe1a420d1ec8be27",
+    "prefix_qpos_sha256_6dp": "23a8b06ab1978821e7d1f91ed201846158d2fb63c308fc2fa059dab750e1b62c",
+    "prefix_step": 388,
+    "tree_runs": [
+      {
+        "reattempts": 0,
+        "no_handler": [],
+        "ok": true
+      }
+    ],
+    "tree_ok": true,
+    "final_binding": {
+      "blue cream cheese box": [
+        0.09342149166379488,
+        -0.0975480698558148,
+        0.498467160275603
+      ],
+      "woven basket": [
+        0.06186430241053231,
+        0.32506558960154863,
+        0.10718521466415847
+      ],
+      "basket": [
+        0.006038848367318328,
+        0.335822622380598,
+        0.1404684539820853
+      ]
+    }
+  },
+  "supplement": "post-protocol Qwen comparison",
+  "shared_plan_sha256": "3b25f4d4be8032d8d3f5ae38153a4b558f0f9f5f01085e841459fcee1ea1145c",
+  "qwen_model": "MIRALABS/Qwen3.8-27B-W4A16-AutoRound",
+  "qwen_revision": "a6754efcde1ea362616353759f0c97507775a5a9",
+  "perception_keys": [
+    "basket",
+    "blue cream cheese box",
+    "cream cheese",
+    "woven basket"
+  ],
+  "shared_perception_keys": [
+    "basket",
+    "blue cream cheese box",
+    "cream cheese",
+    "woven basket"
+  ]
+}

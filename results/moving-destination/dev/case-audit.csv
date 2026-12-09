@@ -1,0 +1,3 @@
+case,assigned,completed,reached,reached_flags,reset_hashes,plan_hashes,prefix_action_hashes,prefix_pose_hashes,prefix_controls,planned_shifts,shift_application_flags
+dev/libero_goal_task-t8/s0,12,12,12,1,1,1,1,1,1,1,1
+dev/libero_goal_task-t8/s1,12,12,0,1,1,1,0,0,0,1,1

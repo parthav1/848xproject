@@ -1,0 +1,454 @@
+{
+  "primary_metric": "official terminal success over 20 initial configurations \u00d7 two balanced conditions",
+  "assigned": 120,
+  "completed": 120,
+  "source": "fresh official states 30\u201334",
+  "overall_by_arm": {
+    "stale": {
+      "assigned": 40,
+      "completed": 40,
+      "successes": 8
+    },
+    "native": {
+      "assigned": 40,
+      "completed": 40,
+      "successes": 13
+    },
+    "gated": {
+      "assigned": 40,
+      "completed": 40,
+      "successes": 13
+    }
+  },
+  "paired_vs_gate_controls": [
+    {
+      "arm": "gated",
+      "baseline": "stale",
+      "paired_assignments": 40,
+      "gained": 6,
+      "lost": 1,
+      "tied": 33,
+      "net": 5,
+      "cases_with_net_difference_across_conditions": 7
+    },
+    {
+      "arm": "gated",
+      "baseline": "native",
+      "paired_assignments": 40,
+      "gained": 1,
+      "lost": 1,
+      "tied": 38,
+      "net": 0,
+      "cases_with_net_difference_across_conditions": 2
+    }
+  ],
+  "gate_decisions": {
+    "shift": {
+      "counts": {
+        "never reached": 6,
+        "native": 13,
+        "stale": 1
+      },
+      "abstained": 5,
+      "selected_control_compared": 14,
+      "selected_control_outcome_mismatches": 0
+    },
+    "pause": {
+      "counts": {
+        "never reached": 6,
+        "stale": 14
+      },
+      "abstained": 0,
+      "selected_control_compared": 14,
+      "selected_control_outcome_mismatches": 0
+    }
+  },
+  "decisions": [
+    {
+      "case": "confirm/libero_goal-t6/s30",
+      "condition": "shift",
+      "choice": "native",
+      "abstained": null,
+      "estimated_delta_m": [
+        0.026446622671238984,
+        -0.08578767450668823,
+        0.0
+      ],
+      "threshold_cm": 1.5,
+      "success": false,
+      "selected_control_success": false
+    },
+    {
+      "case": "confirm/libero_goal-t6/s31",
+      "condition": "shift",
+      "choice": "native",
+      "abstained": null,
+      "estimated_delta_m": [
+        -0.09762392480541726,
+        0.0371892705110539,
+        0.0
+      ],
+      "threshold_cm": 1.5,
+      "success": false,
+      "selected_control_success": false
+    },
+    {
+      "case": "confirm/libero_goal-t6/s32",
+      "condition": "shift",
+      "choice": "native",
+      "abstained": null,
+      "estimated_delta_m": [
+        -0.06561615180602498,
+        0.0598242902863082,
+        0.0
+      ],
+      "threshold_cm": 1.5,
+      "success": false,
+      "selected_control_success": false
+    },
+    {
+      "case": "confirm/libero_goal-t6/s33",
+      "condition": "shift",
+      "choice": "native",
+      "abstained": null,
+      "estimated_delta_m": [
+        -0.03602550543529248,
+        0.08679778925410052,
+        0.0
+      ],
+      "threshold_cm": 1.5,
+      "success": true,
+      "selected_control_success": true
+    },
+    {
+      "case": "confirm/libero_goal-t6/s34",
+      "condition": "shift",
+      "choice": "stale",
+      "abstained": null,
+      "estimated_delta_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "threshold_cm": 1.5,
+      "success": false,
+      "selected_control_success": false
+    },
+    {
+      "case": "confirm/libero_object-t1/s30",
+      "condition": "shift",
+      "choice": "native",
+      "abstained": "no reliable destination translation",
+      "estimated_delta_m": null,
+      "threshold_cm": 1.5,
+      "success": true,
+      "selected_control_success": true
+    },
+    {
+      "case": "confirm/libero_object-t1/s31",
+      "condition": "shift",
+      "choice": "native",
+      "abstained": null,
+      "estimated_delta_m": [
+        0.09798797566225792,
+        0.002246831472049876,
+        0.0
+      ],
+      "threshold_cm": 1.5,
+      "success": true,
+      "selected_control_success": true
+    },
+    {
+      "case": "confirm/libero_object-t1/s32",
+      "condition": "shift",
+      "choice": "native",
+      "abstained": null,
+      "estimated_delta_m": [
+        -0.07727381191977867,
+        0.025655488503594892,
+        0.0
+      ],
+      "threshold_cm": 1.5,
+      "success": true,
+      "selected_control_success": true
+    },
+    {
+      "case": "confirm/libero_object-t1/s33",
+      "condition": "shift",
+      "choice": "native",
+      "abstained": "no reliable destination translation",
+      "estimated_delta_m": null,
+      "threshold_cm": 1.5,
+      "success": true,
+      "selected_control_success": true
+    },
+    {
+      "case": "confirm/libero_object-t1/s34",
+      "condition": "shift",
+      "choice": "native",
+      "abstained": null,
+      "estimated_delta_m": [
+        0.05731981503991668,
+        0.05206543409826825,
+        0.0
+      ],
+      "threshold_cm": 1.5,
+      "success": true,
+      "selected_control_success": true
+    },
+    {
+      "case": "confirm/libero_90-t71/s30",
+      "condition": "shift",
+      "choice": "native",
+      "abstained": null,
+      "estimated_delta_m": [
+        0.02860812239660282,
+        -0.08529336503820366,
+        0.0
+      ],
+      "threshold_cm": 1.5,
+      "success": false,
+      "selected_control_success": false
+    },
+    {
+      "case": "confirm/libero_90-t71/s31",
+      "condition": "shift",
+      "choice": "native",
+      "abstained": "no reliable destination translation",
+      "estimated_delta_m": null,
+      "threshold_cm": 1.5,
+      "success": false,
+      "selected_control_success": false
+    },
+    {
+      "case": "confirm/libero_90-t71/s33",
+      "condition": "shift",
+      "choice": "native",
+      "abstained": "no reliable destination translation",
+      "estimated_delta_m": null,
+      "threshold_cm": 1.5,
+      "success": false,
+      "selected_control_success": false
+    },
+    {
+      "case": "confirm/libero_90-t71/s34",
+      "condition": "shift",
+      "choice": "native",
+      "abstained": "no reliable destination translation",
+      "estimated_delta_m": null,
+      "threshold_cm": 1.5,
+      "success": false,
+      "selected_control_success": false
+    },
+    {
+      "case": "confirm/libero_goal-t6/s30",
+      "condition": "pause",
+      "choice": "stale",
+      "abstained": null,
+      "estimated_delta_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "threshold_cm": 1.5,
+      "success": true,
+      "selected_control_success": true
+    },
+    {
+      "case": "confirm/libero_goal-t6/s31",
+      "condition": "pause",
+      "choice": "stale",
+      "abstained": null,
+      "estimated_delta_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "threshold_cm": 1.5,
+      "success": true,
+      "selected_control_success": true
+    },
+    {
+      "case": "confirm/libero_goal-t6/s32",
+      "condition": "pause",
+      "choice": "stale",
+      "abstained": null,
+      "estimated_delta_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "threshold_cm": 1.5,
+      "success": false,
+      "selected_control_success": false
+    },
+    {
+      "case": "confirm/libero_goal-t6/s33",
+      "condition": "pause",
+      "choice": "stale",
+      "abstained": null,
+      "estimated_delta_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "threshold_cm": 1.5,
+      "success": false,
+      "selected_control_success": false
+    },
+    {
+      "case": "confirm/libero_goal-t6/s34",
+      "condition": "pause",
+      "choice": "stale",
+      "abstained": null,
+      "estimated_delta_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "threshold_cm": 1.5,
+      "success": false,
+      "selected_control_success": false
+    },
+    {
+      "case": "confirm/libero_object-t1/s30",
+      "condition": "pause",
+      "choice": "stale",
+      "abstained": null,
+      "estimated_delta_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "threshold_cm": 1.5,
+      "success": true,
+      "selected_control_success": true
+    },
+    {
+      "case": "confirm/libero_object-t1/s31",
+      "condition": "pause",
+      "choice": "stale",
+      "abstained": null,
+      "estimated_delta_m": [
+        -1.1102230246251565e-16,
+        2.7755575615628914e-17,
+        0.0
+      ],
+      "threshold_cm": 1.5,
+      "success": true,
+      "selected_control_success": true
+    },
+    {
+      "case": "confirm/libero_object-t1/s32",
+      "condition": "pause",
+      "choice": "stale",
+      "abstained": null,
+      "estimated_delta_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "threshold_cm": 1.5,
+      "success": true,
+      "selected_control_success": true
+    },
+    {
+      "case": "confirm/libero_object-t1/s33",
+      "condition": "pause",
+      "choice": "stale",
+      "abstained": null,
+      "estimated_delta_m": [
+        0.0,
+        -2.7755575615628914e-17,
+        0.0
+      ],
+      "threshold_cm": 1.5,
+      "success": true,
+      "selected_control_success": true
+    },
+    {
+      "case": "confirm/libero_object-t1/s34",
+      "condition": "pause",
+      "choice": "stale",
+      "abstained": null,
+      "estimated_delta_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "threshold_cm": 1.5,
+      "success": true,
+      "selected_control_success": true
+    },
+    {
+      "case": "confirm/libero_90-t71/s30",
+      "condition": "pause",
+      "choice": "stale",
+      "abstained": null,
+      "estimated_delta_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "threshold_cm": 1.5,
+      "success": false,
+      "selected_control_success": false
+    },
+    {
+      "case": "confirm/libero_90-t71/s31",
+      "condition": "pause",
+      "choice": "stale",
+      "abstained": null,
+      "estimated_delta_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "threshold_cm": 1.5,
+      "success": false,
+      "selected_control_success": false
+    },
+    {
+      "case": "confirm/libero_90-t71/s33",
+      "condition": "pause",
+      "choice": "stale",
+      "abstained": null,
+      "estimated_delta_m": [
+        -5.551115123125783e-17,
+        3.469446951953614e-18,
+        0.0
+      ],
+      "threshold_cm": 1.5,
+      "success": false,
+      "selected_control_success": false
+    },
+    {
+      "case": "confirm/libero_90-t71/s34",
+      "condition": "pause",
+      "choice": "stale",
+      "abstained": null,
+      "estimated_delta_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "threshold_cm": 1.5,
+      "success": false,
+      "selected_control_success": false
+    }
+  ],
+  "case_audit": {
+    "reached_flags": [],
+    "reset_hashes": [],
+    "plan_hashes": [],
+    "prefix_action_hashes": [],
+    "prefix_pose_hashes": [],
+    "prefix_controls": [],
+    "planned_shifts": [],
+    "shift_application_flags": []
+  },
+  "billed_requests": 40,
+  "by_billing_status_usd": {
+    "metered": 0.9841625
+  }
+}

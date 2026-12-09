@@ -1,0 +1,164 @@
+{
+  "standard_expected": 40,
+  "standard_missing": [],
+  "experiment": {
+    "project_branch": "Spark-Voxel-Avoidance-Map",
+    "project_base": "fb22a598484fc4a54e2de5d8d9820ccfabf2dcf9",
+    "upstream_spark": "7940daab808584e2a74176f7a15c1f1acd48bdb1",
+    "model": "gpt-6.2-sol",
+    "provider": "OpenAI Responses",
+    "suite": "LIBERO-PRO Goal",
+    "perturbation": "task",
+    "launcher": "spark/slurm/avoidance_ab.sbatch",
+    "run_wrapper": "spark/scripts/run_avoidance.sh"
+  },
+  "source_sha256_at_export": {
+    "spark/slurm/avoidance_ab.sbatch": "14c1df8b4144fea228f693cdbaae186326a2d2a832979cd75de2efff44ef2cd2",
+    "spark/scripts/run_avoidance.sh": "395f402e0f19fd01fdb1301d3bb0aeaa2dbabcf15831911112f5b7afa21d2bb6",
+    "spark/src/spark_bench/frontier_openai.py": "72d45a38244cfee7f170e782a24f222585632f39699b8dfb71dc6ca949fa0a29",
+    "spark/src/spark_bench/fair/avoidance_distractor.py": "73d412c7daed8c61627335f8ebe2636e4c1f0f6bb5b33ec9ae306136e179d4cb",
+    "spark/src/spark_bench/libero_pro/avoidance/map_builder.py": "968bcb979f3c63648416e502d5cbcaa94ce825fae0f365e748e1fdc276950d86",
+    "spark/src/spark_bench/libero_pro/avoidance/path_planner.py": "cf7c280dc60453714cba1ee36573c264ee16976b952ceac506c520e17c629d68",
+    "spark/src/spark_bench/libero_pro/avoidance/executor_hook.py": "b28d3078dbee1496500f8e2b807dfa7cb2e3927df3c440afe64a0d191baa581d",
+    "spark/src/spark_bench/libero_pro/executor.py": "69d0f43194f21dd2aab4468451872bd98c26ce4a7724bf5c816d17ede598b41c"
+  },
+  "statuses": {
+    "scored_gpt": 46
+  },
+  "paired_totals": {
+    "clutter": {
+      "pairs": 3,
+      "both": 2,
+      "base_only": 1,
+      "avoid_only": 0,
+      "neither": 0,
+      "base_successes": 3,
+      "avoid_successes": 2
+    },
+    "standard": {
+      "pairs": 20,
+      "both": 3,
+      "base_only": 4,
+      "avoid_only": 4,
+      "neither": 9,
+      "base_successes": 7,
+      "avoid_successes": 7
+    }
+  },
+  "pairs_by_scene_task": {
+    "clutter": {
+      "1": {
+        "pairs": 3,
+        "both": 2,
+        "base_only": 1,
+        "avoid_only": 0,
+        "neither": 0,
+        "paired_bottle_contact": {
+          "base": {
+            "episodes_with_contact": 0,
+            "contact_steps": 0,
+            "observed_steps": 1686
+          },
+          "avoid": {
+            "episodes_with_contact": 0,
+            "contact_steps": 0,
+            "observed_steps": 3009
+          }
+        }
+      }
+    },
+    "standard": {
+      "1": {
+        "pairs": 5,
+        "both": 2,
+        "base_only": 2,
+        "avoid_only": 0,
+        "neither": 1
+      },
+      "2": {
+        "pairs": 5,
+        "both": 0,
+        "base_only": 1,
+        "avoid_only": 1,
+        "neither": 3
+      },
+      "8": {
+        "pairs": 5,
+        "both": 0,
+        "base_only": 0,
+        "avoid_only": 2,
+        "neither": 3
+      },
+      "9": {
+        "pairs": 5,
+        "both": 1,
+        "base_only": 1,
+        "avoid_only": 1,
+        "neither": 2
+      }
+    }
+  },
+  "episodes_with_verify_block_rejection": {
+    "clutter": {
+      "base": 3,
+      "avoid": 3
+    },
+    "standard": {
+      "base": 16,
+      "avoid": 15
+    }
+  },
+  "mechanism_by_scene": {
+    "clutter": {
+      "map_builds": 5,
+      "map_build_errors": 0,
+      "path_calls": 9,
+      "paths_found": 9,
+      "no_path_aborts": 0,
+      "outside_workspace_direct": 0,
+      "found_paths_with_in_grid_direct_line": 9,
+      "direct_lines_touching_blocked_voxels": 3
+    },
+    "standard": {
+      "map_builds": 26,
+      "map_build_errors": 0,
+      "path_calls": 42,
+      "paths_found": 38,
+      "no_path_aborts": 1,
+      "outside_workspace_direct": 3,
+      "found_paths_with_in_grid_direct_line": 38,
+      "direct_lines_touching_blocked_voxels": 7
+    }
+  },
+  "other_direct_bypasses": "Not instrumented for explicit direct/avoid:none and missing-map transits.",
+  "direct_line_test": "200 equally spaced XYZ samples from saved start to requested target; denominator includes path-found nodes with matching saved grids and entirely in-grid samples. A hit indicates the inflated map rejected at least one sample.",
+  "avoidance_ledger_usd": {
+    "metered": 2.7942175
+  },
+  "project_ledger_usd": {
+    "metered": 3.4881043
+  },
+  "captured_ledger_calls": 60,
+  "media": {
+    "scene": "clutter",
+    "task": 1,
+    "state": 0,
+    "map_source": "runs/avoidance-gpt-v1/clutter/avoid/task1/state0/maps/trial0_9376_move1.png",
+    "map": "map.png",
+    "video": "comparison.mp4",
+    "selection": "First scored pair by task ID and state with matched trace starts and a saved in-grid map, preferring clutter. Within that episode use the earliest found path whose direct line hit an inflated blocked voxel, else the earliest found path. Independent of terminal scores."
+  },
+  "bottle_bowl_example": {
+    "scene": "standard",
+    "task": 2,
+    "state": 4,
+    "map_source": "runs/avoidance-gpt-v1/standard/avoid/task2/state4/maps/trial0_4624_move0.png",
+    "map": "bottle-bowl-example/map.png",
+    "video": "bottle-bowl-example/comparison.mp4",
+    "bottle_bowl_final_xy_distance_cm": {
+      "base": 4.13,
+      "avoid": 0.64
+    },
+    "selection": "Post-hoc illustration of a baseline failure and avoidance success with similar initial action trees."
+  }
+}

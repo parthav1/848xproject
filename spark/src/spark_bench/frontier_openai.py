@@ -1,7 +1,8 @@
-"""Metered text and vision requests to OpenAI for the small SPARK pilot.
+"""Metered text and vision requests with an atomic, shared project ledger.
 
-Pricing verified 2026-12-04: https://developers.openai.com/api/docs/models/gpt-6.2-sol
-Token counting: https://developers.openai.com/api/docs/guides/token-counting
+Standard short-context, 30-minute cache prices verified 2026-12-08.
+https://developers.openai.com/api/docs/models/gpt-6.2-sol
+https://developers.openai.com/api/docs/models/gpt-6.2-astra
 """
 
 from concurrent.futures import Future
@@ -25,9 +26,12 @@ ENDPOINT = "https://api.openai.com/v1/responses"
 PILOT_PREFIX = "spark-libero-v1/"
 AVOIDANCE_PREFIX = "spark-avoidance-v1/"
 # Nanodollars per token at Standard, short-context, 30-minute cache retention.
-INPUT, CACHED, WRITE, OUTPUT = 2000, 100, 2500, 10000
+RATES = {"gpt-6.2-sol": (2000, 100, 2500, 10000),
+         "gpt-6.2-astra": (8000, 400, 10000, 40000)}
 PROJECT_CAP, PILOT_CAP, AVOIDANCE_CAP = 5_000_000_000, 250_000_000, 3_750_000_000
-BUDGETS = {"pilot": (PILOT_PREFIX, PILOT_CAP), "avoidance": (AVOIDANCE_PREFIX, AVOIDANCE_CAP)}
+MOVING_CAP = 6_000_000_000
+BUDGETS = {"pilot": (PILOT_PREFIX, PILOT_CAP), "avoidance": (AVOIDANCE_PREFIX, AVOIDANCE_CAP),
+           "moving": ("spark-moving-v1/", MOVING_CAP)}
 SCHEMA = """CREATE TABLE IF NOT EXISTS calls (
     id TEXT PRIMARY KEY, started REAL, run TEXT, episode TEXT, prompt_sha256 TEXT,
     model TEXT, state TEXT, amount_nano INTEGER, usage TEXT, response_id TEXT)"""
@@ -96,7 +100,7 @@ def _connect():
 def _selected_budget():
     name = os.environ.get("SPARK_FRONTIER_BUDGET", "pilot")
     if name not in BUDGETS:
-        raise ValueError("SPARK_FRONTIER_BUDGET must be pilot or avoidance")
+        raise ValueError("SPARK_FRONTIER_BUDGET must be pilot or avoidance or moving")
     return name
 
 
@@ -107,7 +111,8 @@ def spend_summary():
     def subtotal(state, prefix=""):
         return sum(amount for status, run, amount in rows
                    if status == state and run.startswith(prefix)) / 1e9
-    result = {"project_cap_usd": PROJECT_CAP / 1e9}
+    result = {"project_cap_usd": (PROJECT_CAP + MOVING_CAP) / 1e9,
+              "historical_project_cap_usd": PROJECT_CAP / 1e9}
     for state in ("metered", "reserved", "upper_bound"):
         result[state + "_usd"] = subtotal(state)
     for name, (prefix, cap) in BUDGETS.items():
@@ -117,21 +122,22 @@ def spend_summary():
     return result
 
 
-def _reserve(maximum, run, episode, digest, *, budget=None):
+def _reserve(maximum, run, episode, digest, *, budget=None, model=MODEL, call_id=None):
     # All historical labels, all model families and unresolved reservations
     # count toward the project ceiling inside the same sqlite transaction.
     name = _selected_budget() if budget is None else budget
     prefix, cap = BUDGETS[name]
-    call_id = uuid.uuid4().hex
+    call_id = call_id or uuid.uuid4().hex
+    ceiling = PROJECT_CAP + MOVING_CAP if name == "moving" else PROJECT_CAP
     with closing(_connect()) as db, db:
         db.execute("BEGIN IMMEDIATE")
         project, bucket = db.execute("""SELECT COALESCE(SUM(amount_nano),0),
             COALESCE(SUM(CASE WHEN run LIKE ? THEN amount_nano ELSE 0 END),0)
             FROM calls""", (prefix+"%",)).fetchone()
-        if maximum + bucket > cap or maximum + project > PROJECT_CAP:
+        if maximum + bucket > cap or maximum + project > ceiling:
             raise RuntimeError(f"Refused before generation: {name} or project spending cap would be exceeded")
         db.execute("INSERT INTO calls VALUES (?,?,?,?,?,?,?,?,?,?)",
-                   (call_id, time.time(), prefix+run, episode, digest, MODEL,
+                   (call_id, time.time(), prefix+run, episode, digest, model,
                     "reserved", maximum, None, None))
     return call_id
 
@@ -142,7 +148,7 @@ def _settle(call_id, state, amount, usage=None, response_id=None):
                    (state, amount, json.dumps(usage), response_id, call_id))
 
 
-def _price(usage):
+def _price(usage, model=MODEL):
     counts = usage.get("input_tokens_details") or {}
     # If write/read counts are unavailable, retain a conservative maximum
     # using the requested 30-minute write price for unclassified input.
@@ -151,7 +157,21 @@ def _price(usage):
     ordinary, out = usage["input_tokens"] - cached - written, usage["output_tokens"]
     if min(ordinary, cached, written, out) < 0:
         raise ValueError("Invalid OpenAI usage")
-    return ordinary*INPUT + cached*CACHED + written*WRITE + out*OUTPUT
+    input_rate, cached_rate, write_rate, output_rate = RATES[model]
+    return ordinary*input_rate + cached*cached_rate + written*write_rate + out*output_rate
+
+
+def read_receipt(call_id):
+    """Read the cost status for one request, including a reservation after lost transport."""
+    with closing(_connect()) as db:
+        db.row_factory = sqlite3.Row
+        row = db.execute("SELECT id,model,state,amount_nano,usage,response_id,prompt_sha256 "
+                         "FROM calls WHERE id=?", (call_id,)).fetchone()
+    if row is None:
+        return None
+    receipt = dict(row)
+    receipt["usage"] = json.loads(receipt["usage"]) if receipt["usage"] else None
+    return receipt
 
 
 def _post(path, payload, key, deadline):
@@ -185,17 +205,22 @@ def _post(path, payload, key, deadline):
 
 
 def request_frontier(messages, *, model=MODEL, max_tokens=1024, run="spark-libero-frontier",
-                     episode="", stop=None, timeout=90):
+                     episode="", stop=None, timeout=90, budget=None, call_id=None, response_schema=None):
     """Return generated content and provider receipts. Ambiguous failures keep their reservation."""
-    if model != MODEL or not isinstance(max_tokens, int) or not 16 <= max_tokens <= 4096:
-        raise ValueError(f"Expected {MODEL} with 16–4096 maximum output tokens")
+    if model not in RATES or not isinstance(max_tokens, int) or not 16 <= max_tokens <= 4096:
+        raise ValueError("Expected a model with a price schedule and 16–4096 maximum output tokens")
     if not 0 < timeout <= 300:
         raise ValueError("Invalid frontier deadline")
-    budget = _selected_budget()
+    budget = _selected_budget() if budget is None else budget
+    if budget not in BUDGETS:
+        raise ValueError(f"Unknown frontier budget {budget!r}")
     started = time.monotonic()
     deadline = started + timeout
     key = _key()
-    inp = {"model": MODEL, "input": _input(messages)}
+    inp = {"model": model, "input": _input(messages)}
+    if response_schema is not None:
+        inp["text"] = {"format": {"type": "json_schema", "name": "visual_replan", "strict": True,
+                                  "schema": response_schema}}
     # Count the same simulator image bytes and serialized messages used for generation.
     # Token counting does not run inference. Only the subsequent generation is a paid request.
     code, counted = _post("/input_tokens", inp, key, deadline)
@@ -209,15 +234,16 @@ def request_frontier(messages, *, model=MODEL, max_tokens=1024, run="spark-liber
     digest = hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()
     # Include a framing allowance beyond the provider count. Every input token
     # may be charged at the cache-write rate; every output token may be used.
-    maximum = (n+256)*WRITE + max_tokens*OUTPUT
-    call_id = _reserve(maximum, run, episode, digest, budget=budget)
+    _, _, write_rate, output_rate = RATES[model]
+    maximum = (n+256)*write_rate + max_tokens*output_rate
+    call_id = _reserve(maximum, run, episode, digest, budget=budget, model=model, call_id=call_id)
     code, result = _post("", payload, key, deadline)
     if code != 200:
         if code in (400, 401, 403, 404, 422, 429):
             _settle(call_id, f"rejected_http_{code}", 0)
         raise RuntimeError(f"OpenAI generation returned HTTP {code}")
     usage = result["usage"]
-    amount = _price(usage)
+    amount = _price(usage, model)
     details = usage.get("input_tokens_details") or {}
     exact = {"cached_tokens", "cache_write_tokens"}.issubset(details)
     _settle(call_id, "metered" if exact else "upper_bound", amount, usage, result["id"])
@@ -229,7 +255,7 @@ def request_frontier(messages, *, model=MODEL, max_tokens=1024, run="spark-liber
         raise RuntimeError("OpenAI returned empty text")
     for marker in ([stop] if isinstance(stop, str) else stop or []):
         text = text.split(marker, 1)[0]
-    return {"model":result["model"], "response_id":result["id"], "usage":usage, "content":text,
+    return {"model":result["model"], "response_id":result["id"], "usage":usage, "content":text, "ledger_id":call_id,
             "cost_usd":amount/1e9, "cost_basis":"usage" if exact else "upper_bound", "latency_seconds":time.monotonic()-started}
 
 

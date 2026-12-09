@@ -1,0 +1,234 @@
+{
+  "case": "confirm/libero_object-t1/s25",
+  "state": 25,
+  "init_sha256": "d5d2feb4d1c1e0ca1b5d0a8128625c9fd459fc4131075ecbba86988f413febfd",
+  "instruction": "Pick the cream cheese and place it in the basket",
+  "condition": "pause",
+  "arm": "full",
+  "preregistered": true,
+  "success": true,
+  "steps": 591,
+  "terminal_error": null,
+  "scene": {
+    "seed": 25,
+    "shifted": false,
+    "source": "cream_cheese_1",
+    "recipient": "basket_1",
+    "initial_source_xyz": [
+      0.05040129527790514,
+      -0.09728709522919127,
+      0.008921477418608107
+    ],
+    "initial_recipient_xyz": [
+      -0.011884845833737459,
+      0.26715113504584526,
+      -0.004582345326538246
+    ],
+    "eligible": true,
+    "candidate_count": 1,
+    "planned_delta_xy_m": [
+      0.0589567339407865,
+      -0.058726007827047004
+    ],
+    "triggered": true,
+    "applied": false,
+    "control_before": 387,
+    "recipient_before_xyz": [
+      -0.011884845833737513,
+      0.26715113504584526,
+      -0.004582345326536154
+    ],
+    "source_rise_m": 0.4673215775243237,
+    "source_finger_contact": [
+      "left_finger",
+      "right_finger"
+    ],
+    "bilateral_finger_contact": true,
+    "control_after": 395,
+    "recipient_after_xyz": [
+      -0.011884845833737513,
+      0.26715113504584526,
+      -0.004582345326536154
+    ],
+    "actual_delta_xy_m": [
+      0.0,
+      0.0
+    ],
+    "final_source_xyz": [
+      0.004798029294394362,
+      0.26722022738845935,
+      0.025920697288844573
+    ],
+    "final_recipient_xyz": [
+      -0.011884852585731432,
+      0.26715113620538505,
+      -0.004583006604835095
+    ]
+  },
+  "policy": {
+    "interrupted": true,
+    "destination_label": "basket",
+    "held_label": "cream cheese box",
+    "remaining_plan": {
+      "task": "Resume transport and place the held cream cheese in the basket",
+      "tree": {
+        "type": "sequence",
+        "children": [
+          {
+            "type": "verify_grasp",
+            "params": {}
+          },
+          {
+            "type": "move_to_keypoint",
+            "params": {
+              "keypoint_label": "basket",
+              "offset_z": 0.15
+            }
+          },
+          {
+            "type": "release",
+            "params": {
+              "tilt_angle": 0,
+              "retract_z": 0.08
+            }
+          }
+        ]
+      },
+      "__raw_yaml": "task: Resume transport and place the held cream cheese in the basket\ntree:\n  type: sequence\n  children:\n  - type: verify_grasp\n    params: {}\n  - type: move_to_keypoint\n    params:\n      keypoint_label: basket\n      offset_z: 0.15\n  - type: release\n    params:\n      tilt_angle: 0\n      retract_z: 0.08\n",
+      "__planner": "openai_frontier:gpt-6.2-sol"
+    }
+  },
+  "native": {
+    "step_events": [
+      {
+        "i": 0,
+        "type": "move_to_keypoint",
+        "label": "cream cheese box",
+        "t0": 1796769255.0261698,
+        "step0": 11,
+        "t1": 1796769255.7073112,
+        "step1": 48,
+        "ok": true
+      },
+      {
+        "i": 1,
+        "type": "grasp",
+        "label": null,
+        "t0": 1796769255.7073574,
+        "step0": 48,
+        "t1": 1796769261.8519344,
+        "step1": 348,
+        "ok": true
+      },
+      {
+        "i": 3,
+        "type": "move_relative",
+        "label": null,
+        "t0": 1796769261.8524146,
+        "step0": 348,
+        "t1": 1796769262.1731973,
+        "step1": 364,
+        "ok": true
+      },
+      {
+        "i": 4,
+        "type": "move_to_keypoint",
+        "label": "basket",
+        "t0": 1796769262.5710144,
+        "step0": 365,
+        "t1": 1796769263.1383226,
+        "step1": 395,
+        "ok": true
+      },
+      {
+        "i": 1,
+        "type": "move_to_keypoint",
+        "label": "basket",
+        "t0": 1796769271.47506,
+        "step0": 395,
+        "t1": 1796769272.6551394,
+        "step1": 458,
+        "ok": true
+      },
+      {
+        "i": 2,
+        "type": "release",
+        "label": null,
+        "t0": 1796769272.6551862,
+        "step0": 458,
+        "t1": 1796769274.3452742,
+        "step1": 551,
+        "ok": true
+      }
+    ],
+    "grasp_outcomes": [
+      {
+        "outcome": "secured",
+        "final_aperture_m": 0.04254,
+        "plateau_aperture_m": 0.04253,
+        "commanded_aperture_m": 0.0,
+        "n_samples": 300,
+        "t": 1796769261.8519154,
+        "label": "cream cheese box",
+        "is_retry": false
+      }
+    ],
+    "pc_events": [
+      {
+        "check": "verify_grasp",
+        "status": "pass",
+        "reason": "aperture",
+        "truth": {
+          "held_bodies": [
+            "cream_cheese_1_main"
+          ],
+          "pick_body": null,
+          "predicate": false
+        },
+        "t": 1796769261.8523877,
+        "step": 348,
+        "aperture_m": 0.04254,
+        "telemetry": "secured"
+      },
+      {
+        "check": "verify_grasp",
+        "status": "pass",
+        "reason": "aperture",
+        "truth": {
+          "held_bodies": [
+            "cream_cheese_1_main"
+          ],
+          "pick_body": null,
+          "predicate": false
+        },
+        "t": 1796769271.4750314,
+        "step": 395,
+        "aperture_m": 0.04254,
+        "telemetry": "secured"
+      }
+    ],
+    "prefix_actions_sha256": "e10ea281a824ad6c889d8cf6e45540bfe335f8d674fcb2cc1e5a9c9a804c39ac",
+    "prefix_qpos_sha256_6dp": "027aeca74a1820f7af918fd54efd20d96702c13d055c32e44def0395e9f000c5",
+    "prefix_step": 387,
+    "tree_runs": [
+      {
+        "reattempts": 0,
+        "no_handler": [],
+        "ok": true
+      }
+    ],
+    "tree_ok": true,
+    "final_binding": {
+      "woven basket": [
+        0.060569982828076296,
+        0.26186684646236924,
+        0.11203850821241293
+      ],
+      "basket": [
+        0.003425235333016252,
+        0.26897313549675106,
+        0.14044618665676456
+      ]
+    }
+  }
+}

@@ -1,0 +1,156 @@
+{
+  "instruction": "Put the cream cheese on the bowl",
+  "prompts": [
+    "cream cheese box",
+    "bowl",
+    "cream cheese"
+  ],
+  "keys": [
+    "bowl",
+    "cream cheese",
+    "cream cheese box"
+  ],
+  "init_sha256": "470004d3b266ed9ee3cdc5d9d4e2e0644f06ebb34f36bde88275b1383f0aacb2",
+  "plan": {
+    "task": "Put the cream cheese box on the bowl",
+    "tree": {
+      "type": "sequence",
+      "children": [
+        {
+          "type": "retry",
+          "params": {
+            "max_attempts": 2
+          },
+          "children": [
+            {
+              "type": "sequence",
+              "children": [
+                {
+                  "type": "move_to_keypoint",
+                  "params": {
+                    "keypoint_label": "cream cheese box",
+                    "offset_z": 0,
+                    "grasp_strategy": "topdown"
+                  }
+                },
+                {
+                  "type": "grasp",
+                  "params": {
+                    "force": 25,
+                    "target_width": 0.035
+                  }
+                },
+                {
+                  "type": "verify_grasp",
+                  "params": {}
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "move_relative",
+          "params": {
+            "dz": 0.2
+          }
+        },
+        {
+          "type": "fallback",
+          "children": [
+            {
+              "type": "sequence",
+              "children": [
+                {
+                  "type": "move_to_keypoint",
+                  "params": {
+                    "keypoint_label": "bowl",
+                    "offset_z": 0.15
+                  }
+                },
+                {
+                  "type": "release",
+                  "params": {
+                    "tilt_angle": 0,
+                    "retract_z": 0.08
+                  }
+                },
+                {
+                  "type": "verify_placed",
+                  "params": {
+                    "obj": "cream cheese box",
+                    "container": "bowl",
+                    "relation": "on"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "sequence",
+              "children": [
+                {
+                  "type": "sequence",
+                  "children": [
+                    {
+                      "type": "move_to_keypoint",
+                      "params": {
+                        "keypoint_label": "cream cheese box",
+                        "offset_z": 0,
+                        "grasp_strategy": "topdown"
+                      }
+                    },
+                    {
+                      "type": "grasp",
+                      "params": {
+                        "force": 25,
+                        "target_width": 0.035
+                      }
+                    },
+                    {
+                      "type": "verify_grasp",
+                      "params": {}
+                    }
+                  ]
+                },
+                {
+                  "type": "move_relative",
+                  "params": {
+                    "dz": 0.2
+                  }
+                },
+                {
+                  "type": "sequence",
+                  "children": [
+                    {
+                      "type": "move_to_keypoint",
+                      "params": {
+                        "keypoint_label": "bowl",
+                        "offset_z": 0.15
+                      }
+                    },
+                    {
+                      "type": "release",
+                      "params": {
+                        "tilt_angle": 0,
+                        "retract_z": 0.08
+                      }
+                    },
+                    {
+                      "type": "verify_placed",
+                      "params": {
+                        "obj": "cream cheese box",
+                        "container": "bowl",
+                        "relation": "on"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "__raw_yaml": "task: Put the cream cheese box on the bowl\ntree:\n  type: sequence\n  children:\n  - type: retry\n    params:\n      max_attempts: 2\n    children:\n    - type: sequence\n      children: &id001\n      - type: move_to_keypoint\n        params:\n          keypoint_label: cream cheese box\n          offset_z: 0\n          grasp_strategy: topdown\n      - type: grasp\n        params:\n          force: 25\n          target_width: 0.035\n      - type: verify_grasp\n  - type: move_relative\n    params:\n      dz: 0.2\n  - type: fallback\n    children:\n    - type: sequence\n      children: &id002\n      - type: move_to_keypoint\n        params:\n          keypoint_label: bowl\n          offset_z: 0.15\n      - type: release\n        params:\n          tilt_angle: 0\n          retract_z: 0.08\n      - type: verify_placed\n        params:\n          obj: cream cheese box\n          container: bowl\n          relation: 'on'\n    - type: sequence\n      children:\n      - type: sequence\n        children: *id001\n      - type: move_relative\n        params:\n          dz: 0.2\n      - type: sequence\n        children: *id002\n",
+    "__planner": "openai_frontier:gpt-6.2-sol"
+  }
+}

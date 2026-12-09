@@ -1,0 +1,166 @@
+{
+  "instruction": "put the red mug on the plate",
+  "prompts": [
+    "red mug",
+    "red mug handle",
+    "plate"
+  ],
+  "keys": [
+    "plate",
+    "red mug",
+    "red mug handle"
+  ],
+  "init_sha256": "3d6d53ab6ea0a4a8c6901475a024181e52657530174366f3af8466eee83bced9",
+  "plan": {
+    "task": "Put the red mug upright on the plate",
+    "tree": {
+      "type": "sequence",
+      "children": [
+        {
+          "type": "retry",
+          "params": {
+            "max_attempts": 2
+          },
+          "children": [
+            {
+              "type": "sequence",
+              "children": [
+                {
+                  "type": "move_to_keypoint",
+                  "params": {
+                    "keypoint_label": "red mug",
+                    "offset_z": 0,
+                    "grasp_strategy": "topdown"
+                  }
+                },
+                {
+                  "type": "grasp",
+                  "params": {
+                    "force": 50,
+                    "target_width": 0.04,
+                    "grasp_strategy": "topdown"
+                  }
+                },
+                {
+                  "type": "verify_grasp",
+                  "params": {}
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "move_relative",
+          "params": {
+            "dz": 0.2
+          }
+        },
+        {
+          "type": "fallback",
+          "children": [
+            {
+              "type": "sequence",
+              "children": [
+                {
+                  "type": "move_to_keypoint",
+                  "params": {
+                    "keypoint_label": "plate",
+                    "offset_z": 0.04
+                  }
+                },
+                {
+                  "type": "release",
+                  "params": {
+                    "tilt_angle": 0
+                  }
+                },
+                {
+                  "type": "verify_placed",
+                  "params": {
+                    "obj": "red mug",
+                    "container": "plate",
+                    "relation": "on"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "sequence",
+              "children": [
+                {
+                  "type": "fallback",
+                  "children": [
+                    {
+                      "type": "verify_grasp",
+                      "params": {}
+                    },
+                    {
+                      "type": "sequence",
+                      "children": [
+                        {
+                          "type": "search_keypoint",
+                          "params": {
+                            "keypoint_label": "red mug"
+                          }
+                        },
+                        {
+                          "type": "move_to_keypoint",
+                          "params": {
+                            "keypoint_label": "red mug",
+                            "offset_z": 0,
+                            "grasp_strategy": "topdown"
+                          }
+                        },
+                        {
+                          "type": "grasp",
+                          "params": {
+                            "force": 50,
+                            "target_width": 0.04,
+                            "grasp_strategy": "topdown"
+                          }
+                        },
+                        {
+                          "type": "verify_grasp",
+                          "params": {}
+                        },
+                        {
+                          "type": "move_relative",
+                          "params": {
+                            "dz": 0.2
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "move_to_keypoint",
+                  "params": {
+                    "keypoint_label": "plate",
+                    "offset_z": 0.04
+                  }
+                },
+                {
+                  "type": "release",
+                  "params": {
+                    "tilt_angle": 0
+                  }
+                },
+                {
+                  "type": "verify_placed",
+                  "params": {
+                    "obj": "red mug",
+                    "container": "plate",
+                    "relation": "on"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "__raw_yaml": "task: Put the red mug upright on the plate\ntree:\n  type: sequence\n  children:\n  - type: retry\n    params:\n      max_attempts: 2\n    children:\n    - type: sequence\n      children:\n      - type: move_to_keypoint\n        params:\n          keypoint_label: red mug\n          offset_z: 0\n          grasp_strategy: topdown\n      - type: grasp\n        params:\n          force: 50\n          target_width: 0.04\n          grasp_strategy: topdown\n      - type: verify_grasp\n        params: {}\n  - type: move_relative\n    params:\n      dz: 0.2\n  - type: fallback\n    children:\n    - type: sequence\n      children:\n      - type: move_to_keypoint\n        params:\n          keypoint_label: plate\n          offset_z: 0.04\n      - type: release\n        params:\n          tilt_angle: 0\n      - type: verify_placed\n        params:\n          obj: red mug\n          container: plate\n          relation: 'on'\n    - type: sequence\n      children:\n      - type: fallback\n        children:\n        - type: verify_grasp\n          params: {}\n        - type: sequence\n          children:\n          - type: search_keypoint\n            params:\n              keypoint_label: red mug\n          - type: move_to_keypoint\n            params:\n              keypoint_label: red mug\n              offset_z: 0\n              grasp_strategy: topdown\n          - type: grasp\n            params:\n              force: 50\n              target_width: 0.04\n              grasp_strategy: topdown\n          - type: verify_grasp\n            params: {}\n          - type: move_relative\n            params:\n              dz: 0.2\n      - type: move_to_keypoint\n        params:\n          keypoint_label: plate\n          offset_z: 0.04\n      - type: release\n        params:\n          tilt_angle: 0\n      - type: verify_placed\n        params:\n          obj: red mug\n          container: plate\n          relation: 'on'\n",
+    "__planner": "openai_frontier:gpt-6.2-sol"
+  }
+}

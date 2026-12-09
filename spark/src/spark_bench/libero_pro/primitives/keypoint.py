@@ -301,6 +301,12 @@ def _relation_place(executor, det, lbl: str, offset_xy) -> bool:
     return True
 
 
+def _interrupt_transfer(executor, label: str, target: np.ndarray) -> np.ndarray:
+    """Invoke the optional interrupted-transfer benchmark after lift and before translation."""
+    event = getattr(getattr(executor, 'cfg', None), '_moving_event', None)
+    return target if event is None else event(executor, label, target)
+
+
 def _do_place(executor, target: np.ndarray, lbl: str, flat: Optional[bool] = None,
               contact_z: Optional[float] = None) -> None:
     place_target = target.copy()
@@ -323,6 +329,7 @@ def _do_place(executor, target: np.ndarray, lbl: str, flat: Optional[bool] = Non
         lift = ee.copy()
         lift[2] = safe_z
         executor._move_to(lift, False, steps=300)
+        place_target = _interrupt_transfer(executor, lbl, place_target)
         above = place_target.copy()
         above[2] = safe_z
         transit(executor, above, False, steps=500, label=lbl)   # cfg.avoidance: planned free-space move
@@ -366,6 +373,7 @@ def _do_place(executor, target: np.ndarray, lbl: str, flat: Optional[bool] = Non
         executor._move_to(lift, False, steps=400)
     # Step 2: XY transit at safe Z, monitored so a moved container is
     # caught mid-flight rather than after the descend.
+    place_target = _interrupt_transfer(executor, lbl, place_target)
     above = place_target.copy()
     above[2] = safe_z
     checkpoint = getattr(executor.env, '_bowl_shift_checkpoint', None)

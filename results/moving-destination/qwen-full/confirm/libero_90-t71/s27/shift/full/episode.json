@@ -1,0 +1,158 @@
+{
+  "case": "confirm/libero_90-t71/s27",
+  "state": 27,
+  "init_sha256": "05c549ce6bffc0e5ffc6082a2155cadd4a7e79d58d2841595dfa2995773b1a69",
+  "instruction": "put the red mug on the plate",
+  "condition": "shift",
+  "arm": "qwen_full",
+  "preregistered": false,
+  "success": false,
+  "steps": 114,
+  "terminal_error": null,
+  "scene": {
+    "seed": 27,
+    "shifted": true,
+    "source": "red_coffee_mug_1",
+    "recipient": "plate_1",
+    "initial_source_xyz": [
+      -0.21425002611774946,
+      -0.0024653549051865606,
+      0.43859909799305935
+    ],
+    "initial_recipient_xyz": [
+      0.17255026342586507,
+      -0.022906576286958222,
+      0.43927290817462056
+    ],
+    "eligible": true,
+    "candidate_count": 1,
+    "planned_delta_xy_m": [
+      0.035236896706726396,
+      0.08709679290489716
+    ],
+    "triggered": false,
+    "applied": false,
+    "final_source_xyz": [
+      -0.3493926953048564,
+      0.010669707612978769,
+      0.4644081220562797
+    ],
+    "final_recipient_xyz": [
+      0.17255026342586507,
+      -0.022906576286958222,
+      0.4392729081746206
+    ]
+  },
+  "policy": {},
+  "native": {
+    "reach_events": [
+      {
+        "label": "red mug",
+        "rim": [
+          -0.2061,
+          0.0106,
+          0.5716
+        ],
+        "ee": [
+          -0.18,
+          0.0134,
+          0.5743
+        ],
+        "reached": false
+      },
+      {
+        "label": "red mug",
+        "rim": [
+          -0.2061,
+          0.0106,
+          0.5716
+        ],
+        "ee": [
+          -0.056,
+          0.0119,
+          0.5337
+        ],
+        "reached": false
+      }
+    ],
+    "pick_anchor": [
+      -0.2061,
+      0.0106,
+      0.5716
+    ],
+    "grasp_outcomes": [
+      {
+        "outcome": "not_reached",
+        "label": "red mug",
+        "is_retry": false,
+        "motion_fix": true
+      },
+      {
+        "outcome": "not_reached",
+        "label": "red mug",
+        "is_retry": false,
+        "motion_fix": true
+      }
+    ],
+    "step_events": [
+      {
+        "i": 0,
+        "type": "move_to_keypoint",
+        "label": "red mug",
+        "t0": 1796769897.3013783,
+        "step0": 11,
+        "t1": 1796769897.600743,
+        "step1": 36,
+        "ok": false
+      },
+      {
+        "i": 1,
+        "type": "move_to_keypoint",
+        "label": "red mug",
+        "t0": 1796769897.7085829,
+        "step0": 45,
+        "t1": 1796769898.0734732,
+        "step1": 74,
+        "ok": false
+      }
+    ],
+    "tree_runs": [
+      {
+        "reattempts": 1,
+        "no_handler": [],
+        "ok": false
+      }
+    ],
+    "final_binding": {
+      "red mug": [
+        -0.2061403919350922,
+        0.01062539186297863,
+        0.571600676125048
+      ],
+      "red mug handle": [
+        -0.20672147738191304,
+        -0.048298422554982706,
+        0.5575602639831495
+      ],
+      "plate": [
+        0.17223532658014923,
+        -0.02363980601343955,
+        0.44658287993912066
+      ]
+    }
+  },
+  "supplement": "post-protocol Qwen comparison",
+  "shared_plan_sha256": "8f0f05e8ae1789753b8d8260c65c077b798d663c271d5fba616c59d57ba42c1b",
+  "qwen_model": "MIRALABS/Qwen3.8-27B-W4A16-AutoRound",
+  "qwen_revision": "a6754efcde1ea362616353759f0c97507775a5a9",
+  "perception_keys": [
+    "plate",
+    "red mug",
+    "red mug handle"
+  ],
+  "shared_perception_keys": [
+    "plate",
+    "red mug",
+    "red mug handle"
+  ]
+}

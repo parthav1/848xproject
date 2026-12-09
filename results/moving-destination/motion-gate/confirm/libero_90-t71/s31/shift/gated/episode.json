@@ -1,0 +1,802 @@
+{
+  "case": "confirm/libero_90-t71/s31",
+  "state": 31,
+  "init_sha256": "d21570ca01c57b85126e5bc079970c77e274b9a4e7bb974204f4307ee7db0547",
+  "instruction": "put the red mug on the plate",
+  "condition": "shift",
+  "arm": "gated",
+  "preregistered": true,
+  "success": false,
+  "steps": 2000,
+  "terminal_error": null,
+  "scene": {
+    "seed": 31,
+    "shifted": true,
+    "source": "red_coffee_mug_1",
+    "recipient": "plate_1",
+    "initial_source_xyz": [
+      -0.19423490498138382,
+      -0.005149222554807819,
+      0.43859909799305935
+    ],
+    "initial_recipient_xyz": [
+      0.16807964125923378,
+      -0.001378893797235542,
+      0.43927290817462056
+    ],
+    "eligible": true,
+    "candidate_count": 1,
+    "planned_delta_xy_m": [
+      0.09801153630438704,
+      0.0031900273029973796
+    ],
+    "triggered": true,
+    "applied": true,
+    "control_before": 802,
+    "recipient_before_xyz": [
+      0.16807964125923378,
+      -0.001378893797236322,
+      0.4392729081746206
+    ],
+    "source_rise_m": 5.551115123125783e-17,
+    "source_finger_contact": [],
+    "bilateral_finger_contact": false,
+    "control_after": 810,
+    "recipient_after_xyz": [
+      0.26609117756362083,
+      0.0018111335057610471,
+      0.4392729081746206
+    ],
+    "actual_delta_xy_m": [
+      0.09801153630438705,
+      0.003190027302997369
+    ],
+    "final_source_xyz": [
+      0.22644825880778216,
+      0.006099768566693165,
+      0.8111318448202702
+    ],
+    "final_recipient_xyz": [
+      0.26609117756362083,
+      0.001811133505759381,
+      0.4392729081746206
+    ]
+  },
+  "policy": {
+    "interrupted": true,
+    "arm": "gated",
+    "destination_label": "plate",
+    "held_label": "red mug",
+    "nominal_target_m": [
+      0.1680205183872942,
+      -0.0020384233551734698,
+      0.8334304979174909
+    ],
+    "before_pixel": [
+      320,
+      423
+    ],
+    "tracker": {
+      "rms": 0.2630351396327234,
+      "runner_up_rms": 0.2638618914837204,
+      "scale": 1.075,
+      "reference_pixels": 9600,
+      "reason": "weak or ambiguous template"
+    },
+    "abstained": "no reliable destination translation",
+    "stationary_certified": false,
+    "threshold_cm": 1.5,
+    "selected_behavior": "native"
+  },
+  "native": {
+    "step_events": [
+      {
+        "i": 0,
+        "type": "move_to_keypoint",
+        "label": "red mug",
+        "t0": 1796770565.2338684,
+        "step0": 11,
+        "t1": 1796770565.5653937,
+        "step1": 35,
+        "ok": true
+      },
+      {
+        "i": 1,
+        "type": "grasp",
+        "label": null,
+        "t0": 1796770565.565438,
+        "step0": 35,
+        "t1": 1796770569.6103504,
+        "step1": 335,
+        "ok": false
+      },
+      {
+        "i": 2,
+        "type": "move_to_keypoint",
+        "label": "red mug",
+        "t0": 1796770570.0208297,
+        "step0": 343,
+        "t1": 1796770570.301824,
+        "step1": 363,
+        "ok": true
+      },
+      {
+        "i": 3,
+        "type": "grasp",
+        "label": null,
+        "t0": 1796770570.3018572,
+        "step0": 363,
+        "t1": 1796770574.9881718,
+        "step1": 663,
+        "ok": true
+      },
+      {
+        "i": 5,
+        "type": "move_relative",
+        "label": null,
+        "t0": 1796770574.9885898,
+        "step0": 663,
+        "t1": 1796770576.4603674,
+        "step1": 761,
+        "ok": true
+      },
+      {
+        "i": 6,
+        "type": "move_to_keypoint",
+        "label": "plate",
+        "t0": 1796770576.7774768,
+        "step0": 762,
+        "t1": 1796770586.800669,
+        "step1": 1415,
+        "ok": true
+      },
+      {
+        "i": 7,
+        "type": "release",
+        "label": null,
+        "t0": 1796770586.8008037,
+        "step0": 1415,
+        "t1": 1796770588.0036008,
+        "step1": 1508,
+        "ok": true
+      },
+      {
+        "i": 10,
+        "type": "move_to_keypoint",
+        "label": "red mug",
+        "t0": 1796770589.140207,
+        "step0": 1527,
+        "t1": 1796770590.212584,
+        "step1": 1586,
+        "ok": true
+      },
+      {
+        "i": 11,
+        "type": "grasp",
+        "label": null,
+        "t0": 1796770590.2126195,
+        "step0": 1586,
+        "t1": 1796770594.458518,
+        "step1": 1886,
+        "ok": true
+      },
+      {
+        "i": 13,
+        "type": "move_relative",
+        "label": null,
+        "t0": 1796770594.4588716,
+        "step0": 1886,
+        "t1": 1796770594.6987588,
+        "step1": 1903,
+        "ok": true
+      },
+      {
+        "i": 14,
+        "type": "move_to_keypoint",
+        "label": "plate",
+        "t0": 1796770595.0159233,
+        "step0": 1904,
+        "t1": 1796770596.4131622,
+        "step1": 2000,
+        "ok": true
+      },
+      {
+        "i": 15,
+        "type": "release",
+        "label": null,
+        "t0": 1796770596.413195,
+        "step0": 2000,
+        "t1": 1796770596.4139457,
+        "step1": 2000,
+        "ok": true
+      }
+    ],
+    "grasp_outcomes": [
+      {
+        "outcome": "empty_close",
+        "final_aperture_m": 0.001,
+        "plateau_aperture_m": 0.00121,
+        "commanded_aperture_m": 0.0,
+        "n_samples": 300,
+        "t": 1796770569.6103024,
+        "label": "red mug",
+        "is_retry": false
+      },
+      {
+        "outcome": "empty_close",
+        "label": "red mug",
+        "is_retry": false,
+        "motion_fix": true,
+        "final_aperture_m": 0.0009997743501380264
+      },
+      {
+        "outcome": "slip",
+        "final_aperture_m": 0.02802,
+        "plateau_aperture_m": 0.07475,
+        "commanded_aperture_m": 0.0,
+        "n_samples": 300,
+        "t": 1796770574.9881456,
+        "label": "red mug",
+        "is_retry": false
+      },
+      {
+        "outcome": "empty_close",
+        "final_aperture_m": 0.00624,
+        "plateau_aperture_m": 0.00713,
+        "commanded_aperture_m": 0.0,
+        "n_samples": 300,
+        "t": 1796770594.4584825,
+        "label": "red mug",
+        "is_retry": false
+      }
+    ],
+    "pc_events": [
+      {
+        "check": "verify_grasp",
+        "status": "pass",
+        "reason": "aperture",
+        "truth": {
+          "held_bodies": [
+            "red_coffee_mug_1_main"
+          ],
+          "pick_body": null,
+          "predicate": false
+        },
+        "t": 1796770574.9885633,
+        "step": 663,
+        "aperture_m": 0.02825,
+        "telemetry": "slip"
+      },
+      {
+        "check": "verify_placed",
+        "status": "fail",
+        "reason": "nothing held at release",
+        "truth": {
+          "held_bodies": [],
+          "pick_body": null,
+          "predicate": false
+        },
+        "t": 1796770588.0038931,
+        "step": 1508,
+        "obj": "red mug",
+        "container": "plate",
+        "aperture_before_m": 0.0009997787334968008,
+        "aperture_after_m": 0.07933024208858105
+      },
+      {
+        "check": "search_keypoint",
+        "status": "pass",
+        "reason": "in view",
+        "truth": {
+          "held_bodies": [],
+          "pick_body": null,
+          "predicate": false
+        },
+        "t": 1796770588.827229,
+        "step": 1526,
+        "found": true,
+        "camera": "agentview",
+        "label_seen": "red mug",
+        "new_xyz": [
+          -0.2108,
+          0.0177,
+          0.5718
+        ],
+        "moved_cm": 2.5
+      },
+      {
+        "check": "verify_grasp",
+        "status": "pass",
+        "reason": "aperture",
+        "truth": {
+          "held_bodies": [
+            "red_coffee_mug_1_main"
+          ],
+          "pick_body": null,
+          "predicate": false
+        },
+        "t": 1796770594.4588397,
+        "step": 1886,
+        "aperture_m": 0.00624,
+        "telemetry": "empty_close"
+      },
+      {
+        "check": "verify_placed",
+        "status": "fail",
+        "reason": "jaws did not open",
+        "truth": {
+          "held_bodies": [
+            "red_coffee_mug_1_main"
+          ],
+          "pick_body": null,
+          "predicate": false
+        },
+        "t": 1796770596.4144046,
+        "step": 2000,
+        "obj": "red mug",
+        "container": "plate",
+        "aperture_before_m": 0.00625524952871475,
+        "aperture_after_m": 0.00625524952871475
+      }
+    ],
+    "prefix_actions_sha256": "90b6dad11b92eb86e428fbcf076128513a862617b75043634e92eac15a4796a7",
+    "prefix_qpos_sha256_6dp": "507be017846aba9e077762ccab69052438ab0b62cf6d663f85f20f98e6deb51f",
+    "prefix_step": 802,
+    "scene_diffs": [
+      {
+        "t": 1796770577.6800904,
+        "target_label": "plate",
+        "target_key": "plate",
+        "target_status": "ok",
+        "target_delta_cm": 0.0,
+        "labels": {
+          "red mug": {
+            "status": "self"
+          },
+          "red mug handle": {
+            "status": "self"
+          },
+          "plate": {
+            "status": "ok",
+            "delta_cm": 0.0
+          }
+        },
+        "context": "mid_motion",
+        "step": 810
+      },
+      {
+        "t": 1796770579.3124905,
+        "target_label": "plate",
+        "target_key": "plate",
+        "target_status": "moved",
+        "target_delta_cm": 5.46,
+        "labels": {
+          "red mug": {
+            "status": "self"
+          },
+          "red mug handle": {
+            "status": "self"
+          },
+          "plate": {
+            "status": "moved",
+            "delta_cm": 5.46
+          }
+        },
+        "context": "mid_motion",
+        "step": 911,
+        "sticky": {
+          "red mug": "held",
+          "red mug handle": "held",
+          "plate": "associated"
+        }
+      },
+      {
+        "t": 1796770580.8461328,
+        "target_label": "plate",
+        "target_key": "plate",
+        "target_status": "ok",
+        "target_delta_cm": 0.0,
+        "labels": {
+          "red mug": {
+            "status": "self"
+          },
+          "red mug handle": {
+            "status": "self"
+          },
+          "plate": {
+            "status": "ok",
+            "delta_cm": 0.0
+          }
+        },
+        "context": "mid_motion",
+        "step": 1010,
+        "sticky": {
+          "red mug": "held",
+          "red mug handle": "held",
+          "plate": "associated"
+        }
+      },
+      {
+        "t": 1796770582.3797839,
+        "target_label": "plate",
+        "target_key": "plate",
+        "target_status": "ok",
+        "target_delta_cm": 0.0,
+        "labels": {
+          "red mug": {
+            "status": "self"
+          },
+          "red mug handle": {
+            "status": "self"
+          },
+          "plate": {
+            "status": "ok",
+            "delta_cm": 0.0
+          }
+        },
+        "context": "mid_motion",
+        "step": 1109,
+        "sticky": {
+          "red mug": "held",
+          "red mug handle": "held",
+          "plate": "associated"
+        }
+      },
+      {
+        "t": 1796770583.9174428,
+        "target_label": "plate",
+        "target_key": "plate",
+        "target_status": "ok",
+        "target_delta_cm": 0.0,
+        "labels": {
+          "red mug": {
+            "status": "self"
+          },
+          "red mug handle": {
+            "status": "self"
+          },
+          "plate": {
+            "status": "ok",
+            "delta_cm": 0.0
+          }
+        },
+        "context": "mid_motion",
+        "step": 1208,
+        "sticky": {
+          "red mug": "held",
+          "red mug handle": "held",
+          "plate": "associated"
+        }
+      },
+      {
+        "t": 1796770585.4489653,
+        "target_label": "plate",
+        "target_key": "plate",
+        "target_status": "ok",
+        "target_delta_cm": 0.0,
+        "labels": {
+          "red mug": {
+            "status": "self"
+          },
+          "red mug handle": {
+            "status": "self"
+          },
+          "plate": {
+            "status": "ok",
+            "delta_cm": 0.0
+          }
+        },
+        "context": "mid_motion",
+        "step": 1307,
+        "sticky": {
+          "red mug": "held",
+          "red mug handle": "held",
+          "plate": "associated"
+        }
+      },
+      {
+        "t": 1796770589.140102,
+        "target_label": "red mug",
+        "target_key": "red mug",
+        "target_status": "ok",
+        "target_delta_cm": 0.0,
+        "labels": {
+          "red mug": {
+            "status": "ok",
+            "delta_cm": 0.0
+          },
+          "red mug handle": {
+            "status": "moved",
+            "delta_cm": 2.94
+          },
+          "plate": {
+            "status": "ok",
+            "delta_cm": 0.0
+          }
+        },
+        "context": "pre_primitive",
+        "step": 1527,
+        "action_idx": 10,
+        "sticky": {
+          "red mug": "associated",
+          "red mug handle": "associated",
+          "plate": "associated"
+        }
+      },
+      {
+        "t": 1796770589.141591,
+        "target_label": "red mug",
+        "target_key": "red mug",
+        "target_status": "ok",
+        "target_delta_cm": 0.0,
+        "labels": {
+          "red mug": {
+            "status": "ok",
+            "delta_cm": 0.0
+          },
+          "red mug handle": {
+            "status": "moved",
+            "delta_cm": 2.94
+          },
+          "plate": {
+            "status": "ok",
+            "delta_cm": 0.0
+          }
+        },
+        "context": "mid_motion",
+        "step": 1527,
+        "sticky": {
+          "red mug": "associated",
+          "red mug handle": "associated",
+          "plate": "associated"
+        }
+      },
+      {
+        "t": 1796770589.9869998,
+        "target_label": "red mug",
+        "target_key": "red mug",
+        "target_status": "ok",
+        "target_delta_cm": 0.02,
+        "labels": {
+          "red mug": {
+            "status": "ok",
+            "delta_cm": 0.02
+          },
+          "red mug handle": {
+            "status": "self",
+            "delta_cm": 2.94
+          },
+          "plate": {
+            "status": "ok",
+            "delta_cm": 0.0
+          }
+        },
+        "context": "mid_motion",
+        "step": 1570,
+        "sticky": {
+          "red mug": "associated",
+          "red mug handle": "associated",
+          "plate": "associated"
+        }
+      },
+      {
+        "t": 1796770595.0158613,
+        "target_label": "plate",
+        "target_key": "plate",
+        "target_status": "ok",
+        "target_delta_cm": 0.0,
+        "labels": {
+          "red mug": {
+            "status": "self"
+          },
+          "red mug handle": {
+            "status": "self"
+          },
+          "plate": {
+            "status": "ok",
+            "delta_cm": 0.0
+          }
+        },
+        "context": "pre_primitive",
+        "step": 1904,
+        "action_idx": 14,
+        "sticky": {
+          "red mug": "held",
+          "red mug handle": "held",
+          "plate": "associated"
+        }
+      },
+      {
+        "t": 1796770595.2854705,
+        "target_label": "plate",
+        "target_key": "plate",
+        "target_status": "ok",
+        "target_delta_cm": 0.0,
+        "labels": {
+          "red mug": {
+            "status": "self"
+          },
+          "red mug handle": {
+            "status": "self"
+          },
+          "plate": {
+            "status": "ok",
+            "delta_cm": 0.0
+          }
+        },
+        "context": "mid_motion",
+        "step": 1923,
+        "sticky": {
+          "red mug": "held",
+          "red mug handle": "held",
+          "plate": "associated"
+        }
+      },
+      {
+        "t": 1796770596.411106,
+        "target_label": "plate",
+        "target_key": "plate",
+        "target_status": "ok",
+        "target_delta_cm": 0.0,
+        "labels": {
+          "red mug": {
+            "status": "self"
+          },
+          "red mug handle": {
+            "status": "self"
+          },
+          "plate": {
+            "status": "ok",
+            "delta_cm": 0.0
+          }
+        },
+        "context": "mid_motion",
+        "step": 2000,
+        "sticky": {
+          "red mug": "held",
+          "red mug handle": "held",
+          "plate": "associated"
+        }
+      },
+      {
+        "t": 1796770596.4115205,
+        "target_label": "plate",
+        "target_key": "plate",
+        "target_status": "ok",
+        "target_delta_cm": 0.0,
+        "labels": {
+          "red mug": {
+            "status": "self"
+          },
+          "red mug handle": {
+            "status": "self"
+          },
+          "plate": {
+            "status": "ok",
+            "delta_cm": 0.0
+          }
+        },
+        "context": "mid_motion",
+        "step": 2000,
+        "sticky": {
+          "red mug": "held",
+          "red mug handle": "held",
+          "plate": "associated"
+        }
+      },
+      {
+        "t": 1796770596.4119008,
+        "target_label": "plate",
+        "target_key": "plate",
+        "target_status": "ok",
+        "target_delta_cm": 0.0,
+        "labels": {
+          "red mug": {
+            "status": "self"
+          },
+          "red mug handle": {
+            "status": "self"
+          },
+          "plate": {
+            "status": "ok",
+            "delta_cm": 0.0
+          }
+        },
+        "context": "mid_motion",
+        "step": 2000,
+        "sticky": {
+          "red mug": "held",
+          "red mug handle": "held",
+          "plate": "associated"
+        }
+      },
+      {
+        "t": 1796770596.4122908,
+        "target_label": "plate",
+        "target_key": "plate",
+        "target_status": "ok",
+        "target_delta_cm": 0.0,
+        "labels": {
+          "red mug": {
+            "status": "self"
+          },
+          "red mug handle": {
+            "status": "self"
+          },
+          "plate": {
+            "status": "ok",
+            "delta_cm": 0.0
+          }
+        },
+        "context": "mid_motion",
+        "step": 2000,
+        "sticky": {
+          "red mug": "held",
+          "red mug handle": "held",
+          "plate": "associated"
+        }
+      },
+      {
+        "t": 1796770596.4126647,
+        "target_label": "plate",
+        "target_key": "plate",
+        "target_status": "ok",
+        "target_delta_cm": 0.0,
+        "labels": {
+          "red mug": {
+            "status": "self"
+          },
+          "red mug handle": {
+            "status": "self"
+          },
+          "plate": {
+            "status": "ok",
+            "delta_cm": 0.0
+          }
+        },
+        "context": "mid_motion",
+        "step": 2000,
+        "sticky": {
+          "red mug": "held",
+          "red mug handle": "held",
+          "plate": "associated"
+        }
+      }
+    ],
+    "retarget_events": [
+      {
+        "label": "plate",
+        "delta_cm": 5.46,
+        "context": "mid_motion",
+        "t_flag": 1796770579.3124905,
+        "t_resume": 1796770579.3125825,
+        "step": 911
+      }
+    ],
+    "tree_runs": [
+      {
+        "reattempts": 2,
+        "no_handler": [],
+        "ok": false
+      }
+    ],
+    "tree_ok": false,
+    "final_binding": {
+      "red mug": [
+        -0.21081334145200686,
+        0.017746639062827085,
+        0.5718487451008694
+      ],
+      "red mug handle": [
+        -0.21416254109272476,
+        -0.039246187313020514,
+        0.5574678679953492
+      ],
+      "plate": [
+        0.2224626080438779,
+        0.002107765353896742,
+        0.44862039985032964
+      ]
+    }
+  }
+}

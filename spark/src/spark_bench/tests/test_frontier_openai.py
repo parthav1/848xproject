@@ -132,3 +132,31 @@ def test_unknown_budget_never_contacts_api(ledger, monkeypatch):
     monkeypatch.setattr(api, "_post", lambda *args: pytest.fail("unexpected request"))
     with pytest.raises(ValueError, match="pilot or avoidance"):
         api.request_frontier([{"role":"user","content":"plan"}])
+
+
+def test_second_model_is_reserved_and_charged_at_its_own_rate(ledger, monkeypatch):
+    usage = {"input_tokens": 1000, "input_tokens_details": {"cached_tokens": 50, "cache_write_tokens": 5},
+             "output_tokens": 100}
+    model = "gpt-6.2-astra"
+    call_id = "fixed-id"
+    def send(path, payload, key, deadline):
+        assert payload["model"] == model
+        if path:
+            return 200, {"input_tokens": 1000}
+        pending = api.read_receipt(call_id)
+        assert pending["model"] == model
+        assert pending["amount_nano"] == (1000+256)*10000 + 512*40000
+        return 200, {"status":"completed","id":"resp-test","usage":usage,"model":model,
+                     "output":[{"type":"message","content":[{"type":"output_text","text":"ok"}]}]}
+    monkeypatch.setattr(api, "_post", send)
+    reply = api.request_frontier([{"role":"user","content":"test"}], model=model, max_tokens=512,
+                                 budget="moving", call_id=call_id)
+    assert reply["cost_usd"] == api._price(usage)*4/1e9
+    assert api.read_receipt(call_id)["response_id"] == "resp-test"
+    assert api.spend_summary()["moving_metered_usd"] == reply["cost_usd"]
+
+
+def test_moving_cap_applies_across_both_models(ledger):
+    api._reserve(api.MOVING_CAP - 1, "sol", "e0", "abc", budget="moving")
+    with pytest.raises(RuntimeError, match="ceiling|cap"):
+        api._reserve(2, "astra", "e1", "def", budget="moving", model="gpt-6.2-astra")
