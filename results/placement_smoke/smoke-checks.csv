@@ -1,0 +1,9 @@
+arm,task,state,terminal_success,checkpoint,actual_delta_y_cm,visually_retargeted,post_shift_map_fused
+baseline/ours,2,0,False,,,False,False
+dynamic/moving/frozen_direct,2,0,False,True,6.0,False,False
+dynamic/moving/retarget_cached_map,2,0,True,True,6.0,True,False
+dynamic/moving/retarget_direct,2,0,True,True,6.0,True,False
+dynamic/moving/retarget_fresh_map,2,0,True,True,6.0,True,True
+dynamic/moving/retarget_fresh_map,6,0,True,True,6.0,True,True
+placement/controlled,9,0,False,,,False,False
+placement/geometry,2,0,True,,,False,False
