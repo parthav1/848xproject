@@ -1,0 +1,18 @@
+experiment,group,condition_or_method,successes,trials
+static,task2,Original placement,2,25
+static,task2,Geometry alignment,22,25
+static,task2,Geometry + controlled descent,22,25
+static,task6,Original placement,2,25
+static,task6,Geometry alignment,22,25
+static,task6,Geometry + controlled descent,22,25
+static,task9,Original placement,2,25
+static,task9,Geometry alignment,12,25
+static,task9,Geometry + controlled descent,12,25
+dynamic,frozen_direct,Stationary bowl,45,50
+dynamic,frozen_direct,Bowl shift assigned,5,50
+dynamic,retarget_direct,Stationary bowl,45,50
+dynamic,retarget_direct,Bowl shift assigned,30,50
+dynamic,retarget_cached_map,Stationary bowl,41,50
+dynamic,retarget_cached_map,Bowl shift assigned,30,50
+dynamic,retarget_fresh_map,Stationary bowl,43,50
+dynamic,retarget_fresh_map,Bowl shift assigned,32,50

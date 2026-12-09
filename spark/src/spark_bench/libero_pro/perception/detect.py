@@ -49,6 +49,9 @@ class DetectionResult:
     cam: CameraParams
     det_map: dict[str, Any] = field(default_factory=dict)
     dets: list = field(default_factory=list)
+    # Wrist frame of the same call (read by the avoidance map, cfg.avoidance); None when there is none.
+    wrist_depth: Optional[np.ndarray] = None
+    wrist_cam: Optional[CameraParams] = None
 
 
 def get_camera_params(env, cam_name: str = 'agentview') -> CameraParams:
@@ -250,6 +253,7 @@ def detect_scene(env, sam3, prompts: list[str], obs: dict, cfg,
     pick_a = _detect_one_cam(sam3, rgb, depth, sorted(grouped), cam, cfg.cam_width, cfg.cam_height,
                              grouped, secondary_score=PICK_INSTANCE_FLOOR) if grouped else []
     pick_w: list = []
+    wrist_depth_keep, wrist_cam_keep = None, None
 
     # Optional wrist camera fusion.
     wrist_depth_raw = obs.get('robot0_eye_in_hand_depth')
@@ -260,6 +264,7 @@ def detect_scene(env, sam3, prompts: list[str], obs: dict, cfg,
             cam_w_id = env.sim.model.camera_name2id('robot0_eye_in_hand')
             if cam_w_id >= 0:
                 wrist_cam = get_camera_params(env, 'robot0_eye_in_hand')
+                wrist_depth_keep, wrist_cam_keep = wrist_depth, wrist_cam
                 dets_w = _detect_one_cam(
                     sam3, wrist_rgb_disp, wrist_depth, rest, wrist_cam,
                     cfg.cam_width, cfg.cam_height, multi_instance) if rest else []
@@ -278,7 +283,8 @@ def detect_scene(env, sam3, prompts: list[str], obs: dict, cfg,
     tag_widths(dets, depth, cam, cfg)
     det_map = _build_det_map(dets, cfg)
     return DetectionResult(rgb=rgb, depth=depth, wrist_rgb=wrist_rgb_disp,
-                             cam=cam, det_map=det_map, dets=dets)
+                             cam=cam, det_map=det_map, dets=dets,
+                             wrist_depth=wrist_depth_keep, wrist_cam=wrist_cam_keep)
 
 
 def tag_widths(dets: list, depth, cam, cfg) -> None:

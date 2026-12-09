@@ -209,8 +209,63 @@ index 0000000..93228f9
 +  echo "[$(date -Is)] iteration $i exit=$?"
 +  sleep "$SLEEP_S"
 +done
+diff --git a/scripts/run_avoidance.sh b/scripts/run_avoidance.sh
+new file mode 100755
+index 0000000..782ce15
+--- /dev/null
++++ b/scripts/run_avoidance.sh
+@@ -0,0 +1,49 @@
++#!/usr/bin/env bash
++# SPARK with / without the dense avoidance map on LIBERO-PRO Goal (perturbation=task), planner = OpenAI GPT.
++#
++#   export OPENAI_API_KEY=...            # required
++#   export SPARK_LLM_MODEL=...           # required: a GPT model that accepts image input and temperature=0
++#   bash scripts/run_avoidance.sh TASK [TRIAL_OFFSET] [NUM_TRIALS] [ARMS] [OUT_ROOT]
++#
++#   TASK          libero_goal task id 0-9 (pick/place tasks: 1 2 3 4 6 8 9)
++#   TRIAL_OFFSET  first init state (default 0; development states are 0-24, held-out 25-49)
++#   NUM_TRIALS    states to run (default 5)
++#   ARMS          space-separated, default "base avoid":
++#                   base        SPARK as in the final comparison (--push-servo --iou-dedupe), avoidance off
++#                   avoid       base + --avoidance
++#                   avoid_np    base + --avoidance --no-avoidance-prompt (planner not told about the slots)
++#   OUT_ROOT      default results/avoidance
++#
++# Run from the root of a SPARK tree that has spark_changes_vs_upstream.patch applied (see docs/AVOIDANCE.md).
++# Each arm writes OUT_ROOT/<arm>/task<TASK>/ (the runner's JSON, with trial_meta.avoidance per planned move) and
++# OUT_ROOT/<arm>/task<TASK>/maps/ (per-move map + path figures, avoid arms only).
++set -euo pipefail
++TASK=${1:?task id}
++OFF=${2:-0}
++N=${3:-5}
++ARMS=${4:-base avoid}
++OUT_ROOT=${5:-results/avoidance}
++
++source scripts/env.sh
++# OpenAI instead of the local vLLM server that env.sh points at.
++export SPARK_LLM_BACKEND=openai
++export OPENAI_BASE_URL=${SPARK_OPENAI_BASE_URL:-https://api.openai.com/v1}
++: "${OPENAI_API_KEY:?set OPENAI_API_KEY}"
++: "${SPARK_LLM_MODEL:?set SPARK_LLM_MODEL to the GPT model to plan with}"
++# Strict protocol and the motion settings of the final comparison.
++export SPARK_NO_ORACLE=1 SPARK_PHRASES_V2=1 SPARK_PICK_REGROUND_GATE_M=0.05 SPARK_MOTION_FIX=1
++
++BASE_FLAGS=(--suite goal --perturbation task --only-task-id "$TASK" --trial-offset "$OFF" --num-trials "$N"
++            --push-servo --iou-dedupe)
++for arm in $ARMS; do
++  out="$OUT_ROOT/$arm/task$TASK"
++  mkdir -p "$out"
++  case "$arm" in
++    base)     extra=() ;;
++    avoid)    extra=(--avoidance --avoidance-log-dir "$out/maps") ;;
++    avoid_np) extra=(--avoidance --no-avoidance-prompt --avoidance-log-dir "$out/maps") ;;
++    *) echo "unknown arm $arm" >&2; exit 2 ;;
++  esac
++  echo "[run_avoidance] task $TASK states $OFF..$((OFF + N - 1)) arm $arm model $SPARK_LLM_MODEL -> $out"
++  python -m spark_bench.run_libero_pro "${BASE_FLAGS[@]}" "${extra[@]}" --output-dir "$out" 2>&1 | tee "$out/log.txt"
++done
 diff --git a/src/spark_bench/fair/config.py b/src/spark_bench/fair/config.py
-index a60397c..a6dea9e 100644
+index a60397c..1e66b31 100644
 --- a/src/spark_bench/fair/config.py
 +++ b/src/spark_bench/fair/config.py
 @@ -42,6 +42,10 @@ class FairConfig:
@@ -276,7 +331,7 @@ index a60397c..a6dea9e 100644
  
      # perception noise (robustness sweep, libero_pro/perception/noise.py); all off by default, seeded per trial
      depth_noise_k: float = 0.0
-@@ -91,6 +140,11 @@ class FairConfig:
+@@ -91,6 +140,36 @@ class FairConfig:
      """Fixed per-trial extrinsic error of each camera: a translation of this length, random direction."""
      calib_rot_deg_per_cm: float = 0.5
      """Rotation error of the extrinsic offset, in degrees per cm of calib_noise_cm (random axis)."""
@@ -285,14 +340,75 @@ index a60397c..a6dea9e 100644
 +    """Multiplier on the sliding friction of every non-robot geom (objects, table): changes how far an object moves per cm of push."""
 +    phys_drawer_damping: float = 0.0
 +    """Damping (N s/m) added to every cabinet drawer joint: changes how hard a drawer is to pull."""
++    # dense avoidance map (libero_pro/avoidance; spec: hybrid keypoint + voxel planning). All off by default.
++    avoidance: bool = False
++    """Plan the free-space move of every pick and place (to the hover point above the target) through a voxel
++    avoidance map built from the perception call's agentview + wrist depth, instead of a straight line. Contact
++    skills and the final descents stay direct."""
++    avoidance_prompt: bool = True
++    """With avoidance: tell the planner about the optional avoid / margin / path slots of move_to_keypoint and
++    grasp_se3. Off: the plan never sets them (defaults apply), and the prompt equals the baseline's."""
++    avoidance_resolution: int = 100
++    """Voxels per axis over the workspace (VoxPoser's 100^3)."""
++    avoidance_margin: float = 0.04
++    """Soft clearance (m) kept beyond the hard radius; a plan step's margin slot overrides it."""
++    avoidance_w_avoid: float = 5.0
++    """Weight of the clearance cost in A* (0 = shortest path that only respects the hard radius)."""
++    avoidance_planner: Literal['astar', 'greedy'] = 'astar'
++    """astar (default) or VoxPoser-style greedy descent (ablation)."""
++    avoidance_unknown_as_occupied: bool = False
++    """Voxels no camera has observed count as obstacles (ablation)."""
++    avoidance_on_fail: Literal['recover', 'direct'] = 'recover'
++    """No path: abort the attempt into the runner's recovery (retract, re-detect, rebuild the map, replan with the
++    failure reason), or fall back to the direct move."""
++    avoidance_waypoint_steps: int = 60
++    """Controller step budget per intermediate waypoint (pass-through tolerance 1.5 cm)."""
++    avoidance_log_dir: str = ''
++    """Write each planned move's map, path (.npz) and debug figure (.png) here. Off when empty."""
      views: Literal['both', 'agentview', 'wrist'] = "both"
      """Cameras the robot has: both, agentview only (wrist off), or wrist only (agentview off; the home-pose
      wrist frame binds the scene and the recovery re-detects from the wrist)."""
 diff --git a/src/spark_bench/fair/execution.py b/src/spark_bench/fair/execution.py
-index 2363ad1..c12f289 100644
+index 2363ad1..8447b3a 100644
 --- a/src/spark_bench/fair/execution.py
 +++ b/src/spark_bench/fair/execution.py
-@@ -417,13 +417,16 @@ def run_spark_on_libero_env(env, prompts: list, instruction: str,
+@@ -57,7 +57,21 @@ def _execute(env, score, det, instruction: str, cfg: FairConfig, sam3,
+                        cam_w=cfg.cam_width, cam_h=cfg.cam_height,
+                        instruction=instruction,
+                        prompts_for_refresh=prompts,
+-                       trial_meta=trial_meta)
++                       trial_meta=trial_meta,
++                       wrist_depth=getattr(det, 'wrist_depth', None),
++                       wrist_cam=getattr(det, 'wrist_cam', None))
++
++
++def _replan_instruction(instruction: str, trial_meta: Optional[dict], cfg) -> str:
++    """cfg.avoidance: after an attempt that ended with no collision-free path, the replan request names the failure
++    (spec section 6) so the planner can choose another approach or order. Unchanged otherwise."""
++    if not getattr(cfg, 'avoidance', False) or not trial_meta:
++        return instruction
++    last = (trial_meta.get('scene_aborts') or [None])[-1]
++    if not isinstance(last, dict) or last.get('reason') != 'no_path':
++        return instruction
++    return (f"{instruction}\n(The previous attempt stopped: no collision-free path to '{last.get('label')}' "
++            f"({last.get('detail')}). Choose a different approach or order, or set avoid/margin/path on that step.)")
+ 
+ 
+ def _redetect(env, sam3, prompts, cfg):
+@@ -390,6 +404,12 @@ def run_spark_on_libero_env(env, prompts: list, instruction: str,
+     mujoco.mj_forward(model, data)
+     if getattr(cfg, 'post_conditions', False):
+         cfg._pc_pick_hint = pick_hint   # for the analysis record only
++    # cfg.avoidance: the planner prompt documents the avoid / margin / path slots (planning/llm.py reads this);
++    # without the flag the prompt is byte-identical to the baseline's.
++    if getattr(cfg, 'avoidance', False) and getattr(cfg, 'avoidance_prompt', True):
++        os.environ['SPARK_AVOIDANCE_PROMPT'] = '1'
++    else:
++        os.environ.pop('SPARK_AVOIDANCE_PROMPT', None)
+ 
+     def _stash_bt(meta: Optional[dict], score, key: str = 'bt_yaml') -> None:
+         if meta is None or not isinstance(score, dict):
+@@ -417,13 +437,16 @@ def run_spark_on_libero_env(env, prompts: list, instruction: str,
      rgb = rgb_raw[::-1].copy()
  
      prompts = select_prompts(rgb, instruction, cfg, prompts)
@@ -310,6 +426,15 @@ index 2363ad1..c12f289 100644
      if getattr(cfg, 'wrist_verify', False):
          try:
              wrist_verify_picks(env, sam3, det, picks or [pick_hint], cfg, trial_meta=trial_meta)
+@@ -499,7 +522,7 @@ def run_spark_on_libero_env(env, prompts: list, instruction: str,
+             if MOTION_FIX:   # a failed pick's labels stay on its instance, not the top-1 look-alike
+                 det2.det_map.update(keep_pick_binding(det2.det_map, det.det_map, trial_meta.get('pick_anchor'),
+                                                       present=_all_now if PICK_INSTANCE_CHECK else None))
+-            score2 = _plan(cfg, instruction, det2.det_map, det2.rgb,
++            score2 = _plan(cfg, _replan_instruction(instruction, trial_meta, cfg), det2.det_map, det2.rgb,
+                             pick_hint, place_hint,
+                             picks=picks, places=places,
+                             pick_counts=pick_counts, prompts=prompts)
 diff --git a/src/spark_bench/fair/timing.py b/src/spark_bench/fair/timing.py
 index f6c006a..e87099a 100644
 --- a/src/spark_bench/fair/timing.py
@@ -324,6 +449,1153 @@ index f6c006a..e87099a 100644
      _wrap(SPARKPlanner, '_openai_generate', 't_plan_s', 'n_llm_calls')
      # n_detect_calls: perception passes (one per outermost detect entry); n_sam3_prompts: SAM3 grounding
      # passes (one per text or point prompt, whoever asked).
+diff --git a/src/spark_bench/libero_pro/avoidance/__init__.py b/src/spark_bench/libero_pro/avoidance/__init__.py
+new file mode 100644
+index 0000000..f3f62cd
+--- /dev/null
++++ b/src/spark_bench/libero_pro/avoidance/__init__.py
+@@ -0,0 +1,19 @@
++"""Dense voxel avoidance maps for SPARK (spec: hybrid keypoint + voxel planning).
++
++Keypoints define the goal; a VoxPoser-style voxel cost map built from the same RGB-D frames defines how to get there.
++
++* ``config.AvoidanceConfig`` - map and planner settings (spec section 7).
++* ``map_builder.AvoidanceMapBuilder`` - fused depth cloud -> occupancy -> distance transform -> cost / blocked.
++* ``path_planner.PathPlanner`` - A* (default) or greedy descent to a keypoint, with pre-approach, blocked-goal and
++  blocked-start handling, shortcut smoothing and resampling.
++* ``viz`` - debug figure and per-node log.
++
++Pure numpy / scipy (matplotlib for viz only); no MuJoCo or SAM3 imports.
++"""
++from spark_bench.libero_pro.avoidance.config import AvoidanceConfig, default_workspace
++from spark_bench.libero_pro.avoidance.map_builder import (AvoidanceMap, AvoidanceMapBuilder, CameraFrame,
++                                                          backproject_depth, estimate_held_radius, table_height)
++from spark_bench.libero_pro.avoidance.path_planner import PathPlanner, PlanResult
++
++__all__ = ['AvoidanceConfig', 'default_workspace', 'AvoidanceMap', 'AvoidanceMapBuilder', 'CameraFrame',
++           'backproject_depth', 'estimate_held_radius', 'table_height', 'PathPlanner', 'PlanResult']
+diff --git a/src/spark_bench/libero_pro/avoidance/config.py b/src/spark_bench/libero_pro/avoidance/config.py
+new file mode 100644
+index 0000000..9065441
+--- /dev/null
++++ b/src/spark_bench/libero_pro/avoidance/config.py
+@@ -0,0 +1,82 @@
++"""Configuration of the dense avoidance map and the path planner (spec section 7).
++
++Defaults follow the spec. The workspace box matches our VoxPoser LIBERO port
++(``voxposer_libero/env.py``: x in [-0.55, 0.20], y in [-0.40, 0.40], z in [table + 0.01, table + 0.40])
++so the two methods see the same volume.
++"""
++from __future__ import annotations
++
++from dataclasses import dataclass
++from typing import Literal, Optional, Sequence
++
++import numpy as np
++
++WORKSPACE_X = (-0.55, 0.20)
++WORKSPACE_Y = (-0.40, 0.40)
++WORKSPACE_Z_ABOVE_TABLE = (0.0, 0.60)   # 0.40 cut off place hovers above the wine rack (z = table + 0.49)
++
++
++def default_workspace(table_z: float) -> tuple[np.ndarray, np.ndarray]:
++    """(min, max) corners of the LIBERO workspace box for a table plane at ``table_z``."""
++    lo = np.array([WORKSPACE_X[0], WORKSPACE_Y[0], table_z + WORKSPACE_Z_ABOVE_TABLE[0]])
++    hi = np.array([WORKSPACE_X[1], WORKSPACE_Y[1], table_z + WORKSPACE_Z_ABOVE_TABLE[1]])
++    return lo, hi
++
++
++@dataclass
++class AvoidanceConfig:
++    # ---- map ---------------------------------------------------------------------------------------------------
++    voxel_resolution: Sequence[int] = (100, 100, 100)
++    """Voxels per axis over the workspace (VoxPoser's 100^3). Ignored when ``voxel_size`` is set."""
++    voxel_size: Optional[float] = None
++    """Fixed cubic voxel edge in metres; overrides ``voxel_resolution``."""
++    r_gripper: float = 0.04
++    """Hard radius of the end-effector around the grip site (Panda hand: fingers span about 8 cm when open)."""
++    held_radius: float = 0.03
++    """Default radius added to ``r_hard`` while an object is held (v1 fixed value; see estimate_held_radius)."""
++    margin: float = 0.04
++    """Soft clearance beyond ``r_hard`` in metres."""
++    sigma: float = 0.02
++    """Decay of the soft cost exp(-(d - r_hard) / sigma)."""
++    table_clearance: float = 0.008
++    """Points within this height of the table plane are the support surface and are removed."""
++    floor_clearance: float = 0.01
++    """Hard floor: voxels below table_z + floor_clearance are not traversable."""
++    mask_dilate_px: int = 3
++    """Dilation of SAM3 masks before removing target / held points (catches edge pixels)."""
++    robot_filter_radius: float = 0.09
++    """Points within this distance of the robot skeleton (forward kinematics) are the robot itself. 0.09 as the
++    VoxPoser port; on LIBERO frames (avoidance_probe, job 8729740) 0.06 left ~2.8k of ~63k robot points (wrist view
++    of the fingers), 0.09 left ~0.6k (the base at the workspace edge) and removed ~40 object points."""
++    min_points_per_voxel: int = 1
++    """Occupied voxel threshold; raise it to suppress depth speckle."""
++    label_projection_depth: float = 0.10
++    """Points of a frame without masks (the wrist view: SPARK keeps agentview masks only) take a label when they
++    project inside that label's (dilated) mask in a masked frame, at or up to this far behind the surface seen there
++    (the object's hidden faces). 0 disables."""
++    label_propagation_radius: float = 0.01
++    """Second pass for mask-less frames: take the labels of masked points within this distance. 0 disables."""
++    unmasked_target_radius: float = 0.04
++    """A target or held object with no mask is removed as a sphere of this radius around its keypoint."""
++    avoid_unlabeled: bool = True
++    """With ``avoid: [labels]``, points outside every mask are still obstacles."""
++    unknown_as_occupied: bool = False
++    """Voxels no camera has observed (projection test against the depth images) count as occupied."""
++    unknown_depth_tol: float = 0.01
++    # ---- planner -----------------------------------------------------------------------------------------------
++    planner: Literal['astar', 'greedy'] = 'astar'
++    w_avoid: float = 5.0
++    w_aff: float = 1.0
++    """Greedy mode only: weight of the distance-to-goal term."""
++    approach_dist: float = 0.05
++    """Length of the final straight segment g_pre -> g (avoidance off)."""
++    goal_tolerance: float = 0.03
++    """Radius of the nearest-free-voxel search around a blocked g_pre."""
++    escape_dist: float = 0.05
++    """Radius around a blocked start inside which the planner may cross the inflated band to escape."""
++    escape_penalty: float = 10.0
++    """Cost multiplier for steps inside the escape region."""
++    waypoint_spacing: float = 0.04
++    """Resampling spacing of the smoothed path."""
++    max_expansions: int = 2_000_000
++    greedy_max_steps: int = 2000
+diff --git a/src/spark_bench/libero_pro/avoidance/executor_hook.py b/src/spark_bench/libero_pro/avoidance/executor_hook.py
+new file mode 100644
+index 0000000..db20645
+--- /dev/null
++++ b/src/spark_bench/libero_pro/avoidance/executor_hook.py
+@@ -0,0 +1,188 @@
++"""Executor integration of the avoidance map (spec sections 4.4, 5, 6).
++
++``LiberoExecutor._transit`` calls ``AvoidanceContext.plan`` for the free-space move of a pick or place (the move to
++the hover point above the target). The hover point is the pre-approach point: the skill's own straight descent
++afterwards is the final approach, with avoidance off.
++
++* Map: built lazily from the executor's perception frames (agentview depth + SAM3 masks of the plan-time detection
++  map, wrist depth from the same perception call when available), once per executor, i.e. once per perception call
++  (the runner makes a new executor after each recovery re-detect). Static during motion; not rebuilt by the
++  freshness gate.
++* Per move: the target label (and the held object while holding) is removed; r_hard grows by the held object's
++  radius; the plan's optional ``avoid`` / ``margin`` / ``path`` slots apply.
++* No path: ``no_path: goal_blocked | start_blocked | disconnected`` -> executor.abort (recovery), or a direct move
++  under ``avoidance_on_fail = 'direct'``.
++
++Needs MuJoCo (robot skeleton); the map and planner themselves do not.
++"""
++from __future__ import annotations
++
++import time
++from pathlib import Path
++from typing import Any, Optional
++
++import mujoco
++import numpy as np
++
++from spark_bench.libero_pro.avoidance.config import AvoidanceConfig
++from spark_bench.libero_pro.avoidance.map_builder import AvoidanceMapBuilder, CameraFrame, estimate_held_radius
++from spark_bench.libero_pro.avoidance.path_planner import PathPlanner, PlanResult
++
++__all__ = ['AvoidanceContext', 'robot_points', 'avoidance_config', 'resolve_label', 'DIRECT']
++
++DIRECT = None   # plan() result meaning "move directly" (avoidance off for this move)
++
++
++def robot_points(model, data) -> np.ndarray:
++    """Points along the robot from its base to the fingers (body frames, linearly interpolated, forward kinematics).
++    Includes robot0_base and robot0_link0: the LIBERO probe found the base at the workspace's back edge otherwise."""
++    ids = [b for b in range(model.nbody)
++           if (mujoco.mj_id2name(model, mujoco.mjtObj.mjOBJ_BODY, b) or '').startswith(
++               ('robot0_base', 'robot0_link', 'robot0_right_hand', 'gripper0'))]
++    if len(ids) < 2:
++        return np.empty((0, 3))
++    p = data.xpos[ids]
++    t = np.linspace(0, 1, 8)[:, None, None]
++    return ((1 - t) * p[:-1][None] + t * p[1:][None]).reshape(-1, 3)
++
++
++def avoidance_config(cfg) -> AvoidanceConfig:
++    """AvoidanceConfig from the runner's FairConfig fields (avoidance_*)."""
++    res = int(getattr(cfg, 'avoidance_resolution', 100))
++    return AvoidanceConfig(voxel_resolution=(res, res, res),
++                           margin=float(getattr(cfg, 'avoidance_margin', 0.04)),
++                           w_avoid=float(getattr(cfg, 'avoidance_w_avoid', 5.0)),
++                           planner=getattr(cfg, 'avoidance_planner', 'astar'),
++                           unknown_as_occupied=bool(getattr(cfg, 'avoidance_unknown_as_occupied', False)),
++                           approach_dist=0.0)
++
++
++def resolve_label(det_map: dict, label: Optional[str]) -> Optional[str]:
++    """The det_map key a plan label refers to (exact, then SPARK's fuzzy match), or None."""
++    if not label:
++        return None
++    if label in det_map:
++        return label
++    from spark_bench.libero_pro.primitives._common import fuzzy_get_det
++    det = fuzzy_get_det(det_map, label)
++    if det is None:
++        return None
++    for k, v in det_map.items():
++        if v is det:
++            return k
++    return None
++
++
++class AvoidanceContext:
++    """One per executor (= per perception call): the fused cloud, and a plan per free-space move."""
++
++    def __init__(self, executor):
++        self.ex = executor
++        self.cfg = avoidance_config(executor.cfg)
++        self.planner = PathPlanner(self.cfg)
++        self.builder: Optional[AvoidanceMapBuilder] = None
++        self.build_error: Optional[str] = None
++        self.n = 0
++        log_dir = getattr(executor.cfg, 'avoidance_log_dir', '') or ''
++        self.log_dir = Path(log_dir) if log_dir else None
++
++    # ---- map ---------------------------------------------------------------------------------------------------
++    def _frames(self) -> list[CameraFrame]:
++        ex = self.ex
++        frames = []
++        if ex.depth is not None and ex.cam_pos is not None:
++            masks = {}
++            for k, d in (getattr(ex, 'det_map_plan', None) or ex.det_map).items():
++                m = getattr(d, 'mask', None)
++                if m is not None and np.shape(m) == np.shape(ex.depth):
++                    masks[k] = np.asarray(m) > 0
++            frames.append(CameraFrame(depth=ex.depth, cam_pos=ex.cam_pos, cam_mat=ex.cam_mat, fovy=ex.cam_fovy,
++                                      masks=masks, name='agentview'))
++        wd, wc = getattr(ex, 'wrist_depth', None), getattr(ex, 'wrist_cam', None)
++        if wd is not None and wc is not None:
++            frames.append(CameraFrame(depth=wd, cam_pos=wc.pos, cam_mat=wc.mat, fovy=wc.fovy, masks={}, name='wrist'))
++        return frames
++
++    def _ensure_builder(self) -> Optional[AvoidanceMapBuilder]:
++        if self.builder is None and self.build_error is None:
++            try:
++                frames = self._frames()
++                if not frames:
++                    raise ValueError('no depth frame')
++                t0 = time.perf_counter()
++                self.builder = AvoidanceMapBuilder(self.cfg).fuse(frames)
++                self.ex.trial_meta.setdefault('avoidance_maps', []).append(
++                    {'n_points': int(len(self.builder.points)), 'table_z': round(float(self.builder.table_z), 4),
++                     'frames': [f.name for f in frames], 'labels': list(self.builder.labels),
++                     'fuse_s': round(time.perf_counter() - t0, 3)})
++            except Exception as e:  # noqa: BLE001 - a broken map falls back to direct moves, never breaks a trial
++                self.build_error = repr(e)[:200]
++                self.ex.trial_meta.setdefault('avoidance_maps', []).append({'error': self.build_error})
++        return self.builder
++
++    # ---- per move ----------------------------------------------------------------------------------------------
++    def plan(self, target, label: Optional[str], params: dict) -> Optional[PlanResult]:
++        """A plan to ``target`` for a move whose plan step has ``params``; DIRECT (None) when this move goes
++        straight: path: direct, avoid: none, or no map."""
++        if str(params.get('path', 'planned')).lower() == 'direct':
++            return DIRECT
++        avoid: Any = params.get('avoid', 'all')
++        if avoid is None or (isinstance(avoid, str) and avoid.lower() == 'none'):
++            return DIRECT
++        b = self._ensure_builder()
++        if b is None:
++            return DIRECT
++        ex = self.ex
++        det_map = getattr(ex, 'det_map_plan', None) or ex.det_map
++        if isinstance(avoid, (list, tuple)):
++            avoid = [k for k in (resolve_label(det_map, a) for a in avoid) if k]
++        elif not isinstance(avoid, str) or avoid.lower() != 'all':
++            avoid = 'all'
++        tgt = resolve_label(det_map, label)
++        holding = bool(getattr(ex, 'holding', False))
++        held = resolve_label(det_map, getattr(ex, 'last_pick_label', None)) if holding else None
++        spheres = []
++        for key, pos in ((tgt, target), (held, ex._ee() if held else None)):
++            if key is not None and not b.has_label(key):
++                d = det_map.get(key)
++                c = getattr(d, 'position_3d', None) if key == tgt else pos
++                if c is not None:
++                    spheres.append((np.asarray(c, dtype=float), self.cfg.unmasked_target_radius))
++        held_r = None
++        if held is not None and b.has_label(held):
++            held_r = estimate_held_radius(b.object_points(held))
++        margin = params.get('margin')
++        try:
++            margin = None if margin is None else float(margin)
++        except (TypeError, ValueError):
++            margin = None
++        t0 = time.perf_counter()
++        amap = b.build(target_labels=[tgt] if tgt else [], held_label=held, avoid=avoid,
++                       robot_points=robot_points(ex.model, ex.data), holding=holding, held_radius=held_r,
++                       margin=margin, exclude_spheres=spheres)
++        build_s = time.perf_counter() - t0
++        start = ex._ee()
++        res = self.planner.plan(start, np.asarray(target, dtype=float), amap, approach_dist=0.0)
++        rec = {'i': self.n, 'step': getattr(ex, '_cur_step', None), 'label': label, 'target_key': tgt,
++               'held': held, 'held_radius': None if held_r is None or not np.isfinite(held_r) else round(held_r, 4),
++               'avoid': avoid, 'margin': margin, 'start': np.round(start, 4).tolist(),
++               'target': np.round(np.asarray(target, float), 4).tolist(), 'build_s': round(build_s, 3),
++               'start_clearance': None if not np.isfinite(amap.clearance(start)) else round(float(amap.clearance(start)), 4),
++               **res.log(), 'map': amap.summary()}
++        ex.trial_meta.setdefault('avoidance', []).append(rec)
++        if self.log_dir is not None:
++            self._save(amap, res, start, rec)
++        self.n += 1
++        return res
++
++    def _save(self, amap, res, start, rec) -> None:
++        try:
++            from spark_bench.libero_pro.avoidance.viz import plot_avoidance, save_node_log
++            tm = self.ex.trial_meta
++            tag = f"trial{tm.get('trial', 'x')}_{id(self) % 10000:04d}_move{self.n}"
++            save_node_log(str(self.log_dir / f'{tag}.npz'), amap, res, record=rec)
++            plot_avoidance(amap, res.waypoints if res.path_found else None, start=start, goal=res.goal,
++                           out=str(self.log_dir / f'{tag}.png'),
++                           title=f"{rec['label']}: {res.reason or 'path found'} ({res.plan_time_s:.2f}s)")
++        except Exception as e:  # noqa: BLE001 - logging only
++            rec['log_error'] = repr(e)[:120]
+diff --git a/src/spark_bench/libero_pro/avoidance/map_builder.py b/src/spark_bench/libero_pro/avoidance/map_builder.py
+new file mode 100644
+index 0000000..843b4c3
+--- /dev/null
++++ b/src/spark_bench/libero_pro/avoidance/map_builder.py
+@@ -0,0 +1,369 @@
++"""AvoidanceMapBuilder: a dense voxel cost map of free space from SPARK's own RGB-D frames (spec section 4.1).
++
++Keypoints still define the goal; this map only says how expensive it is to pass through each voxel.
++
++Pipeline per perception call (``fuse``, cached):
++  depth of every camera -> world points (SPARK's OpenGL back-projection, ``sim_detect.backproject_mask``)
++  -> workspace crop -> per-point label bits from the SAM3 masks (dilated)
++Per node (``build``, cheap):
++  drop table / robot / target / held points, keep the ``avoid`` set -> occupancy grid
++  -> exact Euclidean distance transform d(v) -> cost A(v) and blocked mask
++
++Pure numpy / scipy: no MuJoCo, no SAM3. The caller supplies the frames, the masks and the robot skeleton points.
++"""
++from __future__ import annotations
++
++from dataclasses import dataclass, field
++from typing import Iterable, Optional, Sequence, Union
++
++import numpy as np
++from scipy.ndimage import binary_dilation, distance_transform_edt
++from scipy.spatial import cKDTree
++
++from spark_bench.libero_pro.avoidance.config import AvoidanceConfig
++
++__all__ = ['CameraFrame', 'AvoidanceMap', 'AvoidanceMapBuilder', 'backproject_depth', 'estimate_held_radius',
++           'table_height']
++
++AvoidSpec = Union[str, Sequence[str], None]
++
++
++@dataclass
++class CameraFrame:
++    """One RGB-D view as SPARK holds it: metric depth (H, W), OpenGL camera pose, vertical FOV in degrees,
++    and the SAM3 masks of this view (label -> bool (H, W))."""
++    depth: np.ndarray
++    cam_pos: np.ndarray
++    cam_mat: np.ndarray
++    fovy: float
++    masks: dict = field(default_factory=dict)
++    name: str = ''
++
++
++def backproject_depth(depth: np.ndarray, cam_pos, cam_mat, fovy: float) -> tuple[np.ndarray, np.ndarray]:
++    """World points of every pixel with depth in (0.01, 10) m and their flat pixel indices.
++
++    Same convention as ``spark_core.sim_detect.backproject_mask`` (OpenGL camera: x right, y up, z backward).
++    """
++    h, w = depth.shape
++    f = h / (2 * np.tan(np.deg2rad(fovy) / 2))
++    flat = depth.reshape(-1)
++    idx = np.flatnonzero((flat > 0.01) & (flat < 10) & np.isfinite(flat))
++    ys, xs = np.divmod(idx, w)
++    d = flat[idx]
++    pts_cam = np.stack([(xs - w / 2) * d / f, -(ys - h / 2) * d / f, -d], axis=1)
++    return pts_cam @ np.asarray(cam_mat, dtype=float).T + np.asarray(cam_pos, dtype=float), idx
++
++
++def table_height(points: np.ndarray) -> float:
++    """Table plane as in the VoxPoser port: the most populated 2 mm z bin, refined by the median within 5 mm."""
++    z = points[:, 2]
++    hist, edges = np.histogram(z, bins=np.arange(z.min(), z.max() + 0.002, 0.002))
++    c = 0.5 * (edges[hist.argmax()] + edges[hist.argmax() + 1])
++    return float(np.median(z[np.abs(z - c) < 0.005]))
++
++
++def estimate_held_radius(points: np.ndarray, lo: float = 0.01, hi: float = 0.12) -> float:
++    """Horizontal radius of a held object from its mask's world points at grasp time (half the 2-98 percentile
++    footprint diagonal), clipped to [lo, hi]."""
++    if points is None or len(points) < 10:
++        return float('nan')
++    ext = np.diff(np.percentile(points[:, :2], [2, 98], axis=0), axis=0)[0]
++    return float(np.clip(0.5 * np.hypot(*ext), lo, hi))
++
++
++class AvoidanceMap:
++    """Voxel grid over the workspace: occupancy, metric clearance d(v), cost A(v) in [0, 1], blocked mask.
++
++    Voxel (i, j, k) has its centre at ``origin + (i + 0.5, j + 0.5, k + 0.5) * voxel_size``.
++    """
++
++    def __init__(self, occupancy: np.ndarray, origin, voxel_size, *, r_hard: float, margin: float, sigma: float,
++                 floor_z: Optional[float] = None, unknown: Optional[np.ndarray] = None, meta: Optional[dict] = None):
++        self.occupancy = occupancy.astype(bool)
++        self.origin = np.asarray(origin, dtype=float)
++        self.voxel_size = np.broadcast_to(np.asarray(voxel_size, dtype=float), (3,)).copy()
++        self.shape = self.occupancy.shape
++        self.r_hard, self.margin, self.sigma = float(r_hard), float(margin), float(sigma)
++        self.floor_z = floor_z
++        self.unknown = unknown
++        self.meta = dict(meta or {})
++        obstacles = self.occupancy if unknown is None else (self.occupancy | unknown)
++        if obstacles.any():
++            self.dist = distance_transform_edt(~obstacles, sampling=self.voxel_size)
++        else:
++            self.dist = np.full(self.shape, np.inf)
++        self.blocked = self.dist < self.r_hard
++        band = (self.dist >= self.r_hard) & (self.dist < self.r_hard + self.margin)
++        self.cost = np.zeros(self.shape)
++        self.cost[band] = np.exp(-(self.dist[band] - self.r_hard) / self.sigma)
++        self.floor = np.zeros(self.shape, dtype=bool)
++        if floor_z is not None:
++            zc = self.origin[2] + (np.arange(self.shape[2]) + 0.5) * self.voxel_size[2]
++            self.floor[:, :, zc < floor_z] = True
++            self.blocked |= self.floor
++
++    # ---- coordinates -------------------------------------------------------------------------------------------
++    @property
++    def bounds_max(self) -> np.ndarray:
++        return self.origin + np.asarray(self.shape) * self.voxel_size
++
++    def world_to_voxel(self, xyz) -> np.ndarray:
++        return np.floor((np.asarray(xyz, dtype=float) - self.origin) / self.voxel_size).astype(int)
++
++    def voxel_to_world(self, ijk) -> np.ndarray:
++        return self.origin + (np.asarray(ijk, dtype=float) + 0.5) * self.voxel_size
++
++    def in_bounds(self, xyz) -> np.ndarray:
++        v = self.world_to_voxel(xyz)
++        return np.all((v >= 0) & (v < np.asarray(self.shape)), axis=-1)
++
++    def clamp_voxel(self, ijk) -> np.ndarray:
++        return np.clip(np.asarray(ijk, dtype=int), 0, np.asarray(self.shape) - 1)
++
++    def _lookup(self, grid: np.ndarray, xyz, outside):
++        xyz = np.asarray(xyz, dtype=float)
++        v = self.world_to_voxel(xyz.reshape(-1, 3))
++        ok = np.all((v >= 0) & (v < np.asarray(self.shape)), axis=1)
++        out = np.full(len(v), outside, dtype=grid.dtype)
++        out[ok] = grid[v[ok, 0], v[ok, 1], v[ok, 2]]
++        return out.reshape(xyz.shape[:-1]) if xyz.ndim > 1 else out[0]
++
++    # ---- queries -----------------------------------------------------------------------------------------------
++    def A(self, xyz):
++        """Soft cost in [0, 1] (1 at the edge of the blocked band); outside the grid counts as 0."""
++        return self._lookup(self.cost, xyz, 0.0)
++
++    def is_blocked(self, xyz):
++        """Inside the hard radius of an obstacle, below the floor, or outside the grid."""
++        return self._lookup(self.blocked, xyz, True)
++
++    def clearance(self, xyz):
++        """Metric distance from the voxel to the nearest occupied voxel (inf in an empty map)."""
++        return self._lookup(self.dist, xyz, np.inf)
++
++    def summary(self) -> dict:
++        return {'shape': list(self.shape), 'voxel_size': self.voxel_size.round(5).tolist(),
++                'occupied': int(self.occupancy.sum()), 'blocked': int(self.blocked.sum()),
++                'unknown': int(self.unknown.sum()) if self.unknown is not None else None,
++                'r_hard': self.r_hard, **self.meta}
++
++
++class AvoidanceMapBuilder:
++    """Fuses the frames of one perception call once, then builds a per-node AvoidanceMap cheaply."""
++
++    def __init__(self, cfg: Optional[AvoidanceConfig] = None, *, bounds_min=None, bounds_max=None,
++                 table_z: Optional[float] = None):
++        self.cfg = cfg or AvoidanceConfig()
++        self.bounds_min = None if bounds_min is None else np.asarray(bounds_min, dtype=float)
++        self.bounds_max = None if bounds_max is None else np.asarray(bounds_max, dtype=float)
++        self.table_z = table_z
++        self.points = np.empty((0, 3))
++        self.label_bits = np.empty(0, dtype=np.int64)
++        self.core_bits = np.empty(0, dtype=np.int64)   # undilated masks of masked frames only (object geometry)
++        self.labels: list[str] = []
++        self.frames: list[CameraFrame] = []
++
++    # ---- per perception call -----------------------------------------------------------------------------------
++    def fuse(self, frames: Iterable[CameraFrame]) -> 'AvoidanceMapBuilder':
++        """Back-project and concatenate all frames, crop to the workspace, tag points with their mask labels."""
++        from spark_bench.libero_pro.avoidance.config import default_workspace
++
++        self.frames = list(frames)
++        self.labels = sorted({lbl for fr in self.frames for lbl in fr.masks})
++        if len(self.labels) > 63:
++            raise ValueError("at most 63 mask labels per perception call")
++        bit = {lbl: np.int64(1) << i for i, lbl in enumerate(self.labels)}
++        pts_all, bits_all, core_all, has_masks = [], [], [], []
++        self._bit_images = []   # (frame, int64 label-bit image) of every frame with masks
++        for fr in self.frames:
++            pts, idx = backproject_depth(fr.depth, fr.cam_pos, fr.cam_mat, fr.fovy)
++            img = np.zeros(fr.depth.shape, dtype=np.int64)
++            core = np.zeros(fr.depth.shape, dtype=np.int64)
++            for lbl, m in fr.masks.items():
++                m = np.asarray(m, dtype=bool)
++                if m.shape != fr.depth.shape:
++                    raise ValueError(f"mask '{lbl}' shape {m.shape} != depth shape {fr.depth.shape}")
++                core[m] |= bit[lbl]
++                if self.cfg.mask_dilate_px > 0:
++                    m = binary_dilation(m, iterations=self.cfg.mask_dilate_px)
++                img[m] |= bit[lbl]
++            bits = img.reshape(-1)[idx].copy()
++            if fr.masks:
++                self._bit_images.append((fr, img))
++            pts_all.append(pts)
++            bits_all.append(bits)
++            core_all.append(core.reshape(-1)[idx])
++            has_masks.append(np.full(len(pts), bool(fr.masks)))
++        pts = np.concatenate(pts_all) if pts_all else np.empty((0, 3))
++        bits = np.concatenate(bits_all) if bits_all else np.empty(0, dtype=np.int64)
++        core = np.concatenate(core_all) if core_all else np.empty(0, dtype=np.int64)
++        masked = np.concatenate(has_masks) if has_masks else np.empty(0, dtype=bool)
++        if self.table_z is None:
++            sel = pts
++            if self.bounds_min is not None:
++                sel = pts[np.all((pts[:, :2] > self.bounds_min[:2]) & (pts[:, :2] < self.bounds_max[:2]), axis=1)]
++            if len(sel) == 0:
++                raise ValueError("no depth points to fit the table plane")
++            self.table_z = table_height(sel)
++        if self.bounds_min is None or self.bounds_max is None:
++            self.bounds_min, self.bounds_max = default_workspace(self.table_z)
++        inside = np.all((pts >= self.bounds_min) & (pts < self.bounds_max), axis=1)
++        self.points, self.label_bits, self.core_bits = pts[inside], bits[inside], core[inside]
++        self._propagate_labels(masked[inside])
++        return self
++
++    def _propagate_labels(self, masked: np.ndarray) -> None:
++        """Label the points of frames without masks: (1) by projection into every masked frame (inside a mask, at
++        or up to label_projection_depth behind the surface seen there), (2) from the nearest labelled point within
++        label_propagation_radius."""
++        dst = ~masked
++        if not dst.any():
++            return
++        depth_behind = self.cfg.label_projection_depth
++        if depth_behind > 0:
++            q = self.points[dst]
++            add = np.zeros(len(q), dtype=np.int64)
++            for fr, img in self._bit_images:
++                h, w = fr.depth.shape
++                f = h / (2 * np.tan(np.deg2rad(fr.fovy) / 2))
++                pc = (q - np.asarray(fr.cam_pos, float)) @ np.asarray(fr.cam_mat, float)
++                d = -pc[:, 2]
++                ok = d > 0.01
++                u = np.full(len(q), -1, dtype=int)
++                v = np.full(len(q), -1, dtype=int)
++                u[ok] = np.floor(pc[ok, 0] * f / d[ok] + w / 2).astype(int)
++                v[ok] = np.floor(-pc[ok, 1] * f / d[ok] + h / 2).astype(int)
++                ok &= (u >= 0) & (u < w) & (v >= 0) & (v < h)
++                seen = np.zeros(len(q))
++                seen[ok] = fr.depth[v[ok], u[ok]]
++                ok &= (seen > 0.01) & (d >= seen - 0.01) & (d <= seen + depth_behind)
++                add[ok] |= img[v[ok], u[ok]]
++            self.label_bits[np.flatnonzero(dst)] |= add
++        r = self.cfg.label_propagation_radius
++        src = masked & (self.label_bits != 0)
++        dst = dst & (self.label_bits == 0)
++        if r <= 0 or not src.any() or not dst.any():
++            return
++        d, j = cKDTree(self.points[src]).query(self.points[dst], distance_upper_bound=r)
++        hit = np.isfinite(d)
++        idx = np.flatnonzero(dst)[hit]
++        self.label_bits[idx] |= self.label_bits[np.flatnonzero(src)[j[hit]]]
++
++    # ---- per node ----------------------------------------------------------------------------------------------
++    def has_label(self, label: Optional[str]) -> bool:
++        """Whether any fused point carries ``label`` (False for a detection without a mask)."""
++        return bool(label) and label in self.labels and bool(self._mask_of([label]).any())
++
++    def label_points(self, label: str) -> np.ndarray:
++        return self.points[self._mask_of([label])]
++
++    def object_points(self, label: str) -> np.ndarray:
++        """Points of ``label`` for its geometry (the held-object radius): undilated masks of the masked frames,
++        above the table. label_points (dilated, plus wrist points labelled by projection) is for removal and
++        also catches table points behind the object's silhouette. Falls back to label_points when empty."""
++        sel = self._mask_of([label], self.core_bits)
++        if self.table_z is not None:
++            sel &= self.points[:, 2] > self.table_z + self.cfg.table_clearance + 0.005
++        return self.points[sel] if sel.any() else self.label_points(label)
++
++    def _mask_of(self, labels: Iterable[str], bits: Optional[np.ndarray] = None) -> np.ndarray:
++        m = np.int64(0)
++        for lbl in labels:
++            if lbl in self.labels:
++                m |= np.int64(1) << self.labels.index(lbl)
++        return ((self.label_bits if bits is None else bits) & m) != 0
++
++    def obstacle_points(self, *, target_labels: Sequence[str] = (), held_label: Optional[str] = None,
++                        avoid: AvoidSpec = 'all', robot_points: Optional[np.ndarray] = None,
++                        exclude_spheres: Sequence = (), return_mask: bool = False):
++        """The fused points that are obstacles for this node (with return_mask, the boolean keep-mask over
++        ``self.points`` instead)."""
++        pts, keep = self.points, np.ones(len(self.points), dtype=bool)
++        if avoid is None or avoid == 'none':
++            keep[:] = False
++            return keep if return_mask else pts[:0]
++        keep &= pts[:, 2] > self.table_z + self.cfg.table_clearance          # support surface
++        excluded = list(target_labels) + ([held_label] if held_label else [])
++        if excluded:
++            keep &= ~self._mask_of(excluded)                                   # goal object, held object
++        for c, r in exclude_spheres:                                           # unmasked target / held object
++            keep &= np.linalg.norm(pts - np.asarray(c, dtype=float), axis=1) >= r
++        if avoid != 'all':                                                     # avoid: [labels]
++            sel = self._mask_of(list(avoid))
++            if self.cfg.avoid_unlabeled:
++                sel |= self.label_bits == 0
++            keep &= sel
++        if robot_points is not None and len(robot_points) and keep.any():      # self-filter
++            r = self.cfg.robot_filter_radius
++            near = cKDTree(np.asarray(robot_points, dtype=float)).query(
++                pts[keep], distance_upper_bound=r)[0] < r
++            idx = np.flatnonzero(keep)
++            keep[idx[near]] = False
++        return keep if return_mask else pts[keep]
++
++    def _grid(self) -> tuple[tuple[int, int, int], np.ndarray]:
++        ext = self.bounds_max - self.bounds_min
++        if self.cfg.voxel_size:
++            shape = tuple(int(np.ceil(e / self.cfg.voxel_size)) for e in ext)
++            vs = np.full(3, float(self.cfg.voxel_size))
++        else:
++            shape = tuple(int(n) for n in self.cfg.voxel_resolution)
++            vs = ext / np.asarray(shape)
++        return shape, vs
++
++    def _unknown(self, shape, vs) -> np.ndarray:
++        """Voxels that no frame observed: outside every image, or behind the observed surface."""
++        ii, jj, kk = np.meshgrid(*(np.arange(n) for n in shape), indexing='ij')
++        centres = self.bounds_min + (np.stack([ii, jj, kk], -1).reshape(-1, 3) + 0.5) * vs
++        seen = np.zeros(len(centres), dtype=bool)
++        for fr in self.frames:
++            h, w = fr.depth.shape
++            f = h / (2 * np.tan(np.deg2rad(fr.fovy) / 2))
++            pc = (centres - np.asarray(fr.cam_pos)) @ np.asarray(fr.cam_mat)   # camera frame (row vectors)
++            d = -pc[:, 2]
++            front = d > 0.01
++            u = np.full(len(d), -1.0)
++            v = np.full(len(d), -1.0)
++            u[front] = pc[front, 0] * f / d[front] + w / 2
++            v[front] = -pc[front, 1] * f / d[front] + h / 2
++            ok = front & (u >= 0) & (u < w) & (v >= 0) & (v < h)
++            obs = np.full(len(d), -np.inf)
++            obs[ok] = fr.depth[v[ok].astype(int), u[ok].astype(int)]
++            seen |= ok & (d <= obs + self.cfg.unknown_depth_tol)
++        return ~seen.reshape(shape)
++
++    def build(self, *, target_labels: Sequence[str] = (), held_label: Optional[str] = None,
++              avoid: AvoidSpec = 'all', robot_points: Optional[np.ndarray] = None,
++              holding: bool = False, held_radius: Optional[float] = None,
++              margin: Optional[float] = None, exclude_spheres: Sequence = ()) -> AvoidanceMap:
++        """AvoidanceMap for one node. ``holding`` (or a held_label) inflates r_hard by the held object's radius."""
++        if self.bounds_min is None:
++            raise RuntimeError("call fuse() first")
++        cfg = self.cfg
++        shape, vs = self._grid()
++        obs = self.obstacle_points(target_labels=target_labels, held_label=held_label, avoid=avoid,
++                                   robot_points=robot_points, exclude_spheres=exclude_spheres)
++        occ = np.zeros(shape, dtype=bool)
++        if len(obs):
++            v = np.floor((obs - self.bounds_min) / vs).astype(int)
++            v = v[np.all((v >= 0) & (v < np.asarray(shape)), axis=1)]
++            if cfg.min_points_per_voxel <= 1:
++                occ[v[:, 0], v[:, 1], v[:, 2]] = True
++            else:
++                flat = np.ravel_multi_index(v.T, shape)
++                cnt = np.bincount(flat, minlength=int(np.prod(shape)))
++                occ = (cnt >= cfg.min_points_per_voxel).reshape(shape)
++        unknown = None
++        if cfg.unknown_as_occupied and avoid not in (None, 'none'):
++            unknown = self._unknown(shape, vs) & ~occ
++        r_held = 0.0
++        if holding or held_label:
++            r_held = cfg.held_radius if held_radius is None or not np.isfinite(held_radius) else float(held_radius)
++        r_hard = cfg.r_gripper + r_held
++        return AvoidanceMap(occ, self.bounds_min, vs, r_hard=r_hard,
++                            margin=cfg.margin if margin is None else float(margin), sigma=cfg.sigma,
++                            floor_z=self.table_z + cfg.floor_clearance, unknown=unknown,
++                            meta={'table_z': float(self.table_z), 'avoid': avoid if isinstance(avoid, str) or avoid is None
++                                  else list(avoid), 'target_labels': list(target_labels), 'held_label': held_label,
++                                  'n_obstacle_points': int(len(obs))})
+diff --git a/src/spark_bench/libero_pro/avoidance/path_planner.py b/src/spark_bench/libero_pro/avoidance/path_planner.py
+new file mode 100644
+index 0000000..74fd052
+--- /dev/null
++++ b/src/spark_bench/libero_pro/avoidance/path_planner.py
+@@ -0,0 +1,325 @@
++"""PathPlanner: a path from the end-effector to a keypoint goal through an AvoidanceMap (spec section 4.2).
++
++Default: A* on the voxel grid, 26-connected; edge cost = step_length * (1 + w_avoid * A(v_next)); blocked voxels are
++not traversable; heuristic = Euclidean distance (admissible: every edge costs at least its length). The goal
++attraction is implicit (path ends at g, length is minimised): the analytic equivalent of VoxPoser's affordance map
++for a single keypoint.
++
++Optional: VoxPoser-style greedy descent on C(v) = w_aff * |v - g| + w_avoid * A(v) (can stall in a local minimum).
++
++Goal handling: plan to g_pre = g + approach_dist * approach_dir, then a straight g_pre -> g segment with avoidance off.
++A blocked g_pre moves to the nearest free voxel within goal_tolerance. A blocked start may cross the inflated band
++(never an occupied voxel unless the start itself is one) within escape_dist of the start, at escape_penalty x cost.
++"""
++from __future__ import annotations
++
++import heapq
++import itertools
++import math
++import time
++from dataclasses import dataclass, field
++from typing import Optional
++
++import numpy as np
++from scipy.ndimage import label as cc_label
++
++from spark_bench.libero_pro.avoidance.config import AvoidanceConfig
++from spark_bench.libero_pro.avoidance.map_builder import AvoidanceMap
++
++__all__ = ['PathPlanner', 'PlanResult']
++
++# Failure reasons passed to recovery (spec section 6) plus two bounds checks.
++GOAL_BLOCKED = 'no_path: goal_blocked'
++START_BLOCKED = 'no_path: start_blocked'
++DISCONNECTED = 'no_path: disconnected'
++LOCAL_MINIMUM = 'no_path: local_minimum'          # greedy only
++GOAL_OUTSIDE = 'no_path: goal_outside_workspace'
++
++
++@dataclass
++class PlanResult:
++    path_found: bool
++    waypoints: np.ndarray                         # (N, 3) world points after the start, ending at g when found
++    reason: Optional[str] = None
++    goal: Optional[np.ndarray] = None
++    pre_goal: Optional[np.ndarray] = None         # g_pre actually used (after a blocked-goal shift)
++    approach_index: Optional[int] = None          # waypoints[approach_index] is g_pre; from there on the straight approach
++    escape_used: bool = False
++    min_clearance: float = float('inf')           # over the planned part (start -> g_pre)
++    max_cost: float = 0.0
++    length: float = 0.0
++    plan_time_s: float = 0.0
++    n_expanded: int = 0
++    raw_voxel_path: Optional[np.ndarray] = field(default=None, repr=False)
++
++    def log(self) -> dict:
++        return {'path_found': self.path_found, 'reason': self.reason, 'n_waypoints': int(len(self.waypoints)),
++                'min_clearance': None if not np.isfinite(self.min_clearance) else round(float(self.min_clearance), 4),
++                'max_cost': round(float(self.max_cost), 4), 'length': round(float(self.length), 4),
++                'plan_time_s': round(self.plan_time_s, 4), 'n_expanded': self.n_expanded,
++                'escape_used': self.escape_used}
++
++
++_OFFSETS = np.array([o for o in itertools.product((-1, 0, 1), repeat=3) if o != (0, 0, 0)], dtype=int)
++
++
++class PathPlanner:
++    def __init__(self, cfg: Optional[AvoidanceConfig] = None):
++        self.cfg = cfg or AvoidanceConfig()
++
++    # ---- public ------------------------------------------------------------------------------------------------
++    def plan(self, start, goal, amap: AvoidanceMap, *, approach_dir=(0.0, 0.0, 1.0),
++             approach_dist: Optional[float] = None) -> PlanResult:
++        t0 = time.perf_counter()
++        cfg = self.cfg
++        start = np.asarray(start, dtype=float)
++        goal = np.asarray(goal, dtype=float)
++        a_dir = np.asarray(approach_dir, dtype=float)
++        a_dir = a_dir / (np.linalg.norm(a_dir) or 1.0)
++        a_dist = cfg.approach_dist if approach_dist is None else float(approach_dist)
++        g_pre = goal + a_dist * a_dir
++
++        def fail(reason, **kw):
++            return PlanResult(False, np.empty((0, 3)), reason=reason, goal=goal, pre_goal=g_pre,
++                              plan_time_s=time.perf_counter() - t0, **kw)
++
++        if not amap.in_bounds(g_pre):
++            return fail(GOAL_OUTSIDE)
++        s_vox = amap.clamp_voxel(amap.world_to_voxel(start))   # a start above the box plans from its edge
++        g_vox = amap.world_to_voxel(g_pre)
++        if amap.blocked[tuple(g_vox)]:
++            g_vox = self._nearest_free(amap, g_pre, cfg.goal_tolerance)
++            if g_vox is None:
++                return fail(GOAL_BLOCKED)
++            g_pre = amap.voxel_to_world(g_vox)
++
++        escape = None
++        if amap.blocked[tuple(s_vox)]:
++            escape = self._escape_region(amap, s_vox, cfg.escape_dist)
++
++        if cfg.planner == 'greedy':
++            vpath, n_exp, reason = self._greedy(amap, s_vox, g_vox, g_pre, escape)
++        else:
++            vpath, n_exp, reason = self._astar(amap, s_vox, g_vox, escape)
++        if vpath is None:
++            if reason is None:
++                reason = START_BLOCKED if escape is not None else DISCONNECTED
++            return fail(reason, n_expanded=n_exp, escape_used=escape is not None)
++
++        pts = amap.voxel_to_world(vpath)
++        pts[-1] = g_pre                                     # exact pre-goal, not the voxel centre
++        # Leading voxels inside the escape region are kept as planned (a straight shortcut from a blocked voxel
++        # would be rejected anyway); the rest, from the first free voxel on, is shortcut-smoothed.
++        n_escape = 0
++        if escape is not None:
++            in_esc = escape[tuple(vpath.T)] & amap.blocked[tuple(vpath.T)]
++            n_escape = int(np.argmin(in_esc)) if not in_esc.all() else len(vpath)
++        pts = np.vstack([start, pts])
++        free = self._shortcut(amap, pts[n_escape + 1:] if n_escape else pts)
++        smooth = np.vstack([pts[:n_escape + 1], free]) if n_escape else free
++        planned = self._resample(smooth, cfg.waypoint_spacing)
++        approach = self._resample(np.vstack([g_pre, goal]), cfg.waypoint_spacing)[1:]
++        waypoints = np.vstack([planned[1:], approach])
++        dense = self._resample(free, float(amap.voxel_size.min()) / 2) if len(free) else np.empty((0, 3))
++        clear = amap.clearance(dense) if len(dense) else np.array([np.inf])
++        cost = amap.A(dense) if len(dense) else np.array([0.0])
++        return PlanResult(True, waypoints, goal=goal, pre_goal=g_pre, approach_index=max(len(planned) - 2, 0),
++                          escape_used=escape is not None, min_clearance=float(np.min(clear)),
++                          max_cost=float(np.max(cost)), length=self._arc(np.vstack([start, waypoints])),
++                          plan_time_s=time.perf_counter() - t0, n_expanded=n_exp, raw_voxel_path=vpath)
++
++    # ---- goal / start handling -----------------------------------------------------------------------------------
++    @staticmethod
++    def _nearest_free(amap: AvoidanceMap, p, radius: float) -> Optional[np.ndarray]:
++        c = amap.world_to_voxel(p)
++        r = np.ceil(radius / amap.voxel_size).astype(int)
++        lo = np.maximum(c - r, 0)
++        hi = np.minimum(c + r + 1, np.asarray(amap.shape))
++        sub = amap.blocked[lo[0]:hi[0], lo[1]:hi[1], lo[2]:hi[2]]
++        free = np.argwhere(~sub) + lo
++        if len(free) == 0:
++            return None
++        d = np.linalg.norm(amap.voxel_to_world(free) - p, axis=1)
++        ok = d <= radius
++        if not ok.any():
++            return None
++        return free[ok][np.argmin(d[ok])]
++
++    @staticmethod
++    def _escape_region(amap: AvoidanceMap, s_vox, radius: float) -> np.ndarray:
++        """Blocked voxels within ``radius`` of the start that are connected to it; occupied voxels and the floor are
++        excluded unless the start itself lies in them."""
++        cand = amap.blocked.copy()
++        if not amap.occupancy[tuple(s_vox)]:
++            cand &= ~amap.occupancy
++        if not amap.floor[tuple(s_vox)]:
++            cand &= ~amap.floor
++        r = np.ceil(radius / amap.voxel_size).astype(int)
++        lo = np.maximum(s_vox - r, 0)
++        hi = np.minimum(s_vox + r + 1, np.asarray(amap.shape))
++        sl = tuple(slice(a, b) for a, b in zip(lo, hi))
++        sub = cand[sl]
++        ii, jj, kk = np.meshgrid(*(np.arange(a, b) for a, b in zip(lo, hi)), indexing='ij')
++        d = np.linalg.norm((np.stack([ii, jj, kk], -1) - s_vox) * amap.voxel_size, axis=-1)
++        sub = sub & (d <= radius)
++        out = np.zeros(amap.shape, dtype=bool)
++        if not sub[tuple(s_vox - lo)]:
++            out[tuple(s_vox)] = True
++            return out
++        lab, _ = cc_label(sub, structure=np.ones((3, 3, 3)))
++        out[sl] = lab == lab[tuple(s_vox - lo)]
++        return out
++
++    # ---- search ----------------------------------------------------------------------------------------------------
++    def _astar(self, amap: AvoidanceMap, s_vox, g_vox, escape):
++        nx, ny, nz = amap.shape
++        sx, sy, sz = (float(v) for v in amap.voxel_size)
++        # Hot loop on plain Python lists / bytearrays: NumPy scalar indexing is several times slower per access.
++        blocked = amap.blocked.ravel().tolist()
++        cost = amap.cost.ravel().tolist()
++        esc = escape.ravel().tolist() if escape is not None else None
++        w = float(self.cfg.w_avoid)
++        pen = float(self.cfg.escape_penalty)
++        strides = (ny * nz, nz, 1)
++        offs = [(int(o[0]), int(o[1]), int(o[2]),
++                 int(o[0] * strides[0] + o[1] * strides[1] + o[2]),
++                 math.sqrt((o[0] * sx) ** 2 + (o[1] * sy) ** 2 + (o[2] * sz) ** 2)) for o in _OFFSETS]
++        gx, gy, gz = (int(v) for v in g_vox)
++        start = int(np.ravel_multi_index(tuple(s_vox), amap.shape))
++        goal = int(np.ravel_multi_index(tuple(g_vox), amap.shape))
++        sqrt = math.sqrt
++        inf = math.inf
++        n_tot = nx * ny * nz
++        g_score = [inf] * n_tot
++        parent = {start: -1}
++        closed = bytearray(n_tot)
++        g_score[start] = 0.0
++        si, sj, sk = (int(v) for v in s_vox)
++        heap = [(sqrt(((si - gx) * sx) ** 2 + ((sj - gy) * sy) ** 2 + ((sk - gz) * sz) ** 2), 0.0, start, si, sj, sk)]
++        push, pop = heapq.heappush, heapq.heappop
++        n_exp = 0
++        max_exp = self.cfg.max_expansions
++        while heap:
++            f, g, n, i, j, k = pop(heap)
++            if closed[n]:
++                continue
++            if n == goal:
++                path = []
++                while n != -1:
++                    path.append(n)
++                    n = parent[n]
++                return np.array(np.unravel_index(path[::-1], amap.shape)).T, n_exp, None
++            closed[n] = 1
++            n_exp += 1
++            if n_exp > max_exp:
++                break
++            interior = 0 < i < nx - 1 and 0 < j < ny - 1 and 0 < k < nz - 1
++            for di, dj, dk, dn, step in offs:
++                a = i + di
++                b = j + dj
++                c = k + dk
++                if not interior and (a < 0 or b < 0 or c < 0 or a >= nx or b >= ny or c >= nz):
++                    continue
++                m = n + dn
++                if closed[m]:
++                    continue
++                if blocked[m]:
++                    if esc is None or not esc[m]:
++                        continue
++                    ng = g + step * pen * (1.0 + w)
++                else:
++                    ng = g + step * (1.0 + w * cost[m])
++                if ng < g_score[m]:
++                    g_score[m] = ng
++                    parent[m] = n
++                    push(heap, (ng + sqrt(((a - gx) * sx) ** 2 + ((b - gy) * sy) ** 2 + ((c - gz) * sz) ** 2),
++                                ng, m, a, b, c))
++        return None, n_exp, None
++
++    def _greedy(self, amap: AvoidanceMap, s_vox, g_vox, g_pre, escape):
++        """VoxPoser-style descent: step to the 26-neighbour with the lowest w_aff*|v-g| + w_avoid*A(v)."""
++        cfg = self.cfg
++        cur = np.asarray(s_vox, dtype=int)
++        path = [cur.copy()]
++        visited = {tuple(cur)}
++        shape = np.asarray(amap.shape)
++        g_ctr = amap.voxel_to_world(g_vox)   # the goal voxel's centre: a unique minimum (g_pre may tie two voxels)
++
++        def C(v):
++            return cfg.w_aff * np.linalg.norm(amap.voxel_to_world(v) - g_ctr) + cfg.w_avoid * amap.cost[tuple(v)]
++
++        for n in range(cfg.greedy_max_steps):
++            if np.array_equal(cur, g_vox):
++                return np.array(path), n, None
++            best, best_c = None, C(cur)
++            for o in _OFFSETS:
++                v = cur + o
++                if np.any(v < 0) or np.any(v >= shape) or tuple(v) in visited:
++                    continue
++                if amap.blocked[tuple(v)] and not (escape is not None and escape[tuple(v)]):
++                    continue
++                c = C(v)
++                if c < best_c:
++                    best, best_c = v, c
++            if best is None:
++                return None, n, LOCAL_MINIMUM
++            cur = best
++            visited.add(tuple(cur))
++            path.append(cur.copy())
++        return None, cfg.greedy_max_steps, LOCAL_MINIMUM
++
++    # ---- post-processing -------------------------------------------------------------------------------------------
++    @staticmethod
++    def _arc(pts: np.ndarray) -> float:
++        return float(np.linalg.norm(np.diff(pts, axis=0), axis=1).sum()) if len(pts) > 1 else 0.0
++
++    @staticmethod
++    def _traversed(amap: AvoidanceMap, a, b) -> np.ndarray:
++        """One point inside every voxel the segment a-b passes through (exact: the midpoints between consecutive
++        crossings of voxel boundary planes), plus both end points."""
++        a, b = np.asarray(a, dtype=float), np.asarray(b, dtype=float)
++        d = b - a
++        ts = [np.array([0.0, 1.0])]
++        for ax in range(3):
++            if abs(d[ax]) < 1e-12:
++                continue
++            ga = (a[ax] - amap.origin[ax]) / amap.voxel_size[ax]
++            gb = (b[ax] - amap.origin[ax]) / amap.voxel_size[ax]
++            planes = np.arange(np.ceil(min(ga, gb)), np.floor(max(ga, gb)) + 1)
++            ts.append((planes - ga) / (gb - ga))
++        t = np.unique(np.clip(np.concatenate(ts), 0, 1))
++        mids = np.concatenate([[0.0], 0.5 * (t[:-1] + t[1:]), [1.0]])
++        return a + mids[:, None] * d
++
++    @classmethod
++    def _segment_ok(cls, amap: AvoidanceMap, a, b, max_cost: float) -> bool:
++        s = cls._traversed(amap, a, b)
++        return not np.any(amap.is_blocked(s)) and float(np.max(amap.A(s))) <= max_cost + 1e-9
++
++    def _shortcut(self, amap: AvoidanceMap, pts: np.ndarray) -> np.ndarray:
++        """Greedy shortcut: from each kept point jump to the farthest later point whose straight segment is free and
++        never costlier than the stretch of path it replaces (keeps the clearance preference). The first point may be
++        the exact start just outside its voxel; it is kept as is."""
++        if len(pts) <= 2:
++            return pts
++        vertex_cost = amap.A(pts)
++        out = [pts[0]]
++        i = 0
++        while i < len(pts) - 1:
++            j = len(pts) - 1
++            while j > i + 1:
++                if self._segment_ok(amap, pts[i], pts[j], float(vertex_cost[i:j + 1].max())):
++                    break
++                j -= 1
++            out.append(pts[j])
++            i = j
++        return np.array(out)
++
++    @staticmethod
++    def _resample(pts: np.ndarray, spacing: float) -> np.ndarray:
++        """Insert points so no segment is longer than ``spacing``; every corner is kept."""
++        out = [pts[0]]
++        for a, b in zip(pts[:-1], pts[1:]):
++            n = max(1, int(np.ceil(np.linalg.norm(b - a) / spacing)))
++            out.extend(a + (b - a) * t for t in np.arange(1, n + 1) / n)
++        return np.array(out)
+diff --git a/src/spark_bench/libero_pro/avoidance/prompt.py b/src/spark_bench/libero_pro/avoidance/prompt.py
+new file mode 100644
+index 0000000..1746e66
+--- /dev/null
++++ b/src/spark_bench/libero_pro/avoidance/prompt.py
+@@ -0,0 +1,26 @@
++"""Planner prompt note for the avoidance slots (spec section 5). Appended to the system prompt only when the runner
++sets SPARK_AVOIDANCE_PROMPT=1 (cfg.avoidance with cfg.avoidance_prompt); otherwise the prompt is unchanged."""
++from __future__ import annotations
++
++import os
++
++AVOIDANCE_NOTE = """
++COLLISION AVOIDANCE: the robot plans a collision-free path to every move_to_keypoint and grasp_se3 target through a
++3D map of the scene built from depth, so do not add extra waypoints or high detours to go around objects.
++Optional parameters of move_to_keypoint and grasp_se3 (leave them out unless a step needs extra care):
++  avoid: "all" (default) | "none" | [label, ...]  - which detected objects the path keeps clear of; "none" moves in a
++         straight line
++  margin: float, metres (default 0.04)  - extra clearance from obstacles; use 0.06-0.08 near fragile, tall or
++          tippable objects (a wine bottle, a stacked bowl)
++  path: "planned" (default) | "direct"  - "direct" moves in a straight line
++Contact skills (push_object, open_drawer, pull, turn_knob, rotate, screw, wipe) always move directly.
++"""
++
++
++def enabled() -> bool:
++    return os.environ.get('SPARK_AVOIDANCE_PROMPT', '').strip() == '1'
++
++
++def with_avoidance_note(system_prompt: str) -> str:
++    """The system prompt with the avoidance note appended when enabled; unchanged otherwise."""
++    return system_prompt.rstrip('\n') + '\n' + AVOIDANCE_NOTE if enabled() else system_prompt
+diff --git a/src/spark_bench/libero_pro/avoidance/viz.py b/src/spark_bench/libero_pro/avoidance/viz.py
+new file mode 100644
+index 0000000..df2be8a
+--- /dev/null
++++ b/src/spark_bench/libero_pro/avoidance/viz.py
+@@ -0,0 +1,96 @@
++"""Debug output for the avoidance map (spec section 8): a 4-panel figure and a per-node .npz log.
++
++Panels: 3D occupied voxels + obstacle points + path + start/goal; top-down (x-y) max cost with blocked
++outline; front (x-z) and side (y-z) max cost. Use it to tune the table removal, the self-filter and target removal.
++"""
++from __future__ import annotations
++
++import json
++from pathlib import Path
++from typing import Optional
++
++import numpy as np
++
++from spark_bench.libero_pro.avoidance.map_builder import AvoidanceMap
++
++__all__ = ['plot_avoidance', 'save_node_log']
++
++
++def _extent(amap: AvoidanceMap, a: int, b: int):
++    lo, hi = amap.origin, amap.bounds_max
++    return [lo[a], hi[a], lo[b], hi[b]]
++
++
++def plot_avoidance(amap: AvoidanceMap, path: Optional[np.ndarray] = None, *, start=None, goal=None,
++                   points: Optional[np.ndarray] = None, title: str = '', out: Optional[str] = None,
++                   max_voxels: int = 6000, max_points: int = 8000):
++    """Render the map (and optionally a path, the raw obstacle points, start and goal). Returns the figure."""
++    import matplotlib
++    if out is not None:
++        matplotlib.use('Agg')
++    import matplotlib.pyplot as plt
++
++    rng = np.random.default_rng(0)
++    fig = plt.figure(figsize=(14, 10))
++    ax3 = fig.add_subplot(2, 2, 1, projection='3d')
++    occ = np.argwhere(amap.occupancy)
++    if len(occ) > max_voxels:
++        occ = occ[rng.choice(len(occ), max_voxels, replace=False)]
++    if len(occ):
++        c = amap.voxel_to_world(occ)
++        ax3.scatter(c[:, 0], c[:, 1], c[:, 2], s=2, c='0.45', alpha=0.5, label='occupied')
++    if points is not None and len(points):
++        p = points if len(points) <= max_points else points[rng.choice(len(points), max_points, replace=False)]
++        ax3.scatter(p[:, 0], p[:, 1], p[:, 2], s=0.5, c='tab:orange', alpha=0.3, label='obstacle points')
++
++    def draw_path(ax, a, b):
++        if path is not None and len(path):
++            full = path if start is None else np.vstack([start, path])
++            ax.plot(full[:, a], full[:, b], '-', c='tab:blue', lw=2)
++            ax.plot(full[:, a], full[:, b], '.', c='tab:blue', ms=4)
++        if start is not None:
++            ax.plot(start[a], start[b], 'o', c='tab:green', ms=8)
++        if goal is not None:
++            ax.plot(goal[a], goal[b], '*', c='tab:red', ms=12)
++
++    if path is not None and len(path):
++        full = path if start is None else np.vstack([start, path])
++        ax3.plot(full[:, 0], full[:, 1], full[:, 2], '-o', c='tab:blue', ms=2, lw=2, label='path')
++    if start is not None:
++        ax3.scatter(*start, c='tab:green', s=60, label='start')
++    if goal is not None:
++        ax3.scatter(*goal, c='tab:red', marker='*', s=150, label='goal')
++    lo, hi = amap.origin, amap.bounds_max
++    ax3.set_xlim(lo[0], hi[0]); ax3.set_ylim(lo[1], hi[1]); ax3.set_zlim(lo[2], hi[2])
++    ax3.set_xlabel('x'); ax3.set_ylabel('y'); ax3.set_zlabel('z')
++    ax3.legend(loc='upper left', fontsize=7)
++
++    # Cost shown with blocked voxels at 1.5 so the hard band stands out above the soft band (max 1).
++    show = np.where(amap.blocked & ~amap.floor, 1.5, amap.cost)
++    for k, (axis, a, b, name) in enumerate([(2, 0, 1, 'top-down x-y'), (1, 0, 2, 'front x-z'),
++                                             (0, 1, 2, 'side y-z')]):
++        ax = fig.add_subplot(2, 2, k + 2)
++        img = show.max(axis=axis)
++        im = ax.imshow(img.T, origin='lower', extent=_extent(amap, a, b), aspect='auto', cmap='magma', vmin=0,
++                       vmax=1.5)
++        draw_path(ax, a, b)
++        ax.set_title(f'{name}: max cost (1.5 = blocked)')
++        ax.set_xlabel('xyz'[a]); ax.set_ylabel('xyz'[b])
++    fig.colorbar(im, ax=fig.axes[1:], shrink=0.6)
++    if title:
++        fig.suptitle(title)
++    if out is not None:
++        Path(out).parent.mkdir(parents=True, exist_ok=True)
++        fig.savefig(out, dpi=110, bbox_inches='tight')
++        plt.close(fig)
++    return fig
++
++
++def save_node_log(out: str, amap: AvoidanceMap, result=None, **extra) -> None:
++    """Per-node record: occupancy, cost and blocked grids (compressed), path, and the plan summary as JSON."""
++    Path(out).parent.mkdir(parents=True, exist_ok=True)
++    info = {'map': amap.summary(), **({'plan': result.log()} if result is not None else {}), **extra}
++    np.savez_compressed(out, occupancy=amap.occupancy, cost=amap.cost.astype(np.float16), blocked=amap.blocked,
++                        origin=amap.origin, voxel_size=amap.voxel_size,
++                        waypoints=result.waypoints if result is not None else np.empty((0, 3)),
++                        info=json.dumps(info, default=str))
 diff --git a/src/spark_bench/libero_pro/conditions.py b/src/spark_bench/libero_pro/conditions.py
 index 328c02e..c375746 100644
 --- a/src/spark_bench/libero_pro/conditions.py
@@ -360,10 +1632,54 @@ index 328c02e..c375746 100644
          ee[2] += LIFT_M
          self._move_to(ee, True, steps=100, tol=0.02)
 diff --git a/src/spark_bench/libero_pro/executor.py b/src/spark_bench/libero_pro/executor.py
-index 1cf386f..18048bc 100644
+index 1cf386f..56922d5 100644
 --- a/src/spark_bench/libero_pro/executor.py
 +++ b/src/spark_bench/libero_pro/executor.py
-@@ -152,6 +152,7 @@ class LiberoExecutor(BindingMixin, GraspCloseMixin, TreeMixin):
+@@ -16,6 +16,7 @@ import mujoco
+ import numpy as np
+ 
+ from spark_core import skillset
++from spark_bench.libero_pro.avoidance.path_planner import GOAL_OUTSIDE
+ from spark_bench.libero_pro.binding import BindingMixin, action_uses_keypoint
+ from spark_bench.libero_pro.conditions import TreeMixin
+ from spark_bench.libero_pro.grasp_close import GraspCloseMixin
+@@ -44,6 +45,11 @@ __all__ = ['LiberoExecutor', 'execute_on_libero']
+ SCENE_DIFF_FRESHNESS_S = 0.05
+ 
+ 
++class TransitAborted(Exception):
++    """A planned free-space move found no path (cfg.avoidance): the step stops here and the runner's recovery takes
++    over (executor.abort / trial_meta['scene_abort'] are set before this is raised)."""
++
++
+ def _flatten_tree(tree: Any) -> list[dict]:
+     """Depth-first flatten of a BT score into its leaf primitives.
+ 
+@@ -108,7 +114,9 @@ class LiberoExecutor(BindingMixin, GraspCloseMixin, TreeMixin):
+                  cam_w: int = 640, cam_h: int = 480,
+                  instruction: str = '',
+                  prompts_for_refresh: Optional[list] = None,
+-                 trial_meta: Optional[dict] = None):
++                 trial_meta: Optional[dict] = None,
++                 wrist_depth: Optional[np.ndarray] = None,
++                 wrist_cam=None):
+         self.env = env
+         self.cfg = cfg
+         self.det_map = det_map
+@@ -120,6 +128,12 @@ class LiberoExecutor(BindingMixin, GraspCloseMixin, TreeMixin):
+         self.cam_fovy = cam_fovy
+         self.cam_w = cam_w
+         self.cam_h = cam_h
++        # Wrist frame of the same perception call (cfg.avoidance builds its map from both views).
++        self.wrist_depth = wrist_depth
++        self.wrist_cam = wrist_cam
++        self._avoid = None              # avoidance.executor_hook.AvoidanceContext, built on the first planned move
++        self._cur_params: dict = {}     # params of the plan step being executed (avoid / margin / path slots)
++        self._cur_step: Optional[int] = None
+         self.instruction = instruction
+         # Prompts the freshness gate re-detects with between primitives (no-op when empty).
+         self.prompts_for_refresh = list(prompts_for_refresh or [])
+@@ -152,6 +166,7 @@ class LiberoExecutor(BindingMixin, GraspCloseMixin, TreeMixin):
          # Set when the scene diff routes execution to the runner's recovery loop; run() stops then.
          self.abort: Optional[dict] = None
          self._finger_addrs: Optional[list[int]] = None
@@ -371,7 +1687,53 @@ index 1cf386f..18048bc 100644
          self._sticky_flags: dict[str, str] = {}
          # Same-source displacement reference: the agentview-only centroid each label was bound at.
          # Re-detections are agentview-only while the plan binding may be wrist-fused, and the cameras
-@@ -270,6 +271,10 @@ class LiberoExecutor(BindingMixin, GraspCloseMixin, TreeMixin):
+@@ -195,6 +210,45 @@ class LiberoExecutor(BindingMixin, GraspCloseMixin, TreeMixin):
+                    self.arm_actuator_ids, self.gripper_actuator_ids,
+                    q_target, gripper_open, steps=steps, kp=kp, kd=kd)
+ 
++    def _transit(self, target, gripper_open, steps: int = 200, *, label: Optional[str] = None,
++                 monitored: bool = False, **kw) -> float:
++        """Free-space move to the hover point of a pick or place.
++
++        cfg.avoidance off (default), or the step says ``path: direct`` / ``avoid: none``: exactly the move the
++        primitive made before (``_move_to_monitored`` when ``monitored``, else ``_move_to``). On: a path through
++        the avoidance map, tracked waypoint by waypoint with the same controller, the last segment being the
++        original move to ``target`` (so scene-diff monitoring and its retarget still act on the final segment).
++        No path: abort to recovery (TransitAborted), or the direct move under cfg.avoidance_on_fail='direct'.
++        """
++        def direct():
++            if monitored:
++                return self._move_to_monitored(label or '', target, gripper_open, steps=steps)
++            return self._move_to(target, gripper_open, steps=steps, **kw)
++
++        if not getattr(self.cfg, 'avoidance', False):
++            return direct()
++        if self._avoid is None:
++            from spark_bench.libero_pro.avoidance.executor_hook import AvoidanceContext
++            self._avoid = AvoidanceContext(self)
++        res = self._avoid.plan(target, label, self._cur_params or {})
++        if res is None:
++            return direct()
++        if not res.path_found:
++            # Outside the mapped box the map knows nothing, so it is no reason to abort (the move stays direct).
++            if res.reason == GOAL_OUTSIDE or getattr(self.cfg, 'avoidance_on_fail', 'recover') == 'direct':
++                return direct()
++            self.abort = {'reason': 'no_path', 'detail': res.reason, 'label': label, 'context': 'transit',
++                          't': time.time()}
++            self.trial_meta['scene_abort'] = self.abort
++            raise TransitAborted(res.reason)
++        wps = np.asarray(res.waypoints, dtype=float)
++        tgt = np.asarray(target, dtype=float)
++        wps = [w for w in wps if np.linalg.norm(w - tgt) > 1e-4]   # the final segment is the original move
++        wp_steps = int(getattr(self.cfg, 'avoidance_waypoint_steps', 60))
++        for w in wps:
++            self._move_to(w, gripper_open, steps=wp_steps, tol=0.015)   # pass-through: no need to settle
++        return direct()
++
+     def _gripper(self, open_gripper, steps=60) -> None:
+         gripper_action(self.env, open_gripper, steps=steps)
+ 
+@@ -270,8 +324,13 @@ class LiberoExecutor(BindingMixin, GraspCloseMixin, TreeMixin):
          atype = act.get('type')
          params = act.get('params', {}) or {}
          self._maybe_refresh_perception(act)
@@ -381,7 +1743,39 @@ index 1cf386f..18048bc 100644
 +            capture_pre_place_snapshot(self)
          if not self._pre_primitive_gate(act_idx, act):
              return False
++        self._cur_params, self._cur_step = params, act_idx
          if self.cfg.verbose:
+             ee = self._ee()
+             print(f"[Exec {act_idx}] {atype} params={params} "
+@@ -288,6 +347,8 @@ class LiberoExecutor(BindingMixin, GraspCloseMixin, TreeMixin):
+         try:
+             if handler is not None:
+                 handler(self, params)
++        except TransitAborted:   # cfg.avoidance: no path; abort is set, the runner's recovery takes over
++            pass
+         finally:   # one record per executed step, also when the episode clock ends inside it
+             ev.update(t1=time.time(), step1=sim_step(getattr(self, 'env', None)),
+                       ok=self.abort is None and not getattr(self, 'pick_failed', None))
+@@ -332,7 +393,8 @@ def execute_on_libero(env, score: dict, det_map: dict, cfg, *,
+                       cam_w: int = 640, cam_h: int = 480,
+                       instruction: str = '',
+                       prompts_for_refresh: Optional[list] = None,
+-                      trial_meta: Optional[dict] = None) -> None:
++                      trial_meta: Optional[dict] = None,
++                      wrist_depth=None, wrist_cam=None) -> None:
+     """
+     Build a ``LiberoExecutor`` and run ``score`` against ``env``.
+ 
+@@ -343,7 +405,8 @@ def execute_on_libero(env, score: dict, det_map: dict, cfg, *,
+     executor = LiberoExecutor(env, cfg, det_map, sam3=sam3, depth=depth,
+                               cam_pos=cam_pos, cam_mat=cam_mat, cam_fovy=cam_fovy,
+                               cam_w=cam_w, cam_h=cam_h, instruction=instruction,
+-                              prompts_for_refresh=prompts_for_refresh, trial_meta=trial_meta)
++                              prompts_for_refresh=prompts_for_refresh, trial_meta=trial_meta,
++                              wrist_depth=wrist_depth, wrist_cam=wrist_cam)
+     if executor._invalid:
+         return
+     executor.run(score)
 diff --git a/src/spark_bench/libero_pro/perception/adaptive_verify.py b/src/spark_bench/libero_pro/perception/adaptive_verify.py
 new file mode 100644
 index 0000000..00970dc
@@ -878,10 +2272,20 @@ index 0000000..00970dc
 +        unknown_policy=unknown_policy, obs_trace=trace, **base_kw,
 +    )
 diff --git a/src/spark_bench/libero_pro/perception/detect.py b/src/spark_bench/libero_pro/perception/detect.py
-index 0e0a5cb..c019b1f 100644
+index 0e0a5cb..b02ef58 100644
 --- a/src/spark_bench/libero_pro/perception/detect.py
 +++ b/src/spark_bench/libero_pro/perception/detect.py
-@@ -153,7 +153,7 @@ def _is_landmark_prompt(p: str) -> bool:
+@@ -49,6 +49,9 @@ class DetectionResult:
+     cam: CameraParams
+     det_map: dict[str, Any] = field(default_factory=dict)
+     dets: list = field(default_factory=list)
++    # Wrist frame of the same call (read by the avoidance map, cfg.avoidance); None when there is none.
++    wrist_depth: Optional[np.ndarray] = None
++    wrist_cam: Optional[CameraParams] = None
+ 
+ 
+ def get_camera_params(env, cam_name: str = 'agentview') -> CameraParams:
+@@ -153,7 +156,7 @@ def _is_landmark_prompt(p: str) -> bool:
  PICK_INSTANCE_FLOOR = 0.05
  
  
@@ -890,7 +2294,7 @@ index 0e0a5cb..c019b1f 100644
      """
      One location for all the phrases of one object: the place where the agentview and the wrist view together
      score the object highest (best agentview score plus best wrist score within ``tol_m``). Each view alone puts
-@@ -173,6 +173,8 @@ def bind_across_views(dets_a: list, dets_w: list, phrases: list[str], tol_m: flo
+@@ -173,6 +176,8 @@ def bind_across_views(dets_a: list, dets_w: list, phrases: list[str], tol_m: flo
          return max(ds, key=lambda d: float(d.confidence)) if ds else None
  
      def score(p):
@@ -899,7 +2303,7 @@ index 0e0a5cb..c019b1f 100644
          return sum(float(best(near(ds, p)).confidence) for ds in (a, w) if near(ds, p))
  
      if not a and not w:
-@@ -200,7 +202,8 @@ def bind_across_views(dets_a: list, dets_w: list, phrases: list[str], tol_m: flo
+@@ -200,7 +205,8 @@ def bind_across_views(dets_a: list, dets_w: list, phrases: list[str], tol_m: flo
  
  def detect_scene(env, sam3, prompts: list[str], obs: dict, cfg,
                    cam: Optional[CameraParams] = None,
@@ -909,7 +2313,7 @@ index 0e0a5cb..c019b1f 100644
      """
      Render + detect from agentview, optionally merge with wrist camera.
  
-@@ -239,7 +242,8 @@ def detect_scene(env, sam3, prompts: list[str], obs: dict, cfg,
+@@ -239,13 +245,15 @@ def detect_scene(env, sam3, prompts: list[str], obs: dict, cfg,
                         or (has_compound and not _is_landmark_prompt(p))}
      log.debug("multi-instance has_compound=%s engaged=%s prompts=%s", has_compound, sorted(multi_instance), prompts)
      groups = [] if has_compound else [g for g in ([p for p in grp if p in prompts] for grp in pick_groups or []) if g]
@@ -919,7 +2323,22 @@ index 0e0a5cb..c019b1f 100644
      rest = [p for p in prompts if p not in grouped]
      dets = _detect_one_cam(sam3, rgb, depth, rest, cam,
                              cfg.cam_width, cfg.cam_height, multi_instance) if rest else []
-@@ -268,6 +272,8 @@ def detect_scene(env, sam3, prompts: list[str], obs: dict, cfg,
+     pick_a = _detect_one_cam(sam3, rgb, depth, sorted(grouped), cam, cfg.cam_width, cfg.cam_height,
+                              grouped, secondary_score=PICK_INSTANCE_FLOOR) if grouped else []
+     pick_w: list = []
++    wrist_depth_keep, wrist_cam_keep = None, None
+ 
+     # Optional wrist camera fusion.
+     wrist_depth_raw = obs.get('robot0_eye_in_hand_depth')
+@@ -256,6 +264,7 @@ def detect_scene(env, sam3, prompts: list[str], obs: dict, cfg,
+             cam_w_id = env.sim.model.camera_name2id('robot0_eye_in_hand')
+             if cam_w_id >= 0:
+                 wrist_cam = get_camera_params(env, 'robot0_eye_in_hand')
++                wrist_depth_keep, wrist_cam_keep = wrist_depth, wrist_cam
+                 dets_w = _detect_one_cam(
+                     sam3, wrist_rgb_disp, wrist_depth, rest, wrist_cam,
+                     cfg.cam_width, cfg.cam_height, multi_instance) if rest else []
+@@ -268,11 +277,14 @@ def detect_scene(env, sam3, prompts: list[str], obs: dict, cfg,
                                               secondary_score=PICK_INSTANCE_FLOOR)
      for g in groups:
          dets += bind_across_views(pick_a, pick_w, g)
@@ -928,6 +2347,13 @@ index 0e0a5cb..c019b1f 100644
  
      tag_widths(dets, depth, cam, cfg)
      det_map = _build_det_map(dets, cfg)
+     return DetectionResult(rgb=rgb, depth=depth, wrist_rgb=wrist_rgb_disp,
+-                             cam=cam, det_map=det_map, dets=dets)
++                             cam=cam, det_map=det_map, dets=dets,
++                             wrist_depth=wrist_depth_keep, wrist_cam=wrist_cam_keep)
+ 
+ 
+ def tag_widths(dets: list, depth, cam, cfg) -> None:
 diff --git a/src/spark_bench/libero_pro/perception/prompts.py b/src/spark_bench/libero_pro/perception/prompts.py
 index 52fdce3..cf86530 100644
 --- a/src/spark_bench/libero_pro/perception/prompts.py
@@ -2530,8 +3956,37 @@ index 0000000..dd9dc1f
 +    )
 +    res.metrics.update(info)
 +    return res
+diff --git a/src/spark_bench/libero_pro/planning/llm.py b/src/spark_bench/libero_pro/planning/llm.py
+index 59a2018..c6cbdeb 100644
+--- a/src/spark_bench/libero_pro/planning/llm.py
++++ b/src/spark_bench/libero_pro/planning/llm.py
+@@ -90,6 +90,16 @@ def _hint_instruction(instruction: str, pick_hint: str, place_hint: str, det_map
+     return hint, has_compound
+ 
+ 
++def _add_avoidance_note(planner) -> None:
++    """cfg.avoidance (SPARK_AVOIDANCE_PROMPT=1): the system prompt also documents the avoid / margin / path slots.
++    Without it nothing changes."""
++    from spark_bench.libero_pro.avoidance import prompt as avoidance_prompt
++    if not avoidance_prompt.enabled():
++        return
++    build = planner._build_system_prompt
++    planner._build_system_prompt = lambda: avoidance_prompt.with_avoidance_note(build())
++
++
+ def plan_llm(instruction: str, labels: list, pick_hint: str = '', place_hint: str = '',
+              det_map: Optional[dict] = None, rgb_image=None, no_bddl_hints: bool = False,
+              picks: Optional[list] = None, places: Optional[list] = None,
+@@ -99,6 +109,7 @@ def plan_llm(instruction: str, labels: list, pick_hint: str = '', place_hint: st
+     try:
+         # The v2 prompt is written per robot; this simulator's arm is a Franka. Unset keeps the frozen prompt.
+         planner = SPARKPlanner(robot_family='franka') if os.environ.get('SPARK_PROMPT', '').strip() else SPARKPlanner()
++        _add_avoidance_note(planner)
+         hint, has_compound = _hint_instruction(instruction, pick_hint, place_hint, det_map, no_bddl_hints,
+                                                picks, places, pick_counts)
+         detection_details = []
 diff --git a/src/spark_bench/libero_pro/primitives/_common.py b/src/spark_bench/libero_pro/primitives/_common.py
-index d1bd639..60e5d2e 100644
+index d1bd639..b3706a6 100644
 --- a/src/spark_bench/libero_pro/primitives/_common.py
 +++ b/src/spark_bench/libero_pro/primitives/_common.py
 @@ -24,6 +24,8 @@ __all__ = [
@@ -2543,7 +3998,38 @@ index d1bd639..60e5d2e 100644
  ]
  
  
-@@ -131,3 +133,62 @@ def mask_points_3d(executor, det) -> Optional[np.ndarray]:
+@@ -53,6 +55,16 @@ def fuzzy_get_det(det_map: dict, label: str):
+     return best_det
+ 
+ 
++def transit(executor, target, gripper_open, steps: int = 200, *, label=None, monitored: bool = False, **kw):
++    """Free-space move to a pick / place hover point: ``executor._transit`` (planned under cfg.avoidance), or the
++    original straight move for executors without it (test doubles, other executors)."""
++    if hasattr(executor, '_transit'):
++        return executor._transit(target, gripper_open, steps=steps, label=label, monitored=monitored, **kw)
++    if monitored:
++        return executor._move_to_monitored(label or '', target, gripper_open, steps=steps)
++    return executor._move_to(target, gripper_open, steps=steps, **kw)
++
++
+ def approach_descend(executor, target: np.ndarray, *,
+                       hi: float = 0.10, mid: float = 0.02,
+                       high_steps: int = 100, mid_steps: int = 100,
+@@ -67,8 +79,11 @@ def approach_descend(executor, target: np.ndarray, *,
+     high[2] += hi
+     just = target.copy()
+     just[2] += mid
+-    for waypoint, steps in ((high, high_steps), (just, mid_steps), (target, final_steps)):
+-        executor._move_to(waypoint, True, steps=steps)
++    for i, (waypoint, steps) in enumerate(((high, high_steps), (just, mid_steps), (target, final_steps))):
++        if i == 0:   # cfg.avoidance: planned move to the high hover point
++            transit(executor, waypoint, True, steps=steps, label=getattr(executor, 'last_pick_label', None))
++        else:
++            executor._move_to(waypoint, True, steps=steps)
+         if MOTION_FIX and blocked_above(executor._ee(), waypoint):
+             return   # blocked descent: the caller's reach check sees the short hand
+ 
+@@ -131,3 +146,62 @@ def mask_points_3d(executor, det) -> Optional[np.ndarray]:
      except Exception:
          pass
      return None
@@ -2763,18 +4249,19 @@ index 0a17d14..bc70fef 100644
                        f"advance {'unchecked' if adv is None else f'{adv*1000:.0f}mm'})")
                  return
 diff --git a/src/spark_bench/libero_pro/primitives/keypoint.py b/src/spark_bench/libero_pro/primitives/keypoint.py
-index 014ab59..86af194 100644
+index 014ab59..5e02b99 100644
 --- a/src/spark_bench/libero_pro/primitives/keypoint.py
 +++ b/src/spark_bench/libero_pro/primitives/keypoint.py
-@@ -21,6 +21,7 @@ from spark_bench.libero_pro.primitives._common import (
+@@ -21,6 +21,8 @@ from spark_bench.libero_pro.primitives._common import (
      fail_pick,
      fuzzy_get_det,
      nudge_toward_base,
 +    observe_label_xy,
++    transit,
  )
  from spark_bench.libero_pro.motion import MOTION_FIX, reach_short, step_env
  from spark_bench.libero_pro.telemetry import FRANKA_OPEN_APERTURE, find_finger_qpos_addrs
-@@ -112,6 +113,13 @@ def handle(executor, params: dict) -> None:
+@@ -112,6 +114,13 @@ def handle(executor, params: dict) -> None:
      target[2] = max(target[2], 0.005)
  
      if executor.holding:
@@ -2788,7 +4275,7 @@ index 014ab59..86af194 100644
          top = (_top_surface(executor, det)
                 if ' top' in f" {(getattr(executor, 'instruction', '') or '').lower()}" else None)
          if top is not None:
-@@ -155,6 +163,128 @@ def _top_surface(executor, det) -> Optional[np.ndarray]:
+@@ -155,6 +164,128 @@ def _top_surface(executor, det) -> Optional[np.ndarray]:
      return np.array([float(sel[:, 0].mean()), float(sel[:, 1].mean()), z_hi])
  
  
@@ -2861,7 +4348,7 @@ index 014ab59..86af194 100644
 +        lift = ee.copy(); lift[2] = safe_z
 +        executor._move_to(lift, False, steps=300)
 +    above = np.array([target_xy[0], target_xy[1], safe_z])
-+    executor._move_to(above, False, steps=500)
++    transit(executor, above, False, steps=500, label=lbl)   # cfg.avoidance: planned free-space move
 +    # Pre-release centring loop: re-observe the container, nudge the EE xy so the held object (at the EE xy)
 +    # is within (radius - held_radius) of the container centre. Bounded; perception only (strict-legal).
 +    held_r = _held_radius(executor)
@@ -2917,6 +4404,45 @@ index 014ab59..86af194 100644
  def _do_place(executor, target: np.ndarray, lbl: str, flat: Optional[bool] = None) -> None:
      place_target = target.copy()
      # Remember where we intend to land the held object - the post-release
+@@ -178,7 +309,7 @@ def _do_place(executor, target: np.ndarray, lbl: str, flat: Optional[bool] = Non
+         executor._move_to(lift, False, steps=300)
+         above = place_target.copy()
+         above[2] = safe_z
+-        executor._move_to(above, False, steps=500)
++        transit(executor, above, False, steps=500, label=lbl)   # cfg.avoidance: planned free-space move
+         executor._move_to(place_target, False, steps=300)
+         return
+ 
+@@ -219,7 +350,7 @@ def _do_place(executor, target: np.ndarray, lbl: str, flat: Optional[bool] = Non
+     # caught mid-flight rather than after the descend.
+     above = place_target.copy()
+     above[2] = safe_z
+-    executor._move_to_monitored(lbl, above, False, steps=600)
++    transit(executor, above, False, steps=600, label=lbl, monitored=True)   # cfg.avoidance: planned
+     place_target = place_target + getattr(executor, 'monitor_shift', 0.0)   # a mid-flight retarget moved the hover point
+     # Step 3: descend to place
+     executor._move_to(place_target, False, steps=400)
+@@ -258,7 +389,7 @@ def _reground_pick(executor, lbl: str, target: np.ndarray):
+         return None
+     hover = np.asarray(target, float).copy()
+     hover[2] += 0.10
+-    executor._move_to(hover, True, steps=150, tol=0.02)   # a view point: no need to settle to 5 mm
++    transit(executor, hover, True, steps=150, label=lbl, tol=0.02)   # a view point: no need to settle to 5 mm
+     rec = {'label': lbl, 'fixes': []}
+     executor.trial_meta.setdefault('pick_reground', []).append(rec)
+     near, fix = np.asarray(target, float)[:2], None
+@@ -488,9 +619,8 @@ def _do_top_down_pick(executor, target: np.ndarray) -> None:
+     above[2] += 0.08
+     # Monitored approach: re-check the scene between chunks so a mid-
+     # flight displacement is caught in ~0.7 s instead of at pre-close.
+-    executor._move_to_monitored(
+-        getattr(executor, 'last_pick_label', '') or '',
+-        above, True, steps=150)
++    transit(executor, above, True, steps=150, label=getattr(executor, 'last_pick_label', '') or '',
++                      monitored=True)   # cfg.avoidance: planned free-space move
+     target = target + getattr(executor, 'monitor_shift', 0.0)   # a mid-flight retarget moved the hover point
+     residual = executor._move_to(target, True, steps=200)
+     # Settle-to-contact: the detected keypoint is
 diff --git a/src/spark_bench/libero_pro/primitives/push.py b/src/spark_bench/libero_pro/primitives/push.py
 index 76db0b8..41dadc9 100644
 --- a/src/spark_bench/libero_pro/primitives/push.py
@@ -3174,6 +4700,691 @@ index 3e25792..7beef4e 100644
      base_suite = f"libero_{cfg.suite}"
      pert_suite = get_perturbation_suite(base_suite, cfg.perturbation)
      check_upstream_libero(pert_suite)
+diff --git a/src/spark_bench/tests/test_avoidance_integration.py b/src/spark_bench/tests/test_avoidance_integration.py
+new file mode 100644
+index 0000000..362f989
+--- /dev/null
++++ b/src/spark_bench/tests/test_avoidance_integration.py
+@@ -0,0 +1,171 @@
++"""Avoidance integration (spec steps 4-7): label propagation to mask-less frames, sphere exclusion of an unmasked
++target, the planner prompt note, the replan note, and LiberoExecutor._transit dispatch. The executor tests need the
++simulator stack (mujoco, spark_core) and skip without it."""
++import os
++from types import SimpleNamespace
++
++import numpy as np
++import pytest
++
++from spark_bench.libero_pro.avoidance import AvoidanceConfig, AvoidanceMapBuilder, CameraFrame, PlanResult
++from spark_bench.libero_pro.avoidance import prompt as avoidance_prompt
++from spark_bench.tests.test_avoidance_map import (AGENT_MAT, AGENT_POS, BOUNDS_MAX, BOUNDS_MIN, FOVY, OBSTACLE,
++                                                  TARGET, WRIST_MAT, WRIST_POS, occupied_near, render)
++
++
++def _frames(wrist_masks: bool):
++    boxes = {'box': OBSTACLE, 'mug': TARGET}
++    da, ma = render(AGENT_POS, AGENT_MAT, boxes)
++    dw, mw = render(WRIST_POS, WRIST_MAT, boxes)
++    return [CameraFrame(da, AGENT_POS, AGENT_MAT, FOVY, masks=ma, name='agentview'),
++            CameraFrame(dw, WRIST_POS, WRIST_MAT, FOVY, masks=mw if wrist_masks else {}, name='wrist')]
++
++
++def _builder(**kw):
++    return AvoidanceMapBuilder(AvoidanceConfig(voxel_resolution=(60, 60, 40), mask_dilate_px=1, **kw),
++                               bounds_min=BOUNDS_MIN, bounds_max=BOUNDS_MAX)
++
++
++def test_wrist_points_inherit_agentview_labels():
++    """SPARK keeps agentview masks only: without propagation the wrist view of the target stays an obstacle."""
++    off = _builder(label_projection_depth=0.0, label_propagation_radius=0.0).fuse(_frames(wrist_masks=False))
++    proj = _builder(label_propagation_radius=0.0).fuse(_frames(wrist_masks=False))
++    on = _builder().fuse(_frames(wrist_masks=False))
++    n_off = occupied_near(off.build(target_labels=['mug']), *TARGET)
++    n_proj = occupied_near(proj.build(target_labels=['mug']), *TARGET)
++    assert n_off > 0 and n_proj < n_off                       # projection labels the hidden faces
++    assert occupied_near(on.build(target_labels=['mug']), *TARGET) == 0
++    # the obstacle keeps its own label and stays an obstacle
++    assert occupied_near(on.build(target_labels=['mug']), *OBSTACLE) > 0
++
++
++def test_unmasked_target_removed_as_sphere():
++    b = _builder().fuse([CameraFrame(f.depth, f.cam_pos, f.cam_mat, f.fovy, masks={}, name=f.name)
++                         for f in _frames(wrist_masks=False)])
++    assert not b.has_label('mug')
++    centre = 0.5 * (TARGET[0] + TARGET[1])
++    assert occupied_near(b.build(), *TARGET) > 0
++    assert occupied_near(b.build(exclude_spheres=[(centre, 0.06)]), *TARGET) == 0
++
++
++def test_prompt_note_only_when_enabled(monkeypatch):
++    base = 'SYSTEM PROMPT\n'
++    monkeypatch.delenv('SPARK_AVOIDANCE_PROMPT', raising=False)
++    assert avoidance_prompt.with_avoidance_note(base) == base
++    monkeypatch.setenv('SPARK_AVOIDANCE_PROMPT', '1')
++    out = avoidance_prompt.with_avoidance_note(base)
++    assert out.startswith('SYSTEM PROMPT') and 'avoid:' in out and 'margin:' in out and 'path:' in out
++
++
++def test_replan_instruction():
++    pytest.importorskip('mujoco')
++    pytest.importorskip('spark_core')
++    from spark_bench.fair.execution import _replan_instruction
++    on, off = SimpleNamespace(avoidance=True), SimpleNamespace(avoidance=False)
++    tm = {'scene_aborts': [{'reason': 'no_path', 'detail': 'no_path: goal_blocked', 'label': 'plate'}]}
++    assert _replan_instruction('put the bowl on the plate', tm, off) == 'put the bowl on the plate'
++    out = _replan_instruction('put the bowl on the plate', tm, on)
++    assert out.startswith('put the bowl on the plate') and 'goal_blocked' in out and "'plate'" in out
++    tm2 = {'scene_aborts': [{'reason': 'target_missing', 'label': 'plate'}]}
++    assert _replan_instruction('x', tm2, on) == 'x'
++
++
++# ---- LiberoExecutor._transit -----------------------------------------------------------------------------------
++class _FakeAvoid:
++    def __init__(self, result):
++        self.result, self.calls = result, []
++
++    def plan(self, target, label, params):
++        self.calls.append((np.asarray(target).copy(), label, dict(params)))
++        return self.result
++
++
++def _fake_executor(avoidance=True, on_fail='recover', result=None):
++    pytest.importorskip('mujoco')
++    pytest.importorskip('spark_core')
++    from spark_bench.libero_pro.executor import LiberoExecutor
++    moves = []
++    ex = SimpleNamespace(cfg=SimpleNamespace(avoidance=avoidance, avoidance_on_fail=on_fail,
++                                             avoidance_waypoint_steps=60),
++                         _avoid=_FakeAvoid(result), _cur_params={'keypoint_label': 'plate'}, trial_meta={},
++                         abort=None, moves=moves)
++    ex._move_to = lambda t, g, steps=200, **kw: moves.append(('move', np.round(t, 3).tolist(), steps, kw)) or 0.0
++    ex._move_to_monitored = lambda lbl, t, g, steps=200: moves.append(('mon', np.round(t, 3).tolist(), steps, lbl)) or 0.0
++    ex._transit = LiberoExecutor._transit.__get__(ex)
++    return ex
++
++
++def test_transit_off_is_the_original_move():
++    ex = _fake_executor(avoidance=False)
++    ex._transit(np.array([0.1, 0.2, 1.1]), False, steps=600, label='plate', monitored=True)
++    assert ex.moves == [('mon', [0.1, 0.2, 1.1], 600, 'plate')] and ex._avoid.calls == []
++    ex.moves.clear()
++    ex._transit(np.array([0.1, 0.2, 1.1]), True, steps=150, label='bowl', tol=0.02)
++    assert ex.moves == [('move', [0.1, 0.2, 1.1], 150, {'tol': 0.02})]
++
++
++def test_transit_direct_when_slot_says_so():
++    ex = _fake_executor(result=None)   # AvoidanceContext.plan returns None for path: direct / avoid: none / no map
++    ex._transit(np.array([0.1, 0.2, 1.1]), False, steps=600, label='plate', monitored=True)
++    assert ex.moves == [('mon', [0.1, 0.2, 1.1], 600, 'plate')]
++
++
++def test_transit_tracks_waypoints_then_original_final_move():
++    tgt = np.array([0.1, 0.2, 1.1])
++    wps = np.array([[0.0, 0.0, 1.15], [0.05, 0.1, 1.15], tgt])
++    ex = _fake_executor(result=PlanResult(True, wps, goal=tgt, pre_goal=tgt))
++    ex._transit(tgt, False, steps=600, label='plate', monitored=True)
++    assert [m[0] for m in ex.moves] == ['move', 'move', 'mon']
++    assert ex.moves[0][2] == 60 and ex.moves[0][3] == {'tol': 0.015}
++    assert ex.moves[-1] == ('mon', [0.1, 0.2, 1.1], 600, 'plate')
++    assert ex._avoid.calls[0][1] == 'plate' and ex._avoid.calls[0][2]['keypoint_label'] == 'plate'
++
++
++def test_transit_no_path_aborts_to_recovery():
++    ex = _fake_executor(result=PlanResult(False, np.empty((0, 3)), reason='no_path: goal_blocked'))
++    from spark_bench.libero_pro.executor import TransitAborted
++    with pytest.raises(TransitAborted):
++        ex._transit(np.array([0.1, 0.2, 1.1]), False, steps=600, label='plate')
++    assert ex.moves == []
++    assert ex.abort['reason'] == 'no_path' and ex.abort['detail'] == 'no_path: goal_blocked'
++    assert ex.trial_meta['scene_abort'] is ex.abort
++
++
++def test_transit_no_path_direct_fallback():
++    ex = _fake_executor(on_fail='direct', result=PlanResult(False, np.empty((0, 3)), reason='no_path: disconnected'))
++    ex._transit(np.array([0.1, 0.2, 1.1]), False, steps=500, label='plate')
++    assert ex.moves == [('move', [0.1, 0.2, 1.1], 500, {})] and ex.abort is None
++
++
++def test_transit_goal_outside_map_moves_directly():
++    """A hover point above the mapped box (wine rack) is no reason to abort: the map knows nothing there."""
++    ex = _fake_executor(result=PlanResult(False, np.empty((0, 3)), reason='no_path: goal_outside_workspace'))
++    ex._transit(np.array([0.1, 0.2, 1.6]), False, steps=600, label='wine rack', monitored=True)
++    assert ex.moves == [('mon', [0.1, 0.2, 1.6], 600, 'wine rack')] and ex.abort is None
++
++
++def test_primitive_transit_helper_without_executor_transit():
++    """Executors without _transit (test doubles) keep the original straight move."""
++    pytest.importorskip('mujoco')
++    pytest.importorskip('spark_core')
++    from spark_bench.libero_pro.primitives._common import transit
++    moves = []
++    ex = SimpleNamespace(_move_to=lambda t, g, steps=200, **kw: moves.append(('move', steps, kw)),
++                         _move_to_monitored=lambda lbl, t, g, steps=200: moves.append(('mon', steps, lbl)))
++    transit(ex, np.zeros(3), True, steps=150, label='bowl', tol=0.02)
++    transit(ex, np.zeros(3), False, steps=600, label='plate', monitored=True)
++    assert moves == [('move', 150, {'tol': 0.02}), ('mon', 600, 'plate')]
++
++
++def test_held_radius_ignores_dilation_and_projected_points():
++    """The dilated mask and the projected wrist labels reach table points behind the object; the held-object
++    radius uses the undilated agentview mask above the table."""
++    from spark_bench.libero_pro.avoidance.map_builder import estimate_held_radius
++    from spark_bench.tests.test_avoidance_map import TABLE_Z
++    b = AvoidanceMapBuilder(AvoidanceConfig(voxel_resolution=(60, 60, 40), mask_dilate_px=4),
++                            bounds_min=BOUNDS_MIN, bounds_max=BOUNDS_MAX, table_z=TABLE_Z).fuse(_frames(False))
++    lo, hi = np.asarray(TARGET[0]), np.asarray(TARGET[1])
++    true_r = 0.5 * np.hypot(*(hi - lo)[:2])
++    r_obj = estimate_held_radius(b.object_points('mug'))
++    r_all = estimate_held_radius(b.label_points('mug'))
++    assert abs(r_obj - true_r) < 0.01 and r_obj < r_all
+diff --git a/src/spark_bench/tests/test_avoidance_map.py b/src/spark_bench/tests/test_avoidance_map.py
+new file mode 100644
+index 0000000..8695dac
+--- /dev/null
++++ b/src/spark_bench/tests/test_avoidance_map.py
+@@ -0,0 +1,280 @@
++"""AvoidanceMapBuilder on ray-cast synthetic RGB-D frames (spec step 2): back-projection convention, table removal,
++target-mask removal, self-filter, held object, avoid slot, unknown space, cost formula, multi-camera fusion, and an
++end-to-end builder + planner run. CPU only; no simulator, no SAM3.
++
++Scene (world frame as in LIBERO: z up): table plane z = 0.90, an obstacle box and a target box on it, seen by an
++'agentview' camera in front/above looking back along -x and down, and a 'wrist' camera looking straight down.
++"""
++import numpy as np
++import pytest
++
++from spark_bench.libero_pro.avoidance import (AvoidanceConfig, AvoidanceMapBuilder, CameraFrame, PathPlanner,
++                                              backproject_depth, estimate_held_radius)
++
++TABLE_Z = 0.90
++H, W, FOVY = 120, 160, 60.0
++OBSTACLE = (np.array([-0.05, -0.05, TABLE_Z]), np.array([0.05, 0.05, TABLE_Z + 0.15]))     # 10 x 10 x 15 cm
++TARGET = (np.array([0.10, -0.03, TABLE_Z]), np.array([0.16, 0.03, TABLE_Z + 0.06]))        # 6 x 6 x 6 cm
++BOUNDS_MIN = np.array([-0.30, -0.30, TABLE_Z])
++BOUNDS_MAX = np.array([0.30, 0.30, TABLE_Z + 0.40])
++
++
++def look_at(pos, target):
++    """OpenGL camera rotation (columns: camera x right, y up, z backward, in world coordinates)."""
++    f = np.asarray(target, float) - pos
++    f /= np.linalg.norm(f)
++    up = np.array([0, 0, 1.0]) if abs(f[2]) < 0.99 else np.array([1.0, 0, 0])
++    r = np.cross(f, up); r /= np.linalg.norm(r)
++    u = np.cross(r, f)
++    return np.stack([r, u, -f], axis=1)
++
++
++AGENT_POS = np.array([0.70, 0.0, 1.45])
++AGENT_MAT = look_at(AGENT_POS, [0.0, 0.0, TABLE_Z])
++WRIST_POS = np.array([0.0, 0.0, 1.40])
++WRIST_MAT = look_at(WRIST_POS, [0.0, 0.0, TABLE_Z])
++
++
++def _ray_box(o, d, lo, hi):
++    """Slab test, vectorised over rays: entry parameter t (inf when missed)."""
++    with np.errstate(divide='ignore', invalid='ignore'):
++        t1 = (lo - o) / d
++        t2 = (hi - o) / d
++    tmin = np.nanmax(np.minimum(t1, t2), axis=-1)
++    tmax = np.nanmin(np.maximum(t1, t2), axis=-1)
++    hit = (tmax >= tmin) & (tmax > 0)
++    return np.where(hit, np.maximum(tmin, 0), np.inf)
++
++
++def render(pos, mat, boxes: dict, fovy=FOVY, h=H, w=W):
++    """Depth image (camera-z distance, the convention SPARK back-projects) and per-box hit masks."""
++    f = h / (2 * np.tan(np.deg2rad(fovy) / 2))
++    xs, ys = np.meshgrid(np.arange(w), np.arange(h))
++    rays = np.stack([(xs - w / 2) / f, -(ys - h / 2) / f, -np.ones_like(xs, float)], -1) @ mat.T
++    # with camera z component -1, the ray parameter equals the depth
++    t_tab = np.where(rays[..., 2] < 0, (TABLE_Z - pos[2]) / rays[..., 2], np.inf)
++    ts = {name: _ray_box(pos, rays, lo, hi) for name, (lo, hi) in boxes.items()}
++    depth = np.minimum.reduce([t_tab] + list(ts.values()))
++    masks = {name: np.isfinite(t) & (t <= depth + 1e-9) for name, t in ts.items()}
++    depth = np.where(np.isfinite(depth), depth, 0.0)
++    return depth, masks
++
++
++def frames(boxes=None, with_wrist=True, mask_names=None):
++    boxes = {'box': OBSTACLE, 'mug': TARGET} if boxes is None else boxes
++    out = []
++    for name, pos, mat in [('agentview', AGENT_POS, AGENT_MAT)] + ([('wrist', WRIST_POS, WRIST_MAT)] if with_wrist else []):
++        d, m = render(pos, mat, boxes)
++        if mask_names is not None:
++            m = {k: v for k, v in m.items() if k in mask_names}
++        out.append(CameraFrame(depth=d, cam_pos=pos, cam_mat=mat, fovy=FOVY, masks=m, name=name))
++    return out
++
++
++def builder(cfg=None, **kw):
++    cfg = cfg or AvoidanceConfig(voxel_resolution=(60, 60, 40), mask_dilate_px=1, **kw)
++    return AvoidanceMapBuilder(cfg, bounds_min=BOUNDS_MIN, bounds_max=BOUNDS_MAX)
++
++
++def occupied_in(amap, lo, hi, shrink=0.01):
++    """Number of occupied voxels whose centre lies inside the (shrunk) box."""
++    c = amap.voxel_to_world(np.argwhere(amap.occupancy))
++    return int(np.all((c > lo + shrink) & (c < hi - shrink), axis=1).sum()) if len(c) else 0
++
++
++def occupied_near(amap, lo, hi, pad=0.02):
++    c = amap.voxel_to_world(np.argwhere(amap.occupancy))
++    return int(np.all((c > lo - pad) & (c < hi + pad), axis=1).sum()) if len(c) else 0
++
++
++# ---- geometry -------------------------------------------------------------------------------------------------
++def test_backprojection_matches_spark_convention():
++    """Same formula as spark_core.sim_detect.backproject_mask (copied here: spark_core is upstream-only)."""
++    depth, masks = render(AGENT_POS, AGENT_MAT, {'box': OBSTACLE})
++    pts, idx = backproject_depth(depth, AGENT_POS, AGENT_MAT, FOVY)
++    m = masks['box']
++    ys, xs = np.where(m)
++    f = H / (2 * np.tan(np.deg2rad(FOVY) / 2))
++    d = depth[m]
++    ref = (AGENT_MAT @ np.stack([(xs - W / 2) * d / f, -(ys - H / 2) * d / f, -d], 1).T).T + AGENT_POS
++    np.testing.assert_allclose(pts[m.reshape(-1)[idx]], ref)
++
++
++def test_rendered_points_lie_on_the_scene():
++    depth, _ = render(AGENT_POS, AGENT_MAT, {'box': OBSTACLE})
++    pts, _ = backproject_depth(depth, AGENT_POS, AGENT_MAT, FOVY)
++    on_table = np.abs(pts[:, 2] - TABLE_Z) < 1e-6
++    lo, hi = OBSTACLE
++    on_box = np.all((pts > lo - 1e-6) & (pts < hi + 1e-6), axis=1)
++    assert np.all(on_table | on_box)
++
++
++def test_table_plane_fit_and_removal():
++    b = AvoidanceMapBuilder(AvoidanceConfig(voxel_resolution=(60, 60, 40)))
++    b.fuse(frames(boxes={}))
++    assert b.table_z == pytest.approx(TABLE_Z, abs=0.002)
++    amap = b.build()
++    assert amap.occupancy.sum() == 0                         # only the table: nothing is an obstacle
++    assert amap.is_blocked([-0.2, 0.0, TABLE_Z + 0.005])      # the hard floor stays
++    assert not amap.is_blocked([-0.2, 0.0, TABLE_Z + 0.05])
++
++
++def test_obstacle_box_is_occupied_and_inflated():
++    b = builder().fuse(frames())
++    amap = b.build(target_labels=['mug'])
++    assert occupied_in(amap, *OBSTACLE, shrink=-0.01) > 50
++    top = np.array([0.0, 0.0, OBSTACLE[1][2]])
++    assert amap.is_blocked(top + [0, 0, 0.02])                # within r_gripper (4 cm) of the top face
++    assert not amap.is_blocked(top + [0, 0, 0.06])
++    assert 0 < amap.A(top + [0, 0, 0.05]) < 1                 # soft band
++    assert amap.A(top + [0, 0, 0.12]) == 0                    # beyond r_hard + margin
++    # nothing occupied away from the two objects (table removed, no speckle)
++    c = amap.voxel_to_world(np.argwhere(amap.occupancy))
++    lo, hi = OBSTACLE
++    assert np.all(np.all((c > lo - 0.02) & (c < hi + 0.02), axis=1))
++
++
++def test_cost_formula():
++    b = builder().fuse(frames())
++    amap = b.build(target_labels=['mug'])
++    d, r, cfg = amap.dist, amap.r_hard, b.cfg
++    band = (d >= r) & (d < r + cfg.margin)
++    np.testing.assert_allclose(amap.cost[band], np.exp(-(d[band] - r) / cfg.sigma))
++    assert np.all(amap.cost[d >= r + cfg.margin] == 0)
++    assert np.all(amap.blocked[d < r])
++
++
++def test_target_mask_points_are_removed():
++    b = builder().fuse(frames())
++    with_target = b.build(target_labels=[])
++    without = b.build(target_labels=['mug'])
++    assert occupied_near(with_target, *TARGET) > 10
++    assert occupied_near(without, *TARGET) == 0
++    # 2 cm above the mug (inside r_gripper = 4 cm) is blocked only while the mug is an obstacle
++    near_top = np.array([0.13, 0.0, TARGET[1][2] + 0.02])
++    assert with_target.is_blocked(near_top) and not without.is_blocked(near_top)
++
++
++def test_mask_dilation_catches_edge_points():
++    """Mask edges miss boundary pixels in a real SAM3 mask; erode the mask by one pixel and check that the dilation
++    restores full removal of the target."""
++    from scipy.ndimage import binary_erosion
++    fr = frames()
++    for f in fr:
++        f.masks['mug'] = binary_erosion(f.masks['mug'], iterations=1)
++    tight = AvoidanceMapBuilder(AvoidanceConfig(voxel_resolution=(60, 60, 40), mask_dilate_px=0),
++                                bounds_min=BOUNDS_MIN, bounds_max=BOUNDS_MAX).fuse(fr)
++    dilated = AvoidanceMapBuilder(AvoidanceConfig(voxel_resolution=(60, 60, 40), mask_dilate_px=2),
++                                  bounds_min=BOUNDS_MIN, bounds_max=BOUNDS_MAX).fuse(fr)
++    assert occupied_near(tight.build(target_labels=['mug']), *TARGET) > 0
++    assert occupied_near(dilated.build(target_labels=['mug']), *TARGET) == 0
++
++
++def test_robot_self_filter():
++    """Robot skeleton points passed in from forward kinematics remove the depth points around them."""
++    b = builder(robot_filter_radius=0.12).fuse(frames())
++    centre = 0.5 * (OBSTACLE[0] + OBSTACLE[1])
++    skel = centre + np.linspace(-0.05, 0.05, 11)[:, None] * np.array([0, 0, 1.0])
++    assert occupied_in(b.build(target_labels=['mug']), *OBSTACLE, shrink=-0.01) > 0
++    assert occupied_in(b.build(target_labels=['mug'], robot_points=skel), *OBSTACLE, shrink=-0.01) == 0
++
++
++def test_held_object_excluded_and_r_hard_inflated():
++    b = builder().fuse(frames())
++    free = b.build(target_labels=['box'])
++    held = b.build(target_labels=['box'], held_label='mug', held_radius=0.035)
++    assert occupied_near(held, *TARGET) == 0
++    assert held.r_hard == pytest.approx(b.cfg.r_gripper + 0.035)
++    assert free.r_hard == pytest.approx(b.cfg.r_gripper)
++    # holding without a label (mask lost) still inflates with the config default
++    assert b.build(holding=True).r_hard == pytest.approx(b.cfg.r_gripper + b.cfg.held_radius)
++
++
++def test_estimate_held_radius():
++    rng = np.random.default_rng(0)
++    pts = np.c_[rng.uniform(-0.03, 0.03, 500), rng.uniform(-0.02, 0.02, 500), rng.uniform(0, 0.1, 500)]
++    assert estimate_held_radius(pts) == pytest.approx(0.5 * np.hypot(0.06, 0.04), rel=0.1)
++    assert np.isnan(estimate_held_radius(pts[:3]))
++
++
++@pytest.mark.parametrize('avoid_unlabeled', [True, False])
++def test_avoid_slot(avoid_unlabeled):
++    third = (np.array([-0.20, 0.10, TABLE_Z]), np.array([-0.15, 0.15, TABLE_Z + 0.08]))
++    boxes = {'box': OBSTACLE, 'mug': TARGET, 'can': third}
++    fr = frames(boxes=boxes, mask_names={'box', 'mug'})      # 'can' has no mask: unlabeled
++    b = builder(avoid_unlabeled=avoid_unlabeled).fuse(fr)
++    only_box = b.build(target_labels=['mug'], avoid=['box'])
++    assert occupied_near(only_box, *OBSTACLE) > 0
++    assert (occupied_near(only_box, *third) > 0) == avoid_unlabeled
++    every = b.build(target_labels=['mug'], avoid='all')
++    assert occupied_near(every, *third) > 0 and occupied_near(every, *OBSTACLE) > 0
++    none = b.build(avoid='none')
++    assert none.occupancy.sum() == 0 and np.all(none.cost == 0)
++
++
++def test_two_camera_fusion_adds_points():
++    one = builder().fuse(frames(with_wrist=False))
++    two = builder().fuse(frames(with_wrist=True))
++    assert len(two.points) > len(one.points)
++    assert occupied_in(two.build(target_labels=['mug']), *OBSTACLE, shrink=-0.01) >= \
++        occupied_in(one.build(target_labels=['mug']), *OBSTACLE, shrink=-0.01)
++
++
++def test_unknown_as_occupied():
++    """Behind the obstacle (seen from the agentview only) is unobserved; free space in front of it is not."""
++    cfg = AvoidanceConfig(voxel_resolution=(60, 60, 40), mask_dilate_px=1, unknown_as_occupied=True)
++    b = AvoidanceMapBuilder(cfg, bounds_min=BOUNDS_MIN, bounds_max=BOUNDS_MAX).fuse(frames(with_wrist=False))
++    amap = b.build(target_labels=['mug'])
++    assert amap.unknown is not None
++    shadow = np.array([-0.12, 0.0, TABLE_Z + 0.03])           # behind the box, low: hidden from the agentview
++    front = np.array([0.25, 0.20, TABLE_Z + 0.20])            # open space in view
++    assert amap.unknown[tuple(amap.world_to_voxel(shadow))]
++    assert not amap.unknown[tuple(amap.world_to_voxel(front))]
++    off = builder().fuse(frames(with_wrist=False)).build(target_labels=['mug'])
++    assert off.unknown is None and amap.blocked.sum() > off.blocked.sum()
++
++
++def test_fuse_crops_to_workspace():
++    b = builder().fuse(frames())
++    assert np.all(b.points >= BOUNDS_MIN) and np.all(b.points < BOUNDS_MAX)
++
++
++def test_build_before_fuse_raises():
++    with pytest.raises(RuntimeError):
++        AvoidanceMapBuilder().build()
++
++
++# ---- end to end ----------------------------------------------------------------------------------------------
++def test_builder_plus_planner_goes_around_the_obstacle():
++    """Hand behind the obstacle, goal on the mug in front of it: the straight line passes through the box; the
++    planned path keeps r_hard everywhere and ends on the mug keypoint."""
++    b = builder().fuse(frames())
++    amap = b.build(target_labels=['mug'])
++    start = np.array([-0.20, 0.0, TABLE_Z + 0.10])
++    goal = np.array([0.13, 0.0, TARGET[1][2]])
++    straight = start + np.linspace(0, 1, 50)[:, None] * (goal - start)
++    assert np.any(amap.is_blocked(straight))
++    res = PathPlanner(b.cfg).plan(start, goal, amap)
++    assert res.path_found, res.reason
++    assert res.min_clearance >= amap.r_hard - 1e-9
++    np.testing.assert_allclose(res.waypoints[-1], goal)
++    full = np.vstack([start, res.waypoints[:res.approach_index + 1]])
++    for a, c in zip(full[:-1], full[1:]):
++        assert not np.any(amap.is_blocked(PathPlanner._traversed(amap, a, c)))
++
++
++def test_debug_figure_and_log(tmp_path):
++    pytest.importorskip('matplotlib')
++    from spark_bench.libero_pro.avoidance.viz import plot_avoidance, save_node_log
++    b = builder().fuse(frames())
++    amap = b.build(target_labels=['mug'])
++    start, goal = np.array([-0.20, 0.0, TABLE_Z + 0.10]), np.array([0.13, 0.0, TARGET[1][2]])
++    res = PathPlanner(b.cfg).plan(start, goal, amap)
++    png = tmp_path / 'node.png'
++    plot_avoidance(amap, res.waypoints, start=start, goal=goal,
++                   points=b.obstacle_points(target_labels=['mug']), title='test', out=str(png))
++    assert png.stat().st_size > 10_000
++    npz = tmp_path / 'node.npz'
++    save_node_log(str(npz), amap, res, node='move_to_keypoint mug')
++    z = np.load(npz)
++    assert z['occupancy'].shape == amap.shape and len(z['waypoints']) == len(res.waypoints)
+diff --git a/src/spark_bench/tests/test_avoidance_planner.py b/src/spark_bench/tests/test_avoidance_planner.py
+new file mode 100644
+index 0000000..3060d33
+--- /dev/null
++++ b/src/spark_bench/tests/test_avoidance_planner.py
+@@ -0,0 +1,216 @@
++"""PathPlanner on synthetic voxel grids (spec step 3): empty grid, wall with gap, blocked goal, blocked start,
++disconnected, soft clearance, greedy local minimum, bounds. CPU only, no simulator."""
++import time
++
++import numpy as np
++import pytest
++
++from spark_bench.libero_pro.avoidance import AvoidanceConfig, AvoidanceMap, PathPlanner
++from spark_bench.libero_pro.avoidance.path_planner import (DISCONNECTED, GOAL_BLOCKED, GOAL_OUTSIDE,
++                                                           LOCAL_MINIMUM, START_BLOCKED)
++
++N = 40
++VS = 0.01            # 1 cm voxels over a 0.4 m cube at the origin
++R_HARD = 0.03
++
++
++def make_map(occ, r_hard=R_HARD, margin=0.04, sigma=0.02, floor_z=None):
++    return AvoidanceMap(occ, origin=np.zeros(3), voxel_size=VS, r_hard=r_hard, margin=margin, sigma=sigma,
++                        floor_z=floor_z)
++
++
++def planner(**kw):
++    base = dict(approach_dist=0.05, waypoint_spacing=0.02)
++    base.update(kw)
++    return PathPlanner(AvoidanceConfig(**base))
++
++
++def assert_collision_free(amap, res, start):
++    """Every voxel the planned part (start -> g_pre) passes through is free; the approach segment is exempt.
++    Also checked with dense sampling, independent of the planner's own traversal."""
++    pts = np.vstack([start, res.waypoints[:res.approach_index + 1]])
++    np.testing.assert_allclose(pts[-1], res.pre_goal)
++    for a, b in zip(pts[:-1], pts[1:]):
++        assert not np.any(amap.is_blocked(PathPlanner._traversed(amap, a, b))), (a, b)
++        s = a + np.linspace(0, 1, 200)[1:-1, None] * (b - a)
++        assert np.all(amap.clearance(s) >= amap.r_hard - VS * np.sqrt(3) / 2), (a, b)
++
++
++def wall(gap=True):
++    occ = np.zeros((N, N, N), dtype=bool)
++    occ[20, :, :] = True                         # plane x = 0.205
++    if gap:
++        occ[20, 28:36, 28:36] = False            # 8 cm square hole around y = z = 0.32
++    return occ
++
++
++# ---- empty grid ---------------------------------------------------------------------------------------------------
++def test_empty_grid_straight_line():
++    amap = make_map(np.zeros((N, N, N), dtype=bool))
++    start, goal = np.array([0.05, 0.05, 0.10]), np.array([0.35, 0.30, 0.10])
++    res = planner().plan(start, goal, amap)
++    assert res.path_found and res.reason is None
++    np.testing.assert_allclose(res.waypoints[-1], goal)
++    np.testing.assert_allclose(res.pre_goal, goal + [0, 0, 0.05])
++    # smoothing collapses the voxel staircase to the straight line start -> g_pre
++    straight = np.linalg.norm(res.pre_goal - start) + 0.05
++    assert res.length == pytest.approx(straight, rel=1e-6)
++    assert np.isinf(res.min_clearance) and res.max_cost == 0.0
++    # waypoint spacing respected
++    steps = np.linalg.norm(np.diff(np.vstack([start, res.waypoints]), axis=0), axis=1)
++    assert steps.max() <= 0.02 + 1e-9
++
++
++def test_final_approach_is_straight_along_approach_dir():
++    amap = make_map(np.zeros((N, N, N), dtype=bool))
++    goal = np.array([0.2, 0.2, 0.1])
++    res = planner().plan([0.05, 0.05, 0.3], goal, amap, approach_dir=(1, 0, 0), approach_dist=0.06)
++    app = res.waypoints[res.approach_index:]
++    np.testing.assert_allclose(app[0], goal + [0.06, 0, 0])
++    np.testing.assert_allclose(app[:, 1:], np.tile(goal[1:], (len(app), 1)))   # only x changes
++    assert np.all(np.diff(app[:, 0]) < 0)
++
++
++# ---- wall with gap ------------------------------------------------------------------------------------------------
++@pytest.mark.parametrize('w_avoid', [0.0, 5.0])
++def test_wall_with_gap_goes_through_hole(w_avoid):
++    amap = make_map(wall(gap=True))
++    start, goal = np.array([0.05, 0.10, 0.10]), np.array([0.35, 0.10, 0.10])
++    res = planner(w_avoid=w_avoid).plan(start, goal, amap)
++    assert res.path_found
++    assert_collision_free(amap, res, start)
++    full = np.vstack([start, res.waypoints])
++    cross = np.flatnonzero(np.diff(np.sign(full[:, 0] - 0.205)))[0]
++    p = full[cross] + (full[cross + 1] - full[cross]) * (0.205 - full[cross, 0]) / (full[cross + 1, 0] - full[cross, 0])
++    assert 0.28 <= p[1] <= 0.36 and 0.28 <= p[2] <= 0.36       # crossed through the hole
++    assert res.min_clearance >= R_HARD - 1e-9
++
++
++def test_wall_without_gap_is_disconnected():
++    res = planner().plan([0.05, 0.1, 0.1], [0.35, 0.1, 0.1], make_map(wall(gap=False)))
++    assert not res.path_found and res.reason == DISCONNECTED and len(res.waypoints) == 0
++
++
++def test_soft_cost_buys_clearance():
++    """A pillar beside the straight line: w_avoid > 0 detours to keep more clearance than w_avoid = 0."""
++    occ = np.zeros((N, N, N), dtype=bool)
++    occ[18:22, 14:18, :] = True                  # pillar just beside the y = 0.20 line
++    amap = make_map(occ, margin=0.06)
++    start, goal = np.array([0.05, 0.20, 0.15]), np.array([0.35, 0.20, 0.10])
++    near = planner(w_avoid=0.0).plan(start, goal, amap)
++    far = planner(w_avoid=20.0).plan(start, goal, amap)
++    assert near.path_found and far.path_found
++    assert far.min_clearance > near.min_clearance
++    assert far.max_cost < near.max_cost
++
++
++# ---- blocked goal --------------------------------------------------------------------------------------------------
++def test_blocked_pre_goal_shifts_within_tolerance():
++    occ = np.zeros((N, N, N), dtype=bool)
++    occ[30, 20, 13] = True                       # obstacle 1 cm beside g_pre: inside r_hard
++    amap = make_map(occ, r_hard=0.015)
++    goal = np.array([0.315, 0.195, 0.085])       # g_pre = (0.315, 0.195, 0.135) -> voxel (31, 19, 13)
++    assert amap.is_blocked(goal + [0, 0, 0.05])
++    res = planner(goal_tolerance=0.03).plan([0.05, 0.05, 0.1], goal, amap)
++    assert res.path_found
++    assert not amap.is_blocked(res.pre_goal)
++    assert np.linalg.norm(res.pre_goal - (goal + [0, 0, 0.05])) <= 0.03
++    np.testing.assert_allclose(res.waypoints[-1], goal)
++
++
++def test_goal_deep_in_obstacle_reports_goal_blocked():
++    occ = np.zeros((N, N, N), dtype=bool)
++    occ[25:38, 15:30, 5:25] = True
++    res = planner(goal_tolerance=0.02).plan([0.05, 0.05, 0.1], [0.31, 0.22, 0.10], make_map(occ))
++    assert not res.path_found and res.reason == GOAL_BLOCKED
++
++
++def test_goal_outside_workspace():
++    res = planner().plan([0.05, 0.05, 0.1], [0.5, 0.2, 0.1], make_map(np.zeros((N, N, N), dtype=bool)))
++    assert not res.path_found and res.reason == GOAL_OUTSIDE
++
++
++def test_start_above_workspace_is_clamped():
++    amap = make_map(np.zeros((N, N, N), dtype=bool))
++    start = np.array([0.1, 0.1, 0.55])           # 15 cm above the box: plans from the nearest edge voxel
++    res = planner().plan(start, [0.3, 0.3, 0.1], amap)
++    assert res.path_found
++    assert np.all(amap.in_bounds(res.waypoints[res.approach_index:]))
++    assert res.waypoints[:, 2].max() <= 0.55
++
++
++# ---- blocked start ---------------------------------------------------------------------------------------------
++def test_blocked_start_escapes_through_inflated_band():
++    """Right after a grasp in clutter: the hand is 2 cm from a neighbour, r_hard is 5 cm. The planner leaves through
++    the band (never through occupied voxels), then continues on free space."""
++    occ = np.zeros((N, N, N), dtype=bool)
++    occ[10:14, 10:30, 0:12] = True               # neighbour block, +x face at x = 0.14, top at z = 0.12
++    amap = make_map(occ, r_hard=0.05)
++    start = np.array([0.155, 0.2, 0.08])         # voxel 15: 2 voxels from the block
++    v0 = tuple(amap.world_to_voxel(start))
++    assert amap.blocked[v0] and not occ[v0]
++    res = planner(escape_dist=0.05).plan(start, [0.35, 0.2, 0.1], amap)
++    assert res.path_found and res.escape_used
++    full = np.vstack([start, res.waypoints[:res.approach_index + 1]])
++    for a, b in zip(full[:-1], full[1:]):
++        v = amap.world_to_voxel(PathPlanner._traversed(amap, a, b))
++        assert not np.any(occ[v[:, 0], v[:, 1], v[:, 2]])
++    assert res.min_clearance >= 0.05 - 1e-9      # everything after the escape is clear
++
++
++def test_blocked_start_without_escape_room():
++    """Escape radius smaller than one voxel and a band 3 voxels deep: start_blocked."""
++    occ = np.zeros((N, N, N), dtype=bool)
++    occ[10:14, 10:30, 0:12] = True
++    res = planner(escape_dist=0.005).plan([0.155, 0.2, 0.08], [0.35, 0.2, 0.1], make_map(occ, r_hard=0.05))
++    assert not res.path_found and res.reason == START_BLOCKED
++
++
++def test_floor_is_hard():
++    amap = make_map(np.zeros((N, N, N), dtype=bool), floor_z=0.05)
++    assert amap.is_blocked([0.2, 0.2, 0.03]) and not amap.is_blocked([0.2, 0.2, 0.07])
++    res = planner().plan([0.05, 0.05, 0.1], [0.3, 0.3, 0.02], amap)   # g at 2 cm, g_pre at 7 cm: above the floor
++    assert res.path_found
++    assert np.all(res.waypoints[:res.approach_index + 1, 2] >= 0.05)
++
++
++# ---- greedy ------------------------------------------------------------------------------------------------------
++def cup():
++    """A cup open away from the start: greedy descent enters it and stalls; A* goes around."""
++    occ = np.zeros((N, N, N), dtype=bool)
++    occ[22:24, 8:32, 2:30] = True                # back wall between start and goal
++    occ[10:24, 8:10, 2:30] = True                # side walls toward the start
++    occ[10:24, 30:32, 2:30] = True
++    occ[10:24, 8:32, 2:4] = True                 # bottom
++    return occ
++
++
++def test_greedy_stalls_in_local_minimum_astar_does_not():
++    amap = make_map(cup(), r_hard=0.015)
++    start, goal = np.array([0.12, 0.20, 0.15]), np.array([0.35, 0.20, 0.10])
++    g = planner(planner='greedy').plan(start, goal, amap)
++    a = planner(planner='astar').plan(start, goal, amap)
++    assert not g.path_found and g.reason == LOCAL_MINIMUM
++    assert a.path_found
++    assert_collision_free(amap, a, start)
++
++
++def test_greedy_succeeds_on_empty_grid():
++    res = planner(planner='greedy').plan([0.05, 0.05, 0.1], [0.3, 0.3, 0.1], make_map(np.zeros((N, N, N), bool)))
++    assert res.path_found
++
++
++# ---- scale ---------------------------------------------------------------------------------------------------------
++def test_full_resolution_100_cubed_runtime():
++    """The spec's 100^3 default: a wall with a gap across the whole workspace; report the planning time."""
++    n = 100
++    occ = np.zeros((n, n, n), dtype=bool)
++    occ[50, :, :] = True
++    occ[50, 70:85, 70:85] = False
++    amap = AvoidanceMap(occ, origin=np.zeros(3), voxel_size=0.004, r_hard=0.02, margin=0.04, sigma=0.02)
++    t = time.perf_counter()
++    res = PathPlanner(AvoidanceConfig()).plan([0.05, 0.05, 0.05], [0.35, 0.05, 0.05], amap)
++    dt = time.perf_counter() - t
++    print(f"\n100^3 wall+gap: expanded {res.n_expanded} in {dt:.2f}s")
++    assert res.path_found
++    assert dt < 60
 diff --git a/src/spark_bench/tests/test_closed_loop_adaptive.py b/src/spark_bench/tests/test_closed_loop_adaptive.py
 new file mode 100644
 index 0000000..dfc0e19
@@ -3713,7 +5924,7 @@ index 0000000..68fb2f1
 +    assert abs(hp2[0] - 0.165) < 1e-6 and abs(hp2[1]) < 1e-6
 +
 diff --git a/src/spark_bench/tests/test_fair_config.py b/src/spark_bench/tests/test_fair_config.py
-index fb538d9..0e27fdf 100644
+index fb538d9..ba65ef2 100644
 --- a/src/spark_bench/tests/test_fair_config.py
 +++ b/src/spark_bench/tests/test_fair_config.py
 @@ -8,7 +8,7 @@ KEPT = {
@@ -3725,7 +5936,7 @@ index fb538d9..0e27fdf 100644
      'wrist_verify', 'relation_bind',
      # verify-and-adapt arm of the fixed-plan displacement result (LIBERO-Dyn: --event-captures --scene-diff
      # --layered-recovery)
-@@ -18,7 +18,13 @@ KEPT = {
+@@ -18,7 +18,17 @@ KEPT = {
      # post-condition handlers, recovery (blind replan / ladder / none), dev placements
      'post_conditions', 'blind_replan', 'dev_placements',
      # perception-noise sweep (libero_pro/perception/noise.py)
@@ -3737,6 +5948,10 @@ index fb538d9..0e27fdf 100644
 +    'drawer_pull_from_reached',
 +    # Sprint 15 goal-conditioned placement controller
 +    'relation_place', 'object_servo', 'place_centre_iters', 'place_centre_volume', 'push_servo', 'push_pred', 'push_open_exact', 'push_start_lateral', 'push_pred_diag',
++    # dense avoidance map for the free-space moves (libero_pro/avoidance/, docs/AVOIDANCE.md)
++    'avoidance', 'avoidance_prompt', 'avoidance_resolution', 'avoidance_margin', 'avoidance_w_avoid',
++    'avoidance_planner', 'avoidance_unknown_as_occupied', 'avoidance_on_fail', 'avoidance_waypoint_steps',
++    'avoidance_log_dir',
  }
  
  

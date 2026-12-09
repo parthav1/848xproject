@@ -1,0 +1,5 @@
+first,second,tasks,matched,first_success,second_success,gains,losses,both_plans_recorded,exact_plan_text_matches,same_plan_first_success,same_plan_second_success
+baseline/ours,placement/geometry,2,1,0,1,1,0,1,1,0,1
+dynamic/moving/frozen_direct,dynamic/moving/retarget_direct,2,1,0,1,1,0,1,1,0,1
+dynamic/moving/retarget_direct,dynamic/moving/retarget_cached_map,2,1,1,1,0,0,1,1,1,1
+dynamic/moving/retarget_cached_map,dynamic/moving/retarget_fresh_map,2,1,1,1,0,0,1,1,1,1

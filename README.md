@@ -3,6 +3,8 @@
 Training-free, language-guided robotic manipulation: from VoxPoser to SPARK. This repository collects the code behind our project.
 Everything here is simulation only and uses local open-weight models (no paid APIs).
 
+Hassan's placement study evaluates geometric alignment on the bowl and rack, then moves the bowl halfway through transport to compare visual retargeting with cached and refreshed avoidance maps. [Official results and figures](results/placement_eval/README.md) · [Simulator recordings](results/placement_eval/media/README.md)
+
 ## Story in one paragraph
 
 We first explored VoxPoser (dependency-scoped recovery, whole-arm collision-aware timing, planner quality) and RoboStream (occlusion memory).
@@ -66,6 +68,7 @@ TakeLidOffSaucepan seed 1: the LLM writes `grasp the saucepan` instead of the li
 | Held-out three-way comparison (states 25-49) and all recomputed numbers | `spark/slurm/sprint16__r3_{base_spark,ours,base_voxposer}.sbatch`, `spark/html_experiments/recompute/recompute.py` (`NUMBERS.md` lists every number with its source) |
 | Round-2 ablations (release height, object servo) | `spark/slurm/sprint16__r2_*.sbatch`, `spark/docs/FINAL_REPORT.md` |
 | VoxPoser port to LIBERO | `spark/src/spark_bench/voxposer_libero/` |
+| Dense avoidance maps for SPARK (VoxPoser-style voxel cost map + A*, `--avoidance`; how to run with GPT) | `spark/src/spark_bench/libero_pro/avoidance/`, `spark/docs/AVOIDANCE.md`, `spark/scripts/run_avoidance.sh`, `spark/slurm/avoidance_ab.sbatch`, probe and smoke test in `spark/html_experiments/avoidance_probe/` |
 | VoxPoser on RLBench: baseline 64/215, H1 slip recovery, H2 whole-arm timing, verify-and-repair | `voxposer/` (`suite.sbatch`, `qwen_*.sbatch`, `EVAL_PROTOCOL.md`) |
 | Offline stronger-planner study (6/12 vs 8/12) | `planner_study/` (`scripts/run_batch.sh`, `scripts/collect.py`) |
 | Long-horizon H1 screen (blocked) | `planner_study/h1_long_horizon_screen/` |
@@ -82,6 +85,8 @@ TakeLidOffSaucepan seed 1: the LLM writes `grasp the saucepan` instead of the li
 
 Key code: `spark/src/spark_bench/libero_pro/perception/prompts.py` (mask-IoU dedupe), `primitives/push.py` and `primitives/_common.py` (closed-loop push),
 `fair/config.py` (flags). Full reports: `spark/docs/FINAL_REPORT.md`, `spark/docs/RESEARCH_LOG.md`.
+
+See [the placement evaluation guide](spark/docs/PLACEMENT_EVAL.md) for the baseline reproduction, static placement ablations and moving-bowl Slurm arrays.
 
 ## VoxPoser: how to reproduce
 

@@ -1,0 +1,40 @@
+{
+  "shift_snapshot": false,
+  "task": 2,
+  "state": 25,
+  "instruction": "Put the wine bottle in the bowl",
+  "official_reset_sha256": "ea0d743e1ea83b9a0d5b705f535d489e4f5eb5e547b107e3e4cfc9c615e2f8f7",
+  "clock": "Shared simulator control clock. Each panel displays the most recent sampled view.",
+  "arms": [
+    {
+      "arm": "baseline/ours",
+      "success": false,
+      "terminal_control": 1009,
+      "final_rgb_control": 1005,
+      "frames": 199,
+      "shift": null,
+      "transit": [],
+      "maps": []
+    },
+    {
+      "arm": "placement/geometry",
+      "success": true,
+      "terminal_control": 592,
+      "final_rgb_control": 590,
+      "frames": 116,
+      "shift": null,
+      "transit": [],
+      "maps": []
+    },
+    {
+      "arm": "placement/controlled",
+      "success": true,
+      "terminal_control": 571,
+      "final_rgb_control": 570,
+      "frames": 112,
+      "shift": null,
+      "transit": [],
+      "maps": []
+    }
+  ]
+}

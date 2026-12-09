@@ -1,0 +1,4873 @@
+{
+  "suite": "goal",
+  "num_trials": 25,
+  "trial_offset": 25,
+  "perturbations": {
+    "task": {
+      "per_task": [
+        0.24
+      ],
+      "average": 0.24,
+      "task_details": [
+        {
+          "task_id": 7,
+          "trial_offset": 25,
+          "task_name": "turn_on_the_stove",
+          "instruction": "Turn off the stove",
+          "prompts": [
+            "flat stove",
+            "stove",
+            "stove burner",
+            "stove knob"
+          ],
+          "pick": "flat_stove",
+          "place": "none",
+          "success_rate": 0.24,
+          "trials": [
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            true
+          ],
+          "trial_meta": [
+            {
+              "trial": 0,
+              "official_reset_sha256": "56df6fbb8078ac5674773abe6904eadf306c588833d2e6aab84cd694c55e6d13",
+              "selected_prompts": [
+                "stove",
+                "stove knob"
+              ],
+              "wrist_verify": [
+                {
+                  "name": "flat stove",
+                  "agent_conf": null,
+                  "n_cands": 0
+                }
+              ],
+              "instance_disambig": [
+                {
+                  "label": "stove",
+                  "n_instances": 3,
+                  "how": "geometry:skipped (no relation or anchor not found)"
+                }
+              ],
+              "bt_yaml": "task: Turn off the stove\ntree:\n  type: sequence\n  children:\n  - type: move_to_keypoint\n    params:\n      keypoint_label: stove knob\n      offset_z: 0\n  - type: grasp\n    params:\n      force: 40\n      target_width: 0.02\n  - type: verify_grasp\n    params: {}\n  - type: screw\n    params:\n      angle: -1.57\n      duration: 2.0\n      max_torque: 10\n  - type: release\n    params:\n      tilt_angle: 0\n      retract_z: 0.05\n",
+              "planner": "openai:MIRALABS/Qwen3.8-27B-W4A16-AutoRound",
+              "step_events": [
+                {
+                  "i": 0,
+                  "type": "move_to_keypoint",
+                  "label": "stove knob",
+                  "t0": 1796778845.3721523,
+                  "step0": 12,
+                  "t1": 1796778845.7823825,
+                  "step1": 42,
+                  "ok": true
+                },
+                {
+                  "i": 1,
+                  "type": "grasp",
+                  "label": null,
+                  "t0": 1796778845.7824233,
+                  "step0": 42,
+                  "t1": 1796778850.0404294,
+                  "step1": 342,
+                  "ok": true
+                },
+                {
+                  "i": 3,
+                  "type": "screw",
+                  "label": null,
+                  "t0": 1796778850.0408788,
+                  "step0": 342,
+                  "t1": 1796778851.6996818,
+                  "step1": 381,
+                  "ok": true
+                },
+                {
+                  "i": 4,
+                  "type": "release",
+                  "label": null,
+                  "t0": 1796778851.6997263,
+                  "step0": 381,
+                  "t1": 1796778852.8902538,
+                  "step1": 474,
+                  "ok": true
+                }
+              ],
+              "grasp_outcomes": [
+                {
+                  "outcome": "secured",
+                  "final_aperture_m": 0.04254,
+                  "plateau_aperture_m": 0.04255,
+                  "commanded_aperture_m": 0.0,
+                  "n_samples": 300,
+                  "t": 1796778850.0403683,
+                  "label": "stove knob",
+                  "is_retry": false
+                }
+              ],
+              "pc_events": [
+                {
+                  "check": "verify_grasp",
+                  "status": "pass",
+                  "reason": "aperture",
+                  "truth": {
+                    "held_bodies": [
+                      "cream_cheese_1_main"
+                    ],
+                    "pick_body": null,
+                    "predicate": false
+                  },
+                  "t": 1796778850.0408313,
+                  "step": 342,
+                  "aperture_m": 0.04254,
+                  "telemetry": "secured"
+                }
+              ],
+              "tree_runs": [
+                {
+                  "reattempts": 0,
+                  "no_handler": [],
+                  "ok": true
+                }
+              ],
+              "final_binding": {
+                "stove knob": [
+                  -0.06833499836778639,
+                  0.130265936173939,
+                  0.9192037823166308
+                ],
+                "stove": [
+                  -0.22141404671984866,
+                  0.20734811322145183,
+                  0.9263485298766828
+                ]
+              },
+              "success": false,
+              "terminal_state": {
+                "joints": {
+                  "robot0_joint1": 0.07539,
+                  "robot0_joint2": 0.29874,
+                  "robot0_joint3": 0.15309,
+                  "robot0_joint4": -1.90442,
+                  "robot0_joint5": -0.03815,
+                  "robot0_joint6": 2.14359,
+                  "robot0_joint7": 1.03027,
+                  "gripper0_finger_joint1": 0.03994,
+                  "gripper0_finger_joint2": -0.03994,
+                  "wooden_cabinet_1_top_level": 0.0,
+                  "wooden_cabinet_1_middle_level": 0.0,
+                  "wooden_cabinet_1_bottom_level": 0.0,
+                  "flat_stove_1_button": 0.0
+                },
+                "bodies": {
+                  "akita_black_bowl_1_main": [
+                    -0.0952,
+                    -0.0105,
+                    0.8984
+                  ],
+                  "cream_cheese_1_main": [
+                    -0.1418,
+                    0.0931,
+                    0.9225
+                  ],
+                  "wine_bottle_1_main": [
+                    -0.2027,
+                    -0.0458,
+                    0.8989
+                  ],
+                  "plate_1_main": [
+                    0.0458,
+                    -0.0276,
+                    0.9025
+                  ]
+                }
+              },
+              "t_plan_s": 11.784,
+              "n_llm_calls": 2,
+              "t_perception_s": 2.413,
+              "n_detect_calls": 8,
+              "n_sam3_prompts": 20,
+              "t_wall_s": 27.7,
+              "sim_steps": 504,
+              "sim_time_s": 25.2
+            },
+            {
+              "trial": 1,
+              "official_reset_sha256": "db2f8e1a6492b4372258ef41f0259b7e67599d07fafabd15ee504e13cb02ba48",
+              "selected_prompts": [
+                "stove",
+                "stove knob"
+              ],
+              "wrist_verify": [
+                {
+                  "name": "flat stove",
+                  "agent_conf": null,
+                  "n_cands": 0
+                }
+              ],
+              "instance_disambig": [
+                {
+                  "label": "stove",
+                  "n_instances": 2,
+                  "how": "geometry:skipped (no relation or anchor not found)"
+                }
+              ],
+              "bt_yaml": "task: Turn off the stove\nlabel_corrections:\n  stove knob: stove\ntree:\n  type: sequence\n  children:\n  - type: move_to_keypoint\n    params:\n      keypoint_label: stove\n      offset_z: 0\n  - type: grasp\n    params:\n      force: 60\n      target_width: 0.03\n  - type: verify_grasp\n    params: {}\n  - type: screw\n    params:\n      angle: -1.57\n      duration: 2.0\n      max_torque: 5\n  - type: release\n    params:\n      tilt_angle: 0\n      retract_z: 0.05\nverify:\n  all:\n  - pred: held\n    obj: stove\n    value: false\n",
+              "planner": "openai:MIRALABS/Qwen3.8-27B-W4A16-AutoRound",
+              "step_events": [
+                {
+                  "i": 0,
+                  "type": "move_to_keypoint",
+                  "label": "stove",
+                  "t0": 1796778862.6606877,
+                  "step0": 12,
+                  "t1": 1796778864.1686623,
+                  "step1": 126,
+                  "ok": true
+                },
+                {
+                  "i": 1,
+                  "type": "grasp",
+                  "label": null,
+                  "t0": 1796778864.1686928,
+                  "step0": 126,
+                  "t1": 1796778868.213784,
+                  "step1": 426,
+                  "ok": false
+                },
+                {
+                  "i": 0,
+                  "type": "move_to_keypoint",
+                  "label": "stove",
+                  "t0": 1796778873.1943853,
+                  "step0": 456,
+                  "t1": 1796778874.4920456,
+                  "step1": 553,
+                  "ok": true
+                },
+                {
+                  "i": 1,
+                  "type": "grasp",
+                  "label": null,
+                  "t0": 1796778874.492084,
+                  "step0": 553,
+                  "t1": 1796778878.5235558,
+                  "step1": 853,
+                  "ok": false
+                },
+                {
+                  "i": 0,
+                  "type": "move_to_keypoint",
+                  "label": "stove",
+                  "t0": 1796778883.4992366,
+                  "step0": 883,
+                  "t1": 1796778884.7775395,
+                  "step1": 980,
+                  "ok": true
+                },
+                {
+                  "i": 1,
+                  "type": "grasp",
+                  "label": null,
+                  "t0": 1796778884.77759,
+                  "step0": 980,
+                  "t1": 1796778888.7798638,
+                  "step1": 1280,
+                  "ok": false
+                }
+              ],
+              "grasp_outcomes": [
+                {
+                  "outcome": "empty_close",
+                  "final_aperture_m": 0.001,
+                  "plateau_aperture_m": 0.00121,
+                  "commanded_aperture_m": 0.0,
+                  "n_samples": 300,
+                  "t": 1796778868.2137437,
+                  "label": "stove",
+                  "is_retry": false
+                },
+                {
+                  "outcome": "empty_close",
+                  "label": "stove",
+                  "is_retry": false,
+                  "motion_fix": true,
+                  "final_aperture_m": 0.0009997517879146173
+                },
+                {
+                  "outcome": "empty_close",
+                  "final_aperture_m": 0.001,
+                  "plateau_aperture_m": 0.00121,
+                  "commanded_aperture_m": 0.0,
+                  "n_samples": 300,
+                  "t": 1796778878.5234945,
+                  "label": "stove",
+                  "is_retry": false
+                },
+                {
+                  "outcome": "empty_close",
+                  "label": "stove",
+                  "is_retry": false,
+                  "motion_fix": true,
+                  "final_aperture_m": 0.0009997966400630703
+                },
+                {
+                  "outcome": "empty_close",
+                  "final_aperture_m": 0.001,
+                  "plateau_aperture_m": 0.00121,
+                  "commanded_aperture_m": 0.0,
+                  "n_samples": 300,
+                  "t": 1796778888.7798376,
+                  "label": "stove",
+                  "is_retry": false
+                },
+                {
+                  "outcome": "empty_close",
+                  "label": "stove",
+                  "is_retry": false,
+                  "motion_fix": true,
+                  "final_aperture_m": 0.0009997592729133224
+                }
+              ],
+              "pick_anchor": [
+                -0.238,
+                0.2161,
+                0.9264
+              ],
+              "tree_runs": [
+                {
+                  "reattempts": 0,
+                  "no_handler": [],
+                  "ok": false
+                },
+                {
+                  "reattempts": 0,
+                  "no_handler": [],
+                  "ok": false
+                },
+                {
+                  "reattempts": 0,
+                  "no_handler": [],
+                  "ok": false
+                }
+              ],
+              "final_binding": {
+                "stove": [
+                  -0.2379831462095433,
+                  0.2161172257333098,
+                  0.9263670589155888
+                ],
+                "stove knob": [
+                  -0.2798429244817178,
+                  0.12718873981037304,
+                  1.2516871340968105
+                ]
+              },
+              "replan_events": [
+                {
+                  "attempt": 0,
+                  "action": "replan",
+                  "t": 1796778868.4927552,
+                  "step": 446,
+                  "t_resume": 1796778873.1942272,
+                  "step_resume": 456
+                },
+                {
+                  "attempt": 1,
+                  "action": "replan",
+                  "t": 1796778878.8008082,
+                  "step": 873,
+                  "t_resume": 1796778883.4990675,
+                  "step_resume": 883
+                }
+              ],
+              "bt_yaml_recovery": [
+                {
+                  "planner": "openai:MIRALABS/Qwen3.8-27B-W4A16-AutoRound",
+                  "bt_yaml": "task: Turn off the stove\nlabel_corrections:\n  stove knob: stove\ntree:\n  type: sequence\n  children:\n  - type: move_to_keypoint\n    params:\n      keypoint_label: stove\n      offset_z: 0\n  - type: grasp\n    params:\n      force: 60\n      target_width: 0.03\n  - type: verify_grasp\n    params: {}\n  - type: move_relative\n    params:\n      dz: 0.05\n  - type: tilt_wrist\n    params:\n      axis: z\n      angle_rad: -1.57\n  - type: release\n    params:\n      tilt_angle: 0\n"
+                },
+                {
+                  "planner": "openai:MIRALABS/Qwen3.8-27B-W4A16-AutoRound",
+                  "bt_yaml": "task: Turn off the stove\nlabel_corrections:\n  stove knob: stove\ntree:\n  type: sequence\n  children:\n  - type: move_to_keypoint\n    params:\n      keypoint_label: stove\n      offset_z: 0\n  - type: grasp\n    params:\n      force: 60\n      target_width: 0.03\n  - type: verify_grasp\n    params: {}\n  - type: move_relative\n    params:\n      dz: 0.05\n  - type: tilt_wrist\n    params:\n      axis: z\n      angle_rad: -1.57\n  - type: release\n    params:\n      tilt_angle: 0\n"
+                }
+              ],
+              "success": false,
+              "terminal_state": {
+                "joints": {
+                  "robot0_joint1": 0.207,
+                  "robot0_joint2": 0.46621,
+                  "robot0_joint3": 0.22183,
+                  "robot0_joint4": -2.4015,
+                  "robot0_joint5": -0.22844,
+                  "robot0_joint6": 2.79724,
+                  "robot0_joint7": 1.41125,
+                  "gripper0_finger_joint1": 0.0005,
+                  "gripper0_finger_joint2": -0.0005,
+                  "wooden_cabinet_1_top_level": 0.0,
+                  "wooden_cabinet_1_middle_level": 0.0,
+                  "wooden_cabinet_1_bottom_level": 0.0,
+                  "flat_stove_1_button": 0.0
+                },
+                "bodies": {
+                  "akita_black_bowl_1_main": [
+                    -0.0841,
+                    -0.0126,
+                    0.8984
+                  ],
+                  "cream_cheese_1_main": [
+                    -0.0644,
+                    0.1225,
+                    0.9089
+                  ],
+                  "wine_bottle_1_main": [
+                    -0.1994,
+                    -0.0383,
+                    0.8989
+                  ],
+                  "plate_1_main": [
+                    0.047,
+                    -0.0246,
+                    0.9025
+                  ]
+                }
+              },
+              "t_plan_s": 16.401,
+              "n_llm_calls": 4,
+              "t_perception_s": 1.225,
+              "n_detect_calls": 8,
+              "n_sam3_prompts": 16,
+              "t_wall_s": 35.2,
+              "sim_steps": 1310,
+              "sim_time_s": 65.5
+            },
+            {
+              "trial": 2,
+              "official_reset_sha256": "df00230a60e7f6ffe29f8f9a8b7f66a38a6339fdc606db282b002efba12ff594",
+              "selected_prompts": [
+                "stove",
+                "stove knob"
+              ],
+              "wrist_verify": [
+                {
+                  "name": "flat stove",
+                  "agent_conf": null,
+                  "n_cands": 0
+                }
+              ],
+              "instance_disambig": [
+                {
+                  "label": "stove",
+                  "n_instances": 3,
+                  "how": "geometry:skipped (no relation or anchor not found)"
+                }
+              ],
+              "bt_yaml": "task: Turn off the stove\ntree:\n  type: sequence\n  children:\n  - type: move_to_keypoint\n    params:\n      keypoint_label: stove knob\n      offset_z: 0\n  - type: grasp\n    params:\n      force: 50\n      target_width: 0.02\n  - type: verify_grasp\n    params: {}\n  - type: screw\n    params:\n      angle: -0.785\n      duration: 1.0\n  - type: release\n    params:\n      tilt_angle: 0\n",
+              "planner": "openai:MIRALABS/Qwen3.8-27B-W4A16-AutoRound",
+              "step_events": [
+                {
+                  "i": 0,
+                  "type": "move_to_keypoint",
+                  "label": "stove knob",
+                  "t0": 1796778897.356611,
+                  "step0": 12,
+                  "t1": 1796778898.3018844,
+                  "step1": 85,
+                  "ok": true
+                },
+                {
+                  "i": 1,
+                  "type": "grasp",
+                  "label": null,
+                  "t0": 1796778898.3019192,
+                  "step0": 85,
+                  "t1": 1796778902.437924,
+                  "step1": 385,
+                  "ok": true
+                },
+                {
+                  "i": 3,
+                  "type": "screw",
+                  "label": null,
+                  "t0": 1796778902.43835,
+                  "step0": 385,
+                  "t1": 1796778912.5775275,
+                  "step1": 1020,
+                  "ok": true
+                },
+                {
+                  "i": 4,
+                  "type": "release",
+                  "label": null,
+                  "t0": 1796778912.5775785,
+                  "step0": 1020,
+                  "t1": 1796778914.4822617,
+                  "step1": 1170,
+                  "ok": true
+                }
+              ],
+              "grasp_outcomes": [
+                {
+                  "outcome": "slip",
+                  "final_aperture_m": 0.02535,
+                  "plateau_aperture_m": 0.04935,
+                  "commanded_aperture_m": 0.0,
+                  "n_samples": 300,
+                  "t": 1796778902.437904,
+                  "label": "stove knob",
+                  "is_retry": false
+                }
+              ],
+              "pc_events": [
+                {
+                  "check": "verify_grasp",
+                  "status": "pass",
+                  "reason": "aperture",
+                  "truth": {
+                    "held_bodies": [
+                      "flat_stove_1_button"
+                    ],
+                    "pick_body": null,
+                    "predicate": false
+                  },
+                  "t": 1796778902.438323,
+                  "step": 385,
+                  "aperture_m": 0.02534,
+                  "telemetry": "slip"
+                }
+              ],
+              "tree_runs": [
+                {
+                  "reattempts": 0,
+                  "no_handler": [],
+                  "ok": true
+                }
+              ],
+              "final_binding": {
+                "stove knob": [
+                  -0.40268708638443784,
+                  0.197079857668835,
+                  0.9603735168925488
+                ],
+                "stove": [
+                  -0.23798314514897073,
+                  0.19826547813919732,
+                  0.9263670868594565
+                ]
+              },
+              "success": true,
+              "terminal_state": {
+                "joints": {
+                  "robot0_joint1": 0.18635,
+                  "robot0_joint2": 0.15701,
+                  "robot0_joint3": 1.03652,
+                  "robot0_joint4": -2.48898,
+                  "robot0_joint5": 2.89644,
+                  "robot0_joint6": 3.7274,
+                  "robot0_joint7": 1.56447,
+                  "gripper0_finger_joint1": 0.04,
+                  "gripper0_finger_joint2": -0.03996,
+                  "wooden_cabinet_1_top_level": 0.0,
+                  "wooden_cabinet_1_middle_level": 0.0,
+                  "wooden_cabinet_1_bottom_level": 0.0,
+                  "flat_stove_1_button": -0.00459
+                },
+                "bodies": {
+                  "akita_black_bowl_1_main": [
+                    -0.0967,
+                    -0.0007,
+                    0.8984
+                  ],
+                  "cream_cheese_1_main": [
+                    -0.0433,
+                    0.1411,
+                    0.9089
+                  ],
+                  "wine_bottle_1_main": [
+                    -0.204,
+                    -0.0631,
+                    0.8989
+                  ],
+                  "plate_1_main": [
+                    0.0488,
+                    -0.014,
+                    0.9025
+                  ]
+                }
+              },
+              "t_plan_s": 6.23,
+              "n_llm_calls": 2,
+              "t_perception_s": 2.563,
+              "n_detect_calls": 8,
+              "n_sam3_prompts": 20,
+              "t_wall_s": 24.85,
+              "sim_steps": 1200,
+              "sim_time_s": 60.0
+            },
+            {
+              "trial": 3,
+              "official_reset_sha256": "d0ece890868fb6a90fec25d9c251e2b1bd6f1efcafc1b1657d53e67a6ded3732",
+              "selected_prompts": [
+                "stove",
+                "stove knob"
+              ],
+              "wrist_verify": [
+                {
+                  "name": "flat stove",
+                  "agent_conf": null,
+                  "n_cands": 0
+                }
+              ],
+              "instance_disambig": [
+                {
+                  "label": "stove",
+                  "n_instances": 2,
+                  "how": "geometry:skipped (no relation or anchor not found)"
+                }
+              ],
+              "bt_yaml": "task: Turn off the stove\ntree:\n  type: sequence\n  children:\n  - type: move_to_keypoint\n    params:\n      keypoint_label: stove knob\n      offset_z: 0\n  - type: grasp\n    params:\n      force: 50\n      target_width: 0.02\n  - type: verify_grasp\n    params: {}\n  - type: screw\n    params:\n      angle: -1.57\n      duration: 2.0\n      max_torque: 10\n  - type: release\n    params:\n      tilt_angle: 0\n      retract_z: 0.05\n",
+              "planner": "openai:MIRALABS/Qwen3.8-27B-W4A16-AutoRound",
+              "step_events": [
+                {
+                  "i": 0,
+                  "type": "move_to_keypoint",
+                  "label": "stove knob",
+                  "t0": 1796778923.3598292,
+                  "step0": 12,
+                  "t1": 1796778923.7740617,
+                  "step1": 43,
+                  "ok": true
+                },
+                {
+                  "i": 1,
+                  "type": "grasp",
+                  "label": null,
+                  "t0": 1796778923.7740953,
+                  "step0": 43,
+                  "t1": 1796778928.0770712,
+                  "step1": 343,
+                  "ok": true
+                },
+                {
+                  "i": 3,
+                  "type": "screw",
+                  "label": null,
+                  "t0": 1796778928.0774546,
+                  "step0": 343,
+                  "t1": 1796778936.96623,
+                  "step1": 888,
+                  "ok": true
+                },
+                {
+                  "i": 4,
+                  "type": "release",
+                  "label": null,
+                  "t0": 1796778936.9662728,
+                  "step0": 888,
+                  "t1": 1796778938.1650329,
+                  "step1": 981,
+                  "ok": true
+                }
+              ],
+              "grasp_outcomes": [
+                {
+                  "outcome": "secured",
+                  "final_aperture_m": 0.05866,
+                  "plateau_aperture_m": 0.05915,
+                  "commanded_aperture_m": 0.0,
+                  "n_samples": 300,
+                  "t": 1796778928.0770571,
+                  "label": "stove knob",
+                  "is_retry": false
+                }
+              ],
+              "pc_events": [
+                {
+                  "check": "verify_grasp",
+                  "status": "pass",
+                  "reason": "aperture",
+                  "truth": {
+                    "held_bodies": [
+                      "flat_stove_1_button"
+                    ],
+                    "pick_body": null,
+                    "predicate": true
+                  },
+                  "t": 1796778928.077434,
+                  "step": 343,
+                  "aperture_m": 0.05865,
+                  "telemetry": "secured"
+                }
+              ],
+              "tree_runs": [
+                {
+                  "reattempts": 0,
+                  "no_handler": [],
+                  "ok": true
+                }
+              ],
+              "final_binding": {
+                "stove knob": [
+                  -0.3898668146423243,
+                  0.2110723117007036,
+                  0.9495595346274458
+                ],
+                "stove": [
+                  -0.22916274124934116,
+                  0.2132370116606096,
+                  0.9263631445857565
+                ]
+              },
+              "success": false,
+              "terminal_state": {
+                "joints": {
+                  "robot0_joint1": 0.24103,
+                  "robot0_joint2": -1.37593,
+                  "robot0_joint3": 0.36015,
+                  "robot0_joint4": -2.9333,
+                  "robot0_joint5": 0.29759,
+                  "robot0_joint6": 1.51367,
+                  "robot0_joint7": 2.2991,
+                  "gripper0_finger_joint1": 0.03988,
+                  "gripper0_finger_joint2": -0.04,
+                  "wooden_cabinet_1_top_level": 0.0,
+                  "wooden_cabinet_1_middle_level": 0.0,
+                  "wooden_cabinet_1_bottom_level": 0.0,
+                  "flat_stove_1_button": 0.00053
+                },
+                "bodies": {
+                  "akita_black_bowl_1_main": [
+                    -0.0893,
+                    0.0111,
+                    0.8984
+                  ],
+                  "cream_cheese_1_main": [
+                    -0.0388,
+                    0.1139,
+                    0.9089
+                  ],
+                  "wine_bottle_1_main": [
+                    -0.1957,
+                    -0.0587,
+                    0.8989
+                  ],
+                  "plate_1_main": [
+                    0.0379,
+                    -0.0339,
+                    0.9025
+                  ]
+                }
+              },
+              "t_plan_s": 6.67,
+              "n_llm_calls": 2,
+              "t_perception_s": 2.115,
+              "n_detect_calls": 8,
+              "n_sam3_prompts": 20,
+              "t_wall_s": 22.93,
+              "sim_steps": 1011,
+              "sim_time_s": 50.55
+            },
+            {
+              "trial": 4,
+              "official_reset_sha256": "68a1bcf49ed5abc918acf5025551371652a38e7c3bd337fe8116d2f54bb51314",
+              "selected_prompts": [
+                "stove",
+                "stove knob"
+              ],
+              "wrist_verify": [
+                {
+                  "name": "flat stove",
+                  "agent_conf": null,
+                  "n_cands": 0
+                }
+              ],
+              "instance_disambig": [
+                {
+                  "label": "stove",
+                  "n_instances": 3,
+                  "how": "geometry:skipped (no relation or anchor not found)"
+                }
+              ],
+              "bt_yaml": "task: Turn off the stove\nlabel_corrections:\n  stove knob: stove\ntree:\n  type: sequence\n  children:\n  - type: move_to_keypoint\n    params:\n      keypoint_label: stove\n      offset_z: 0\n  - type: grasp\n    params:\n      force: 60\n      target_width: 0.03\n  - type: verify_grasp\n    params: {}\n  - type: screw\n    params:\n      angle: -0.5\n      duration: 1.0\n  - type: release\n    params:\n      tilt_angle: 0\n",
+              "planner": "openai:MIRALABS/Qwen3.8-27B-W4A16-AutoRound",
+              "step_events": [
+                {
+                  "i": 0,
+                  "type": "move_to_keypoint",
+                  "label": "stove",
+                  "t0": 1796778946.7599103,
+                  "step0": 12,
+                  "t1": 1796778948.2027228,
+                  "step1": 122,
+                  "ok": true
+                },
+                {
+                  "i": 1,
+                  "type": "grasp",
+                  "label": null,
+                  "t0": 1796778948.2027545,
+                  "step0": 122,
+                  "t1": 1796778952.2191129,
+                  "step1": 422,
+                  "ok": false
+                },
+                {
+                  "i": 0,
+                  "type": "move_to_keypoint",
+                  "label": "stove",
+                  "t0": 1796778958.787102,
+                  "step0": 452,
+                  "t1": 1796778960.0678976,
+                  "step1": 549,
+                  "ok": true
+                },
+                {
+                  "i": 1,
+                  "type": "grasp",
+                  "label": null,
+                  "t0": 1796778960.0679328,
+                  "step0": 549,
+                  "t1": 1796778964.0656042,
+                  "step1": 849,
+                  "ok": false
+                },
+                {
+                  "i": 0,
+                  "type": "move_to_keypoint",
+                  "label": "stove",
+                  "t0": 1796778970.2789986,
+                  "step0": 879,
+                  "t1": 1796778971.5593848,
+                  "step1": 976,
+                  "ok": true
+                },
+                {
+                  "i": 1,
+                  "type": "grasp",
+                  "label": null,
+                  "t0": 1796778971.559435,
+                  "step0": 976,
+                  "t1": 1796778975.5605023,
+                  "step1": 1276,
+                  "ok": false
+                }
+              ],
+              "grasp_outcomes": [
+                {
+                  "outcome": "empty_close",
+                  "final_aperture_m": 0.001,
+                  "plateau_aperture_m": 0.00121,
+                  "commanded_aperture_m": 0.0,
+                  "n_samples": 300,
+                  "t": 1796778952.2190888,
+                  "label": "stove",
+                  "is_retry": false
+                },
+                {
+                  "outcome": "empty_close",
+                  "label": "stove",
+                  "is_retry": false,
+                  "motion_fix": true,
+                  "final_aperture_m": 0.0009997636097336577
+                },
+                {
+                  "outcome": "empty_close",
+                  "final_aperture_m": 0.001,
+                  "plateau_aperture_m": 0.00121,
+                  "commanded_aperture_m": 0.0,
+                  "n_samples": 300,
+                  "t": 1796778964.0655735,
+                  "label": "stove",
+                  "is_retry": false
+                },
+                {
+                  "outcome": "empty_close",
+                  "label": "stove",
+                  "is_retry": false,
+                  "motion_fix": true,
+                  "final_aperture_m": 0.0009997640882483067
+                },
+                {
+                  "outcome": "empty_close",
+                  "final_aperture_m": 0.001,
+                  "plateau_aperture_m": 0.00121,
+                  "commanded_aperture_m": 0.0,
+                  "n_samples": 300,
+                  "t": 1796778975.5604746,
+                  "label": "stove",
+                  "is_retry": false
+                },
+                {
+                  "outcome": "empty_close",
+                  "label": "stove",
+                  "is_retry": false,
+                  "motion_fix": true,
+                  "final_aperture_m": 0.0009997957177980024
+                }
+              ],
+              "pick_anchor": [
+                -0.226,
+                0.2114,
+                0.9264
+              ],
+              "tree_runs": [
+                {
+                  "reattempts": 0,
+                  "no_handler": [],
+                  "ok": false
+                },
+                {
+                  "reattempts": 0,
+                  "no_handler": [],
+                  "ok": false
+                },
+                {
+                  "reattempts": 0,
+                  "no_handler": [],
+                  "ok": false
+                }
+              ],
+              "final_binding": {
+                "stove": [
+                  -0.2260022534066639,
+                  0.21144561343591697,
+                  0.9263504168159309
+                ],
+                "stove knob": [
+                  0.051526759319292625,
+                  -0.13035542869399466,
+                  1.0952925253368082
+                ]
+              },
+              "replan_events": [
+                {
+                  "attempt": 0,
+                  "action": "replan",
+                  "t": 1796778952.4955316,
+                  "step": 442,
+                  "t_resume": 1796778958.786901,
+                  "step_resume": 452
+                },
+                {
+                  "attempt": 1,
+                  "action": "replan",
+                  "t": 1796778964.3386948,
+                  "step": 869,
+                  "t_resume": 1796778970.2788427,
+                  "step_resume": 879
+                }
+              ],
+              "bt_yaml_recovery": [
+                {
+                  "planner": "openai:MIRALABS/Qwen3.8-27B-W4A16-AutoRound",
+                  "bt_yaml": "task: Turn off the stove\nlabel_corrections:\n  stove knob: stove\ntree:\n  type: sequence\n  children:\n  - type: move_to_keypoint\n    params:\n      keypoint_label: stove\n      offset_z: 0\n  - type: grasp\n    params:\n      force: 60\n      target_width: 0.03\n  - type: verify_grasp\n    params: {}\n  - type: move_relative\n    params:\n      dx: 0\n      dy: 0\n      dz: 0.05\n  - type: tilt_wrist\n    params:\n      axis: z\n      angle_rad: -1.57\n  - type: release\n    params:\n      tilt_angle: 0\n      retract_z: 0.05\nverify:\n  all:\n  - pred: held\n    obj: stove\n    value: false\n  min_conf: 0.35\n  require_two_views: false\n"
+                },
+                {
+                  "planner": "openai:MIRALABS/Qwen3.8-27B-W4A16-AutoRound",
+                  "bt_yaml": "task: Turn off the stove\nlabel_corrections:\n  stove knob: stove\ntree:\n  type: sequence\n  children:\n  - type: move_to_keypoint\n    params:\n      keypoint_label: stove\n      offset_z: 0\n  - type: grasp\n    params:\n      force: 60\n      target_width: 0.03\n  - type: verify_grasp\n    params: {}\n  - type: move_relative\n    params:\n      dx: 0.0\n      dy: 0.0\n      dz: 0.05\n  - type: tilt_wrist\n    params:\n      axis: z\n      angle_rad: -0.5\n  - type: release\n    params:\n      tilt_angle: 0\n      retract_z: 0.05\nverify:\n  all:\n  - pred: held\n    obj: stove\n    value: false\n"
+                }
+              ],
+              "success": false,
+              "terminal_state": {
+                "joints": {
+                  "robot0_joint1": 0.19965,
+                  "robot0_joint2": 0.47882,
+                  "robot0_joint3": 0.21353,
+                  "robot0_joint4": -2.37291,
+                  "robot0_joint5": -0.21773,
+                  "robot0_joint6": 2.78195,
+                  "robot0_joint7": 1.38395,
+                  "gripper0_finger_joint1": 0.0005,
+                  "gripper0_finger_joint2": -0.0005,
+                  "wooden_cabinet_1_top_level": 0.0,
+                  "wooden_cabinet_1_middle_level": 0.0,
+                  "wooden_cabinet_1_bottom_level": 0.0,
+                  "flat_stove_1_button": 0.0
+                },
+                "bodies": {
+                  "akita_black_bowl_1_main": [
+                    -0.0901,
+                    0.0057,
+                    0.8984
+                  ],
+                  "cream_cheese_1_main": [
+                    -0.0607,
+                    0.137,
+                    0.9089
+                  ],
+                  "wine_bottle_1_main": [
+                    -0.1989,
+                    -0.0489,
+                    0.8989
+                  ],
+                  "plate_1_main": [
+                    0.0367,
+                    -0.0222,
+                    0.9025
+                  ]
+                }
+              },
+              "t_plan_s": 18.124,
+              "n_llm_calls": 4,
+              "t_perception_s": 1.224,
+              "n_detect_calls": 8,
+              "n_sam3_prompts": 16,
+              "t_wall_s": 36.76,
+              "sim_steps": 1306,
+              "sim_time_s": 65.3
+            },
+            {
+              "trial": 5,
+              "official_reset_sha256": "93a00e9580f707498edfbe2a4bee8091a51deeab9134bbc9c5fb43bc30ce4e58",
+              "selected_prompts": [
+                "stove",
+                "stove knob"
+              ],
+              "wrist_verify": [
+                {
+                  "name": "flat stove",
+                  "agent_conf": null,
+                  "n_cands": 0
+                }
+              ],
+              "instance_disambig": [
+                {
+                  "label": "stove",
+                  "n_instances": 3,
+                  "how": "geometry:skipped (no relation or anchor not found)"
+                }
+              ],
+              "bt_yaml": "task: Turn off the stove\ntree:\n  type: sequence\n  children:\n  - type: move_to_keypoint\n    params:\n      keypoint_label: stove knob\n      offset_z: 0\n  - type: tilt_wrist\n    params:\n      axis: z\n      angle_rad: -1.57\nverify:\n  all:\n  - pred: near\n    obj: stove knob\n    target: stove\n    max_dist_m: 0.2\n",
+              "planner": "openai:MIRALABS/Qwen3.8-27B-W4A16-AutoRound",
+              "step_events": [
+                {
+                  "i": 0,
+                  "type": "move_to_keypoint",
+                  "label": "stove knob",
+                  "t0": 1796778983.6746397,
+                  "step0": 12,
+                  "t1": 1796778984.6426396,
+                  "step1": 88,
+                  "ok": true
+                }
+              ],
+              "pc_events": [
+                {
+                  "check": "tilt_wrist",
+                  "status": "pass",
+                  "reason": "moved",
+                  "truth": {
+                    "held_bodies": [],
+                    "pick_body": null,
+                    "predicate": false
+                  },
+                  "t": 1796778985.1767054,
+                  "step": 125,
+                  "axis": "z",
+                  "angle_rad": -1.57,
+                  "rot_err_rad": 0.08,
+                  "pos_err_m": 0.0015
+                }
+              ],
+              "tree_runs": [
+                {
+                  "reattempts": 0,
+                  "no_handler": [],
+                  "ok": true
+                }
+              ],
+              "final_binding": {
+                "stove knob": [
+                  -0.40228993551574743,
+                  0.20551530739343477,
+                  0.9540128793357392
+                ],
+                "stove": [
+                  -0.23478617919716727,
+                  0.20787489213305882,
+                  0.926367059373685
+                ]
+              },
+              "success": false,
+              "terminal_state": {
+                "joints": {
+                  "robot0_joint1": 0.22661,
+                  "robot0_joint2": 0.2935,
+                  "robot0_joint3": 0.22707,
+                  "robot0_joint4": -2.84074,
+                  "robot0_joint5": -0.69518,
+                  "robot0_joint6": 3.11379,
+                  "robot0_joint7": 0.33574,
+                  "gripper0_finger_joint1": 0.0402,
+                  "gripper0_finger_joint2": -0.03999,
+                  "wooden_cabinet_1_top_level": 0.0,
+                  "wooden_cabinet_1_middle_level": 0.0,
+                  "wooden_cabinet_1_bottom_level": 0.0,
+                  "flat_stove_1_button": 1.70432
+                },
+                "bodies": {
+                  "akita_black_bowl_1_main": [
+                    -0.0907,
+                    -0.0006,
+                    0.8984
+                  ],
+                  "cream_cheese_1_main": [
+                    -0.0354,
+                    0.1259,
+                    0.9089
+                  ],
+                  "wine_bottle_1_main": [
+                    -0.1898,
+                    -0.0607,
+                    0.8989
+                  ],
+                  "plate_1_main": [
+                    0.0476,
+                    -0.0139,
+                    0.9025
+                  ]
+                }
+              },
+              "t_plan_s": 5.838,
+              "n_llm_calls": 2,
+              "t_perception_s": 0.958,
+              "n_detect_calls": 6,
+              "n_sam3_prompts": 12,
+              "t_wall_s": 8.86,
+              "sim_steps": 155,
+              "sim_time_s": 7.75
+            },
+            {
+              "trial": 6,
+              "official_reset_sha256": "610bf62f3d6e682d38053473084ebfba67d43782a8451fb19804c2845de5efd5",
+              "selected_prompts": [
+                "stove",
+                "stove knob"
+              ],
+              "wrist_verify": [
+                {
+                  "name": "flat stove",
+                  "agent_conf": null,
+                  "n_cands": 0
+                }
+              ],
+              "instance_disambig": [
+                {
+                  "label": "stove",
+                  "n_instances": 3,
+                  "how": "geometry:skipped (no relation or anchor not found)"
+                }
+              ],
+              "bt_yaml": "task: Turn off the stove\ntree:\n  type: sequence\n  children:\n  - type: move_to_keypoint\n    params:\n      keypoint_label: stove knob\n      offset_z: 0\n  - type: grasp\n    params:\n      force: 40\n      target_width: 0.02\n  - type: verify_grasp\n    params: {}\n  - type: screw\n    params:\n      angle: -0.785\n      duration: 1.0\n  - type: release\n    params:\n      tilt_angle: 0\n",
+              "planner": "openai:MIRALABS/Qwen3.8-27B-W4A16-AutoRound",
+              "reach_events": [
+                {
+                  "label": "stove knob",
+                  "rim": [
+                    0.0131,
+                    -0.1256,
+                    1.0951
+                  ],
+                  "ee": [
+                    0.0088,
+                    -0.12,
+                    1.1416
+                  ],
+                  "reached": false
+                },
+                {
+                  "label": "stove knob",
+                  "rim": [
+                    0.0131,
+                    -0.1256,
+                    1.0951
+                  ],
+                  "ee": [
+                    -0.021,
+                    -0.0924,
+                    1.1039
+                  ],
+                  "reached": false
+                },
+                {
+                  "label": "stove knob",
+                  "rim": [
+                    0.0139,
+                    -0.1254,
+                    1.0951
+                  ],
+                  "ee": [
+                    0.0092,
+                    -0.1208,
+                    1.1414
+                  ],
+                  "reached": false
+                }
+              ],
+              "pick_anchor": [
+                0.0384,
+                -0.1304,
+                1.0951
+              ],
+              "grasp_outcomes": [
+                {
+                  "outcome": "not_reached",
+                  "label": "stove knob",
+                  "is_retry": false,
+                  "motion_fix": true
+                },
+                {
+                  "outcome": "not_reached",
+                  "label": "stove knob",
+                  "is_retry": false,
+                  "motion_fix": true
+                },
+                {
+                  "outcome": "not_reached",
+                  "label": "stove knob",
+                  "is_retry": false,
+                  "motion_fix": true
+                }
+              ],
+              "step_events": [
+                {
+                  "i": 0,
+                  "type": "move_to_keypoint",
+                  "label": "stove knob",
+                  "t0": 1796778993.5805614,
+                  "step0": 12,
+                  "t1": 1796778996.3391888,
+                  "step1": 217,
+                  "ok": false
+                },
+                {
+                  "i": 0,
+                  "type": "move_to_keypoint",
+                  "label": "stove knob",
+                  "t0": 1796779001.4987047,
+                  "step0": 338,
+                  "t1": 1796779005.9105334,
+                  "step1": 665,
+                  "ok": false
+                },
+                {
+                  "i": 0,
+                  "type": "move_to_keypoint",
+                  "label": "stove knob",
+                  "t0": 1796779010.565786,
+                  "step0": 704,
+                  "t1": 1796779013.3515797,
+                  "step1": 911,
+                  "ok": false
+                }
+              ],
+              "tree_runs": [
+                {
+                  "reattempts": 0,
+                  "no_handler": [],
+                  "ok": false
+                },
+                {
+                  "reattempts": 0,
+                  "no_handler": [],
+                  "ok": false
+                },
+                {
+                  "reattempts": 0,
+                  "no_handler": [],
+                  "ok": false
+                }
+              ],
+              "final_binding": {
+                "stove": [
+                  -0.23478617806838475,
+                  0.21079566213972506,
+                  0.9263650901449882
+                ],
+                "stove knob": [
+                  0.038368592127124845,
+                  -0.1303694192084999,
+                  1.095078257164063
+                ]
+              },
+              "replan_events": [
+                {
+                  "attempt": 0,
+                  "action": "replan",
+                  "t": 1796778996.6228244,
+                  "step": 237,
+                  "t_resume": 1796779001.4985642,
+                  "step_resume": 338
+                },
+                {
+                  "attempt": 1,
+                  "action": "replan",
+                  "t": 1796779006.1891906,
+                  "step": 685,
+                  "t_resume": 1796779010.5656505,
+                  "step_resume": 704
+                }
+              ],
+              "bt_yaml_recovery": [
+                {
+                  "planner": "openai:MIRALABS/Qwen3.8-27B-W4A16-AutoRound",
+                  "bt_yaml": "task: Turn off the stove\ntree:\n  type: sequence\n  children:\n  - type: move_to_keypoint\n    params:\n      keypoint_label: stove knob\n      offset_z: 0\n  - type: grasp\n    params:\n      force: 40\n      target_width: 0.02\n  - type: screw\n    params:\n      angle: -0.5\n      duration: 1.0\n  - type: release\n    params:\n      tilt_angle: 0\n"
+                },
+                {
+                  "planner": "openai:MIRALABS/Qwen3.8-27B-W4A16-AutoRound",
+                  "bt_yaml": "task: Turn off the stove\nlabel_corrections:\n  stove knob: stove knob\ntree:\n  type: sequence\n  children:\n  - type: move_to_keypoint\n    params:\n      keypoint_label: stove knob\n      offset_z: 0\n  - type: tilt_wrist\n    params:\n      axis: z\n      angle_rad: -1.57\nverify:\n  all:\n  - pred: near\n    obj: stove knob\n    target: stove\n    max_dist_m: 0.3\n  min_conf: 0.35\n  require_two_views: false\n"
+                }
+              ],
+              "success": false,
+              "terminal_state": {
+                "joints": {
+                  "robot0_joint1": -0.18036,
+                  "robot0_joint2": 0.50594,
+                  "robot0_joint3": -0.10049,
+                  "robot0_joint4": -2.1856,
+                  "robot0_joint5": -0.36496,
+                  "robot0_joint6": 3.75293,
+                  "robot0_joint7": 1.09908,
+                  "gripper0_finger_joint1": 0.04205,
+                  "gripper0_finger_joint2": -0.03993,
+                  "wooden_cabinet_1_top_level": -8e-05,
+                  "wooden_cabinet_1_middle_level": 0.0,
+                  "wooden_cabinet_1_bottom_level": 0.0,
+                  "flat_stove_1_button": 0.0
+                },
+                "bodies": {
+                  "akita_black_bowl_1_main": [
+                    -0.0878,
+                    0.011,
+                    0.8984
+                  ],
+                  "cream_cheese_1_main": [
+                    -0.0304,
+                    0.1171,
+                    0.9089
+                  ],
+                  "wine_bottle_1_main": [
+                    -0.1957,
+                    -0.0553,
+                    0.8989
+                  ],
+                  "plate_1_main": [
+                    0.0469,
+                    -0.0215,
+                    0.9025
+                  ]
+                }
+              },
+              "t_plan_s": 13.526,
+              "n_llm_calls": 4,
+              "t_perception_s": 1.229,
+              "n_detect_calls": 8,
+              "n_sam3_prompts": 16,
+              "t_wall_s": 27.55,
+              "sim_steps": 941,
+              "sim_time_s": 47.05
+            },
+            {
+              "trial": 7,
+              "official_reset_sha256": "8b8ce0e80d3626e087754a3273cbcf837ef0e6bc6cd48db0f0c9e27c8673334b",
+              "selected_prompts": [
+                "stove",
+                "stove knob"
+              ],
+              "wrist_verify": [
+                {
+                  "name": "flat stove",
+                  "agent_conf": null,
+                  "n_cands": 0
+                }
+              ],
+              "instance_disambig": [
+                {
+                  "label": "stove",
+                  "n_instances": 3,
+                  "how": "geometry:skipped (no relation or anchor not found)"
+                }
+              ],
+              "bt_yaml": "task: Turn off the stove\ntree:\n  type: sequence\n  children:\n  - type: move_to_keypoint\n    params:\n      keypoint_label: stove knob\n      offset_z: 0\n  - type: tilt_wrist\n    params:\n      axis: z\n      angle_rad: -1.57\nverify:\n  all:\n  - pred: near\n    obj: stove knob\n    target: stove\n    max_dist_m: 0.3\n",
+              "planner": "openai:MIRALABS/Qwen3.8-27B-W4A16-AutoRound",
+              "reach_events": [
+                {
+                  "label": "stove knob",
+                  "rim": [
+                    0.0251,
+                    -0.1352,
+                    1.095
+                  ],
+                  "ee": [
+                    0.0161,
+                    -0.1315,
+                    1.1375
+                  ],
+                  "reached": false
+                },
+                {
+                  "label": "stove knob",
+                  "rim": [
+                    0.0251,
+                    -0.1352,
+                    1.095
+                  ],
+                  "ee": [
+                    0.0074,
+                    -0.0819,
+                    1.118
+                  ],
+                  "reached": false
+                }
+              ],
+              "pick_anchor": [
+                0.0495,
+                -0.1405,
+                1.095
+              ],
+              "grasp_outcomes": [
+                {
+                  "outcome": "not_reached",
+                  "label": "stove knob",
+                  "is_retry": false,
+                  "motion_fix": true
+                },
+                {
+                  "outcome": "not_reached",
+                  "label": "stove knob",
+                  "is_retry": false,
+                  "motion_fix": true
+                }
+              ],
+              "step_events": [
+                {
+                  "i": 0,
+                  "type": "move_to_keypoint",
+                  "label": "stove knob",
+                  "t0": 1796779021.3993475,
+                  "step0": 12,
+                  "t1": 1796779024.1686654,
+                  "step1": 218,
+                  "ok": false
+                },
+                {
+                  "i": 0,
+                  "type": "move_to_keypoint",
+                  "label": "stove knob",
+                  "t0": 1796779029.3449063,
+                  "step0": 339,
+                  "t1": 1796779033.2980561,
+                  "step1": 624,
+                  "ok": false
+                },
+                {
+                  "i": 0,
+                  "type": "turn_knob",
+                  "label": "stove",
+                  "t0": 1796779036.5169237,
+                  "step0": 687,
+                  "t1": 1796779047.0964053,
+                  "step1": 1320,
+                  "ok": true
+                }
+              ],
+              "tree_runs": [
+                {
+                  "reattempts": 0,
+                  "no_handler": [],
+                  "ok": false
+                },
+                {
+                  "reattempts": 0,
+                  "no_handler": [],
+                  "ok": false
+                },
+                {
+                  "reattempts": 0,
+                  "no_handler": [],
+                  "ok": true
+                }
+              ],
+              "final_binding": {
+                "stove": [
+                  -0.22082010064657687,
+                  0.2005529063386624,
+                  0.9263529272379029
+                ],
+                "stove knob": [
+                  0.05005660863866629,
+                  -0.1416468191799629,
+                  1.0950447700539112
+                ]
+              },
+              "replan_events": [
+                {
+                  "attempt": 0,
+                  "action": "replan",
+                  "t": 1796779024.4533632,
+                  "step": 238,
+                  "t_resume": 1796779029.3447495,
+                  "step_resume": 339
+                },
+                {
+                  "attempt": 1,
+                  "action": "replan",
+                  "t": 1796779033.5877435,
+                  "step": 644,
+                  "t_resume": 1796779036.5167372,
+                  "step_resume": 687
+                }
+              ],
+              "bt_yaml_recovery": [
+                {
+                  "planner": "openai:MIRALABS/Qwen3.8-27B-W4A16-AutoRound",
+                  "bt_yaml": "task: Turn off the stove\ntree:\n  type: sequence\n  children:\n  - type: move_to_keypoint\n    params:\n      keypoint_label: stove knob\n      offset_z: 0\n  - type: grasp\n    params:\n      force: 40\n      target_width: 0.015\n  - type: screw\n    params:\n      angle: -0.5\n      duration: 1.0\n  - type: release\n    params:\n      tilt_angle: 0\n"
+                },
+                {
+                  "planner": "openai:MIRALABS/Qwen3.8-27B-W4A16-AutoRound",
+                  "bt_yaml": "task: Turn off the stove\nlabel_corrections:\n  stove knob: stove\ntree:\n  type: sequence\n  children:\n  - type: turn_knob\n    params:\n      keypoint_label: stove\n      direction: 'off'\n      angle: -1.57\n      force: 30\n"
+                }
+              ],
+              "success": false,
+              "terminal_state": {
+                "joints": {
+                  "robot0_joint1": -0.08565,
+                  "robot0_joint2": 0.12984,
+                  "robot0_joint3": 0.49008,
+                  "robot0_joint4": -2.78518,
+                  "robot0_joint5": 2.8973,
+                  "robot0_joint6": 3.39199,
+                  "robot0_joint7": 1.1137,
+                  "gripper0_finger_joint1": 0.04,
+                  "gripper0_finger_joint2": -0.03991,
+                  "wooden_cabinet_1_top_level": 0.00122,
+                  "wooden_cabinet_1_middle_level": 0.0,
+                  "wooden_cabinet_1_bottom_level": 0.0,
+                  "flat_stove_1_button": 0.03228
+                },
+                "bodies": {
+                  "akita_black_bowl_1_main": [
+                    -0.1022,
+                    -0.0094,
+                    0.8984
+                  ],
+                  "cream_cheese_1_main": [
+                    -0.0515,
+                    0.1145,
+                    0.9089
+                  ],
+                  "wine_bottle_1_main": [
+                    -0.2072,
+                    -0.0625,
+                    0.8989
+                  ],
+                  "plate_1_main": [
+                    0.0474,
+                    -0.0344,
+                    0.9025
+                  ]
+                }
+              },
+              "t_plan_s": 11.368,
+              "n_llm_calls": 4,
+              "t_perception_s": 3.143,
+              "n_detect_calls": 10,
+              "n_sam3_prompts": 24,
+              "t_wall_s": 33.03,
+              "sim_steps": 1350,
+              "sim_time_s": 67.5
+            },
+            {
+              "trial": 8,
+              "official_reset_sha256": "adad168ef9c660dfc12e84b00ffadb70d11e8f58f5442747f572d9bb5b629a0d",
+              "selected_prompts": [
+                "stove",
+                "stove knob"
+              ],
+              "wrist_verify": [
+                {
+                  "name": "flat stove",
+                  "agent_conf": null,
+                  "n_cands": 0
+                }
+              ],
+              "instance_disambig": [
+                {
+                  "label": "stove",
+                  "n_instances": 3,
+                  "how": "geometry:skipped (no relation or anchor not found)"
+                }
+              ],
+              "bt_yaml": "task: Turn off the stove\nlabel_corrections:\n  stove knob: stove\ntree:\n  type: sequence\n  children:\n  - type: move_to_keypoint\n    params:\n      keypoint_label: stove\n      offset_z: 0\n  - type: grasp\n    params:\n      force: 60\n      target_width: 0.03\n  - type: verify_grasp\n    params: {}\n  - type: screw\n    params:\n      angle: -0.5\n      duration: 1.0\n  - type: release\n    params:\n      tilt_angle: 0\n",
+              "planner": "openai:MIRALABS/Qwen3.8-27B-W4A16-AutoRound",
+              "step_events": [
+                {
+                  "i": 0,
+                  "type": "move_to_keypoint",
+                  "label": "stove",
+                  "t0": 1796779055.7508438,
+                  "step0": 12,
+                  "t1": 1796779057.2598085,
+                  "step1": 127,
+                  "ok": true
+                },
+                {
+                  "i": 1,
+                  "type": "grasp",
+                  "label": null,
+                  "t0": 1796779057.2598388,
+                  "step0": 127,
+                  "t1": 1796779061.3041513,
+                  "step1": 427,
+                  "ok": false
+                },
+                {
+                  "i": 0,
+                  "type": "move_to_keypoint",
+                  "label": "stove",
+                  "t0": 1796779068.7532718,
+                  "step0": 457,
+                  "t1": 1796779070.0357118,
+                  "step1": 554,
+                  "ok": true
+                },
+                {
+                  "i": 1,
+                  "type": "close_gripper",
+                  "label": null,
+                  "t0": 1796779070.0357509,
+                  "step0": 554,
+                  "t1": 1796779070.0357518,
+                  "step1": 554,
+                  "ok": true
+                },
+                {
+                  "i": 2,
+                  "type": "compliant_push",
+                  "label": null,
+                  "t0": 1796779070.0357625,
+                  "step0": 554,
+                  "t1": 1796779070.0357633,
+                  "step1": 554,
+                  "ok": true
+                },
+                {
+                  "i": 4,
+                  "type": "open_drawer",
+                  "label": "stove",
+                  "t0": 1796779070.428646,
+                  "step0": 574,
+                  "t1": 1796779088.999045,
+                  "step1": 2000,
+                  "ok": true
+                },
+                {
+                  "i": 5,
+                  "type": "release",
+                  "label": null,
+                  "t0": 1796779088.999119,
+                  "step0": 2000,
+                  "t1": 1796779088.9998376,
+                  "step1": 2000,
+                  "ok": true
+                }
+              ],
+              "grasp_outcomes": [
+                {
+                  "outcome": "empty_close",
+                  "final_aperture_m": 0.001,
+                  "plateau_aperture_m": 0.00121,
+                  "commanded_aperture_m": 0.0,
+                  "n_samples": 300,
+                  "t": 1796779061.3040977,
+                  "label": "stove",
+                  "is_retry": false
+                },
+                {
+                  "outcome": "empty_close",
+                  "label": "stove",
+                  "is_retry": false,
+                  "motion_fix": true,
+                  "final_aperture_m": 0.0009997608671753573
+                }
+              ],
+              "pick_anchor": [
+                -0.2387,
+                0.2157,
+                0.9264
+              ],
+              "tree_runs": [
+                {
+                  "reattempts": 0,
+                  "no_handler": [],
+                  "ok": false
+                },
+                {
+                  "reattempts": 0,
+                  "no_handler": [
+                    "close_gripper",
+                    "compliant_push"
+                  ],
+                  "ok": true
+                }
+              ],
+              "final_binding": {
+                "stove": [
+                  -0.23798315660315456,
+                  0.2154996891394167,
+                  0.9263625709662076
+                ],
+                "stove knob": [
+                  -0.28113312929792944,
+                  0.1258803978901481,
+                  1.2522496543313335
+                ]
+              },
+              "replan_events": [
+                {
+                  "attempt": 0,
+                  "action": "replan",
+                  "t": 1796779061.5800188,
+                  "step": 447,
+                  "t_resume": 1796779068.753085,
+                  "step_resume": 457
+                }
+              ],
+              "bt_yaml_recovery": [
+                {
+                  "planner": "openai:MIRALABS/Qwen3.8-27B-W4A16-AutoRound",
+                  "bt_yaml": "task: Turn off the stove\nlabel_corrections:\n  stove knob: stove\ntree:\n  type: sequence\n  children:\n  - type: move_to_keypoint\n    params:\n      keypoint_label: stove\n      offset_z: 0\n  - type: close_gripper\n    params:\n      force: 30\n      target_width: 0.02\n  - type: compliant_push\n    params:\n      direction:\n      - 0\n      - 0\n      - -1\n      max_distance: 0.03\n      force_threshold: 15\n      step_size: 0.005\n  - type: tilt_wrist\n    params:\n      axis: z\n      angle_rad: -0.5\n  - type: open_drawer\n    params:\n      keypoint_label: stove\n      pull_direction:\n      - 0\n      - 0\n      - -1\n      pull_distance: 0.02\n      grasp_force: 30\n  - type: release\n    params:\n      retract_z: 0.05\nverify:\n  all:\n  - pred: held\n    obj: stove\n    value: false\n"
+                }
+              ],
+              "pc_events": [
+                {
+                  "check": "tilt_wrist",
+                  "status": "pass",
+                  "reason": "moved",
+                  "truth": {
+                    "held_bodies": [],
+                    "pick_body": null,
+                    "predicate": false
+                  },
+                  "t": 1796779070.2880795,
+                  "step": 573,
+                  "axis": "z",
+                  "angle_rad": -0.5,
+                  "rot_err_rad": 0.057,
+                  "pos_err_m": 0.0028
+                }
+              ],
+              "success": false,
+              "terminal_state": {
+                "joints": {
+                  "robot0_joint1": -0.03214,
+                  "robot0_joint2": 0.56762,
+                  "robot0_joint3": 0.60181,
+                  "robot0_joint4": -2.13562,
+                  "robot0_joint5": 2.17196,
+                  "robot0_joint6": 3.75282,
+                  "robot0_joint7": -2.65658,
+                  "gripper0_finger_joint1": 0.03979,
+                  "gripper0_finger_joint2": -0.04001,
+                  "wooden_cabinet_1_top_level": 0.0,
+                  "wooden_cabinet_1_middle_level": 0.0,
+                  "wooden_cabinet_1_bottom_level": 0.0,
+                  "flat_stove_1_button": 0.0
+                },
+                "bodies": {
+                  "akita_black_bowl_1_main": [
+                    -0.1035,
+                    -0.0,
+                    0.8984
+                  ],
+                  "cream_cheese_1_main": [
+                    -0.0642,
+                    0.1375,
+                    0.9089
+                  ],
+                  "wine_bottle_1_main": [
+                    -0.2015,
+                    -0.0374,
+                    0.8989
+                  ],
+                  "plate_1_main": [
+                    0.0422,
+                    -0.0095,
+                    0.9025
+                  ]
+                }
+              },
+              "t_plan_s": 13.335,
+              "n_llm_calls": 3,
+              "t_perception_s": 1.589,
+              "n_detect_calls": 11,
+              "n_sam3_prompts": 20,
+              "t_wall_s": 40.63,
+              "sim_steps": 1990,
+              "sim_time_s": 99.5
+            },
+            {
+              "trial": 9,
+              "official_reset_sha256": "296419bbe6409da053ab2b82098cd040a0fed1440f0433e5daa3096ac4bfe61b",
+              "selected_prompts": [
+                "stove",
+                "silver control handle"
+              ],
+              "wrist_verify": [
+                {
+                  "name": "flat stove",
+                  "agent_conf": null,
+                  "n_cands": 0
+                }
+              ],
+              "instance_disambig": [
+                {
+                  "label": "stove",
+                  "n_instances": 2,
+                  "how": "geometry:skipped (no relation or anchor not found)"
+                }
+              ],
+              "bt_yaml": "task: Turn off the stove\ntree:\n  type: sequence\n  children:\n  - type: move_to_keypoint\n    params:\n      keypoint_label: silver control handle\n      offset_z: 0\n  - type: grasp\n    params:\n      force: 60\n      target_width: 0.02\n  - type: move_relative\n    params:\n      dx: 0\n      dy: 0\n      dz: 0.05\n  - type: move_relative\n    params:\n      dx: 0\n      dy: 0\n      dz: -0.05\n  - type: release\n    params:\n      tilt_angle: 0\n",
+              "planner": "openai:MIRALABS/Qwen3.8-27B-W4A16-AutoRound",
+              "reach_events": [
+                {
+                  "label": "silver control handle",
+                  "rim": [
+                    0.0281,
+                    -0.1406,
+                    1.098
+                  ],
+                  "ee": [
+                    0.0178,
+                    -0.1368,
+                    1.1358
+                  ],
+                  "reached": false
+                }
+              ],
+              "pick_anchor": [
+                -0.2355,
+                0.2002,
+                0.9264
+              ],
+              "grasp_outcomes": [
+                {
+                  "outcome": "not_reached",
+                  "label": "silver control handle",
+                  "is_retry": false,
+                  "motion_fix": true
+                },
+                {
+                  "outcome": "empty_close",
+                  "final_aperture_m": 0.001,
+                  "plateau_aperture_m": 0.00121,
+                  "commanded_aperture_m": 0.0,
+                  "n_samples": 300,
+                  "t": 1796779113.6793602,
+                  "label": "stove",
+                  "is_retry": false
+                },
+                {
+                  "outcome": "empty_close",
+                  "label": "stove",
+                  "is_retry": false,
+                  "motion_fix": true,
+                  "final_aperture_m": 0.0009997539932922296
+                },
+                {
+                  "outcome": "empty_close",
+                  "final_aperture_m": 0.001,
+                  "plateau_aperture_m": 0.00121,
+                  "commanded_aperture_m": 0.0,
+                  "n_samples": 300,
+                  "t": 1796779123.996992,
+                  "label": "stove",
+                  "is_retry": false
+                },
+                {
+                  "outcome": "empty_close",
+                  "label": "stove",
+                  "is_retry": false,
+                  "motion_fix": true,
+                  "final_aperture_m": 0.0009997624864614796
+                }
+              ],
+              "step_events": [
+                {
+                  "i": 0,
+                  "type": "move_to_keypoint",
+                  "label": "silver control handle",
+                  "t0": 1796779097.6068966,
+                  "step0": 12,
+                  "t1": 1796779100.3914528,
+                  "step1": 218,
+                  "ok": false
+                },
+                {
+                  "i": 0,
+                  "type": "move_to_keypoint",
+                  "label": "stove",
+                  "t0": 1796779106.773026,
+                  "step0": 339,
+                  "t1": 1796779109.6360798,
+                  "step1": 545,
+                  "ok": true
+                },
+                {
+                  "i": 1,
+                  "type": "grasp",
+                  "label": null,
+                  "t0": 1796779109.6361132,
+                  "step0": 545,
+                  "t1": 1796779113.679383,
+                  "step1": 845,
+                  "ok": false
+                },
+                {
+                  "i": 0,
+                  "type": "move_to_keypoint",
+                  "label": "stove",
+                  "t0": 1796779118.7143266,
+                  "step0": 875,
+                  "t1": 1796779119.9951954,
+                  "step1": 972,
+                  "ok": true
+                },
+                {
+                  "i": 1,
+                  "type": "grasp",
+                  "label": null,
+                  "t0": 1796779119.9952269,
+                  "step0": 972,
+                  "t1": 1796779123.9970143,
+                  "step1": 1272,
+                  "ok": false
+                }
+              ],
+              "tree_runs": [
+                {
+                  "reattempts": 0,
+                  "no_handler": [],
+                  "ok": false
+                },
+                {
+                  "reattempts": 0,
+                  "no_handler": [],
+                  "ok": false
+                },
+                {
+                  "reattempts": 0,
+                  "no_handler": [],
+                  "ok": false
+                }
+              ],
+              "final_binding": {
+                "stove": [
+                  -0.23552560334688755,
+                  0.2001561550113661,
+                  0.9263670596790825
+                ],
+                "silver control handle": [
+                  0.052455201607243596,
+                  -0.14608149023391892,
+                  1.0979666213783723
+                ]
+              },
+              "replan_events": [
+                {
+                  "attempt": 0,
+                  "action": "replan",
+                  "t": 1796779100.6790156,
+                  "step": 238,
+                  "t_resume": 1796779106.7728682,
+                  "step_resume": 339
+                },
+                {
+                  "attempt": 1,
+                  "action": "replan",
+                  "t": 1796779113.9498975,
+                  "step": 865,
+                  "t_resume": 1796779118.714164,
+                  "step_resume": 875
+                }
+              ],
+              "validator_actions_recovery": [
+                {
+                  "event": "invalid_labels_detected",
+                  "invalid": [
+                    "stove knob"
+                  ]
+                },
+                {
+                  "event": "snap",
+                  "from": "stove knob",
+                  "to": "stove",
+                  "similarity": 0.667,
+                  "key": "keypoint_label"
+                },
+                {
+                  "event": "invalid_labels_detected",
+                  "invalid": [
+                    "stove knob"
+                  ]
+                },
+                {
+                  "event": "snap",
+                  "from": "stove knob",
+                  "to": "stove",
+                  "similarity": 0.667,
+                  "key": "keypoint_label"
+                }
+              ],
+              "bt_yaml_recovery": [
+                {
+                  "planner": "openai:MIRALABS/Qwen3.8-27B-W4A16-AutoRound",
+                  "bt_yaml": "task: Turn off the stove\nlabel_corrections:\n  silver control handle: stove knob\ntree:\n  type: sequence\n  children:\n  - type: move_to_keypoint\n    params:\n      keypoint_label: stove knob\n      offset_z: 0\n  - type: grasp\n    params:\n      force: 40\n      target_width: 0.015\n  - type: verify_grasp\n    params: {}\n  - type: screw\n    params:\n      angle: -0.785\n      duration: 1.5\n      max_torque: 1.0\n  - type: release\n    params:\n      tilt_angle: 0\n      retract_z: 0.05\n"
+                },
+                {
+                  "planner": "openai:MIRALABS/Qwen3.8-27B-W4A16-AutoRound",
+                  "bt_yaml": "task: Turn off the stove\nlabel_corrections:\n  silver control handle: stove knob\ntree:\n  type: sequence\n  children:\n  - type: move_to_keypoint\n    params:\n      keypoint_label: stove knob\n      offset_z: 0\n  - type: grasp\n    params:\n      force: 40\n      target_width: 0.015\n  - type: verify_grasp\n    params: {}\n  - type: screw\n    params:\n      angle: -0.785\n      duration: 1.5\n      max_torque: 1.0\n  - type: release\n    params:\n      tilt_angle: 0\n      retract_z: 0.05\n"
+                }
+              ],
+              "success": false,
+              "terminal_state": {
+                "joints": {
+                  "robot0_joint1": 0.19123,
+                  "robot0_joint2": 0.45658,
+                  "robot0_joint3": 0.20681,
+                  "robot0_joint4": -2.41807,
+                  "robot0_joint5": -0.21305,
+                  "robot0_joint6": 2.8063,
+                  "robot0_joint7": 1.36854,
+                  "gripper0_finger_joint1": 0.00051,
+                  "gripper0_finger_joint2": -0.00049,
+                  "wooden_cabinet_1_top_level": 0.0,
+                  "wooden_cabinet_1_middle_level": 0.0,
+                  "wooden_cabinet_1_bottom_level": 0.0,
+                  "flat_stove_1_button": 0.0
+                },
+                "bodies": {
+                  "akita_black_bowl_1_main": [
+                    -0.077,
+                    -0.0102,
+                    0.8984
+                  ],
+                  "cream_cheese_1_main": [
+                    -0.0471,
+                    0.135,
+                    0.9089
+                  ],
+                  "wine_bottle_1_main": [
+                    -0.2462,
+                    -0.0482,
+                    0.9216
+                  ],
+                  "plate_1_main": [
+                    0.0505,
+                    -0.0263,
+                    0.9025
+                  ]
+                }
+              },
+              "t_plan_s": 15.797,
+              "n_llm_calls": 4,
+              "t_perception_s": 1.291,
+              "n_detect_calls": 8,
+              "n_sam3_prompts": 18,
+              "t_wall_s": 34.77,
+              "sim_steps": 1302,
+              "sim_time_s": 65.1
+            },
+            {
+              "trial": 10,
+              "official_reset_sha256": "21841601d24ce97287dde1e4cff677eebdb9bc3ed846770475d84765165d477d",
+              "selected_prompts": [
+                "stove",
+                "stove knob"
+              ],
+              "wrist_verify": [
+                {
+                  "name": "flat stove",
+                  "agent_conf": null,
+                  "n_cands": 0
+                }
+              ],
+              "instance_disambig": [
+                {
+                  "label": "stove",
+                  "n_instances": 3,
+                  "how": "geometry:skipped (no relation or anchor not found)"
+                }
+              ],
+              "bt_yaml": "task: Turn off the stove\ntree:\n  type: sequence\n  children:\n  - type: move_to_keypoint\n    params:\n      keypoint_label: stove knob\n      offset_z: 0\n  - type: grasp\n    params:\n      force: 40\n      target_width: 0.02\n  - type: screw\n    params:\n      angle: -0.5\n      duration: 1.0\n  - type: release\n    params:\n      tilt_angle: 0\n",
+              "planner": "openai:MIRALABS/Qwen3.8-27B-W4A16-AutoRound",
+              "step_events": [
+                {
+                  "i": 0,
+                  "type": "move_to_keypoint",
+                  "label": "stove knob",
+                  "t0": 1796779132.1268594,
+                  "step0": 12,
+                  "t1": 1796779132.5660157,
+                  "step1": 46,
+                  "ok": true
+                },
+                {
+                  "i": 1,
+                  "type": "grasp",
+                  "label": null,
+                  "t0": 1796779132.5660512,
+                  "step0": 46,
+                  "t1": 1796779136.7017224,
+                  "step1": 346,
+                  "ok": true
+                },
+                {
+                  "i": 2,
+                  "type": "screw",
+                  "label": null,
+                  "t0": 1796779136.7017982,
+                  "step0": 346,
+                  "t1": 1796779146.3634021,
+                  "step1": 947,
+                  "ok": true
+                },
+                {
+                  "i": 3,
+                  "type": "release",
+                  "label": null,
+                  "t0": 1796779146.3634603,
+                  "step0": 947,
+                  "t1": 1796779148.2456925,
+                  "step1": 1097,
+                  "ok": true
+                }
+              ],
+              "grasp_outcomes": [
+                {
+                  "outcome": "secured",
+                  "final_aperture_m": 0.0253,
+                  "plateau_aperture_m": 0.02541,
+                  "commanded_aperture_m": 0.0,
+                  "n_samples": 300,
+                  "t": 1796779136.7016857,
+                  "label": "stove knob",
+                  "is_retry": false
+                }
+              ],
+              "tree_runs": [
+                {
+                  "reattempts": 0,
+                  "no_handler": [],
+                  "ok": true
+                }
+              ],
+              "final_binding": {
+                "stove knob": [
+                  -0.4039407428087409,
+                  0.21064616187326554,
+                  0.9603788425290178
+                ],
+                "stove": [
+                  -0.24118855553909868,
+                  0.21211075363045734,
+                  0.9263690504250764
+                ]
+              },
+              "success": true,
+              "terminal_state": {
+                "joints": {
+                  "robot0_joint1": 0.19228,
+                  "robot0_joint2": 0.15775,
+                  "robot0_joint3": 1.04224,
+                  "robot0_joint4": -2.48441,
+                  "robot0_joint5": 2.89633,
+                  "robot0_joint6": 3.73239,
+                  "robot0_joint7": 1.60774,
+                  "gripper0_finger_joint1": 0.04,
+                  "gripper0_finger_joint2": -0.03996,
+                  "wooden_cabinet_1_top_level": 0.0,
+                  "wooden_cabinet_1_middle_level": 0.0,
+                  "wooden_cabinet_1_bottom_level": 0.0,
+                  "flat_stove_1_button": -0.00447
+                },
+                "bodies": {
+                  "akita_black_bowl_1_main": [
+                    -0.0911,
+                    -0.0064,
+                    0.8984
+                  ],
+                  "cream_cheese_1_main": [
+                    -0.0648,
+                    0.1324,
+                    0.9089
+                  ],
+                  "wine_bottle_1_main": [
+                    -0.1858,
+                    -0.0502,
+                    0.8989
+                  ],
+                  "plate_1_main": [
+                    0.063,
+                    -0.0188,
+                    0.9025
+                  ]
+                }
+              },
+              "t_plan_s": 5.867,
+              "n_llm_calls": 2,
+              "t_perception_s": 2.519,
+              "n_detect_calls": 8,
+              "n_sam3_prompts": 20,
+              "t_wall_s": 23.49,
+              "sim_steps": 1127,
+              "sim_time_s": 56.35
+            },
+            {
+              "trial": 11,
+              "official_reset_sha256": "3700c8defa72c92775bbb5881946a43be873208c9a25af0e26182e6d8067642b",
+              "selected_prompts": [
+                "stove",
+                "stove knob"
+              ],
+              "wrist_verify": [
+                {
+                  "name": "flat stove",
+                  "agent_conf": null,
+                  "n_cands": 0
+                }
+              ],
+              "instance_disambig": [
+                {
+                  "label": "stove",
+                  "n_instances": 3,
+                  "how": "geometry:skipped (no relation or anchor not found)"
+                }
+              ],
+              "bt_yaml": "task: Turn off the stove\ntree:\n  type: sequence\n  children:\n  - type: move_to_keypoint\n    params:\n      keypoint_label: stove knob\n      offset_z: 0\n  - type: tilt_wrist\n    params:\n      axis: z\n      angle_rad: 1.57\nverify:\n  all:\n  - pred: near\n    obj: stove knob\n    target: stove\n    max_dist_m: 0.3\n",
+              "planner": "openai:MIRALABS/Qwen3.8-27B-W4A16-AutoRound",
+              "reach_events": [
+                {
+                  "label": "stove knob",
+                  "rim": [
+                    0.0216,
+                    -0.1355,
+                    1.095
+                  ],
+                  "ee": [
+                    0.0123,
+                    -0.1297,
+                    1.1425
+                  ],
+                  "reached": false
+                }
+              ],
+              "pick_anchor": [
+                0.046,
+                -0.1408,
+                1.095
+              ],
+              "grasp_outcomes": [
+                {
+                  "outcome": "not_reached",
+                  "label": "stove knob",
+                  "is_retry": false,
+                  "motion_fix": true
+                }
+              ],
+              "step_events": [
+                {
+                  "i": 0,
+                  "type": "move_to_keypoint",
+                  "label": "stove knob",
+                  "t0": 1796779156.2801416,
+                  "step0": 12,
+                  "t1": 1796779159.0392544,
+                  "step1": 218,
+                  "ok": false
+                },
+                {
+                  "i": 0,
+                  "type": "turn_knob",
+                  "label": "stove",
+                  "t0": 1796779162.2378895,
+                  "step0": 280,
+                  "t1": 1796779173.193435,
+                  "step1": 922,
+                  "ok": true
+                }
+              ],
+              "tree_runs": [
+                {
+                  "reattempts": 0,
+                  "no_handler": [],
+                  "ok": false
+                },
+                {
+                  "reattempts": 0,
+                  "no_handler": [],
+                  "ok": true
+                }
+              ],
+              "final_binding": {
+                "stove": [
+                  -0.2347861659339725,
+                  0.20143420068032725,
+                  0.9263625724932049
+                ],
+                "stove knob": [
+                  0.04601537060360228,
+                  -0.14081830443302756,
+                  1.095025337869691
+                ]
+              },
+              "replan_events": [
+                {
+                  "attempt": 0,
+                  "action": "replan",
+                  "t": 1796779159.3330085,
+                  "step": 238,
+                  "t_resume": 1796779162.2377226,
+                  "step_resume": 280
+                }
+              ],
+              "bt_yaml_recovery": [
+                {
+                  "planner": "openai:MIRALABS/Qwen3.8-27B-W4A16-AutoRound",
+                  "bt_yaml": "task: Turn off the stove\nlabel_corrections:\n  stove knob: stove\ntree:\n  type: sequence\n  children:\n  - type: turn_knob\n    params:\n      keypoint_label: stove\n      direction: 'off'\n      angle: -1.57\n      force: 30\n"
+                }
+              ],
+              "success": false,
+              "terminal_state": {
+                "joints": {
+                  "robot0_joint1": 0.17745,
+                  "robot0_joint2": 0.15638,
+                  "robot0_joint3": 0.96718,
+                  "robot0_joint4": -2.50802,
+                  "robot0_joint5": 2.89723,
+                  "robot0_joint6": 3.69953,
+                  "robot0_joint7": 1.82134,
+                  "gripper0_finger_joint1": 0.04,
+                  "gripper0_finger_joint2": -0.03995,
+                  "wooden_cabinet_1_top_level": 0.0,
+                  "wooden_cabinet_1_middle_level": 0.0,
+                  "wooden_cabinet_1_bottom_level": 0.0,
+                  "flat_stove_1_button": 0.09463
+                },
+                "bodies": {
+                  "akita_black_bowl_1_main": [
+                    -0.0897,
+                    -0.0099,
+                    0.8984
+                  ],
+                  "cream_cheese_1_main": [
+                    -0.034,
+                    0.142,
+                    0.9089
+                  ],
+                  "wine_bottle_1_main": [
+                    -0.2251,
+                    -0.0489,
+                    0.9216
+                  ],
+                  "plate_1_main": [
+                    0.0555,
+                    -0.0255,
+                    0.9025
+                  ]
+                }
+              },
+              "t_plan_s": 8.05,
+              "n_llm_calls": 3,
+              "t_perception_s": 3.268,
+              "n_detect_calls": 9,
+              "n_sam3_prompts": 22,
+              "t_wall_s": 24.25,
+              "sim_steps": 952,
+              "sim_time_s": 47.6
+            },
+            {
+              "trial": 12,
+              "official_reset_sha256": "599b33ebbadb2e7f019899a6ca2c61efee42e25e503679720ded54be4d50976e",
+              "selected_prompts": [
+                "stove",
+                "stove knob"
+              ],
+              "wrist_verify": [
+                {
+                  "name": "flat stove",
+                  "agent_conf": null,
+                  "n_cands": 0
+                }
+              ],
+              "instance_disambig": [
+                {
+                  "label": "stove",
+                  "n_instances": 2,
+                  "how": "geometry:skipped (no relation or anchor not found)"
+                }
+              ],
+              "bt_yaml": "task: Turn off the stove\ntree:\n  type: sequence\n  children:\n  - type: move_to_keypoint\n    params:\n      keypoint_label: stove knob\n      offset_z: 0\n  - type: grasp\n    params:\n      force: 50\n      target_width: 0.02\n  - type: verify_grasp\n    params: {}\n  - type: screw\n    params:\n      angle: -1.57\n      duration: 2.0\n      max_torque: 5\n  - type: release\n    params:\n      tilt_angle: 0\n      retract_z: 0.05\nverify:\n  all:\n  - pred: held\n    obj: stove knob\n    value: false\n",
+              "planner": "openai:MIRALABS/Qwen3.8-27B-W4A16-AutoRound",
+              "step_events": [
+                {
+                  "i": 0,
+                  "type": "move_to_keypoint",
+                  "label": "stove knob",
+                  "t0": 1796779182.7394307,
+                  "step0": 12,
+                  "t1": 1796779183.2263877,
+                  "step1": 49,
+                  "ok": true
+                },
+                {
+                  "i": 1,
+                  "type": "grasp",
+                  "label": null,
+                  "t0": 1796779183.2264218,
+                  "step0": 49,
+                  "t1": 1796779187.443819,
+                  "step1": 349,
+                  "ok": true
+                },
+                {
+                  "i": 3,
+                  "type": "screw",
+                  "label": null,
+                  "t0": 1796779187.444194,
+                  "step0": 349,
+                  "t1": 1796779197.1770997,
+                  "step1": 959,
+                  "ok": true
+                },
+                {
+                  "i": 4,
+                  "type": "release",
+                  "label": null,
+                  "t0": 1796779197.17715,
+                  "step0": 959,
+                  "t1": 1796779198.4449873,
+                  "step1": 1058,
+                  "ok": true
+                }
+              ],
+              "grasp_outcomes": [
+                {
+                  "outcome": "secured",
+                  "final_aperture_m": 0.05906,
+                  "plateau_aperture_m": 0.05933,
+                  "commanded_aperture_m": 0.0,
+                  "n_samples": 300,
+                  "t": 1796779187.443805,
+                  "label": "stove knob",
+                  "is_retry": false
+                }
+              ],
+              "pc_events": [
+                {
+                  "check": "verify_grasp",
+                  "status": "pass",
+                  "reason": "aperture",
+                  "truth": {
+                    "held_bodies": [
+                      "flat_stove_1_button"
+                    ],
+                    "pick_body": null,
+                    "predicate": true
+                  },
+                  "t": 1796779187.4441738,
+                  "step": 349,
+                  "aperture_m": 0.05906,
+                  "telemetry": "secured"
+                }
+              ],
+              "tree_runs": [
+                {
+                  "reattempts": 0,
+                  "no_handler": [],
+                  "ok": true
+                }
+              ],
+              "final_binding": {
+                "stove knob": [
+                  -0.3935777979149674,
+                  0.21048856376609484,
+                  0.9494991044616583
+                ],
+                "stove": [
+                  -0.23233708859703317,
+                  0.2127959842587637,
+                  0.9263587316511914
+                ]
+              },
+              "success": true,
+              "terminal_state": {
+                "joints": {
+                  "robot0_joint1": -0.32264,
+                  "robot0_joint2": 0.61942,
+                  "robot0_joint3": 1.94075,
+                  "robot0_joint4": -2.98037,
+                  "robot0_joint5": 2.13622,
+                  "robot0_joint6": 3.74431,
+                  "robot0_joint7": 1.785,
+                  "gripper0_finger_joint1": 0.03986,
+                  "gripper0_finger_joint2": -0.04,
+                  "wooden_cabinet_1_top_level": 0.0,
+                  "wooden_cabinet_1_middle_level": 0.0,
+                  "wooden_cabinet_1_bottom_level": 0.0,
+                  "flat_stove_1_button": -0.00231
+                },
+                "bodies": {
+                  "akita_black_bowl_1_main": [
+                    -0.0982,
+                    -0.002,
+                    0.8984
+                  ],
+                  "cream_cheese_1_main": [
+                    -0.0324,
+                    0.1229,
+                    0.9089
+                  ],
+                  "wine_bottle_1_main": [
+                    -0.2069,
+                    -0.0389,
+                    0.8989
+                  ],
+                  "plate_1_main": [
+                    0.0455,
+                    -0.024,
+                    0.9025
+                  ]
+                }
+              },
+              "t_plan_s": 7.313,
+              "n_llm_calls": 2,
+              "t_perception_s": 2.389,
+              "n_detect_calls": 8,
+              "n_sam3_prompts": 20,
+              "t_wall_s": 24.53,
+              "sim_steps": 1088,
+              "sim_time_s": 54.4
+            },
+            {
+              "trial": 13,
+              "official_reset_sha256": "51ddf41b4d5fcf53c92f9d70fe72e5305bb9e5a227acf0b3fef08e6fe296b2d2",
+              "selected_prompts": [
+                "stove",
+                "stove knob"
+              ],
+              "wrist_verify": [
+                {
+                  "name": "flat stove",
+                  "agent_conf": null,
+                  "n_cands": 0
+                }
+              ],
+              "instance_disambig": [
+                {
+                  "label": "stove",
+                  "n_instances": 3,
+                  "how": "geometry:skipped (no relation or anchor not found)"
+                }
+              ],
+              "bt_yaml": "task: Turn off the stove\ntree:\n  type: sequence\n  children:\n  - type: move_to_keypoint\n    params:\n      keypoint_label: stove knob\n      offset_z: 0\n  - type: grasp\n    params:\n      force: 40\n      target_width: 0.02\n  - type: verify_grasp\n    params: {}\n  - type: screw\n    params:\n      angle: -0.5\n      duration: 1.0\n  - type: release\n    params:\n      tilt_angle: 0\n",
+              "planner": "openai:MIRALABS/Qwen3.8-27B-W4A16-AutoRound",
+              "step_events": [
+                {
+                  "i": 0,
+                  "type": "move_to_keypoint",
+                  "label": "stove knob",
+                  "t0": 1796779206.8272705,
+                  "step0": 12,
+                  "t1": 1796779207.371335,
+                  "step1": 53,
+                  "ok": true
+                },
+                {
+                  "i": 1,
+                  "type": "grasp",
+                  "label": null,
+                  "t0": 1796779207.3713665,
+                  "step0": 53,
+                  "t1": 1796779211.640177,
+                  "step1": 353,
+                  "ok": true
+                },
+                {
+                  "i": 3,
+                  "type": "screw",
+                  "label": null,
+                  "t0": 1796779211.6406224,
+                  "step0": 353,
+                  "t1": 1796779222.0071385,
+                  "step1": 980,
+                  "ok": true
+                },
+                {
+                  "i": 4,
+                  "type": "release",
+                  "label": null,
+                  "t0": 1796779222.007193,
+                  "step0": 980,
+                  "t1": 1796779223.9227316,
+                  "step1": 1130,
+                  "ok": true
+                }
+              ],
+              "grasp_outcomes": [
+                {
+                  "outcome": "secured",
+                  "final_aperture_m": 0.06171,
+                  "plateau_aperture_m": 0.06215,
+                  "commanded_aperture_m": 0.0,
+                  "n_samples": 300,
+                  "t": 1796779211.6401458,
+                  "label": "stove knob",
+                  "is_retry": false
+                }
+              ],
+              "pc_events": [
+                {
+                  "check": "verify_grasp",
+                  "status": "pass",
+                  "reason": "aperture",
+                  "truth": {
+                    "held_bodies": [
+                      "flat_stove_1_button"
+                    ],
+                    "pick_body": null,
+                    "predicate": true
+                  },
+                  "t": 1796779211.640581,
+                  "step": 353,
+                  "aperture_m": 0.06171,
+                  "telemetry": "secured"
+                }
+              ],
+              "tree_runs": [
+                {
+                  "reattempts": 0,
+                  "no_handler": [],
+                  "ok": true
+                }
+              ],
+              "final_binding": {
+                "stove knob": [
+                  -0.398019821667969,
+                  0.2073030520060657,
+                  0.9542447607034192
+                ],
+                "stove": [
+                  -0.229168322267987,
+                  0.20977304762459345,
+                  0.9263631426096869
+                ]
+              },
+              "success": true,
+              "terminal_state": {
+                "joints": {
+                  "robot0_joint1": 0.17186,
+                  "robot0_joint2": 0.15817,
+                  "robot0_joint3": 1.02697,
+                  "robot0_joint4": -2.48724,
+                  "robot0_joint5": 2.89611,
+                  "robot0_joint6": 3.72713,
+                  "robot0_joint7": 1.41543,
+                  "gripper0_finger_joint1": 0.04,
+                  "gripper0_finger_joint2": -0.03996,
+                  "wooden_cabinet_1_top_level": 0.0,
+                  "wooden_cabinet_1_middle_level": 0.0,
+                  "wooden_cabinet_1_bottom_level": 0.0,
+                  "flat_stove_1_button": -0.00306
+                },
+                "bodies": {
+                  "akita_black_bowl_1_main": [
+                    -0.0857,
+                    -0.0029,
+                    0.8984
+                  ],
+                  "cream_cheese_1_main": [
+                    -0.0456,
+                    0.117,
+                    0.9089
+                  ],
+                  "wine_bottle_1_main": [
+                    -0.2034,
+                    -0.0492,
+                    0.8989
+                  ],
+                  "plate_1_main": [
+                    0.0486,
+                    -0.0057,
+                    0.9025
+                  ]
+                }
+              },
+              "t_plan_s": 6.181,
+              "n_llm_calls": 2,
+              "t_perception_s": 2.729,
+              "n_detect_calls": 8,
+              "n_sam3_prompts": 20,
+              "t_wall_s": 24.76,
+              "sim_steps": 1160,
+              "sim_time_s": 58.0
+            },
+            {
+              "trial": 14,
+              "official_reset_sha256": "22dd98455e9041b5af3d9d1a09c4f903aad4078427b998edd84f9669adada974",
+              "selected_prompts": [
+                "stove",
+                "stove knob"
+              ],
+              "wrist_verify": [
+                {
+                  "name": "flat stove",
+                  "agent_conf": null,
+                  "n_cands": 0
+                }
+              ],
+              "instance_disambig": [
+                {
+                  "label": "stove",
+                  "n_instances": 3,
+                  "how": "geometry:skipped (no relation or anchor not found)"
+                }
+              ],
+              "bt_yaml": "task: Turn off the stove\ntree:\n  type: sequence\n  children:\n  - type: move_to_keypoint\n    params:\n      keypoint_label: stove knob\n      offset_z: 0\n  - type: grasp\n    params:\n      force: 40\n      target_width: 0.02\n  - type: verify_grasp\n    params: {}\n  - type: screw\n    params:\n      angle: -0.5\n      duration: 1.0\n  - type: release\n    params:\n      tilt_angle: 0\n",
+              "planner": "openai:MIRALABS/Qwen3.8-27B-W4A16-AutoRound",
+              "reach_events": [
+                {
+                  "label": "stove knob",
+                  "rim": [
+                    0.0171,
+                    -0.1263,
+                    0.9538
+                  ],
+                  "ee": [
+                    0.0502,
+                    -0.1271,
+                    1.1397
+                  ],
+                  "reached": false
+                },
+                {
+                  "label": "stove knob",
+                  "rim": [
+                    0.0171,
+                    -0.1263,
+                    0.9538
+                  ],
+                  "ee": [
+                    0.0083,
+                    -0.1187,
+                    1.1445
+                  ],
+                  "reached": false
+                },
+                {
+                  "label": "stove knob",
+                  "rim": [
+                    0.0171,
+                    -0.1263,
+                    0.9538
+                  ],
+                  "ee": [
+                    -0.2725,
+                    -0.1077,
+                    1.0304
+                  ],
+                  "reached": false
+                }
+              ],
+              "pick_anchor": [
+                0.0416,
+                -0.1313,
+                0.9538
+              ],
+              "grasp_outcomes": [
+                {
+                  "outcome": "not_reached",
+                  "label": "stove knob",
+                  "is_retry": false,
+                  "motion_fix": true
+                },
+                {
+                  "outcome": "not_reached",
+                  "label": "stove knob",
+                  "is_retry": false,
+                  "motion_fix": true
+                },
+                {
+                  "outcome": "not_reached",
+                  "label": "stove knob",
+                  "is_retry": false,
+                  "motion_fix": true
+                }
+              ],
+              "step_events": [
+                {
+                  "i": 0,
+                  "type": "move_to_keypoint",
+                  "label": "stove knob",
+                  "t0": 1796779232.3659759,
+                  "step0": 12,
+                  "t1": 1796779235.9807298,
+                  "step1": 285,
+                  "ok": false
+                },
+                {
+                  "i": 0,
+                  "type": "move_to_keypoint",
+                  "label": "stove knob",
+                  "t0": 1796779240.9250584,
+                  "step0": 316,
+                  "t1": 1796779244.9828448,
+                  "step1": 619,
+                  "ok": false
+                },
+                {
+                  "i": 0,
+                  "type": "move_to_keypoint",
+                  "label": "stove knob",
+                  "t0": 1796779260.1672964,
+                  "step0": 740,
+                  "t1": 1796779263.9931147,
+                  "step1": 1021,
+                  "ok": false
+                }
+              ],
+              "tree_runs": [
+                {
+                  "reattempts": 0,
+                  "no_handler": [],
+                  "ok": false
+                },
+                {
+                  "reattempts": 0,
+                  "no_handler": [],
+                  "ok": false
+                },
+                {
+                  "reattempts": 0,
+                  "no_handler": [],
+                  "ok": false
+                }
+              ],
+              "final_binding": {
+                "stove": [
+                  -0.2347861671333039,
+                  0.20659450222484574,
+                  0.926360666170399
+                ],
+                "stove knob": [
+                  0.04155051535972637,
+                  -0.1313466787931639,
+                  0.953811812655315
+                ]
+              },
+              "replan_events": [
+                {
+                  "attempt": 0,
+                  "action": "replan",
+                  "t": 1796779236.235219,
+                  "step": 305,
+                  "t_resume": 1796779240.9249067,
+                  "step_resume": 316
+                },
+                {
+                  "attempt": 1,
+                  "action": "replan",
+                  "t": 1796779245.2665644,
+                  "step": 639,
+                  "t_resume": 1796779260.167164,
+                  "step_resume": 740
+                }
+              ],
+              "bt_yaml_recovery": [
+                {
+                  "planner": "openai:MIRALABS/Qwen3.8-27B-W4A16-AutoRound",
+                  "bt_yaml": "task: Turn off the stove\nlabel_corrections:\n  stove knob: stove knob\ntree:\n  type: sequence\n  children:\n  - type: move_to_keypoint\n    params:\n      keypoint_label: stove knob\n      offset_z: 0\n  - type: grasp\n    params:\n      force: 60\n      target_width: 0.02\n  - type: verify_grasp\n    params: {}\n  - type: screw\n    params:\n      angle: -1.57\n      duration: 2.0\n      max_torque: 10\n  - type: release\n    params:\n      tilt_angle: 0\n      retract_z: 0.05\n"
+                },
+                {
+                  "planner": "openai:MIRALABS/Qwen3.8-27B-W4A16-AutoRound",
+                  "bt_yaml": "task: Turn off the stove\ntree:\n  type: sequence\n  children:\n  - type: move_to_keypoint\n    params:\n      keypoint_label: stove knob\n      offset_z: 0\n  - type: grasp\n    params:\n      force: 50\n      target_width: 0.02\n  - type: verify_grasp\n    params: {}\n  - type: screw\n    params:\n      angle: -1.57\n      duration: 2.0\n      max_torque: 5\n  - type: release\n    params:\n      tilt_angle: 0\n      retract_z: 0.05\nverify:\n  all:\n  - pred: held\n    obj: stove knob\n    value: false\n  min_conf: 0.35\n  require_two_views: false\n"
+                }
+              ],
+              "validator_actions_recovery": [
+                {
+                  "event": "invalid_labels_detected",
+                  "invalid": [
+                    "hot plate",
+                    "hot plate"
+                  ]
+                },
+                {
+                  "event": "retry_triggered",
+                  "unresolved": [
+                    "hot plate",
+                    "hot plate"
+                  ]
+                },
+                {
+                  "event": "retry_clean"
+                }
+              ],
+              "success": false,
+              "terminal_state": {
+                "joints": {
+                  "robot0_joint1": 0.505,
+                  "robot0_joint2": 0.51219,
+                  "robot0_joint3": -0.94297,
+                  "robot0_joint4": -2.24816,
+                  "robot0_joint5": -2.42973,
+                  "robot0_joint6": 3.75288,
+                  "robot0_joint7": 2.89777,
+                  "gripper0_finger_joint1": 0.03921,
+                  "gripper0_finger_joint2": -0.04,
+                  "wooden_cabinet_1_top_level": 0.0,
+                  "wooden_cabinet_1_middle_level": 0.0,
+                  "wooden_cabinet_1_bottom_level": 0.0,
+                  "flat_stove_1_button": 0.0
+                },
+                "bodies": {
+                  "akita_black_bowl_1_main": [
+                    -0.0988,
+                    0.0069,
+                    0.8984
+                  ],
+                  "cream_cheese_1_main": [
+                    -0.0502,
+                    0.1177,
+                    0.9089
+                  ],
+                  "wine_bottle_1_main": [
+                    -0.1879,
+                    -0.0513,
+                    0.8989
+                  ],
+                  "plate_1_main": [
+                    0.0431,
+                    -0.0106,
+                    0.9025
+                  ]
+                }
+              },
+              "t_plan_s": 24.043,
+              "n_llm_calls": 5,
+              "t_perception_s": 1.236,
+              "n_detect_calls": 8,
+              "n_sam3_prompts": 16,
+              "t_wall_s": 39.37,
+              "sim_steps": 1051,
+              "sim_time_s": 52.55
+            },
+            {
+              "trial": 15,
+              "official_reset_sha256": "1f5711245d1f00319a1a08400d9818e93654f0c1103b02674ee88491666a0992",
+              "selected_prompts": [
+                "stove",
+                "stove knob"
+              ],
+              "wrist_verify": [
+                {
+                  "name": "flat stove",
+                  "agent_conf": null,
+                  "n_cands": 0
+                }
+              ],
+              "instance_disambig": [
+                {
+                  "label": "stove",
+                  "n_instances": 3,
+                  "how": "geometry:skipped (no relation or anchor not found)"
+                }
+              ],
+              "bt_yaml": "task: Turn off the stove\ntree:\n  type: sequence\n  children:\n  - type: move_to_keypoint\n    params:\n      keypoint_label: stove knob\n      offset_z: 0\n  - type: grasp\n    params:\n      force: 50\n      target_width: 0.02\n  - type: verify_grasp\n    params: {}\n  - type: screw\n    params:\n      angle: -1.57\n      duration: 2.0\n      max_torque: 10\n  - type: release\n    params:\n      tilt_angle: 0\n      retract_z: 0.05\n",
+              "planner": "openai:MIRALABS/Qwen3.8-27B-W4A16-AutoRound",
+              "step_events": [
+                {
+                  "i": 0,
+                  "type": "move_to_keypoint",
+                  "label": "stove knob",
+                  "t0": 1796779272.9854789,
+                  "step0": 12,
+                  "t1": 1796779273.880027,
+                  "step1": 81,
+                  "ok": true
+                },
+                {
+                  "i": 1,
+                  "type": "grasp",
+                  "label": null,
+                  "t0": 1796779273.880058,
+                  "step0": 81,
+                  "t1": 1796779277.9719868,
+                  "step1": 381,
+                  "ok": true
+                },
+                {
+                  "i": 3,
+                  "type": "screw",
+                  "label": null,
+                  "t0": 1796779277.9723563,
+                  "step0": 381,
+                  "t1": 1796779287.000734,
+                  "step1": 921,
+                  "ok": true
+                },
+                {
+                  "i": 4,
+                  "type": "release",
+                  "label": null,
+                  "t0": 1796779287.0008116,
+                  "step0": 921,
+                  "t1": 1796779288.2012925,
+                  "step1": 1014,
+                  "ok": true
+                }
+              ],
+              "grasp_outcomes": [
+                {
+                  "outcome": "secured",
+                  "final_aperture_m": 0.02535,
+                  "plateau_aperture_m": 0.02551,
+                  "commanded_aperture_m": 0.0,
+                  "n_samples": 300,
+                  "t": 1796779277.9719732,
+                  "label": "stove knob",
+                  "is_retry": false
+                }
+              ],
+              "pc_events": [
+                {
+                  "check": "verify_grasp",
+                  "status": "pass",
+                  "reason": "aperture",
+                  "truth": {
+                    "held_bodies": [
+                      "flat_stove_1_button"
+                    ],
+                    "pick_body": null,
+                    "predicate": false
+                  },
+                  "t": 1796779277.9723375,
+                  "step": 381,
+                  "aperture_m": 0.02534,
+                  "telemetry": "secured"
+                }
+              ],
+              "tree_runs": [
+                {
+                  "reattempts": 0,
+                  "no_handler": [],
+                  "ok": true
+                }
+              ],
+              "final_binding": {
+                "stove knob": [
+                  -0.3878342441344098,
+                  0.21004622520542937,
+                  0.9524775140272467
+                ],
+                "stove": [
+                  -0.22213804487484906,
+                  0.21331312782917594,
+                  0.926354847450803
+                ]
+              },
+              "success": false,
+              "terminal_state": {
+                "joints": {
+                  "robot0_joint1": 0.24109,
+                  "robot0_joint2": -1.36979,
+                  "robot0_joint3": 0.36228,
+                  "robot0_joint4": -2.92355,
+                  "robot0_joint5": 0.29825,
+                  "robot0_joint6": 1.50568,
+                  "robot0_joint7": 2.30038,
+                  "gripper0_finger_joint1": 0.03987,
+                  "gripper0_finger_joint2": -0.04,
+                  "wooden_cabinet_1_top_level": 0.0,
+                  "wooden_cabinet_1_middle_level": 0.0,
+                  "wooden_cabinet_1_bottom_level": 0.0,
+                  "flat_stove_1_button": 0.00028
+                },
+                "bodies": {
+                  "akita_black_bowl_1_main": [
+                    -0.0836,
+                    0.0056,
+                    0.8984
+                  ],
+                  "cream_cheese_1_main": [
+                    -0.064,
+                    0.121,
+                    0.9089
+                  ],
+                  "wine_bottle_1_main": [
+                    -0.2047,
+                    -0.0409,
+                    0.8989
+                  ],
+                  "plate_1_main": [
+                    0.0505,
+                    -0.0273,
+                    0.9025
+                  ]
+                }
+              },
+              "t_plan_s": 6.675,
+              "n_llm_calls": 2,
+              "t_perception_s": 2.391,
+              "n_detect_calls": 8,
+              "n_sam3_prompts": 20,
+              "t_wall_s": 23.42,
+              "sim_steps": 1044,
+              "sim_time_s": 52.2
+            },
+            {
+              "trial": 16,
+              "official_reset_sha256": "2d436778d037a2073600c93471e9a934f769563fbdfa9a6bffc4a00c7d6d061a",
+              "selected_prompts": [
+                "stove",
+                "silver control handle"
+              ],
+              "wrist_verify": [
+                {
+                  "name": "flat stove",
+                  "agent_conf": null,
+                  "n_cands": 0
+                }
+              ],
+              "instance_disambig": [
+                {
+                  "label": "stove",
+                  "n_instances": 2,
+                  "how": "geometry:skipped (no relation or anchor not found)"
+                }
+              ],
+              "bt_yaml": "task: Turn off the stove\ntree:\n  type: sequence\n  children:\n  - type: move_to_keypoint\n    params:\n      keypoint_label: silver control handle\n      offset_z: 0\n  - type: grasp\n    params:\n      force: 60\n      target_width: 0.02\n  - type: move_relative\n    params:\n      dx: 0\n      dy: 0\n      dz: 0.05\n  - type: move_relative\n    params:\n      dx: 0\n      dy: 0.05\n      dz: 0\n  - type: release\n    params:\n      tilt_angle: 0\n      retract_z: 0.05\n",
+              "planner": "openai:MIRALABS/Qwen3.8-27B-W4A16-AutoRound",
+              "reach_events": [
+                {
+                  "label": "silver control handle",
+                  "rim": [
+                    0.0228,
+                    -0.1353,
+                    0.9537
+                  ],
+                  "ee": [
+                    0.0536,
+                    -0.1359,
+                    1.1399
+                  ],
+                  "reached": false
+                }
+              ],
+              "pick_anchor": [
+                0.0472,
+                -0.1406,
+                0.9537
+              ],
+              "grasp_outcomes": [
+                {
+                  "outcome": "not_reached",
+                  "label": "silver control handle",
+                  "is_retry": false,
+                  "motion_fix": true
+                }
+              ],
+              "step_events": [
+                {
+                  "i": 0,
+                  "type": "move_to_keypoint",
+                  "label": "silver control handle",
+                  "t0": 1796779297.511116,
+                  "step0": 12,
+                  "t1": 1796779301.5960572,
+                  "step1": 315,
+                  "ok": false
+                },
+                {
+                  "i": 0,
+                  "type": "turn_knob",
+                  "label": "stove",
+                  "t0": 1796779304.2073972,
+                  "step0": 346,
+                  "t1": 1796779317.067806,
+                  "step1": 1140,
+                  "ok": true
+                }
+              ],
+              "tree_runs": [
+                {
+                  "reattempts": 0,
+                  "no_handler": [],
+                  "ok": false
+                },
+                {
+                  "reattempts": 0,
+                  "no_handler": [],
+                  "ok": true
+                }
+              ],
+              "final_binding": {
+                "stove": [
+                  -0.2316032901348063,
+                  0.2043380691062655,
+                  0.9263606651039332
+                ],
+                "silver control handle": [
+                  0.047376563564311525,
+                  -0.140527746441103,
+                  0.9537393195297722
+                ]
+              },
+              "replan_events": [
+                {
+                  "attempt": 0,
+                  "action": "replan",
+                  "t": 1796779301.8528473,
+                  "step": 335,
+                  "t_resume": 1796779304.2072492,
+                  "step_resume": 346
+                }
+              ],
+              "validator_actions_recovery": [
+                {
+                  "event": "invalid_labels_detected",
+                  "invalid": [
+                    "stove knob"
+                  ]
+                },
+                {
+                  "event": "snap",
+                  "from": "stove knob",
+                  "to": "stove",
+                  "similarity": 0.667,
+                  "key": "keypoint_label"
+                }
+              ],
+              "bt_yaml_recovery": [
+                {
+                  "planner": "openai:MIRALABS/Qwen3.8-27B-W4A16-AutoRound",
+                  "bt_yaml": "task: Turn off the stove\nlabel_corrections:\n  silver control handle: stove knob\ntree:\n  type: sequence\n  children:\n  - type: turn_knob\n    params:\n      keypoint_label: stove knob\n      direction: 'off'\n      angle: 0.5\n"
+                }
+              ],
+              "success": false,
+              "terminal_state": {
+                "joints": {
+                  "robot0_joint1": 0.16891,
+                  "robot0_joint2": 0.15639,
+                  "robot0_joint3": 0.95294,
+                  "robot0_joint4": -2.51242,
+                  "robot0_joint5": 2.89719,
+                  "robot0_joint6": 3.69319,
+                  "robot0_joint7": 1.78706,
+                  "gripper0_finger_joint1": 0.04,
+                  "gripper0_finger_joint2": -0.03995,
+                  "wooden_cabinet_1_top_level": 0.00112,
+                  "wooden_cabinet_1_middle_level": 0.0,
+                  "wooden_cabinet_1_bottom_level": 0.0,
+                  "flat_stove_1_button": 0.10134
+                },
+                "bodies": {
+                  "akita_black_bowl_1_main": [
+                    -0.086,
+                    0.0145,
+                    0.8984
+                  ],
+                  "cream_cheese_1_main": [
+                    -0.0494,
+                    0.1369,
+                    0.9089
+                  ],
+                  "wine_bottle_1_main": [
+                    -0.2146,
+                    -0.0374,
+                    0.8989
+                  ],
+                  "plate_1_main": [
+                    0.0438,
+                    -0.0072,
+                    0.9025
+                  ]
+                }
+              },
+              "t_plan_s": 9.112,
+              "n_llm_calls": 3,
+              "t_perception_s": 3.314,
+              "n_detect_calls": 9,
+              "n_sam3_prompts": 24,
+              "t_wall_s": 28.15,
+              "sim_steps": 1170,
+              "sim_time_s": 58.5
+            },
+            {
+              "trial": 17,
+              "official_reset_sha256": "384a3ca831fce074dd1c1965bf7d0acc2e362266a8d6af55d7e5a9b7e4fb7c9e",
+              "selected_prompts": [
+                "stove",
+                "stove knob"
+              ],
+              "wrist_verify": [
+                {
+                  "name": "flat stove",
+                  "agent_conf": null,
+                  "n_cands": 0
+                }
+              ],
+              "instance_disambig": [
+                {
+                  "label": "stove",
+                  "n_instances": 2,
+                  "how": "geometry:skipped (no relation or anchor not found)"
+                }
+              ],
+              "bt_yaml": "task: Turn off the stove\nlabel_corrections:\n  stove knob: stove knob\ntree:\n  type: sequence\n  children:\n  - type: turn_knob\n    params:\n      keypoint_label: stove knob\n      direction: 'off'\n      angle: 0.5\n",
+              "planner": "openai:MIRALABS/Qwen3.8-27B-W4A16-AutoRound",
+              "step_events": [
+                {
+                  "i": 0,
+                  "type": "turn_knob",
+                  "label": "stove knob",
+                  "t0": 1796779323.8674242,
+                  "step0": 12,
+                  "t1": 1796779333.9690244,
+                  "step1": 627,
+                  "ok": true
+                }
+              ],
+              "tree_runs": [
+                {
+                  "reattempts": 0,
+                  "no_handler": [],
+                  "ok": true
+                }
+              ],
+              "final_binding": {
+                "stove knob": [
+                  -0.38830903580313925,
+                  0.1997234803092141,
+                  0.9603651346112405
+                ],
+                "stove": [
+                  -0.22527926288660693,
+                  0.20137310973765654,
+                  0.9263587071781703
+                ]
+              },
+              "success": false,
+              "terminal_state": {
+                "joints": {
+                  "robot0_joint1": 0.15193,
+                  "robot0_joint2": 0.15269,
+                  "robot0_joint3": 0.92379,
+                  "robot0_joint4": -2.53735,
+                  "robot0_joint5": 2.89723,
+                  "robot0_joint6": 3.66653,
+                  "robot0_joint7": 1.74641,
+                  "gripper0_finger_joint1": 0.04,
+                  "gripper0_finger_joint2": -0.03995,
+                  "wooden_cabinet_1_top_level": 0.0,
+                  "wooden_cabinet_1_middle_level": 0.0,
+                  "wooden_cabinet_1_bottom_level": 0.0,
+                  "flat_stove_1_button": 0.06176
+                },
+                "bodies": {
+                  "akita_black_bowl_1_main": [
+                    -0.0996,
+                    0.0076,
+                    0.8984
+                  ],
+                  "cream_cheese_1_main": [
+                    -0.0351,
+                    0.1221,
+                    0.9089
+                  ],
+                  "wine_bottle_1_main": [
+                    -0.1859,
+                    -0.0647,
+                    0.8989
+                  ],
+                  "plate_1_main": [
+                    0.0521,
+                    -0.0313,
+                    0.9025
+                  ]
+                }
+              },
+              "t_plan_s": 4.612,
+              "n_llm_calls": 2,
+              "t_perception_s": 2.643,
+              "n_detect_calls": 8,
+              "n_sam3_prompts": 20,
+              "t_wall_s": 16.18,
+              "sim_steps": 657,
+              "sim_time_s": 32.85
+            },
+            {
+              "trial": 18,
+              "official_reset_sha256": "7ddd7d5105fcc60e52c89abca5c8b45da633c6f66d799c76f51d67f767089085",
+              "selected_prompts": [
+                "stove",
+                "stove knob"
+              ],
+              "wrist_verify": [
+                {
+                  "name": "flat stove",
+                  "agent_conf": null,
+                  "n_cands": 0
+                }
+              ],
+              "instance_disambig": [
+                {
+                  "label": "stove",
+                  "n_instances": 3,
+                  "how": "geometry:skipped (no relation or anchor not found)"
+                }
+              ],
+              "bt_yaml": "task: Turn off the stove\ntree:\n  type: sequence\n  children:\n  - type: move_to_keypoint\n    params:\n      keypoint_label: stove knob\n      offset_z: 0\n  - type: tilt_wrist\n    params:\n      axis: z\n      angle_rad: -1.57\nverify:\n  all:\n  - pred: near\n    obj: stove knob\n    target: stove\n    max_dist_m: 0.3\n",
+              "planner": "openai:MIRALABS/Qwen3.8-27B-W4A16-AutoRound",
+              "reach_events": [
+                {
+                  "label": "stove knob",
+                  "rim": [
+                    0.0245,
+                    -0.1255,
+                    1.0951
+                  ],
+                  "ee": [
+                    0.016,
+                    -0.1221,
+                    1.1394
+                  ],
+                  "reached": false
+                }
+              ],
+              "pick_anchor": [
+                -0.2214,
+                0.2056,
+                0.9264
+              ],
+              "grasp_outcomes": [
+                {
+                  "outcome": "not_reached",
+                  "label": "stove knob",
+                  "is_retry": false,
+                  "motion_fix": true
+                },
+                {
+                  "outcome": "empty_close",
+                  "final_aperture_m": 0.001,
+                  "plateau_aperture_m": 0.00121,
+                  "commanded_aperture_m": 0.0,
+                  "n_samples": 300,
+                  "t": 1796779356.8864665,
+                  "label": "stove",
+                  "is_retry": false
+                },
+                {
+                  "outcome": "empty_close",
+                  "label": "stove",
+                  "is_retry": false,
+                  "motion_fix": true,
+                  "final_aperture_m": 0.0009997819215939539
+                },
+                {
+                  "outcome": "empty_close",
+                  "final_aperture_m": 0.001,
+                  "plateau_aperture_m": 0.00121,
+                  "commanded_aperture_m": 0.0,
+                  "n_samples": 300,
+                  "t": 1796779367.8494945,
+                  "label": "stove",
+                  "is_retry": false
+                },
+                {
+                  "outcome": "empty_close",
+                  "label": "stove",
+                  "is_retry": false,
+                  "motion_fix": true,
+                  "final_aperture_m": 0.000999777441210007
+                }
+              ],
+              "step_events": [
+                {
+                  "i": 0,
+                  "type": "move_to_keypoint",
+                  "label": "stove knob",
+                  "t0": 1796779341.9655402,
+                  "step0": 12,
+                  "t1": 1796779344.7260153,
+                  "step1": 218,
+                  "ok": false
+                },
+                {
+                  "i": 0,
+                  "type": "move_to_keypoint",
+                  "label": "stove",
+                  "t0": 1796779350.5512362,
+                  "step0": 339,
+                  "t1": 1796779352.8089948,
+                  "step1": 510,
+                  "ok": true
+                },
+                {
+                  "i": 1,
+                  "type": "grasp",
+                  "label": null,
+                  "t0": 1796779352.8090267,
+                  "step0": 510,
+                  "t1": 1796779356.8864896,
+                  "step1": 810,
+                  "ok": false
+                },
+                {
+                  "i": 0,
+                  "type": "move_to_keypoint",
+                  "label": "stove",
+                  "t0": 1796779362.4967983,
+                  "step0": 840,
+                  "t1": 1796779363.7888074,
+                  "step1": 937,
+                  "ok": true
+                },
+                {
+                  "i": 1,
+                  "type": "grasp",
+                  "label": null,
+                  "t0": 1796779363.7888381,
+                  "step0": 937,
+                  "t1": 1796779367.84955,
+                  "step1": 1237,
+                  "ok": false
+                }
+              ],
+              "tree_runs": [
+                {
+                  "reattempts": 0,
+                  "no_handler": [],
+                  "ok": false
+                },
+                {
+                  "reattempts": 0,
+                  "no_handler": [],
+                  "ok": false
+                },
+                {
+                  "reattempts": 0,
+                  "no_handler": [],
+                  "ok": false
+                }
+              ],
+              "final_binding": {
+                "stove": [
+                  -0.22141404797414654,
+                  0.20562224424680153,
+                  0.9263529020245767
+                ],
+                "stove knob": [
+                  0.04983923461616013,
+                  -0.1303976518548901,
+                  1.0950816346176917
+                ]
+              },
+              "replan_events": [
+                {
+                  "attempt": 0,
+                  "action": "replan",
+                  "t": 1796779345.0094404,
+                  "step": 238,
+                  "t_resume": 1796779350.551093,
+                  "step_resume": 339
+                },
+                {
+                  "attempt": 1,
+                  "action": "replan",
+                  "t": 1796779357.1632195,
+                  "step": 830,
+                  "t_resume": 1796779362.49665,
+                  "step_resume": 840
+                }
+              ],
+              "validator_actions_recovery": [
+                {
+                  "event": "invalid_labels_detected",
+                  "invalid": [
+                    "stove burner"
+                  ]
+                },
+                {
+                  "event": "snap",
+                  "from": "stove burner",
+                  "to": "stove",
+                  "similarity": 0.588,
+                  "key": "keypoint_label"
+                }
+              ],
+              "bt_yaml_recovery": [
+                {
+                  "planner": "openai:MIRALABS/Qwen3.8-27B-W4A16-AutoRound",
+                  "bt_yaml": "task: Turn off the stove\nlabel_corrections:\n  stove knob: stove burner\ntree:\n  type: sequence\n  children:\n  - type: move_to_keypoint\n    params:\n      keypoint_label: stove burner\n      offset_z: 0\n  - type: grasp\n    params:\n      force: 60\n      target_width: 0.03\n  - type: verify_grasp\n    params: {}\n  - type: tilt_wrist\n    params:\n      axis: z\n      angle_rad: -1.57\n  - type: release\n    params:\n      tilt_angle: 0\n"
+                },
+                {
+                  "planner": "openai:MIRALABS/Qwen3.8-27B-W4A16-AutoRound",
+                  "bt_yaml": "task: Turn off the stove\nlabel_corrections:\n  stove knob: stove\ntree:\n  type: sequence\n  children:\n  - type: move_to_keypoint\n    params:\n      keypoint_label: stove\n      offset_z: 0\n  - type: grasp\n    params:\n      force: 60\n      target_width: 0.03\n  - type: verify_grasp\n    params: {}\n  - type: move_relative\n    params:\n      dz: 0.05\n  - type: tilt_wrist\n    params:\n      axis: z\n      angle_rad: -1.57\n  - type: release\n    params:\n      tilt_angle: 0\nverify:\n  all:\n  - pred: held\n    obj: stove\n    value: false\n"
+                }
+              ],
+              "success": false,
+              "terminal_state": {
+                "joints": {
+                  "robot0_joint1": 0.19319,
+                  "robot0_joint2": 0.4806,
+                  "robot0_joint3": 0.20698,
+                  "robot0_joint4": -2.36756,
+                  "robot0_joint5": -0.21039,
+                  "robot0_joint6": 2.77915,
+                  "robot0_joint7": 1.36425,
+                  "gripper0_finger_joint1": 0.0005,
+                  "gripper0_finger_joint2": -0.0005,
+                  "wooden_cabinet_1_top_level": 0.0,
+                  "wooden_cabinet_1_middle_level": 0.0,
+                  "wooden_cabinet_1_bottom_level": 0.0,
+                  "flat_stove_1_button": 0.0
+                },
+                "bodies": {
+                  "akita_black_bowl_1_main": [
+                    -0.098,
+                    0.0072,
+                    0.8984
+                  ],
+                  "cream_cheese_1_main": [
+                    -0.046,
+                    0.137,
+                    0.9089
+                  ],
+                  "wine_bottle_1_main": [
+                    -0.2147,
+                    -0.0661,
+                    0.9216
+                  ],
+                  "plate_1_main": [
+                    0.0413,
+                    -0.0278,
+                    0.9025
+                  ]
+                }
+              },
+              "t_plan_s": 14.893,
+              "n_llm_calls": 4,
+              "t_perception_s": 1.224,
+              "n_detect_calls": 8,
+              "n_sam3_prompts": 16,
+              "t_wall_s": 33.26,
+              "sim_steps": 1267,
+              "sim_time_s": 63.35
+            },
+            {
+              "trial": 19,
+              "official_reset_sha256": "58b3104435668b94666d5e856bb46fea40f4af94b3a46d32af1b099f2713f5a7",
+              "selected_prompts": [
+                "stove",
+                "stove knob"
+              ],
+              "wrist_verify": [
+                {
+                  "name": "flat stove",
+                  "agent_conf": null,
+                  "n_cands": 0
+                }
+              ],
+              "instance_disambig": [
+                {
+                  "label": "stove",
+                  "n_instances": 2,
+                  "how": "geometry:skipped (no relation or anchor not found)"
+                }
+              ],
+              "bt_yaml": "task: Turn off the stove\nlabel_corrections:\n  stove knob: stove knob\ntree:\n  type: sequence\n  children:\n  - type: move_to_keypoint\n    params:\n      keypoint_label: stove knob\n      offset_z: 0\n  - type: grasp\n    params:\n      force: 40\n      target_width: 0.015\n  - type: verify_grasp\n    params: {}\n  - type: screw\n    params:\n      angle: -0.785\n      duration: 1.0\n  - type: release\n    params:\n      tilt_angle: 0\n      retract_z: 0.05\nverify:\n  all:\n  - pred: held\n    obj: stove knob\n    value: false\n",
+              "planner": "openai:MIRALABS/Qwen3.8-27B-W4A16-AutoRound",
+              "reach_events": [
+                {
+                  "label": "stove knob",
+                  "rim": [
+                    0.0252,
+                    -0.126,
+                    0.9538
+                  ],
+                  "ee": [
+                    0.0563,
+                    -0.1256,
+                    1.108
+                  ],
+                  "reached": false
+                },
+                {
+                  "label": "stove",
+                  "rim": [
+                    -0.2477,
+                    0.2017,
+                    0.9264
+                  ],
+                  "ee": [
+                    -0.0596,
+                    0.204,
+                    0.9802
+                  ],
+                  "reached": false
+                },
+                {
+                  "label": "stove",
+                  "rim": [
+                    -0.2477,
+                    0.2017,
+                    0.9264
+                  ],
+                  "ee": [
+                    -0.0533,
+                    0.2016,
+                    0.9603
+                  ],
+                  "reached": false
+                }
+              ],
+              "pick_anchor": [
+                -0.226,
+                0.2141,
+                0.9264
+              ],
+              "grasp_outcomes": [
+                {
+                  "outcome": "not_reached",
+                  "label": "stove knob",
+                  "is_retry": false,
+                  "motion_fix": true
+                },
+                {
+                  "outcome": "not_reached",
+                  "label": "stove",
+                  "is_retry": false,
+                  "motion_fix": true
+                },
+                {
+                  "outcome": "not_reached",
+                  "label": "stove",
+                  "is_retry": false,
+                  "motion_fix": true
+                }
+              ],
+              "step_events": [
+                {
+                  "i": 0,
+                  "type": "move_to_keypoint",
+                  "label": "stove knob",
+                  "t0": 1796779377.5228703,
+                  "step0": 12,
+                  "t1": 1796779381.302691,
+                  "step1": 287,
+                  "ok": false
+                },
+                {
+                  "i": 0,
+                  "type": "move_to_keypoint",
+                  "label": "stove",
+                  "t0": 1796779386.168683,
+                  "step0": 317,
+                  "t1": 1796779389.748243,
+                  "step1": 614,
+                  "ok": false
+                },
+                {
+                  "i": 0,
+                  "type": "move_to_keypoint",
+                  "label": "stove",
+                  "t0": 1796779395.9562166,
+                  "step0": 643,
+                  "t1": 1796779399.529431,
+                  "step1": 940,
+                  "ok": false
+                }
+              ],
+              "tree_runs": [
+                {
+                  "reattempts": 0,
+                  "no_handler": [],
+                  "ok": false
+                },
+                {
+                  "reattempts": 0,
+                  "no_handler": [],
+                  "ok": false
+                },
+                {
+                  "reattempts": 0,
+                  "no_handler": [],
+                  "ok": false
+                }
+              ],
+              "final_binding": {
+                "stove": [
+                  -0.22600782224081217,
+                  0.21410932484235431,
+                  0.9263548736290294
+                ],
+                "stove knob": [
+                  0.04961045346808024,
+                  -0.13081059988484406,
+                  0.9538183682124093
+                ]
+              },
+              "replan_events": [
+                {
+                  "attempt": 0,
+                  "action": "replan",
+                  "t": 1796779381.567358,
+                  "step": 307,
+                  "t_resume": 1796779386.1685402,
+                  "step_resume": 317
+                },
+                {
+                  "attempt": 1,
+                  "action": "replan",
+                  "t": 1796779389.9963222,
+                  "step": 634,
+                  "t_resume": 1796779395.9560592,
+                  "step_resume": 643
+                }
+              ],
+              "bt_yaml_recovery": [
+                {
+                  "planner": "openai:MIRALABS/Qwen3.8-27B-W4A16-AutoRound",
+                  "bt_yaml": "task: Turn off the stove\nlabel_corrections:\n  stove knob: stove\ntree:\n  type: sequence\n  children:\n  - type: move_to_keypoint\n    params:\n      keypoint_label: stove\n      offset_z: 0\n  - type: grasp\n    params:\n      force: 60\n      target_width: 0.03\n  - type: verify_grasp\n    params: {}\n  - type: screw\n    params:\n      angle: -1.57\n      duration: 2.0\n      max_torque: 5\n  - type: release\n    params:\n      tilt_angle: 0\n      retract_z: 0.05\n"
+                },
+                {
+                  "planner": "openai:MIRALABS/Qwen3.8-27B-W4A16-AutoRound",
+                  "bt_yaml": "task: Turn off the stove\nlabel_corrections:\n  stove knob: stove\ntree:\n  type: sequence\n  children:\n  - type: move_to_keypoint\n    params:\n      keypoint_label: stove\n      offset_z: 0\n  - type: grasp\n    params:\n      force: 60\n      target_width: 0.03\n  - type: verify_grasp\n    params: {}\n  - type: move_relative\n    params:\n      dx: 0.0\n      dy: 0.0\n      dz: 0.05\n  - type: tilt_wrist\n    params:\n      axis: z\n      angle_rad: -1.57\n  - type: move_relative\n    params:\n      dx: 0.0\n      dy: 0.0\n      dz: -0.05\n  - type: release\n    params:\n      tilt_angle: 0\n"
+                }
+              ],
+              "success": false,
+              "terminal_state": {
+                "joints": {
+                  "robot0_joint1": 0.31656,
+                  "robot0_joint2": 1.42451,
+                  "robot0_joint3": 0.02523,
+                  "robot0_joint4": -0.06979,
+                  "robot0_joint5": -0.00737,
+                  "robot0_joint6": 1.43447,
+                  "robot0_joint7": 1.10483,
+                  "gripper0_finger_joint1": 0.03996,
+                  "gripper0_finger_joint2": -0.04,
+                  "wooden_cabinet_1_top_level": 0.00144,
+                  "wooden_cabinet_1_middle_level": 0.0,
+                  "wooden_cabinet_1_bottom_level": 0.0,
+                  "flat_stove_1_button": 0.0
+                },
+                "bodies": {
+                  "akita_black_bowl_1_main": [
+                    -0.0953,
+                    0.0039,
+                    0.8984
+                  ],
+                  "cream_cheese_1_main": [
+                    -0.0626,
+                    0.136,
+                    0.9089
+                  ],
+                  "wine_bottle_1_main": [
+                    -0.1898,
+                    -0.0519,
+                    0.8989
+                  ],
+                  "plate_1_main": [
+                    0.0378,
+                    -0.0307,
+                    0.9025
+                  ]
+                }
+              },
+              "t_plan_s": 17.496,
+              "n_llm_calls": 4,
+              "t_perception_s": 1.192,
+              "n_detect_calls": 8,
+              "n_sam3_prompts": 16,
+              "t_wall_s": 30.91,
+              "sim_steps": 970,
+              "sim_time_s": 48.5
+            },
+            {
+              "trial": 20,
+              "official_reset_sha256": "fb6593aea06fcab5de2a41d1a3f689dc0b81e9d06a9faa52f3f891aece2fe5ad",
+              "selected_prompts": [
+                "stove",
+                "stove knob"
+              ],
+              "wrist_verify": [
+                {
+                  "name": "flat stove",
+                  "agent_conf": null,
+                  "n_cands": 0
+                }
+              ],
+              "instance_disambig": [
+                {
+                  "label": "stove",
+                  "n_instances": 2,
+                  "how": "geometry:skipped (no relation or anchor not found)"
+                }
+              ],
+              "bt_yaml": "task: Turn off the stove\ntree:\n  type: sequence\n  children:\n  - type: move_to_keypoint\n    params:\n      keypoint_label: stove knob\n      offset_z: 0\n  - type: grasp\n    params:\n      force: 40\n      target_width: 0.02\n  - type: verify_grasp\n    params: {}\n  - type: screw\n    params:\n      angle: -0.5\n      duration: 1.0\n  - type: release\n    params:\n      tilt_angle: 0\n",
+              "planner": "openai:MIRALABS/Qwen3.8-27B-W4A16-AutoRound",
+              "step_events": [
+                {
+                  "i": 0,
+                  "type": "move_to_keypoint",
+                  "label": "stove knob",
+                  "t0": 1796779407.913806,
+                  "step0": 12,
+                  "t1": 1796779408.4421015,
+                  "step1": 52,
+                  "ok": true
+                },
+                {
+                  "i": 1,
+                  "type": "grasp",
+                  "label": null,
+                  "t0": 1796779408.442139,
+                  "step0": 52,
+                  "t1": 1796779412.7547042,
+                  "step1": 352,
+                  "ok": true
+                },
+                {
+                  "i": 3,
+                  "type": "screw",
+                  "label": null,
+                  "t0": 1796779412.755069,
+                  "step0": 352,
+                  "t1": 1796779422.3257194,
+                  "step1": 928,
+                  "ok": true
+                },
+                {
+                  "i": 4,
+                  "type": "release",
+                  "label": null,
+                  "t0": 1796779422.3257625,
+                  "step0": 928,
+                  "t1": 1796779423.531045,
+                  "step1": 1021,
+                  "ok": true
+                }
+              ],
+              "grasp_outcomes": [
+                {
+                  "outcome": "secured",
+                  "final_aperture_m": 0.0617,
+                  "plateau_aperture_m": 0.06228,
+                  "commanded_aperture_m": 0.0,
+                  "n_samples": 300,
+                  "t": 1796779412.7546911,
+                  "label": "stove knob",
+                  "is_retry": false
+                }
+              ],
+              "pc_events": [
+                {
+                  "check": "verify_grasp",
+                  "status": "pass",
+                  "reason": "aperture",
+                  "truth": {
+                    "held_bodies": [
+                      "flat_stove_1_button"
+                    ],
+                    "pick_body": null,
+                    "predicate": true
+                  },
+                  "t": 1796779412.7550502,
+                  "step": 352,
+                  "aperture_m": 0.0617,
+                  "telemetry": "secured"
+                }
+              ],
+              "tree_runs": [
+                {
+                  "reattempts": 0,
+                  "no_handler": [],
+                  "ok": true
+                }
+              ],
+              "final_binding": {
+                "stove knob": [
+                  -0.39729981569670736,
+                  0.21037515685200825,
+                  0.9519951666839288
+                ],
+                "stove": [
+                  -0.2316032907683493,
+                  0.2132576052761349,
+                  0.9263587318031977
+                ]
+              },
+              "success": false,
+              "terminal_state": {
+                "joints": {
+                  "robot0_joint1": 0.2492,
+                  "robot0_joint2": -1.40525,
+                  "robot0_joint3": 0.36155,
+                  "robot0_joint4": -2.95146,
+                  "robot0_joint5": 0.298,
+                  "robot0_joint6": 1.49959,
+                  "robot0_joint7": 2.29202,
+                  "gripper0_finger_joint1": 0.03987,
+                  "gripper0_finger_joint2": -0.04,
+                  "wooden_cabinet_1_top_level": 0.0,
+                  "wooden_cabinet_1_middle_level": 0.0,
+                  "wooden_cabinet_1_bottom_level": 0.0,
+                  "flat_stove_1_button": 0.00913
+                },
+                "bodies": {
+                  "akita_black_bowl_1_main": [
+                    -0.0798,
+                    0.0114,
+                    0.8984
+                  ],
+                  "cream_cheese_1_main": [
+                    -0.0696,
+                    0.1114,
+                    0.9089
+                  ],
+                  "wine_bottle_1_main": [
+                    -0.2116,
+                    -0.0441,
+                    0.8989
+                  ],
+                  "plate_1_main": [
+                    0.0547,
+                    -0.0111,
+                    0.9025
+                  ]
+                }
+              },
+              "t_plan_s": 6.182,
+              "n_llm_calls": 2,
+              "t_perception_s": 2.373,
+              "n_detect_calls": 8,
+              "n_sam3_prompts": 20,
+              "t_wall_s": 23.27,
+              "sim_steps": 1051,
+              "sim_time_s": 52.55
+            },
+            {
+              "trial": 21,
+              "official_reset_sha256": "652f4c2fda7c4cfcce161a3bfcf98109eab916f1e75e184188adb3b9a456d113",
+              "selected_prompts": [
+                "stove",
+                "stove knob"
+              ],
+              "wrist_verify": [
+                {
+                  "name": "flat stove",
+                  "agent_conf": null,
+                  "n_cands": 0
+                }
+              ],
+              "instance_disambig": [
+                {
+                  "label": "stove",
+                  "n_instances": 2,
+                  "how": "geometry:skipped (no relation or anchor not found)"
+                }
+              ],
+              "bt_yaml": "task: Turn off the stove\nlabel_corrections:\n  stove knob: stove knob\ntree:\n  type: sequence\n  children:\n  - type: move_to_keypoint\n    params:\n      keypoint_label: stove knob\n      offset_z: 0\n  - type: grasp\n    params:\n      force: 40\n      target_width: 0.02\n  - type: verify_grasp\n    params: {}\n  - type: screw\n    params:\n      angle: -1.57\n      duration: 2.0\n      max_torque: 1.0\n  - type: release\n    params:\n      tilt_angle: 0\n      retract_z: 0.05\nverify:\n  all:\n  - pred: held\n    obj: stove knob\n    value: false\n",
+              "planner": "openai:MIRALABS/Qwen3.8-27B-W4A16-AutoRound",
+              "step_events": [
+                {
+                  "i": 0,
+                  "type": "move_to_keypoint",
+                  "label": "stove knob",
+                  "t0": 1796779433.3074539,
+                  "step0": 12,
+                  "t1": 1796779433.7653008,
+                  "step1": 47,
+                  "ok": true
+                },
+                {
+                  "i": 1,
+                  "type": "grasp",
+                  "label": null,
+                  "t0": 1796779433.7653296,
+                  "step0": 47,
+                  "t1": 1796779437.9317284,
+                  "step1": 347,
+                  "ok": true
+                },
+                {
+                  "i": 3,
+                  "type": "screw",
+                  "label": null,
+                  "t0": 1796779437.9321063,
+                  "step0": 347,
+                  "t1": 1796779448.5026796,
+                  "step1": 1006,
+                  "ok": true
+                },
+                {
+                  "i": 4,
+                  "type": "release",
+                  "label": null,
+                  "t0": 1796779448.502756,
+                  "step0": 1006,
+                  "t1": 1796779450.395809,
+                  "step1": 1156,
+                  "ok": true
+                }
+              ],
+              "grasp_outcomes": [
+                {
+                  "outcome": "slip",
+                  "final_aperture_m": 0.02528,
+                  "plateau_aperture_m": 0.04565,
+                  "commanded_aperture_m": 0.0,
+                  "n_samples": 300,
+                  "t": 1796779437.9317145,
+                  "label": "stove knob",
+                  "is_retry": false
+                }
+              ],
+              "pc_events": [
+                {
+                  "check": "verify_grasp",
+                  "status": "pass",
+                  "reason": "aperture",
+                  "truth": {
+                    "held_bodies": [
+                      "flat_stove_1_button"
+                    ],
+                    "pick_body": null,
+                    "predicate": false
+                  },
+                  "t": 1796779437.9320877,
+                  "step": 347,
+                  "aperture_m": 0.02528,
+                  "telemetry": "slip"
+                }
+              ],
+              "tree_runs": [
+                {
+                  "reattempts": 0,
+                  "no_handler": [],
+                  "ok": true
+                }
+              ],
+              "final_binding": {
+                "stove knob": [
+                  -0.3941909102016552,
+                  0.19960331460737343,
+                  0.9520337015748161
+                ],
+                "stove": [
+                  -0.23233708529032415,
+                  0.20223483481940946,
+                  0.926365068358758
+                ]
+              },
+              "success": true,
+              "terminal_state": {
+                "joints": {
+                  "robot0_joint1": 0.18368,
+                  "robot0_joint2": 0.15827,
+                  "robot0_joint3": 1.0143,
+                  "robot0_joint4": -2.48833,
+                  "robot0_joint5": 2.89662,
+                  "robot0_joint6": 3.7244,
+                  "robot0_joint7": 1.63216,
+                  "gripper0_finger_joint1": 0.04,
+                  "gripper0_finger_joint2": -0.03996,
+                  "wooden_cabinet_1_top_level": 0.0,
+                  "wooden_cabinet_1_middle_level": 0.0,
+                  "wooden_cabinet_1_bottom_level": 0.0,
+                  "flat_stove_1_button": -0.0044
+                },
+                "bodies": {
+                  "akita_black_bowl_1_main": [
+                    -0.0979,
+                    -0.0135,
+                    0.8984
+                  ],
+                  "cream_cheese_1_main": [
+                    -0.0497,
+                    0.1417,
+                    0.9089
+                  ],
+                  "wine_bottle_1_main": [
+                    -0.1856,
+                    -0.0553,
+                    0.8989
+                  ],
+                  "plate_1_main": [
+                    0.0443,
+                    -0.0202,
+                    0.9025
+                  ]
+                }
+              },
+              "t_plan_s": 7.654,
+              "n_llm_calls": 2,
+              "t_perception_s": 2.683,
+              "n_detect_calls": 8,
+              "n_sam3_prompts": 20,
+              "t_wall_s": 26.19,
+              "sim_steps": 1186,
+              "sim_time_s": 59.3
+            },
+            {
+              "trial": 22,
+              "official_reset_sha256": "70adb8f8287a961a9ffbcf246a70614cd0a23a8cd2c9efe7a54c8b037f63a437",
+              "selected_prompts": [
+                "stove",
+                "stove knob"
+              ],
+              "wrist_verify": [
+                {
+                  "name": "flat stove",
+                  "agent_conf": null,
+                  "n_cands": 0
+                }
+              ],
+              "instance_disambig": [
+                {
+                  "label": "stove",
+                  "n_instances": 3,
+                  "how": "geometry:skipped (no relation or anchor not found)"
+                }
+              ],
+              "bt_yaml": "task: Turn off the stove\nlabel_corrections:\n  stove knob: stove\ntree:\n  type: sequence\n  children:\n  - type: move_to_keypoint\n    params:\n      keypoint_label: stove\n      offset_z: 0\n  - type: grasp\n    params:\n      force: 60\n      target_width: 0.03\n  - type: verify_grasp\n    params: {}\n  - type: screw\n    params:\n      angle: -0.5\n      duration: 1.0\n  - type: release\n    params:\n      tilt_angle: 0\n",
+              "planner": "openai:MIRALABS/Qwen3.8-27B-W4A16-AutoRound",
+              "step_events": [
+                {
+                  "i": 0,
+                  "type": "move_to_keypoint",
+                  "label": "stove",
+                  "t0": 1796779458.9931533,
+                  "step0": 12,
+                  "t1": 1796779460.466913,
+                  "step1": 124,
+                  "ok": true
+                },
+                {
+                  "i": 1,
+                  "type": "grasp",
+                  "label": null,
+                  "t0": 1796779460.4669452,
+                  "step0": 124,
+                  "t1": 1796779464.5167975,
+                  "step1": 424,
+                  "ok": false
+                },
+                {
+                  "i": 0,
+                  "type": "move_to_keypoint",
+                  "label": "stove",
+                  "t0": 1796779469.3160665,
+                  "step0": 454,
+                  "t1": 1796779470.6002831,
+                  "step1": 551,
+                  "ok": true
+                },
+                {
+                  "i": 1,
+                  "type": "close_gripper",
+                  "label": null,
+                  "t0": 1796779470.6003144,
+                  "step0": 551,
+                  "t1": 1796779470.600315,
+                  "step1": 551,
+                  "ok": true
+                }
+              ],
+              "grasp_outcomes": [
+                {
+                  "outcome": "empty_close",
+                  "final_aperture_m": 0.001,
+                  "plateau_aperture_m": 0.00121,
+                  "commanded_aperture_m": 0.0,
+                  "n_samples": 300,
+                  "t": 1796779464.5167751,
+                  "label": "stove",
+                  "is_retry": false
+                },
+                {
+                  "outcome": "empty_close",
+                  "label": "stove",
+                  "is_retry": false,
+                  "motion_fix": true,
+                  "final_aperture_m": 0.0009997737398096044
+                }
+              ],
+              "pick_anchor": [
+                -0.2262,
+                0.2078,
+                0.9264
+              ],
+              "tree_runs": [
+                {
+                  "reattempts": 0,
+                  "no_handler": [],
+                  "ok": false
+                },
+                {
+                  "reattempts": 0,
+                  "no_handler": [
+                    "close_gripper"
+                  ],
+                  "ok": true
+                }
+              ],
+              "final_binding": {
+                "stove": [
+                  -0.22600782406203324,
+                  0.20780252265441482,
+                  0.9263567221241492
+                ]
+              },
+              "replan_events": [
+                {
+                  "attempt": 0,
+                  "action": "replan",
+                  "t": 1796779464.7949398,
+                  "step": 444,
+                  "t_resume": 1796779469.3159153,
+                  "step_resume": 454
+                }
+              ],
+              "bt_yaml_recovery": [
+                {
+                  "planner": "openai:MIRALABS/Qwen3.8-27B-W4A16-AutoRound",
+                  "bt_yaml": "task: Turn off the stove\ntree:\n  type: sequence\n  children:\n  - type: move_to_keypoint\n    params:\n      keypoint_label: stove\n      offset_z: 0\n  - type: close_gripper\n    params:\n      force: 40\n      target_width: 0.02\n  - type: tilt_wrist\n    params:\n      axis: z\n      angle_rad: 0.5\n  - type: tilt_wrist\n    params:\n      axis: z\n      angle_rad: -0.5\nverify:\n  all:\n  - pred: held\n    obj: stove\n    value: false\n"
+                }
+              ],
+              "pc_events": [
+                {
+                  "check": "tilt_wrist",
+                  "status": "pass",
+                  "reason": "moved",
+                  "truth": {
+                    "held_bodies": [
+                      "flat_stove_1_burner"
+                    ],
+                    "pick_body": null,
+                    "predicate": false
+                  },
+                  "t": 1796779470.7870462,
+                  "step": 565,
+                  "axis": "z",
+                  "angle_rad": 0.5,
+                  "rot_err_rad": 0.071,
+                  "pos_err_m": 0.0048
+                },
+                {
+                  "check": "tilt_wrist",
+                  "status": "pass",
+                  "reason": "moved",
+                  "truth": {
+                    "held_bodies": [],
+                    "pick_body": null,
+                    "predicate": false
+                  },
+                  "t": 1796779470.94986,
+                  "step": 577,
+                  "axis": "z",
+                  "angle_rad": -0.5,
+                  "rot_err_rad": 0.068,
+                  "pos_err_m": 0.0021
+                }
+              ],
+              "success": false,
+              "terminal_state": {
+                "joints": {
+                  "robot0_joint1": 0.19639,
+                  "robot0_joint2": 0.47156,
+                  "robot0_joint3": 0.21077,
+                  "robot0_joint4": -2.37682,
+                  "robot0_joint5": -0.23582,
+                  "robot0_joint6": 2.81193,
+                  "robot0_joint7": 1.33357,
+                  "gripper0_finger_joint1": 0.03984,
+                  "gripper0_finger_joint2": -0.03999,
+                  "wooden_cabinet_1_top_level": 0.0,
+                  "wooden_cabinet_1_middle_level": 0.0,
+                  "wooden_cabinet_1_bottom_level": 0.0,
+                  "flat_stove_1_button": 0.0
+                },
+                "bodies": {
+                  "akita_black_bowl_1_main": [
+                    -0.0851,
+                    0.003,
+                    0.8984
+                  ],
+                  "cream_cheese_1_main": [
+                    -0.0586,
+                    0.1185,
+                    0.9089
+                  ],
+                  "wine_bottle_1_main": [
+                    -0.187,
+                    -0.0432,
+                    0.8989
+                  ],
+                  "plate_1_main": [
+                    0.0631,
+                    -0.0319,
+                    0.9025
+                  ]
+                }
+              },
+              "t_plan_s": 10.687,
+              "n_llm_calls": 3,
+              "t_perception_s": 1.07,
+              "n_detect_calls": 7,
+              "n_sam3_prompts": 14,
+              "t_wall_s": 19.86,
+              "sim_steps": 607,
+              "sim_time_s": 30.35
+            },
+            {
+              "trial": 23,
+              "official_reset_sha256": "f15f66e2f71127bfdac386c945bd35de4965d959b91dd9e33daa364442af8300",
+              "selected_prompts": [
+                "stove",
+                "stove knob"
+              ],
+              "wrist_verify": [
+                {
+                  "name": "flat stove",
+                  "agent_conf": null,
+                  "n_cands": 0
+                }
+              ],
+              "instance_disambig": [
+                {
+                  "label": "stove",
+                  "n_instances": 3,
+                  "how": "geometry:skipped (no relation or anchor not found)"
+                }
+              ],
+              "bt_yaml": "task: Turn off the stove\nlabel_corrections:\n  stove knob: stove\ntree:\n  type: sequence\n  children:\n  - type: move_to_keypoint\n    params:\n      keypoint_label: stove\n      offset_z: 0\n  - type: grasp\n    params:\n      force: 60\n      target_width: 0.03\n  - type: verify_grasp\n    params: {}\n  - type: screw\n    params:\n      angle: -0.5\n      duration: 1.0\n  - type: release\n    params:\n      tilt_angle: 0\n",
+              "planner": "openai:MIRALABS/Qwen3.8-27B-W4A16-AutoRound",
+              "step_events": [
+                {
+                  "i": 0,
+                  "type": "move_to_keypoint",
+                  "label": "stove",
+                  "t0": 1796779479.5096853,
+                  "step0": 12,
+                  "t1": 1796779480.9500296,
+                  "step1": 122,
+                  "ok": true
+                },
+                {
+                  "i": 1,
+                  "type": "grasp",
+                  "label": null,
+                  "t0": 1796779480.9500594,
+                  "step0": 122,
+                  "t1": 1796779485.0068097,
+                  "step1": 422,
+                  "ok": false
+                },
+                {
+                  "i": 0,
+                  "type": "move_to_keypoint",
+                  "label": "stove",
+                  "t0": 1796779489.4168088,
+                  "step0": 452,
+                  "t1": 1796779490.7080932,
+                  "step1": 549,
+                  "ok": true
+                },
+                {
+                  "i": 1,
+                  "type": "grasp",
+                  "label": null,
+                  "t0": 1796779490.708126,
+                  "step0": 549,
+                  "t1": 1796779494.7598484,
+                  "step1": 849,
+                  "ok": false
+                },
+                {
+                  "i": 0,
+                  "type": "move_to_keypoint",
+                  "label": "stove",
+                  "t0": 1796779500.3712564,
+                  "step0": 879,
+                  "t1": 1796779501.6564374,
+                  "step1": 976,
+                  "ok": true
+                },
+                {
+                  "i": 1,
+                  "type": "grasp",
+                  "label": null,
+                  "t0": 1796779501.6564677,
+                  "step0": 976,
+                  "t1": 1796779505.698486,
+                  "step1": 1276,
+                  "ok": false
+                }
+              ],
+              "grasp_outcomes": [
+                {
+                  "outcome": "empty_close",
+                  "final_aperture_m": 0.001,
+                  "plateau_aperture_m": 0.00121,
+                  "commanded_aperture_m": 0.0,
+                  "n_samples": 300,
+                  "t": 1796779485.006786,
+                  "label": "stove",
+                  "is_retry": false
+                },
+                {
+                  "outcome": "empty_close",
+                  "label": "stove",
+                  "is_retry": false,
+                  "motion_fix": true,
+                  "final_aperture_m": 0.0009997823265068479
+                },
+                {
+                  "outcome": "empty_close",
+                  "final_aperture_m": 0.001,
+                  "plateau_aperture_m": 0.00121,
+                  "commanded_aperture_m": 0.0,
+                  "n_samples": 300,
+                  "t": 1796779494.7598257,
+                  "label": "stove",
+                  "is_retry": false
+                },
+                {
+                  "outcome": "empty_close",
+                  "label": "stove",
+                  "is_retry": false,
+                  "motion_fix": true,
+                  "final_aperture_m": 0.0009997810763596707
+                },
+                {
+                  "outcome": "empty_close",
+                  "final_aperture_m": 0.001,
+                  "plateau_aperture_m": 0.00121,
+                  "commanded_aperture_m": 0.0,
+                  "n_samples": 300,
+                  "t": 1796779505.6984632,
+                  "label": "stove",
+                  "is_retry": false
+                },
+                {
+                  "outcome": "empty_close",
+                  "label": "stove",
+                  "is_retry": false,
+                  "motion_fix": true,
+                  "final_aperture_m": 0.0009998141516269921
+                }
+              ],
+              "pick_anchor": [
+                -0.2284,
+                0.209,
+                0.9264
+              ],
+              "tree_runs": [
+                {
+                  "reattempts": 0,
+                  "no_handler": [],
+                  "ok": false
+                },
+                {
+                  "reattempts": 0,
+                  "no_handler": [],
+                  "ok": false
+                },
+                {
+                  "reattempts": 0,
+                  "no_handler": [],
+                  "ok": false
+                }
+              ],
+              "final_binding": {
+                "stove": [
+                  -0.2284343617171561,
+                  0.20900128923551758,
+                  0.926358730131128
+                ],
+                "stove knob": [
+                  -0.27424185824860203,
+                  0.12062519304314039,
+                  1.2520846788868938
+                ]
+              },
+              "replan_events": [
+                {
+                  "attempt": 0,
+                  "action": "replan",
+                  "t": 1796779485.2833033,
+                  "step": 442,
+                  "t_resume": 1796779489.416669,
+                  "step_resume": 452
+                },
+                {
+                  "attempt": 1,
+                  "action": "replan",
+                  "t": 1796779495.0382526,
+                  "step": 869,
+                  "t_resume": 1796779500.371101,
+                  "step_resume": 879
+                }
+              ],
+              "bt_yaml_recovery": [
+                {
+                  "planner": "openai:MIRALABS/Qwen3.8-27B-W4A16-AutoRound",
+                  "bt_yaml": "task: Turn off the stove\nlabel_corrections:\n  stove knob: stove\ntree:\n  type: sequence\n  children:\n  - type: move_to_keypoint\n    params:\n      keypoint_label: stove\n      offset_z: 0\n  - type: grasp\n    params:\n      force: 60\n      target_width: 0.03\n  - type: verify_grasp\n    params: {}\n  - type: screw\n    params:\n      angle: -0.5\n      duration: 1.0\n  - type: release\n    params:\n      tilt_angle: 0\n"
+                },
+                {
+                  "planner": "openai:MIRALABS/Qwen3.8-27B-W4A16-AutoRound",
+                  "bt_yaml": "task: Turn off the stove\nlabel_corrections:\n  stove knob: stove\ntree:\n  type: sequence\n  children:\n  - type: move_to_keypoint\n    params:\n      keypoint_label: stove\n      offset_z: 0\n  - type: grasp\n    params:\n      force: 60\n      target_width: 0.03\n  - type: verify_grasp\n    params: {}\n  - type: move_relative\n    params:\n      dz: 0.05\n  - type: tilt_wrist\n    params:\n      axis: z\n      angle_rad: -1.57\n  - type: release\n    params:\n      tilt_angle: 0\nverify:\n  all:\n  - pred: held\n    obj: stove\n    value: false\n"
+                }
+              ],
+              "success": false,
+              "terminal_state": {
+                "joints": {
+                  "robot0_joint1": 0.19788,
+                  "robot0_joint2": 0.47341,
+                  "robot0_joint3": 0.21225,
+                  "robot0_joint4": -2.38391,
+                  "robot0_joint5": -0.21691,
+                  "robot0_joint6": 2.78784,
+                  "robot0_joint7": 1.38113,
+                  "gripper0_finger_joint1": 0.0005,
+                  "gripper0_finger_joint2": -0.0005,
+                  "wooden_cabinet_1_top_level": 0.0,
+                  "wooden_cabinet_1_middle_level": 0.0,
+                  "wooden_cabinet_1_bottom_level": 0.0,
+                  "flat_stove_1_button": 0.0
+                },
+                "bodies": {
+                  "akita_black_bowl_1_main": [
+                    -0.1038,
+                    -0.0135,
+                    0.8984
+                  ],
+                  "cream_cheese_1_main": [
+                    -0.0668,
+                    0.119,
+                    0.9089
+                  ],
+                  "wine_bottle_1_main": [
+                    -0.1967,
+                    -0.0453,
+                    0.8989
+                  ],
+                  "plate_1_main": [
+                    0.0398,
+                    -0.0111,
+                    0.9025
+                  ]
+                }
+              },
+              "t_plan_s": 15.362,
+              "n_llm_calls": 4,
+              "t_perception_s": 1.207,
+              "n_detect_calls": 8,
+              "n_sam3_prompts": 16,
+              "t_wall_s": 34.14,
+              "sim_steps": 1306,
+              "sim_time_s": 65.3
+            },
+            {
+              "trial": 24,
+              "official_reset_sha256": "1e2b8b4c9388c18a44fcb80b37852b489d2e50b7826ddf8cf77ed59a1cb25d85",
+              "selected_prompts": [
+                "stove",
+                "stove knob"
+              ],
+              "wrist_verify": [
+                {
+                  "name": "flat stove",
+                  "agent_conf": null,
+                  "n_cands": 0
+                }
+              ],
+              "instance_disambig": [
+                {
+                  "label": "stove",
+                  "n_instances": 3,
+                  "how": "geometry:skipped (no relation or anchor not found)"
+                }
+              ],
+              "bt_yaml": "task: Turn off the stove\ntree:\n  type: sequence\n  children:\n  - type: move_to_keypoint\n    params:\n      keypoint_label: stove knob\n      offset_z: 0\n  - type: grasp\n    params:\n      force: 40\n      target_width: 0.02\n  - type: verify_grasp\n    params: {}\n  - type: screw\n    params:\n      angle: -1.57\n      duration: 2.0\n      max_torque: 1.0\n  - type: release\n    params:\n      tilt_angle: 0\n      retract_z: 0.05\n",
+              "planner": "openai:MIRALABS/Qwen3.8-27B-W4A16-AutoRound",
+              "step_events": [
+                {
+                  "i": 0,
+                  "type": "move_to_keypoint",
+                  "label": "stove knob",
+                  "t0": 1796779514.6652987,
+                  "step0": 12,
+                  "t1": 1796779515.158226,
+                  "step1": 49,
+                  "ok": true
+                },
+                {
+                  "i": 1,
+                  "type": "grasp",
+                  "label": null,
+                  "t0": 1796779515.1582587,
+                  "step0": 49,
+                  "t1": 1796779519.4640698,
+                  "step1": 349,
+                  "ok": true
+                },
+                {
+                  "i": 3,
+                  "type": "screw",
+                  "label": null,
+                  "t0": 1796779519.4644408,
+                  "step0": 349,
+                  "t1": 1796779529.426897,
+                  "step1": 962,
+                  "ok": true
+                },
+                {
+                  "i": 4,
+                  "type": "release",
+                  "label": null,
+                  "t0": 1796779529.426943,
+                  "step0": 962,
+                  "t1": 1796779531.4126205,
+                  "step1": 1112,
+                  "ok": true
+                }
+              ],
+              "grasp_outcomes": [
+                {
+                  "outcome": "secured",
+                  "final_aperture_m": 0.05901,
+                  "plateau_aperture_m": 0.05979,
+                  "commanded_aperture_m": 0.0,
+                  "n_samples": 300,
+                  "t": 1796779519.4640553,
+                  "label": "stove knob",
+                  "is_retry": false
+                }
+              ],
+              "pc_events": [
+                {
+                  "check": "verify_grasp",
+                  "status": "pass",
+                  "reason": "aperture",
+                  "truth": {
+                    "held_bodies": [
+                      "flat_stove_1_button"
+                    ],
+                    "pick_body": null,
+                    "predicate": true
+                  },
+                  "t": 1796779519.4644213,
+                  "step": 349,
+                  "aperture_m": 0.05901,
+                  "telemetry": "secured"
+                }
+              ],
+              "tree_runs": [
+                {
+                  "reattempts": 0,
+                  "no_handler": [],
+                  "ok": true
+                }
+              ],
+              "final_binding": {
+                "stove knob": [
+                  -0.39268127620003535,
+                  0.21237235335779986,
+                  0.949612775340489
+                ],
+                "stove": [
+                  -0.23233708894881078,
+                  0.21467608156317036,
+                  0.926365068358758
+                ]
+              },
+              "success": true,
+              "terminal_state": {
+                "joints": {
+                  "robot0_joint1": 0.11162,
+                  "robot0_joint2": 0.55419,
+                  "robot0_joint3": 2.25594,
+                  "robot0_joint4": -2.91731,
+                  "robot0_joint5": 2.3979,
+                  "robot0_joint6": 3.75249,
+                  "robot0_joint7": 2.1755,
+                  "gripper0_finger_joint1": 0.03987,
+                  "gripper0_finger_joint2": -0.04,
+                  "wooden_cabinet_1_top_level": 0.0,
+                  "wooden_cabinet_1_middle_level": 0.0,
+                  "wooden_cabinet_1_bottom_level": 0.0,
+                  "flat_stove_1_button": -0.00488
+                },
+                "bodies": {
+                  "akita_black_bowl_1_main": [
+                    -0.0833,
+                    -0.0003,
+                    0.8984
+                  ],
+                  "cream_cheese_1_main": [
+                    -0.0625,
+                    0.1481,
+                    0.9089
+                  ],
+                  "wine_bottle_1_main": [
+                    -0.1851,
+                    -0.0572,
+                    0.8989
+                  ],
+                  "plate_1_main": [
+                    0.0577,
+                    -0.0246,
+                    0.9025
+                  ]
+                }
+              },
+              "t_plan_s": 6.699,
+              "n_llm_calls": 2,
+              "t_perception_s": 2.499,
+              "n_detect_calls": 8,
+              "n_sam3_prompts": 20,
+              "t_wall_s": 24.93,
+              "sim_steps": 1142,
+              "sim_time_s": 57.1
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

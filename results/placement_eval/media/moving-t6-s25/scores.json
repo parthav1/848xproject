@@ -1,0 +1,773 @@
+{
+  "shift_snapshot": true,
+  "task": 6,
+  "state": 25,
+  "instruction": "Put the wine bottle in the bowl",
+  "official_reset_sha256": "0d1bbec70b4ff6540f7723d93bd58475abb1ad0dc48dc12229bcbd75ade0497b",
+  "clock": "Shared simulator control clock. Each panel displays the most recent sampled view.",
+  "arms": [
+    {
+      "arm": "dynamic/moving/frozen_direct",
+      "success": false,
+      "terminal_control": 1628,
+      "final_rgb_control": 1625,
+      "frames": 323,
+      "shift": {
+        "requested_shift_cm": 6.0,
+        "triggered": true,
+        "sim_step": 359,
+        "before_xyz": [
+          -0.09717044399373607,
+          -0.011033704301144226,
+          0.8984070750980836
+        ],
+        "after_xyz": [
+          -0.09717044399373607,
+          0.04896629569885577,
+          0.8984070750980836
+        ],
+        "checkpoint_geometry": {
+          "table_center_xyz": [
+            0.0,
+            0.0,
+            0.875
+          ],
+          "table_half_size": [
+            0.5,
+            0.6,
+            0.025
+          ],
+          "table_rotation": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "bowl_center_xy_edge_margin_m": 0.4028295560062639,
+          "bowl_center_height_above_table_m": -0.0015929249019164052,
+          "contacts": [
+            {
+              "geom": "table_collision",
+              "body": "table",
+              "distance_m": -3.5344409956083015e-06
+            },
+            {
+              "geom": "table_collision",
+              "body": "table",
+              "distance_m": -3.0002944258910053e-06
+            },
+            {
+              "geom": "table_collision",
+              "body": "table",
+              "distance_m": -2.8236147259559693e-06
+            },
+            {
+              "geom": "table_collision",
+              "body": "table",
+              "distance_m": -2.289468156238673e-06
+            },
+            {
+              "geom": "table_collision",
+              "body": "table",
+              "distance_m": -3.0058188894416073e-06
+            },
+            {
+              "geom": "table_collision",
+              "body": "table",
+              "distance_m": -2.857003652500331e-06
+            },
+            {
+              "geom": "table_collision",
+              "body": "table",
+              "distance_m": -2.294992619789275e-06
+            },
+            {
+              "geom": "table_collision",
+              "body": "table",
+              "distance_m": -2.1461773828479988e-06
+            },
+            {
+              "geom": "table_collision",
+              "body": "table",
+              "distance_m": -3.703789891004902e-06
+            },
+            {
+              "geom": "table_collision",
+              "body": "table",
+              "distance_m": -3.4861900125401126e-06
+            },
+            {
+              "geom": "table_collision",
+              "body": "table",
+              "distance_m": -3.1696433212927583e-06
+            },
+            {
+              "geom": "table_collision",
+              "body": "table",
+              "distance_m": -2.952043442827969e-06
+            },
+            {
+              "geom": "table_collision",
+              "body": "table",
+              "distance_m": -2.8944006882386733e-06
+            },
+            {
+              "geom": "table_collision",
+              "body": "table",
+              "distance_m": -2.695263829764836e-06
+            },
+            {
+              "geom": "table_collision",
+              "body": "table",
+              "distance_m": -2.3602541185265295e-06
+            },
+            {
+              "geom": "table_collision",
+              "body": "table",
+              "distance_m": -2.161117260052692e-06
+            },
+            {
+              "geom": "table_collision",
+              "body": "table",
+              "distance_m": -3.6654743655092065e-06
+            },
+            {
+              "geom": "table_collision",
+              "body": "table",
+              "distance_m": -3.409622647241258e-06
+            },
+            {
+              "geom": "table_collision",
+              "body": "table",
+              "distance_m": -2.954648095855977e-06
+            },
+            {
+              "geom": "table_collision",
+              "body": "table",
+              "distance_m": -2.6987963775880283e-06
+            },
+            {
+              "geom": "cream_cheese_1_g1",
+              "body": "cream_cheese_1_main",
+              "distance_m": -0.0014377069927800981
+            },
+            {
+              "geom": "cream_cheese_1_g1",
+              "body": "cream_cheese_1_main",
+              "distance_m": -0.0007597245980480042
+            },
+            {
+              "geom": "cream_cheese_1_g1",
+              "body": "cream_cheese_1_main",
+              "distance_m": -0.0014377069927800981
+            },
+            {
+              "geom": "cream_cheese_1_g1",
+              "body": "cream_cheese_1_main",
+              "distance_m": -0.0007597245980480042
+            },
+            {
+              "geom": "cream_cheese_1_g1",
+              "body": "cream_cheese_1_main",
+              "distance_m": -0.0003517359412756379
+            },
+            {
+              "geom": "cream_cheese_1_g1",
+              "body": "cream_cheese_1_main",
+              "distance_m": -0.00034306735717081556
+            },
+            {
+              "geom": "cream_cheese_1_g1",
+              "body": "cream_cheese_1_main",
+              "distance_m": -0.0003663836649961255
+            },
+            {
+              "geom": "cream_cheese_1_g1",
+              "body": "cream_cheese_1_main",
+              "distance_m": -0.0015929047100034554
+            },
+            {
+              "geom": "cream_cheese_1_g1",
+              "body": "cream_cheese_1_main",
+              "distance_m": -0.0006035918508387979
+            },
+            {
+              "geom": "cream_cheese_1_g1",
+              "body": "cream_cheese_1_main",
+              "distance_m": -0.0005425227687939117
+            },
+            {
+              "geom": "cream_cheese_1_g1",
+              "body": "cream_cheese_1_main",
+              "distance_m": -0.0012142549225106368
+            },
+            {
+              "geom": "cream_cheese_1_g1",
+              "body": "cream_cheese_1_main",
+              "distance_m": -0.0005425227687939117
+            },
+            {
+              "geom": "cream_cheese_1_g1",
+              "body": "cream_cheese_1_main",
+              "distance_m": -0.0012142549225106368
+            },
+            {
+              "geom": "cream_cheese_1_g1",
+              "body": "cream_cheese_1_main",
+              "distance_m": -0.0010087693832949215
+            },
+            {
+              "geom": "cream_cheese_1_g1",
+              "body": "cream_cheese_1_main",
+              "distance_m": -1.2393655824966507e-05
+            }
+          ]
+        }
+      },
+      "transit": [
+        {
+          "target_refresh": "disabled",
+          "map_refreshed": false,
+          "correction_xy_m": [
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "maps": []
+    },
+    {
+      "arm": "dynamic/moving/retarget_cached_map",
+      "success": true,
+      "terminal_control": 561,
+      "final_rgb_control": 560,
+      "frames": 110,
+      "shift": {
+        "requested_shift_cm": 6.0,
+        "triggered": true,
+        "sim_step": 357,
+        "before_xyz": [
+          -0.09717044399373607,
+          -0.011033704301144226,
+          0.8984070750980836
+        ],
+        "after_xyz": [
+          -0.09717044399373607,
+          0.04896629569885577,
+          0.8984070750980836
+        ],
+        "checkpoint_geometry": {
+          "table_center_xyz": [
+            0.0,
+            0.0,
+            0.875
+          ],
+          "table_half_size": [
+            0.5,
+            0.6,
+            0.025
+          ],
+          "table_rotation": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "bowl_center_xy_edge_margin_m": 0.4028295560062639,
+          "bowl_center_height_above_table_m": -0.0015929249019164052,
+          "contacts": [
+            {
+              "geom": "table_collision",
+              "body": "table",
+              "distance_m": -3.5344409956083015e-06
+            },
+            {
+              "geom": "table_collision",
+              "body": "table",
+              "distance_m": -3.0002944258910053e-06
+            },
+            {
+              "geom": "table_collision",
+              "body": "table",
+              "distance_m": -2.8236147259559693e-06
+            },
+            {
+              "geom": "table_collision",
+              "body": "table",
+              "distance_m": -2.289468156238673e-06
+            },
+            {
+              "geom": "table_collision",
+              "body": "table",
+              "distance_m": -3.0058188894416073e-06
+            },
+            {
+              "geom": "table_collision",
+              "body": "table",
+              "distance_m": -2.857003652500331e-06
+            },
+            {
+              "geom": "table_collision",
+              "body": "table",
+              "distance_m": -2.294992619789275e-06
+            },
+            {
+              "geom": "table_collision",
+              "body": "table",
+              "distance_m": -2.1461773828479988e-06
+            },
+            {
+              "geom": "table_collision",
+              "body": "table",
+              "distance_m": -3.7037898908938798e-06
+            },
+            {
+              "geom": "table_collision",
+              "body": "table",
+              "distance_m": -3.4861900124290903e-06
+            },
+            {
+              "geom": "table_collision",
+              "body": "table",
+              "distance_m": -3.169643321181736e-06
+            },
+            {
+              "geom": "table_collision",
+              "body": "table",
+              "distance_m": -2.9520434427169466e-06
+            },
+            {
+              "geom": "table_collision",
+              "body": "table",
+              "distance_m": -2.8944006882386733e-06
+            },
+            {
+              "geom": "table_collision",
+              "body": "table",
+              "distance_m": -2.695263829764836e-06
+            },
+            {
+              "geom": "table_collision",
+              "body": "table",
+              "distance_m": -2.3602541185265295e-06
+            },
+            {
+              "geom": "table_collision",
+              "body": "table",
+              "distance_m": -2.161117260052692e-06
+            },
+            {
+              "geom": "table_collision",
+              "body": "table",
+              "distance_m": -3.6654743655092065e-06
+            },
+            {
+              "geom": "table_collision",
+              "body": "table",
+              "distance_m": -3.409622647241258e-06
+            },
+            {
+              "geom": "table_collision",
+              "body": "table",
+              "distance_m": -2.954648095855977e-06
+            },
+            {
+              "geom": "table_collision",
+              "body": "table",
+              "distance_m": -2.6987963775880283e-06
+            },
+            {
+              "geom": "cream_cheese_1_g1",
+              "body": "cream_cheese_1_main",
+              "distance_m": -0.0014377069927800981
+            },
+            {
+              "geom": "cream_cheese_1_g1",
+              "body": "cream_cheese_1_main",
+              "distance_m": -0.0007597245980480042
+            },
+            {
+              "geom": "cream_cheese_1_g1",
+              "body": "cream_cheese_1_main",
+              "distance_m": -0.0014377069927800981
+            },
+            {
+              "geom": "cream_cheese_1_g1",
+              "body": "cream_cheese_1_main",
+              "distance_m": -0.0007597245980480042
+            },
+            {
+              "geom": "cream_cheese_1_g1",
+              "body": "cream_cheese_1_main",
+              "distance_m": -0.0003517359412756379
+            },
+            {
+              "geom": "cream_cheese_1_g1",
+              "body": "cream_cheese_1_main",
+              "distance_m": -0.00034306735717081556
+            },
+            {
+              "geom": "cream_cheese_1_g1",
+              "body": "cream_cheese_1_main",
+              "distance_m": -0.0003663836649961255
+            },
+            {
+              "geom": "cream_cheese_1_g1",
+              "body": "cream_cheese_1_main",
+              "distance_m": -0.0015929047100034508
+            },
+            {
+              "geom": "cream_cheese_1_g1",
+              "body": "cream_cheese_1_main",
+              "distance_m": -0.0006035918508387961
+            },
+            {
+              "geom": "cream_cheese_1_g1",
+              "body": "cream_cheese_1_main",
+              "distance_m": -0.0005425227687939121
+            },
+            {
+              "geom": "cream_cheese_1_g1",
+              "body": "cream_cheese_1_main",
+              "distance_m": -0.0012142549225106368
+            },
+            {
+              "geom": "cream_cheese_1_g1",
+              "body": "cream_cheese_1_main",
+              "distance_m": -0.0005425227687939121
+            },
+            {
+              "geom": "cream_cheese_1_g1",
+              "body": "cream_cheese_1_main",
+              "distance_m": -0.0012142549225106368
+            },
+            {
+              "geom": "cream_cheese_1_g1",
+              "body": "cream_cheese_1_main",
+              "distance_m": -0.001008769383294923
+            },
+            {
+              "geom": "cream_cheese_1_g1",
+              "body": "cream_cheese_1_main",
+              "distance_m": -1.2393655824969169e-05
+            }
+          ]
+        }
+      },
+      "transit": [
+        {
+          "target_refresh": "retargeted",
+          "map_refreshed": false,
+          "correction_xy_m": [
+            3.5913051423863696e-05,
+            0.06238920473780794
+          ]
+        }
+      ],
+      "maps": [
+        {
+          "n_points": 332919,
+          "table_z": 0.9009,
+          "frames": [
+            "agentview",
+            "wrist"
+          ],
+          "labels": [
+            "small round bowl",
+            "wine bottle"
+          ],
+          "fuse_s": 0.116
+        }
+      ]
+    },
+    {
+      "arm": "dynamic/moving/retarget_fresh_map",
+      "success": true,
+      "terminal_control": 569,
+      "final_rgb_control": 565,
+      "frames": 111,
+      "shift": {
+        "requested_shift_cm": 6.0,
+        "triggered": true,
+        "sim_step": 357,
+        "before_xyz": [
+          -0.09717044399373607,
+          -0.011033704301144226,
+          0.8984070750980836
+        ],
+        "after_xyz": [
+          -0.09717044399373607,
+          0.04896629569885577,
+          0.8984070750980836
+        ],
+        "checkpoint_geometry": {
+          "table_center_xyz": [
+            0.0,
+            0.0,
+            0.875
+          ],
+          "table_half_size": [
+            0.5,
+            0.6,
+            0.025
+          ],
+          "table_rotation": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "bowl_center_xy_edge_margin_m": 0.4028295560062639,
+          "bowl_center_height_above_table_m": -0.0015929249019164052,
+          "contacts": [
+            {
+              "geom": "table_collision",
+              "body": "table",
+              "distance_m": -3.5344409956083015e-06
+            },
+            {
+              "geom": "table_collision",
+              "body": "table",
+              "distance_m": -3.0002944258910053e-06
+            },
+            {
+              "geom": "table_collision",
+              "body": "table",
+              "distance_m": -2.8236147259559693e-06
+            },
+            {
+              "geom": "table_collision",
+              "body": "table",
+              "distance_m": -2.289468156238673e-06
+            },
+            {
+              "geom": "table_collision",
+              "body": "table",
+              "distance_m": -3.0058188894416073e-06
+            },
+            {
+              "geom": "table_collision",
+              "body": "table",
+              "distance_m": -2.857003652500331e-06
+            },
+            {
+              "geom": "table_collision",
+              "body": "table",
+              "distance_m": -2.294992619789275e-06
+            },
+            {
+              "geom": "table_collision",
+              "body": "table",
+              "distance_m": -2.1461773828479988e-06
+            },
+            {
+              "geom": "table_collision",
+              "body": "table",
+              "distance_m": -3.7037898908938798e-06
+            },
+            {
+              "geom": "table_collision",
+              "body": "table",
+              "distance_m": -3.4861900124290903e-06
+            },
+            {
+              "geom": "table_collision",
+              "body": "table",
+              "distance_m": -3.169643321181736e-06
+            },
+            {
+              "geom": "table_collision",
+              "body": "table",
+              "distance_m": -2.9520434427169466e-06
+            },
+            {
+              "geom": "table_collision",
+              "body": "table",
+              "distance_m": -2.8944006882386733e-06
+            },
+            {
+              "geom": "table_collision",
+              "body": "table",
+              "distance_m": -2.695263829764836e-06
+            },
+            {
+              "geom": "table_collision",
+              "body": "table",
+              "distance_m": -2.3602541185265295e-06
+            },
+            {
+              "geom": "table_collision",
+              "body": "table",
+              "distance_m": -2.161117260052692e-06
+            },
+            {
+              "geom": "table_collision",
+              "body": "table",
+              "distance_m": -3.6654743655092065e-06
+            },
+            {
+              "geom": "table_collision",
+              "body": "table",
+              "distance_m": -3.409622647241258e-06
+            },
+            {
+              "geom": "table_collision",
+              "body": "table",
+              "distance_m": -2.954648095855977e-06
+            },
+            {
+              "geom": "table_collision",
+              "body": "table",
+              "distance_m": -2.6987963775880283e-06
+            },
+            {
+              "geom": "cream_cheese_1_g1",
+              "body": "cream_cheese_1_main",
+              "distance_m": -0.0014377069927800981
+            },
+            {
+              "geom": "cream_cheese_1_g1",
+              "body": "cream_cheese_1_main",
+              "distance_m": -0.0007597245980480042
+            },
+            {
+              "geom": "cream_cheese_1_g1",
+              "body": "cream_cheese_1_main",
+              "distance_m": -0.0014377069927800981
+            },
+            {
+              "geom": "cream_cheese_1_g1",
+              "body": "cream_cheese_1_main",
+              "distance_m": -0.0007597245980480042
+            },
+            {
+              "geom": "cream_cheese_1_g1",
+              "body": "cream_cheese_1_main",
+              "distance_m": -0.0003517359412756379
+            },
+            {
+              "geom": "cream_cheese_1_g1",
+              "body": "cream_cheese_1_main",
+              "distance_m": -0.00034306735717081556
+            },
+            {
+              "geom": "cream_cheese_1_g1",
+              "body": "cream_cheese_1_main",
+              "distance_m": -0.0003663836649961255
+            },
+            {
+              "geom": "cream_cheese_1_g1",
+              "body": "cream_cheese_1_main",
+              "distance_m": -0.0015929047100034508
+            },
+            {
+              "geom": "cream_cheese_1_g1",
+              "body": "cream_cheese_1_main",
+              "distance_m": -0.0006035918508387961
+            },
+            {
+              "geom": "cream_cheese_1_g1",
+              "body": "cream_cheese_1_main",
+              "distance_m": -0.0005425227687939121
+            },
+            {
+              "geom": "cream_cheese_1_g1",
+              "body": "cream_cheese_1_main",
+              "distance_m": -0.0012142549225106368
+            },
+            {
+              "geom": "cream_cheese_1_g1",
+              "body": "cream_cheese_1_main",
+              "distance_m": -0.0005425227687939121
+            },
+            {
+              "geom": "cream_cheese_1_g1",
+              "body": "cream_cheese_1_main",
+              "distance_m": -0.0012142549225106368
+            },
+            {
+              "geom": "cream_cheese_1_g1",
+              "body": "cream_cheese_1_main",
+              "distance_m": -0.001008769383294923
+            },
+            {
+              "geom": "cream_cheese_1_g1",
+              "body": "cream_cheese_1_main",
+              "distance_m": -1.2393655824969169e-05
+            }
+          ]
+        }
+      },
+      "transit": [
+        {
+          "target_refresh": "retargeted",
+          "map_refreshed": true,
+          "correction_xy_m": [
+            3.5913051423863696e-05,
+            0.06238920473780794
+          ]
+        }
+      ],
+      "maps": [
+        {
+          "n_points": 332919,
+          "table_z": 0.9009,
+          "frames": [
+            "agentview",
+            "wrist"
+          ],
+          "labels": [
+            "small round bowl",
+            "wine bottle"
+          ],
+          "fuse_s": 0.088
+        },
+        {
+          "n_points": 120306,
+          "table_z": 0.9011,
+          "frames": [
+            "agentview_midplace"
+          ],
+          "labels": [
+            "small round bowl",
+            "wine bottle"
+          ],
+          "fuse_s": 0.029
+        }
+      ]
+    }
+  ]
+}

@@ -221,3 +221,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Placement job logs, private credentials, and transient planner requests
+/runs/placement/
