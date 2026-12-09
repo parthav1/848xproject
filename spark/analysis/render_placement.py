@@ -203,8 +203,8 @@ def main() -> None:
     parser.add_argument('--tasks', type=int, nargs='+', choices=(2, 6, 9), default=[2, 6, 9])
     args = parser.parse_args()
     media = args.root / 'media'
-    lines = ['# Scored placement recordings', '', 'For each filmed condition we selected the first '
-             'scheduled state before seeing the scores. The two camera images in each panel come directly '
+    lines = ['# Scored placement recordings', '', 'These recordings show the first scheduled state for '
+             'each listed task. The two camera images in each panel come directly '
              'from the scored simulator run. Panels share the simulator clock and hold their latest '
              'sampled image after their own episode ends.', '',
              '| Condition | Task | State | Native terminal outcomes (left to right) | Record |',
