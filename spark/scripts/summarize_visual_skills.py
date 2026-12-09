@@ -60,13 +60,13 @@ def write_scorecard(root: Path, summary: dict) -> None:
              '', '| Task | Previous | Current | Source of current count |',
              '|---|---:|---:|---|']
     for row in rows:
-        lines.append(f'| {row["task"]} · {row["description"]} | {row["archive"]}/25 '
+        lines.append(f'| {row["task"]}. {row["description"]} | {row["archive"]}/25 '
                      f'| {row["successes"]}/25 | {row["source"]} |')
     lines += ['', f'The two simulator entry points agreed on the final outcome in '
                   f'{summary["native_skill_agreement"]}/{summary["native_skills_checked"]} '
                   'cross-checked skill episodes.',
               '', 'External OpenAI API cost was **$0**. The fallback planner runs locally.',
-              '', '[Episode records](fresh-episodes.csv) · [Study design, limitations and videos](README.md)']
+              '', '[Episode records](fresh-episodes.csv), [Study design, limitations and videos](README.md)']
     (root/'SCORE.md').write_text('\n'.join(lines)+'\n')
 
 

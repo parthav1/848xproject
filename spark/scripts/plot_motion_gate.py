@@ -83,7 +83,7 @@ def plot(scores: Counter, output: Path) -> None:
              color="#435660",fontsize=9.5)
     output.mkdir(parents=True,exist_ok=True)
     fig.savefig(output/"terminal-success.png",dpi=220,facecolor="white")
-    fig.savefig(output/"terminal-success.pdf",facecolor="white",metadata={"Title":"Motion-gate follow-up · terminal task success"})
+    fig.savefig(output/"terminal-success.pdf",facecolor="white",metadata={"Title":"Motion-gate follow-up, terminal task success"})
     plt.close(fig)
 
 

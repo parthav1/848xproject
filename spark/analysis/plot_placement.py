@@ -78,7 +78,7 @@ def render(root: Path) -> None:
     fig.subplots_adjust(top=.73, bottom=.26, left=.061, right=.99, wspace=.19)
     fig.text(.06, .93, 'Geometry-aware placement and moving destinations', fontsize=19,
              fontweight='bold', color='#173442')
-    fig.text(.06, .85, 'LIBERO-PRO Goal  ·  Native terminal success  ·  Matched starting states within each comparison',
+    fig.text(.06, .85, 'LIBERO-PRO Goal, Native terminal success, Matched starting states within each comparison',
              fontsize=11, color='#425863')
     static_labels = ['Bottle in bowl\nTask 2', 'Bottle in bowl\nTask 6', 'Carton on rack\nTask 9']
     bars(axes[0], groups_static, static_labels, list(STATIC.values()), 'Static placement')

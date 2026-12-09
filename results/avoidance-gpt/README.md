@@ -4,10 +4,10 @@
 
 | LIBERO-PRO Goal task | Map off | Map on |
 |---|---:|---:|
-| 1 · Plate on stove | 4/5 | 2/5 |
-| 2 · Wine bottle in bowl | 1/5 | 1/5 |
-| 8 · Wine bottle on plate | 0/5 | 2/5 |
-| 9 · Cream cheese on rack | 2/5 | 2/5 |
+| 1. Plate on stove | 4/5 | 2/5 |
+| 2. Wine bottle in bowl | 1/5 | 1/5 |
+| 8. Wine bottle on plate | 0/5 | 2/5 |
+| 9. Cream cheese on rack | 2/5 | 2/5 |
 | **Total** | **7/20** | **7/20** |
 
 The comparison used the same five official development states (0–4) per task. Each arm generated its own GPT plan. Turning on avoidance changes both the prompt and the robot's free-space approach. Only one of the 20 pairs had matching initial action trees after removing avoidance-specific parameters. The scores measure the complete system with the flag off or on.
@@ -16,7 +16,7 @@ The comparison used the same five official development states (0–4) per task. 
 
 **Why the two bottle placements scored differently.** On task 2, state 4, both runs grasped the bottle and brought it to the bowl. Their GPT action trees matched after dropping the optional clearance settings. The map planned a 10.0 cm approach to the hover point above the bowl. A direct approach from the same start measured 7.95 cm, and all 200 samples along it were in free space on the saved map. The direct approach to the bottle was also clear. This episode provides no evidence of a prevented collision.
 
-The score changed during release and settling. At the first sampled gripper-opening command, the bottle and bowl centers were 6.27 cm apart horizontally with the map off and 3.17 cm apart with it on. They finished 4.13 cm and 0.64 cm apart, respectively. LIBERO requires less than 3 cm, with the bottle above and touching the bowl. Its scoring rule allows a tilted bottle. We selected this clip after seeing the scores. Across all five starting states for the bottle task, each controller succeeded once. [Release trace and final frames](bottle-bowl-example/placement.png) · [Side-by-side video](bottle-bowl-example/comparison.mp4)
+The score changed during release and settling. At the first sampled gripper-opening command, the bottle and bowl centers were 6.27 cm apart horizontally with the map off and 3.17 cm apart with it on. They finished 4.13 cm and 0.64 cm apart, respectively. LIBERO requires less than 3 cm, with the bottle above and touching the bowl. Its scoring rule allows a tilted bottle. We selected this clip after seeing the scores. Across all five starting states for the bottle task, each controller succeeded once. [Release trace and final frames](bottle-bowl-example/placement.png), [Side-by-side video](bottle-bowl-example/comparison.mp4)
 
 **An example where it lost a success.** On task 1, state 0, the baseline grasped the plate rim and placed the plate on the stove. With the map on, GPT selected a different grasp point. All four requested paths were found, but the robot twice closed on empty space and never finished the task. [Episode-level results](episodes.csv)
 
@@ -30,9 +30,9 @@ We moved the existing wine bottle into the hand-to-plate approach before running
 | Episodes with observed robot–bottle contact | 0/3 | 0/3 |
 | Control steps with observed contact | 0/1,686 | 0/3,009 |
 
-The bottle stayed stationary to numerical precision in all six episodes. The map found all nine requested paths. On the one failed map-on run (state 2), the robot closed its gripper on empty space and later failed to reach a grasp point. Contacts were sampled at control-step boundaries and can miss shorter contacts. With zero observed contacts in the baseline, these scenes provide no evidence of a collision reduction. [Matched clutter video](comparison.mp4) · [Voxel map and planned path](map.png)
+The bottle stayed stationary to numerical precision in all six episodes. The map found all nine requested paths. On the one failed map-on run (state 2), the robot closed its gripper on empty space and later failed to reach a grasp point. Contacts were sampled at control-step boundaries and can miss shorter contacts. With zero observed contacts in the baseline, these scenes provide no evidence of a collision reduction. [Matched clutter video](comparison.mp4), [Voxel map and planned path](map.png)
 
-**Where the map changed the route.** In clutter state 0, the robot was carrying the plate to the stove. The saved map called for 13.2 cm of clearance around the hand to account for the plate. A straight line between the planned start and hover point came within 11.5 cm of an occupied voxel. The planned detour kept about 16.6 cm of clearance. The baseline hand also curved during execution. Across the 15 recorded hand positions per arm for the stove approach, including descent, the smallest distances on that same map were 15.5 cm with the map off and 15.4 cm with it on. Both controllers completed the episode. Across the 20 standard pairs, none of the four map-only successes had a saved approach where the sampled straight line entered a blocked voxel. [Clearance along the two routes](plate-route.png) · [Paired results](episodes.csv)
+**Where the map changed the route.** In clutter state 0, the robot was carrying the plate to the stove. The saved map called for 13.2 cm of clearance around the hand to account for the plate. A straight line between the planned start and hover point came within 11.5 cm of an occupied voxel. The planned detour kept about 16.6 cm of clearance. The baseline hand also curved during execution. Across the 15 recorded hand positions per arm for the stove approach, including descent, the smallest distances on that same map were 15.5 cm with the map off and 15.4 cm with it on. Both controllers completed the episode. Across the 20 standard pairs, none of the four map-only successes had a saved approach where the sampled straight line entered a blocked voxel. [Clearance along the two routes](plate-route.png), [Paired results](episodes.csv)
 
 An earlier scripted experiment reported a task-success gain with the same avoidance module. The team placed a bottle halfway along the approach to the plate, used simulator-provided object masks, and held the pick-and-place plan fixed. On three starting states the baseline placed the plate on the stove once and the map-on arm did so three times. On the original layouts both scored 3/3. Neither arm registered a robot–distractor contact in the scripted test. [Scripted experiment, Run 2](../../spark/html_experiments/avoidance_probe/NOTES.md)
 
@@ -42,7 +42,7 @@ An earlier scripted experiment reported a task-success gain with the same avoida
 
 For the follow-up with a fixed 20 cm lift, see the [three-controller transit test](raised-transit/README.md) and [synchronized video](raised-transit/comparison.mp4). The hand reached its target and the bottle stayed upright in all three layouts where the common starting pose was reachable. Five layouts were attempted.
 
-- All 46 episodes had a confirmed GPT-6.2 Sol plan, a matching provider receipt and a LIBERO terminal score. Initial free-object coordinates matched in all 23 pairs. The 37 episodes with an optional plan-verification block rejection are flagged in the CSV. SPARK used its default verification handling, and LIBERO supplied the reported final scores. [Per-episode data](episodes.csv) · [Aggregate counts and provenance](summary.json)
+- All 46 episodes had a confirmed GPT-6.2 Sol plan, a matching provider receipt and a LIBERO terminal score. Initial free-object coordinates matched in all 23 pairs. The 37 episodes with an optional plan-verification block rejection are flagged in the CSV. SPARK used its default verification handling, and LIBERO supplied the reported final scores. [Per-episode data](episodes.csv), [Aggregate counts and provenance](summary.json)
 - OpenAI usage was **$2.7942175 for 60 responses** against a $3.75 experiment cap. Including earlier project runs, the ledger total was **$3.4881043**, with no outstanding reservations. [API usage by call](api-usage.csv)
 - The standard runs used Slurm jobs `8766692` and `8766696`. The clutter run used `8766769`. A launcher edit caused a shell error after the last official result had been written. The launcher now snapshots its script. CPU job `8766832` verified and reused all six saved results with zero new model calls.
 - The native simulator used MuJoCo 3.4.0, robosuite 1.4.1 and Torch 2.10.0. The benchmark and metering test suite passed 318 tests. Raw scores, maps and frames are under `runs/avoidance-gpt-v1/` in the shared project directory. [Evaluation commands and setup](../../spark/docs/AVOIDANCE.md)

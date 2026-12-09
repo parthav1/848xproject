@@ -53,7 +53,7 @@ def main(root):
         table_rows.append('<tr>'+''.join('<td>'+html.escape(str(value))+'</td>' for value in values)+'</tr>')
         video = '<img loading="lazy" src="'+html.escape(directory)+'/execution.gif">' if (root/directory/'execution.gif').exists() else '<p>No saved video yet.</p>'
         cards.append('<article><h2>'+html.escape(row['task'])+' / seed '+str(row['seed'])+' / '+html.escape(method)+'</h2><p>'+
-                     html.escape(row.get('instruction') or '(no instruction: setup error before language program)')+' · '+success+' · '+html.escape(directory)+'</p>'+video+
+                     html.escape(row.get('instruction') or '(no instruction: setup error before language program)')+', '+success+', '+html.escape(directory)+'</p>'+video+
                      '<p><a href="'+html.escape(row['result_file'])+'">Raw result</a></p></article>')
     table = '<table><thead><tr>'+''.join('<th>'+name+'</th>' for name in ['Run','Task','Seed','Method','Outcome','Events','Plans','Event rebuilds','Map-call seconds','Occluder contact','Record kind'])+'</tr></thead><tbody>'+''.join(table_rows)+'</tbody></table>'
     (root / 'model_results.html').write_text('<!doctype html><meta charset="utf-8"><title>Qwen actual results</title>'

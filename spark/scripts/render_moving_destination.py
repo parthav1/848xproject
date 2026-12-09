@@ -41,11 +41,11 @@ def labels(record: dict, step: int) -> tuple[str, str]:
     if not scene['triggered'] or step <= start:
         event = 'Before interruption' if scene['triggered'] or step < record['steps'] else 'Interruption never reached'
     elif step < end:
-        event = 'Paused · destination moved' if scene.get('applied') else 'Paused · no shift applied'
+        event = 'Paused, destination moved' if scene.get('applied') else 'Paused, no shift applied'
     elif scene.get('applied'):
         event = f'Destination moved at step {start}'
     else:
-        event = f'Paused at step {start} · no shift applied'
+        event = f'Paused at step {start}, no shift applied'
     if step == record['steps']:
         result = 'Terminal success' if record['success'] else 'Terminal failure'
     else:
@@ -160,9 +160,9 @@ def render_confirmation(root: Path, output: Path, manifest: Path) -> None:
             doc = json.loads((folder/(section+'.json')).read_text())
             saved.update({record['arm']: record for record in doc['arms']})
         outcomes = ' | '.join('Pass' if saved[arm]['success'] else 'Fail' for arm in ARM_LABELS)
-        links = f'[Comparison]({name}/comparison.mp4) · [Frontier]({name}/frontier.mp4) · [Final frames]({name}/comparison-terminal.png)'
+        links = f'[Comparison]({name}/comparison.mp4), [Frontier]({name}/frontier.mp4), [Final frames]({name}/comparison-terminal.png)'
         if (folder/'interruption.png').exists():
-            links += f' · [Shift]({name}/interruption.png)'
+            links += f', [Shift]({name}/interruption.png)'
         rows.append(f"| {doc['instruction']} | {outcomes} | {links} |")
     lines = [
         '# Confirmation recordings', '',

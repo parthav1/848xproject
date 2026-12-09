@@ -76,7 +76,7 @@ def main(run: Path, output: Path) -> None:
         ax.set_xlim(220, 565)
         ax.set_ylim(365, 138)
         ax.set_axis_off()
-        ax.set_title(f"{label}   ·   {'Passed' if inside else 'Failed'}", loc="left", fontsize=13, weight="bold")
+        ax.set_title(f"{label}, {'Passed' if inside else 'Failed'}", loc="left", fontsize=13, weight="bold")
         loc = "inside the nearest edge" if inside else "outside the region"
         ax.text(.018, .032, f"{edge_cm:.1f} cm {loc}", transform=ax.transAxes,
                 color="white", fontsize=10, bbox=dict(facecolor="#182b32", edgecolor="none", pad=4))

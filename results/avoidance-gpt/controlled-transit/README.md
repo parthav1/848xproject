@@ -1,6 +1,6 @@
 # A controlled transit across a wine bottle
 
-The open hand crossed the bottle from front to back on one scripted transit in native LIBERO. Both controllers made physical contact and reached their common target. The original wine bottle was in its official reset position on Goal task 1, state 0. The test stages the hand on one side of the bottle and requests a point on the other side at the same height. It measures the hand motion alone. [Side-by-side replay](across-bottle/comparison.mp4) · [Measurements](across-bottle/measurement.json)
+The open hand crossed the bottle from front to back on one scripted transit in native LIBERO. Both controllers made physical contact and reached their common target. The original wine bottle was in its official reset position on Goal task 1, state 0. The test stages the hand on one side of the bottle and requests a point on the other side at the same height. It measures the hand motion alone. [Side-by-side replay](across-bottle/comparison.mp4), [Measurements](across-bottle/measurement.json)
 
 | Measured result | Direct SPARK | SPARK with map |
 |---|---:|---:|

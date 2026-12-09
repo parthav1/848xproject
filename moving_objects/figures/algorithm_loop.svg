@@ -17,7 +17,7 @@
 <g fill="currentColor" text-anchor="middle">
 <text x="145" y="40" font-weight="700">Step 1: 300 futures</text><text x="145" y="60">each with its own guesses</text>
 <text x="445" y="40" font-weight="700">New image</text><text x="445" y="60">every 0.35 s, 0.35 s late</text>
-<text x="145" y="150" font-weight="700">Step 2: simulate 6.7 s</text><text x="145" y="170">place · contact · gravity</text><text x="145" y="188">one path per future</text>
+<text x="145" y="150" font-weight="700">Step 2: simulate 6.7 s</text><text x="145" y="170">place, contact, gravity</text><text x="145" y="188">one path per future</text>
 <text x="445" y="150" font-weight="700">Step 3: score the futures</text><text x="445" y="170">near the image: weight up</text><text x="445" y="188">far from it: weight down</text>
 <text x="780" y="100" font-weight="700">Step 4, grasp</text><text x="780" y="120">go now, to where</text><text x="780" y="137">most futures meet</text>
 <text x="780" y="210" font-weight="700">Step 4, push / place</text><text x="780" y="230">go if ≥ 80 % agree,</text><text x="780" y="247">else wait</text>

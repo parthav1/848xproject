@@ -1,123 +1,71 @@
-# 848xproject
+# Robot manipulation with visual feedback
 
-Training-free, language-guided robotic manipulation: from VoxPoser to SPARK. This repository collects the code behind our project.
-All robot experiments run in simulation. The historical held-out comparison used a local open-weight model. This branch also evaluates SPARK's voxel avoidance map with a metered GPT planner on LIBERO-PRO. [Avoidance results and videos](results/avoidance-gpt/README.md) · [Run instructions](spark/docs/AVOIDANCE.md)
+We studied how camera feedback changes the outcome of language-guided manipulation. We started with VoxPoser on RLBench, then used SPARK on LIBERO-PRO to test pushing, placement and recovery when a destination moves. This was our CMSC848X project at the University of Maryland.
 
-## The 229/250 branch
+## SPARK on LIBERO-PRO
 
-`spark-229-visual-skills` contains the SPARK implementation that scored **229/250** on the ten LIBERO-PRO Goal tasks. Add `--visual-skills bowl plate_drawer stove rack` to the ordinary runner to enable its four instruction-specific controllers. Five task IDs use those controllers and five use the original Qwen planner. The previous policy scored **141/250** on the same initial states. [Scorecard](results/score-improvement/SCORE.md) · [Side-by-side recordings](results/score-improvement/matched-state25/README.md)
+We ran each of ten Goal tasks from 25 official starting states, using local Qwen3.8-27B. LIBERO scored the final scene. Our VoxPoser port solved **26/250**, stock SPARK **116/250**, and SPARK with duplicate-mask filtering and camera-guided pushing **141/250**. The VoxPoser port used one view and one attempt. SPARK also had wrist feedback and retries.
 
-To verify 229 from the published simulator records on a CPU, run:
+The filter keeps overlapping drawer and handle detections when their masks identify different parts. The largest gain came on “push the cream cheese to the front of the stove.” Stock SPARK solved it 1/25 times and the modified policy solved it 17/25 times. On ten development starts, a fixed-length push scored 2/10 and a camera-guided push scored 8/10. [Per-task scores](results/heldout_per_task.csv), [push recording](results/media/push_state38_baseline_vs_ours.gif), [controller experiments](spark/docs/RESEARCH_LOG.md)
+
+## VoxPoser on RLBench
+
+On ten button presses and ten saucepan-lid trials, Qwen2.5-Coder-14B and 32B each finished **6/20**, Qwen3-Coder-30B finished **0/20**, and GPT-6.2 Sol finished **2/20**. Both Qwen2.5 models reached the success condition in 15 trials, but sometimes released the lid before the episode ended. We used the public RLBench demo. The paper used a separate SAPIEN benchmark. [Model settings and episode records](voxposer/rlbench_pilot/README.md)
+
+When the simulator shifted a button 12 cm during a pause, continuing the original movement failed on all six starts for both frozen programs. Refreshing the target from the camera recovered 4/6 starts with the Qwen program and 6/6 with the GPT program. [Moving-button recording](voxposer/rlbench_pilot/reports/dynamic-media/moving-button.mp4)
+
+## Bowl and rack placement
+
+A fresh run of stock and modified SPARK scored **118/250** and **139/250**. On three difficult tasks we changed how SPARK picks the placement point. It fits the rim and estimates the interior height of a bowl, or aims at the lower visible slats of a rack.
+
+| Task | Modified SPARK | Geometric alignment |
+|---|---:|---:|
+| Bottle in bowl, task 2 | 2/25 | 22/25 |
+| Bottle in bowl, task 6 | 2/25 | 22/25 |
+| Cream cheese on rack, task 9 | 2/25 | 12/25 |
+
+The bowl tasks use the same instruction with different starting layouts. Alignment recovered 50 placements and lost none. Adding a controlled descent also scored 56/75. [Placement results](results/placement_eval/README.md), [static bowl comparisons](results/placement_eval/media/static-bowl-examples.md)
+
+We also ran four instruction-specific skills on five tasks selected after inspecting the original failures. The skills solved 116/125. Qwen handled the other five tasks, bringing this separate run to **229/250**. [Skills and scorecard](results/score-improvement/README.md)
+
+## Moving destinations
+
+We shifted the bowl 6 cm halfway through transport and compared each policy on the same 50 starts with the bowl stationary. Early grasp failures count in both conditions.
+
+| Policy | Stationary bowl | Moved bowl |
+|---|---:|---:|
+| Continue toward the old waypoint | 45/50 | 5/50 |
+| Visually retarget the bowl | 45/50 | 30/50 |
+| Retarget with a cached avoidance map | 41/50 | 30/50 |
+| Retarget and rebuild the map | 43/50 | 32/50 |
+
+Finding the bowl again raised the number of successful placements from 5 to 30. Refreshing the map gained four successes and lost two compared with caching it. [Moving-bowl recordings](results/placement_eval/media/README.md)
+
+![Before and after the bowl shifted midway through transport in task 2, state 25](results/placement_eval/media/moving-t2-s25/bowl-shift.png)
+
+On task 2, state 25, the robot missed the moved bowl when it kept the old target. Both policies that tracked the bowl placed the bottle successfully. [Watch the three runs](results/placement_eval/media/moving-t2-s25/comparison.mp4)
+
+In a separate test across four object pairs, we paused the arm and shifted the destination 8–10 cm. The old waypoint scored 2/20, camera tracking 6/20, and SPARK's built-in monitor 8/20. On 20 fresh moved starts, a camera check that decided when to enable the monitor tied always enabling it at 6/20. Full replanning from the same starting plans scored 5/20 with Qwen and 7/20 with GPT-6.2 Sol. [Recovery methods and model comparison](results/moving-destination/README.md)
+
+## Other experiments
+
+| Experiment | What happened |
+|---|---|
+| [Continuously moving objects](moving_objects/README.md) | In 30 recorded scenes with drift, occlusion, collisions and bounces, stock SPARK succeeded twice. Constant-velocity prediction succeeded 21 times. Single-future prediction and multiple-future prediction with waiting each succeeded 27 times. |
+| [Voxel avoidance](results/avoidance-gpt/README.md) | GPT-guided SPARK scored 7/20 with and without the map. In a separate path test, both methods tipped the bottle on three obstructed reaches. Raising the hand first cleared it each time. |
+| [Placement verification](spark/docs/SPRINT12_REPORT.md) and [motion controls](spark/docs/FINAL_REPORT.md) | An adaptive verifier improved placement judgments but completed 10/21 episodes versus 12/21 with stock SPARK. We also tested release height, object tracking, push distance and friction. |
+| [VoxPoser on RLBench](voxposer/README.md) and [clutter trials](voxposer/rlbench_pilot/README.md) | We tested slip recovery, program repair and whole-arm collision checks. With an obstacle moving into the arm's path, resuming scored 0/6, standard replanning 6/6, and value-map replanning 5/6. |
+| [Planner replay](planner_study/README.md) and [frontier models](spark/docs/FRONTIER_PILOT.md) | Claude programs solved 8/12 RLBench cases selected from six Qwen successes and six failures. On one matched LIBERO push, both Qwen and GPT failed with stock SPARK and succeeded with camera-guided pushing. |
+| [RoboStream memory](robostream/REPORT.md) | While a box hid a stationary block for 21 frames, RoboStream's memory returned no position. The last visible depth estimate located the block within 2.83 cm. |
+
+## Running the experiments
+
+Check all 1,050 placement outcomes from the recorded simulator results with Python 3:
 
 ```bash
-python3 spark/scripts/summarize_visual_skills.py --root results/score-improvement --require-complete
+python3 spark/analysis/audit_placement.py results/placement_eval --require-complete
 ```
 
-The separate `moving-destination` branch contains the task-independent interruption and recovery experiments. [Dynamic experiment and results](https://github.com/parthav1/848xproject/tree/moving-destination/results/moving-destination)
+For new runs, see the [SPARK setup and evaluation commands](spark/REPRODUCE.md) or the [VoxPoser pilot setup](voxposer/rlbench_pilot/README.md#run-on-the-cluster).
 
-Hassan's placement study evaluates geometric alignment on the bowl and rack, then moves the bowl halfway through transport to compare visual retargeting with cached and refreshed avoidance maps. [Official results and figures](results/placement_eval/README.md) · [Simulator recordings](results/placement_eval/media/README.md)
-
-
-This branch tests interruption recovery on LIBERO. The experiments share the same initial plan, move a destination during a transfer, and compare native SPARK, camera tracking and model-based replanning. [Moving-destination experiment and recordings](results/moving-destination/README.md) · [Evidence for the paper and presentation](spark/docs/PRESENTATION_EVIDENCE.md)
-
-## Story in one paragraph
-
-We first explored VoxPoser (dependency-scoped recovery, whole-arm collision-aware timing, planner quality) and RoboStream (occlusion memory).
-We then chose SPARK (Sequential Planning via Anchored Robotic Keypoints) as the backbone and kept two changes that held up on held-out
-LIBERO-PRO Goal states under the Strict protocol: **part-aware grounding** (`--iou-dedupe`) and an **object-centric closed-loop push** (`--push-servo`).
-On 250 held-out episodes (states 25-49): our VoxPoser port 26, SPARK 116, ours 141.
-
-## Layout
-
-| Directory | Contents |
-|---|---|
-| `spark/` | Our changes to SPARK (only changed and new files, plus `spark_changes_vs_upstream.patch` against upstream `CWRU-AISM/sparkbot` @ `7940daa`), reports, research log, Slurm examples |
-| `voxposer/` | VoxPoser-on-RLBench research code: evaluation protocol, perturbations, recovery policies (H1), whole-arm timing (H2), verify-and-repair, analysis scripts |
-| `planner_study/` | Offline stronger-planner study: frozen prompts, original and Claude-generated programs, replay harness, per-instance results, and the blocked long-horizon H1 screen |
-| `robostream/` | Occlusion-memory control experiment without hidden-state leakage (record script, analysis, results, figures) |
-| `deployment/` | Environment setup: RLBench + CoppeliaSim + VoxPoser (pixi), vLLM environment, SPARK scripts and submodule list |
-
-## Results and visualizations
-
-All clips are real recorded simulator episodes (annotation labels only are drawn). Held-out LIBERO-PRO Goal states 25-49, Strict protocol, 250 episodes per method.
-
-| VoxPoser port | SPARK | Ours (part-aware grounding + closed-loop push) |
-|---|---|---|
-| 26/250 | 116/250 | **141/250** |
-
-A follow-up reran all 250 episodes on the same split with four instruction-specific RGB-D skills and the original Qwen planner for other instructions. It scored **229/250 (91.6%)**. The skills accounted for 87 of the 88 additional successes and passed 24/25 trials on five newly sampled layouts. [Follow-up results and simulator recordings](results/score-improvement/README.md)
-
-Per task: [`results/heldout_per_task.csv`](results/heldout_per_task.csv). Paired by state: 26 states where only ours succeeds (t0 6, t3 3, t5 16, t7 1) vs 1 where only SPARK does (t7), sign test p = 4e-7.
-Seven of ten tasks have unchanged aggregate counts; the gain is concentrated in t0, t3 and t5. On t5 the "ours" arm also has part-aware grounding on, so +16 is both changes together.
-Push controls on development states (t5): exact-length open loop 2/10 vs closed loop 8/10; with a 4 cm injected error 0/10 vs 9/10; friction x0.3 0/16 vs 9/16 (p = 0.0008).
-Not shown to help: the VoxPoser H1 recovery (3/4 vs 4/4 for a backtracking baseline, p = 0.25). Every number is listed with its source in `spark/html_experiments/recompute/NUMBERS.md`.
-
-**1. Part-aware grounding, task "open the bottom drawer", state 33.** Original SPARK opens the top drawer; ours opens the bottom one.
-
-![drawer](results/media/drawer_state33_baseline_vs_ours.gif)
-![drawer final frames](results/media/s33_wrong_vs_correct_drawer.png)
-![SAM3 masks](results/media/grounding_masks.png)
-
-**2. Closed-loop push, t5 "push the cream cheese to the front of the stove", state 38.** Left: fixed-length push; right: stops when the observed cheese is in place.
-
-![push](results/media/push_state38_baseline_vs_ours.gif)
-![push keyframes](results/media/push_pair_keyframes.png)
-![push top-down](results/media/push_topdown.png)
-
-**3. VoxPoser: execution failure (H1, injected slip) and planning failure.** Same slip applied to both methods (recording from the first integration run, 128 px upscaled); an integration demonstration, not a statistical win.
-
-![H1 slip](results/media/h1_slip_baseline_vs_ours.gif)
-![H1 frames](results/media/h1_slip_sequence.png)
-
-TakeLidOffSaucepan seed 1: the LLM writes `grasp the saucepan` instead of the lid; execution follows the program, so this is a planning error, not a recovery problem.
-
-![lid](results/media/lid_planning_failure_seed1.gif)
-![lid frames](results/media/lid_planning_failure_sequence.png)
-
-## Which code reproduces which experiment
-
-| Experiment | Where |
-|---|---|
-| SPARK reproduction and Strict baseline (22/50) | `spark/` + `deployment/spark_scripts/`, `spark/docs/SPRINT9_REPORT.md`, `SPRINT10_REPORT.md` |
-| Placement verifiers: 3D relation, temporal, adaptive closed loop (84 episodes) | `spark/src/spark_bench/libero_pro/perception/*verif*.py`, `spark/slurm/sprint1[0-2]__*`, `spark/docs/SPRINT11*_REPORT.md`, `SPRINT12_REPORT.md` |
-| Drawer grounding: real SAM3 masks, centroid vs IoU dedupe | `spark/html_experiments/drawer_mask_probe/` (`probe.sbatch` runs `probe_dedupe.py` on a GPU) |
-| Closed-loop push, push figures, friction stress | `spark/src/spark_bench/libero_pro/primitives/push.py`, `spark/html_experiments/push_figures/`, `spark/slurm/sprint16__r3_phys_*.sbatch` |
-| Held-out three-way comparison (states 25-49) and all recomputed numbers | `spark/slurm/sprint16__r3_{base_spark,ours,base_voxposer}.sbatch`, `spark/html_experiments/recompute/recompute.py` (`NUMBERS.md` lists every number with its source) |
-| Round-2 ablations (release height, object servo) | `spark/slurm/sprint16__r2_*.sbatch`, `spark/docs/FINAL_REPORT.md` |
-| VoxPoser port to LIBERO | `spark/src/spark_bench/voxposer_libero/` |
-| Dense avoidance maps for SPARK (VoxPoser-style voxel cost map + A*, `--avoidance`; how to run with GPT) | `spark/src/spark_bench/libero_pro/avoidance/`, `spark/docs/AVOIDANCE.md`, `spark/scripts/run_avoidance.sh`, `spark/slurm/avoidance_ab.sbatch`, probe and smoke test in `spark/html_experiments/avoidance_probe/` |
-| VoxPoser on RLBench: baseline 64/215, H1 slip recovery, H2 whole-arm timing, verify-and-repair | `voxposer/` (`suite.sbatch`, `qwen_*.sbatch`, `EVAL_PROTOCOL.md`) |
-| Offline stronger-planner study (6/12 vs 8/12) | `planner_study/` (`scripts/run_batch.sh`, `scripts/collect.py`) |
-| Long-horizon H1 screen (blocked) | `planner_study/h1_long_horizon_screen/` |
-| RoboStream baseline (2/8) | `robostream/baseline_sprint3/` |
-| RoboStream memory control without leakage | `robostream/` (`record_occlusion.py`, `analyze.py`, `git_diff.patch`) |
-
-## SPARK: how to reproduce
-
-1. Clone upstream SPARK at `7940daa` and its submodules (`deployment/spark_scripts/gitmodules.txt`: LIBERO, LIBERO-PRO, SAM3; apply `deployment/spark_scripts/sam3.patch`).
-2. Apply `spark/spark_changes_vs_upstream.patch`, or copy the files under `spark/src`, `spark/scripts`, `spark/analysis` over the upstream tree.
-3. Set up the environment with `deployment/spark_scripts/setup.sh`, serve the planner with `serve_planner.sh` (Qwen3.8-27B W4A16 in our runs), and run an evaluation with the Slurm examples in `spark/slurm/`.
-   Final held-out comparison: `spark/slurm/sprint16__official_eval.sbatch` (states 0-4) and `sprint16__r3_*.sbatch` (states 25-49); flags are default-off.
-4. Strict protocol: `SPARK_NO_ORACLE=1` (set by default in `fair/__init__.py`); simulator ground truth and the official success predicate never influence a decision.
-
-Key code: `spark/src/spark_bench/libero_pro/perception/prompts.py` (mask-IoU dedupe), `primitives/push.py` and `primitives/_common.py` (closed-loop push),
-`fair/config.py` (flags). Full reports: `spark/docs/FINAL_REPORT.md`, `spark/docs/RESEARCH_LOG.md`.
-
-See [the placement evaluation guide](spark/docs/PLACEMENT_EVAL.md) for the baseline reproduction, static placement ablations and moving-bowl Slurm arrays.
-
-## VoxPoser: how to reproduce
-
-See `deployment/RLBENCH_VOXPOSER_SETUP.md` (RLBench, CoppeliaSim 4.1, VoxPoser clone, vLLM), `voxposer/EVAL_PROTOCOL.md` and `voxposer/README.md`.
-`voxposer/suite.sbatch` and `qwen_*.sbatch` are Slurm examples; replace `YOUR_USERNAME` and the cluster paths.
-
-## Planner study
-
-`planner_study/PLANNER_BRIEF.md` is the exact brief given to an isolated offline planner; `prompts/` are the frozen inputs; `sonnet_programs/` and `original/` are the generated programs;
-`runs/*/summary.txt` are the replay results (original Qwen programs 6/12, Claude programs 8/12 on 12 instances chosen as 6 successes and 6 failures; a small paired probe, not a benchmark rate).
-
-## Notes and attribution
-
-- `spark/` builds on SPARK (https://github.com/CWRU-AISM/sparkbot, Apache-2.0). `voxposer/voxposer_src` and `spark/src/spark_bench/voxposer_libero/voxposer_src` are modified copies of VoxPoser (https://github.com/huangwl18/VoxPoser, MIT).
-  The RoboStream control builds on https://github.com/yu2hi13/RoboStream.
-- Personal data (e-mail addresses, home paths) was removed; cluster paths (`/fs/gamma-projects/...`) are kept as examples.
-- Negative and inconclusive results are documented as such in the reports. In particular the VoxPoser number in the final comparison is our own single-run adaptation, not a verified reproduction.
+This project builds on [SPARK](https://github.com/CWRU-AISM/sparkbot), [VoxPoser](https://github.com/huangwl18/VoxPoser), and [RoboStream](https://github.com/yu2hi13/RoboStream).

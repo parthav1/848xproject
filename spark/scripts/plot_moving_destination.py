@@ -16,9 +16,9 @@ METHODS = {
     "stale": "Resume frozen path",
     "native": "SPARK scene monitor",
     "track": "RGB-D template tracking",
-    "sol": "GPT-6.2 Sol · local waypoint",
-    "astra": "GPT-6.2 Astra · local waypoint",
-    "full": "GPT-6.2 Sol · full behavior tree",
+    "sol": "GPT-6.2 Sol, local waypoint",
+    "astra": "GPT-6.2 Astra, local waypoint",
+    "full": "GPT-6.2 Sol, full behavior tree",
 }
 CONDITIONS = {"pause": "Pause only", "shift": "Shift destination during pause"}
 DENOMINATOR = 20
@@ -107,7 +107,7 @@ def make_figure(scores: dict[tuple[str, str], int], output: Path) -> None:
              fontsize=9, color="#53656c")
     output.mkdir(parents=True,exist_ok=True)
     fig.savefig(output/"terminal-success.png", dpi=220, facecolor="white")
-    fig.savefig(output/"terminal-success.pdf", facecolor="white", metadata={"Title":"Moving destination · terminal success"})
+    fig.savefig(output/"terminal-success.pdf", facecolor="white", metadata={"Title":"Moving destination, terminal success"})
     plt.close(fig)
 
 

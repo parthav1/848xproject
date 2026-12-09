@@ -25,7 +25,7 @@ def render_examples(root: Path, manifest: Path, output: Path) -> None:
         if len(reached) != 1:
             raise ValueError(f"Inconsistent interruption stage in {pair}")
         statuses = ["Pass" if entry["success"] else "Fail" for entry in result["arms"]]
-        links = f"[Video]({name}/comparison.mp4) · [Final frames]({name}/comparison-terminal.png)"
+        links = f"[Video]({name}/comparison.mp4), [Final frames]({name}/comparison-terminal.png)"
         line = (result["instruction"], "Yes" if reached.pop() else "No", *statuses, links)
         lines.append("| " + " | ".join(line) + " |")
     (output/"README.md").write_text("\n".join(lines)+"\n")

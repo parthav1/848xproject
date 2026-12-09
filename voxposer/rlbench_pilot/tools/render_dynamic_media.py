@@ -87,7 +87,7 @@ def baseline(args):
     if len(success) != len(frames):
         raise ValueError("GIF and action log disagree on length")
     title = "RLBench  /  Take lid off saucepan"
-    subtitle = f"{result['model'].split('/')[-1]}   ·   Seed {result['seed']}   ·   Front camera"
+    subtitle = f"{result['model'].split('/')[-1]}, Seed {result['seed']}, Front camera"
 
     def panel(j):
         canvas = Image.new("RGB", (500, 480), PAPER)
@@ -96,7 +96,7 @@ def baseline(args):
         camera(canvas, (18, 76, 464, 332), frames[j])
         state = "satisfied" if success[j] else "unsatisfied"
         label(canvas, (18, 418), f"Task condition {state}", 21, True)
-        label(canvas, (18, 448), f"Logged action {j} of {len(actions)}   ·   Action keyframes", 16, color=MUTED)
+        label(canvas, (18, 448), f"Logged action {j} of {len(actions)}, Action keyframes", 16, color=MUTED)
         return canvas
 
     movie(args.output / "lid-baseline.mp4", (panel(j) for j in range(len(frames))), 5)
@@ -134,7 +134,7 @@ def dynamic(args):
     def panel(step):
         canvas = Image.new("RGB", (width, 624), PAPER)
         label(canvas, (14, 9), f"Controlled reach  /  {CONDITIONS.get(args.condition, args.condition)}", 26, True)
-        label(canvas, (14, 47), f"Seed {args.seed}   ·   {step * dt:.2f} s of simulation   ·   Red-orange obstacle   ·   Green target", 17, color=MUTED)
+        label(canvas, (14, 47), f"Seed {args.seed}, {step * dt:.2f} s of simulation, Red-orange obstacle, Green target", 17, color=MUTED)
         for n, (method, path, result, frames) in enumerate(records):
             capture = next((f for f in reversed(frames) if f["step"] <= step), None)
             if capture is None:
@@ -155,7 +155,7 @@ def dynamic(args):
             label(canvas, (x, 546), event, 22, True)
             caption = f"Camera step {capture['step']}"
             if capture == frames[-1]:
-                caption += f"   ·   Goal error {1000*result['final_distance_m']:.0f} mm"
+                caption += f", Goal error {1000*result['final_distance_m']:.0f} mm"
             label(canvas, (x, 582), caption, 16, color=MUTED)
         return canvas
 
@@ -190,13 +190,13 @@ def button(args):
         if len(frames) != len(actions) + 2:
             raise ValueError(f"Expected an extra camera observation at the pause: {path}")
         captions = ["Initial observation"] + [
-            f"Action {i}   ·   Reward {int(a['reward'])}" for i, a in enumerate(actions, start=1)
+            f"Action {i}, Reward {int(a['reward'])}" for i, a in enumerate(actions, start=1)
         ]
-        captions.insert(stop + 1, "After pause   ·   Target displaced")
+        captions.insert(stop + 1, "After pause, Target displaced")
         with Image.open(path / "final.png") as last:
             frames.append(last.convert("RGB"))
         status = "Task succeeded" if row["final_success"] else "Task failed"
-        captions.append("Final observation   ·   " + status)
+        captions.append("Final observation, " + status)
         return row, actions, frames, captions
 
     trials = [read_trial(args.resume, "resume"), read_trial(args.refresh, "refresh")]
@@ -210,7 +210,7 @@ def button(args):
     delta = math.dist(interrupt["target_before_m"], interrupt["target_after_m"])
     names = ["Resume saved path", "Refresh target and replan"]
     title = "RLBench  /  Push the moving button"
-    sub = (f"Frozen {r['model'].split('/')[-1]} program   ·   Seed {r['seed']}   ·   "
+    sub = (f"Frozen {r['model'].split('/')[-1]} program, Seed {r['seed']}, "
            f"{delta*100:.0f} cm shift after action {after}")
 
     def panel(index):
@@ -223,7 +223,7 @@ def button(args):
             label(canvas, (x, 88), names[col], 21, True)
             camera(canvas, (x, 124, 400, 360), frames[j])
             label(canvas, (x, 493), captions[j], 16, True)
-        label(canvas, (15, 530), "Front camera   ·   Playback follows logged action keyframes", 15, color=MUTED)
+        label(canvas, (15, 530), "Front camera, Playback follows logged action keyframes", 15, color=MUTED)
         return canvas
 
     length = max(len(trial[2]) for trial in trials)
@@ -235,8 +235,8 @@ def button(args):
     captures = [
         (trials[0][2][after], "Before shift", f"Action {after}"),
         (trials[0][2][after+1], "After shift", f"Button moved {delta*100:.0f} cm"),
-        (action_camera(trials[0], approach), "Resume saved path", f"Action {approach}   ·   Reward 0"),
-        (action_camera(trials[1], hit), "Refresh and replan", f"Action {hit}   ·   Reward 1"),
+        (action_camera(trials[0], approach), "Resume saved path", f"Action {approach}, Reward 0"),
+        (action_camera(trials[1], hit), "Refresh and replan", f"Action {hit}, Reward 1"),
     ]
     canvas = Image.new("RGB", (1208, 454), PAPER)
     label(canvas, (15, 11), title, 28, True)
@@ -261,7 +261,7 @@ def native_trash(args):
     grasp = next(i for i, a in enumerate(actions, 1) if a["action"][-1] == 0)
     hit = next(i for i, a in enumerate(actions, 1) if a["reward"])
     title = "RLBench  /  Put rubbish in bin"
-    sub = f"Native task   ·   {row['model']}   ·   Seed {row['seed']}   ·   Front camera"
+    sub = f"Native task, {row['model']}, Seed {row['seed']}, Front camera"
     with Image.open(path / "final.png") as final:
         final_view = final.convert("RGB")
     end_state = "Task succeeded" if row["final_success"] else "Task failed"
@@ -272,18 +272,18 @@ def native_trash(args):
         label(frame, (16, 46), sub, 15, color=MUTED)
         camera(frame, (16, 79, 582, 382), img)
         label(frame, (16, 476), phase, 19, True)
-        label(frame, (16, 513), "Scene objects   ·   Black bin, gray rubbish and two tomatoes", 16, color=MUTED)
+        label(frame, (16, 513), "Scene objects, Black bin, gray rubbish and two tomatoes", 16, color=MUTED)
         return frame
 
     def sequence():
         yield panel(frames[0], "Initial state")
         for j, action in enumerate(actions, 1):
-            yield panel(frames[j], f"Action {j}   ·   Task reward {int(action['reward'])}")
-        yield from [panel(final_view, f"Final observation   ·   {end_state}")] * 5
+            yield panel(frames[j], f"Action {j}, Task reward {int(action['reward'])}")
+        yield from [panel(final_view, f"Final observation, {end_state}")] * 5
     movie(args.output / "native-rubbish.mp4", sequence(), 5)
     shots = [(frames[0], "Initial scene", "Bin, rubbish and two tomatoes"),
              (frames[grasp], "Gripper closes", f"Action {grasp}"),
-             (frames[hit], "Rubbish reaches bin", f"Action {hit}   ·   Reward 1"),
+             (frames[hit], "Rubbish reaches bin", f"Action {hit}, Reward 1"),
              (final_view, "Final observation", end_state)]
     sheet = Image.new("RGB", (1210, 452), PAPER)
     label(sheet, (16, 10), title, 28, True)

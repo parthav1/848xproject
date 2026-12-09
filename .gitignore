@@ -1,8 +1,15 @@
-# Size constraint
-RLBench
-/runs/avoidance-gpt-v1/
-/runs/frontier-*-task*-state*/
-/runs/frontier_costs.sqlite*
+# Local simulator installations, weights, credentials and job outputs
+RLBench/
+/VoxPoser/
+/external/
+.env.*
+!.env.example
+.envs/
+.venv-*/
+/runs/
+/results/sprint11_1_unit_tests/
+/results/sprint12_unit_tests/
+/results/sprint12_integration_tests/
 
 # Byte-compiled / optimized / DLL files
 __pycache__/
@@ -224,6 +231,3 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
-
-# Placement job logs, private credentials, and transient planner requests
-/runs/placement/

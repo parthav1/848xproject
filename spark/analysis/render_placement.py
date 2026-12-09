@@ -81,7 +81,7 @@ def frame_canvas(trials: list[Trial], clock: int, title: str, fonts: list) -> Im
     draw = ImageDraw.Draw(image)
     draw.rectangle((0, 0, width, 53), fill=DARK)
     draw_text(draw, (12, 6), title, fonts[2], color='white')
-    draw_text(draw, (12, 31), f'Control {clock}   ·   External and wrist camera views', fonts[0], color='#d4e6e9')
+    draw_text(draw, (12, 31), f'Control {clock}, External and wrist camera views', fonts[0], color='#d4e6e9')
     for i, item in enumerate(trials):
         x = i * PANEL_W
         draw_text(draw, (x + 12, 64), item.label, fonts[1])
@@ -148,7 +148,7 @@ def shift_views(trials: list[Trial], path: Path, title: str, fonts: list) -> boo
                 tile = ImageOps.contain(external, (PANEL_W, still), Image.Resampling.LANCZOS)
                 sheet.paste(tile, (x + (PANEL_W - tile.width) // 2, y + (still - tile.height) // 2))
             when = 'Before' if row == 0 else 'After'
-            draw_text(d, (x + 10, y + still + 3), f'{when}  ·  Camera {step}  ·  Shift at {event["sim_step"]}', fonts[0])
+            draw_text(d, (x + 10, y + still + 3), f'{when}, Camera {step}, Shift at {event["sim_step"]}', fonts[0])
     sheet.save(path)
     return True
 
@@ -165,7 +165,7 @@ def render(root: Path, out: Path, arms: dict[str, str], task: int, state: int) -
     fonts = [ImageFont.truetype('DejaVuSans.ttf', 15), ImageFont.truetype('DejaVuSans-Bold.ttf', 17),
              ImageFont.truetype('DejaVuSans-Bold.ttf', 20)]
     instruction = trials[0].instruction.capitalize().rstrip('.')
-    title = f'Goal task {task}   ·   State {state}   ·   {instruction}'
+    title = f'Goal task {task}, State {state}, {instruction}'
     end = max(t.trace_info['final_timestep'] for t in trials)
     video = out / 'comparison.mp4'
     width, height = PANEL_W * len(trials), HEAD_H + VIEW_H + FOOT_H
@@ -223,10 +223,10 @@ def main() -> None:
         destination = f'{phase}-t{task}-s{args.state}'
         meta = render(args.root, media / destination, arms, task, args.state)
         statuses = ', '.join(f"{arms[r['arm']]} {'passes' if r['success'] else 'fails'}" for r in meta['arms'])
-        shift_link = f' · [Bowl shift]({destination}/bowl-shift.png)' if meta['shift_snapshot'] else ''
+        shift_link = f', [Bowl shift]({destination}/bowl-shift.png)' if meta['shift_snapshot'] else ''
         lines.append(f'| {phase.title()} | {task} | {args.state} | {statuses} | '
-                     f'[Video]({destination}/comparison.mp4) · [Last camera views]({destination}/last-sampled-views.png)'
-                     f' · [Scored endpoints]({destination}/scores.json){shift_link} |')
+                     f'[Video]({destination}/comparison.mp4), [Last camera views]({destination}/last-sampled-views.png)'
+                     f', [Scored endpoints]({destination}/scores.json){shift_link} |')
     index = 'static-bowl-examples.md' if args.supplemental_static_bowls else 'README.md'
     (media / index).write_text('\n'.join(lines) + '\n')
 

@@ -4,4 +4,4 @@ These development recordings show the first scheduled state for each listed task
 
 | Condition | Task | State | Native terminal outcomes (left to right) | Record |
 |---|---:|---:|---|---|
-| Moving | 2 | 0 | Frozen target fails, Retarget + cached map passes, Retarget + refreshed map passes | [Video](moving-t2-s0/comparison.mp4) · [Last camera views](moving-t2-s0/last-sampled-views.png) · [Scored endpoints](moving-t2-s0/scores.json) · [Bowl shift](moving-t2-s0/bowl-shift.png) |
+| Moving | 2 | 0 | Frozen target fails, Retarget + cached map passes, Retarget + refreshed map passes | [Video](moving-t2-s0/comparison.mp4), [Last camera views](moving-t2-s0/last-sampled-views.png), [Scored endpoints](moving-t2-s0/scores.json), [Bowl shift](moving-t2-s0/bowl-shift.png) |

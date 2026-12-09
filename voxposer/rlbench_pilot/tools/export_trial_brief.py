@@ -26,11 +26,11 @@ def main():
     def txt(x, y, s, size, weight="normal", color="#172c3a"):
         fig.text(x, y, s, va="top", ha="left", fontsize=size, weight=weight, color=color)
     txt(.065,.957,"VoxPoser in clutter and after a stop",22,"bold")
-    txt(.065,.912,"Panda manipulation in RLBench   ·   December 2026",11,color="#465d66")
+    txt(.065,.912,"Panda manipulation in RLBench, December 2026",11,color="#465d66")
     txt(.065,.864,"A successful button press can still involve an arm collision.",14,"bold")
     for i, (filename, caption) in enumerate([
         ("trial-0/clutter-initial.png", "Uncluttered PushButton scene"),
-        ("trial-4/clutter-contact.png", "Four obstacles · first contact on link 5"),
+        ("trial-4/clutter-contact.png", "Four obstacles, first contact on link 5"),
     ]):
         ax = fig.add_axes([.065 + .455*i, .63, .415, .201])
         ax.imshow(Image.open(args.clutter_run / filename))
@@ -39,7 +39,7 @@ def main():
     txt(.065,.586,"Full task in four-obstacle layouts",14,"bold")
     txt(.065,.557,"Same recorded Qwen program and five matched layouts per condition.",10)
     labels = {"original":"Original VoxPoser", "off-the-shelf":"Collision-aware PyRep",
-              "shift-resume":"Moved button · resume", "shift-refresh":"Moved button · refresh"}
+              "shift-resume":"Moved button, resume", "shift-refresh":"Moved button, refresh"}
     entries = [r for r in table if r["count"] == 4]
     ax = fig.add_axes([.065,.353,.87,.174])
     ax.axis("off")

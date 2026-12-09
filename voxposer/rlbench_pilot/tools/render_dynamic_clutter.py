@@ -49,19 +49,19 @@ def render(root: Path, seed: int, output: Path) -> None:
         canvas = Image.new("RGB", (1204, 814), PAPER)
         label(canvas, (14, 10), "RLBench  /  Push Button with static clutter", 28, True)
         if mode == "camera":
-            legend = "Whole-arm camera   ·   First obstacle contact when present, otherwise terminal state"
+            legend = "Whole-arm camera, First obstacle contact when present, otherwise terminal state"
         elif mode == "initial":
-            legend = "Whole-arm camera   ·   Initial obstacle layouts"
+            legend = "Whole-arm camera, Initial obstacle layouts"
         else:
-            legend = "Front camera   ·   Synchronized by logged action index"
-        label(canvas, (14, 52), f"Seed {seed}   ·   Frozen Qwen2.5-Coder-14B program   ·   {legend}", 16, color=MUTED)
+            legend = "Front camera, Synchronized by logged action index"
+        label(canvas, (14, 52), f"Seed {seed}, Frozen Qwen2.5-Coder-14B program, {legend}", 16, color=MUTED)
         for t in trials:
             row = t["row"]
             measured = row["clutter"]
             x = 14 + 400 * (t["count"] // 2)
             y = 94 + 358 * int(t["planner"])
             policy = "PyRep planner" if t["planner"] else "Original planner"
-            label(canvas, (x, y), f"{t['count']} obstacles   ·   {policy}", 18, True)
+            label(canvas, (x, y), f"{t['count']} obstacles, {policy}", 18, True)
             if mode == "camera":
                 img = t.get("contact", t["final"])
                 tick = measured["first_contact_tick"]
@@ -78,9 +78,9 @@ def render(root: Path, seed: int, output: Path) -> None:
                 state = "success" if row.get("final_success") else "failure"
                 arm = "Arm contact" if measured["arm_contact"] else "Arm clear"
                 grip = "Gripper contact" if measured["gripper_contact"] else "Gripper clear"
-                caption = f"Final {state}   ·   {arm}   ·   {grip}"
+                caption = f"Final {state}, {arm}, {grip}"
                 if row["status"] != "completed":
-                    caption = f"Trial {row['status']}   ·   {arm}   ·   {grip}"
+                    caption = f"Trial {row['status']}, {arm}, {grip}"
                 label(canvas, (x, y+311), caption, 14, color=MUTED)
         return canvas
     page("camera").save(output / "static-clutter.png")

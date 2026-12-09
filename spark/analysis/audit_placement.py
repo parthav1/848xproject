@@ -240,14 +240,14 @@ def write_report(root, report, episodes, offset, n, shift_cm):
              f"All {len(episodes):,} assignments produced a simulator terminal record. "
              f"Each arm used its assigned task IDs and official states {offset}–{offset+n-1}. "
              "Every episode's starting state matched the corresponding LIBERO-PRO dataset array byte for byte. "
-             "[Protocol](PROTOCOL.md) · [Reset hashes](official-resets.json) · [Episode table](audit/episodes.csv)",
+             "[Protocol](PROTOCOL.md), [Reset hashes](official-resets.json), [Episode table](audit/episodes.csv)",
              '', '## Static placement', '',
              f"Fresh Strict SPARK scored **{cell(BASELINE[0], tasks)}** and the fresh push-servo plus "
              f"IoU-deduplication baseline scored **{cell(BASELINE[1], tasks)}**. The published counts for "
              "the same benchmark were 116/250 and 141/250. [Historical per-task scores](../heldout_per_task.csv)",
              '', '| Task | Strict SPARK | Push servo + dedupe | Geometry | Geometry + controlled descent |',
              '|---|---:|---:|---:|---:|']
-    descriptions = {2: 't2 · Bottle in bowl', 6: 't6 · Bottle in bowl', 9: 't9 · Cheese on rack'}
+    descriptions = {2: 't2. Bottle in bowl', 6: 't6. Bottle in bowl', 9: 't9. Cheese on rack'}
     for t in NARROW:
         lines.append(f"| {descriptions[t]} | " + ' | '.join(cell(arm, str(t)) for arm in groups) + ' |')
     narrow = ','.join(map(str, NARROW))
@@ -265,7 +265,7 @@ def write_report(root, report, episodes, offset, n, shift_cm):
               f"the baseline succeeded {geometry_pair['same_plan_first_success']} times and alignment "
               f"succeeded {geometry_pair['same_plan_second_success']} times. Adding controlled descent gained "
               f"{descent_pair['gains']} and lost {descent_pair['losses']} relative to alignment alone. "
-              '[Paired outcomes](audit/paired.csv) · [Static bowl recordings selected after scoring](media/static-bowl-examples.md)',
+              '[Paired outcomes](audit/paired.csv), [Static bowl recordings selected after scoring](media/static-bowl-examples.md)',
               '', f"For comparison with the historical 250-trial number, combining the **{geometry_pair['second_success']}/{len(NARROW)*n}** "
               f"measured geometry successes with the **{other}/{(10-len(NARROW))*n}** measured baseline successes "
               f"on the other seven tasks gives **{composite}/{10*n}**. This is a composite across runs. "
@@ -331,7 +331,7 @@ def write_report(root, report, episodes, offset, n, shift_cm):
         lines += ['', f"**Execution errors needing review:** {len(errors)} episodes. The native runner counted "
                   "them in the denominator. See the runner_error column before interpreting success differences."]
     lines += ['', 'All language model requests used the pinned local Qwen server. OpenAI API spend was **$0**. '
-              '[Presentation figure (PDF)](media/terminal-success.pdf) · [Preselected recordings](media/README.md)']
+              '[Presentation figure (PDF)](media/terminal-success.pdf), [Preselected recordings](media/README.md)']
     (root / 'README.md').write_text('\n'.join(lines) + '\n')
 
 
