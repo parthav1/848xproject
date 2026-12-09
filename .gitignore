@@ -221,3 +221,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Per-job private TLS credentials and local model request data
+/runs/placement/shared-*/
