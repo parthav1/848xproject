@@ -201,6 +201,8 @@ def main() -> None:
     parser.add_argument('root', type=Path)
     parser.add_argument('--state', type=int, default=25)
     parser.add_argument('--tasks', type=int, nargs='+', choices=(2, 6, 9), default=[2, 6, 9])
+    parser.add_argument('--supplemental-static-bowls', action='store_true',
+                        help='Render both retrospective static bowl examples into a separate index.')
     args = parser.parse_args()
     media = args.root / 'media'
     lines = ['# Scored placement recordings', '', 'These recordings show the first scheduled state for '
@@ -209,8 +211,15 @@ def main() -> None:
              'sampled image after their own episode ends.', '',
              '| Condition | Task | State | Native terminal outcomes (left to right) | Record |',
              '|---|---:|---:|---|---|']
-    for task in args.tasks:
-        phase, arms = ('static', STATIC) if task == 9 else ('moving', MOVING)
+    if args.supplemental_static_bowls:
+        lines[0] = '# Supplemental static bowl recordings'
+        lines[2] = ('These two comparisons were selected after scoring to illustrate the static bowl result. '
+                    'They show the first official state of both bowl task IDs, using RGB directly from '
+                    'the originally scored episodes. The preselected static rack example appears in '
+                    'the [main recording index](README.md).')
+    tasks = (2, 6) if args.supplemental_static_bowls else args.tasks
+    for task in tasks:
+        phase, arms = ('static', STATIC) if task == 9 or args.supplemental_static_bowls else ('moving', MOVING)
         destination = f'{phase}-t{task}-s{args.state}'
         meta = render(args.root, media / destination, arms, task, args.state)
         statuses = ', '.join(f"{arms[r['arm']]} {'passes' if r['success'] else 'fails'}" for r in meta['arms'])
@@ -218,7 +227,8 @@ def main() -> None:
         lines.append(f'| {phase.title()} | {task} | {args.state} | {statuses} | '
                      f'[Video]({destination}/comparison.mp4) · [Last camera views]({destination}/last-sampled-views.png)'
                      f' · [Scored endpoints]({destination}/scores.json){shift_link} |')
-    (media / 'README.md').write_text('\n'.join(lines) + '\n')
+    index = 'static-bowl-examples.md' if args.supplemental_static_bowls else 'README.md'
+    (media / index).write_text('\n'.join(lines) + '\n')
 
 
 if __name__ == '__main__':
