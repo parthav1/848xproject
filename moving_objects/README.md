@@ -43,7 +43,7 @@ Simulation results for moving objects. L: constant velocity. ONE: our model with
 |---|---|
 | `algorithm_loop.svg` | The loop MANY runs every 0.35 s |
 | `fig_algo_futures.png` | Futures of the plate at three moments, belt corner |
-| `fig_algo_timeline.png` | When ONE and OURS push, belt corner |
+| `fig_algo_timeline.png` | When ONE and MANY push, belt corner |
 | `fig_place.png` | 2 s predictions before the belt corner, per method |
 | `fig_contact.png` | Milk hits the plate: prediction error |
 | `fig_bounce.png` | Fast ball to a block: predictions |
