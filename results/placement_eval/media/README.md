@@ -1,5 +1,7 @@
 # Scored placement recordings
 
+On task 2, state 25, the bowl moved 6 cm midway through transport. The robot missed when it kept the old target and placed the bottle successfully when it retargeted using the camera alone. [Frozen target vs. retarget only (GIF)](../../media/slides/moving-bowl-retargeting.gif)
+
 These recordings show the first scheduled state for each listed task. The two camera images in each panel come directly from the scored simulator run. Panels share the simulator clock and hold their latest sampled image after their own episode ends.
 
 | Condition | Task | State | Native terminal outcomes (left to right) | Record |

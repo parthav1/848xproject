@@ -1,6 +1,6 @@
 # Two matched LIBERO-PRO Goal episodes
 
-The camera-guided controller placed the wine bottle upright in the bowl on task 2. The historical SPARK planner left the bottle outside the bowl and failed the terminal check. On task 4, both methods placed the plate on top of the drawer.
+The camera-guided controller placed the wine bottle upright in the bowl on task 2. The historical SPARK planner left the bottle outside the bowl and failed the terminal check. On task 4, both methods placed the plate on top of the drawer. [Bottle placement with grounding + push vs. the visual skill (GIF)](../../media/slides/libero-goal-visual-skill.gif)
 
 | Official task, initial state 25 | Historical SPARK + local Qwen | SPARK + camera-guided skill | Recordings |
 |---|---|---|---|
