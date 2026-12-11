@@ -50,3 +50,33 @@ The videos show SPARK at top left, L at top right, ONE at bottom left and MANY a
 | [fig_fan_block.png](figures/fig_fan_block.png) | 100 futures of the fast ball |
 | [fig_fan_fork.png](figures/fig_fan_fork.png) | Futures at the fork |
 | [fig_toss_timeline.png](figures/fig_toss_timeline.png) | Timeline of a tossed ball |
+
+## Results over 560 runs (Q2) and the limits (Q3)
+
+28 dynamic scenes x 20 initial states (300-319) per method. The three scenes of the "unexplained change" group (8, 13, 32) are left out of the totals. Reproduce from the saved results with `python3 moving_objects/scripts/count.py`.
+
+| Hand speed | L | ONE | MANY |
+|---|---|---|---|
+| 0.50 m/s (fast) | 360 | 496 | 466 |
+| 0.26 m/s (original) | 352 | 444 | 438 |
+
+Q3 examples, fast hand, successes out of 20 (L / ONE / MANY): misleading lead (32) 20 / 0 / 14, speed-up (22) 3 / 20 / 7, ball to a block at 0.3 m/s 0 / 12 / 12, ramp 0 / 8 / 8.
+
+## Code
+
+The method is called `OURS` in the code and result files; the slides call it MANY.
+
+| Path | Content |
+|---|---|
+| [spark/src/spark_bench/dyn5/world.py](../spark/src/spark_bench/dyn5/world.py) | ONE and MANY: 300 futures with their own contact, gravity and object-ahead parameters, weighted by each image; ONE keeps one nominal future (`many=False`) |
+| [spark/src/spark_bench/dyn5/run.py](../spark/src/spark_bench/dyn5/run.py) | One episode per (method, scene, state); camera every 0.35 s, 0.35 s late; `ARM` = faster hand, `FAN=1` = save the futures |
+| [spark/src/spark_bench/dynfield](../spark/src/spark_bench/dynfield), [dyn2](../spark/src/spark_bench/dyn2), [dyn3](../spark/src/spark_bench/dyn3) | Table, belt and ball scenes; the shared skill engine and L (constant velocity); stock SPARK (`spark_s0.py`); SAM3 on images (`sam3_image.py`) |
+| [results/](results) | `results.json` of the four final runs (fast / slow hand x L,ONE / OURS,OURS2; OURS2 was not used in the slides) |
+| [scripts/run_final.sh](scripts/run_final.sh) | The final runs (Slurm) |
+| [scripts/run_spark.sh](scripts/run_spark.sh), [spark_cases.py](scripts/spark_cases.py) | Stock SPARK on the video cases |
+| [scripts/render_videos.sh](scripts/render_videos.sh), [render_all.py](scripts/render_all.py) | The 2x2 videos in [videos/](videos) |
+| [scripts/count.py](scripts/count.py) | The Q2 and Q3 numbers above |
+| [scripts/run_fan.sh](scripts/run_fan.sh), [export_fan.py](scripts/export_fan.py), [fig_method.py](scripts/fig_method.py) | The method figure [slides/method.png](slides/method.png), from [data/belt_corner_fan.npz](data/belt_corner_fan.npz) (belt corner at 7.7 s; every third of the 300 futures is drawn) |
+| [scripts/make_gifs.py](scripts/make_gifs.py) | The slide GIFs in [slides/](slides), cut from the videos |
+
+Set up the runtime as in [spark/REPRODUCE.md](../spark/REPRODUCE.md), export `SPARK_CHECKOUT`, then run the scripts from the repository root, e.g. `sbatch moving_objects/scripts/run_final.sh fast L,ONE`. The runs write to `runs/`, which is not checked in.

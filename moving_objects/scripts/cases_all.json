@@ -1,0 +1,302 @@
+[
+ {
+  "scene": 1,
+  "init": 300,
+  "kind": "table",
+  "ok": {
+   "L": true,
+   "ONE": true,
+   "OURS": true
+  }
+ },
+ {
+  "scene": 2,
+  "init": 300,
+  "kind": "table",
+  "ok": {
+   "L": true,
+   "ONE": true,
+   "OURS": true
+  }
+ },
+ {
+  "scene": 3,
+  "init": 300,
+  "kind": "table",
+  "ok": {
+   "L": true,
+   "ONE": true,
+   "OURS": true
+  }
+ },
+ {
+  "scene": 4,
+  "init": 300,
+  "kind": "table",
+  "ok": {
+   "L": true,
+   "ONE": true,
+   "OURS": true
+  }
+ },
+ {
+  "scene": 7,
+  "init": 300,
+  "kind": "table",
+  "ok": {
+   "L": true,
+   "ONE": true,
+   "OURS": true
+  }
+ },
+ {
+  "scene": 15,
+  "init": 300,
+  "kind": "table",
+  "ok": {
+   "L": true,
+   "ONE": true,
+   "OURS": true
+  }
+ },
+ {
+  "scene": 16,
+  "init": 300,
+  "kind": "table",
+  "ok": {
+   "L": true,
+   "ONE": true,
+   "OURS": true
+  }
+ },
+ {
+  "scene": 17,
+  "init": 300,
+  "kind": "table",
+  "ok": {
+   "L": true,
+   "ONE": true,
+   "OURS": true
+  }
+ },
+ {
+  "scene": 21,
+  "init": 300,
+  "kind": "lane",
+  "ok": {
+   "L": false,
+   "ONE": true,
+   "OURS": true
+  }
+ },
+ {
+  "scene": 22,
+  "init": 300,
+  "kind": "lane",
+  "ok": {
+   "L": false,
+   "ONE": true,
+   "OURS": false
+  }
+ },
+ {
+  "scene": 23,
+  "init": 300,
+  "kind": "lane",
+  "ok": {
+   "L": false,
+   "ONE": true,
+   "OURS": true
+  }
+ },
+ {
+  "scene": 24,
+  "init": 300,
+  "kind": "lane",
+  "ok": {
+   "L": false,
+   "ONE": true,
+   "OURS": true
+  }
+ },
+ {
+  "scene": 25,
+  "init": 301,
+  "kind": "lane",
+  "ok": {
+   "L": true,
+   "ONE": true,
+   "OURS": true
+  }
+ },
+ {
+  "scene": 26,
+  "init": 301,
+  "kind": "lane",
+  "ok": {
+   "L": true,
+   "ONE": true,
+   "OURS": true
+  }
+ },
+ {
+  "scene": 8,
+  "init": 300,
+  "kind": "table",
+  "ok": {
+   "L": true,
+   "ONE": true,
+   "OURS": true
+  }
+ },
+ {
+  "scene": 32,
+  "init": 300,
+  "kind": "lane",
+  "ok": {
+   "L": true,
+   "ONE": false,
+   "OURS": true
+  }
+ },
+ {
+  "scene": 18,
+  "init": 301,
+  "kind": "table",
+  "ok": {
+   "L": true,
+   "ONE": true,
+   "OURS": true
+  }
+ },
+ {
+  "scene": 19,
+  "init": 301,
+  "kind": "table",
+  "ok": {
+   "L": false,
+   "ONE": true,
+   "OURS": true
+  }
+ },
+ {
+  "scene": 20,
+  "init": 300,
+  "kind": "table",
+  "ok": {
+   "L": true,
+   "ONE": true,
+   "OURS": true
+  }
+ },
+ {
+  "scene": "toss",
+  "init": 300,
+  "kind": "ball",
+  "ok": {
+   "L": false,
+   "ONE": true,
+   "OURS": true
+  }
+ },
+ {
+  "scene": "ramp",
+  "init": 300,
+  "kind": "ball",
+  "ok": {
+   "L": false,
+   "ONE": false,
+   "OURS": false
+  }
+ },
+ {
+  "scene": "toss_block",
+  "init": 302,
+  "kind": "ball",
+  "ok": {
+   "L": true,
+   "ONE": true,
+   "OURS": true
+  }
+ },
+ {
+  "scene": "ramp_cushion",
+  "init": 300,
+  "kind": "ball",
+  "ok": {
+   "L": true,
+   "ONE": true,
+   "OURS": true
+  }
+ },
+ {
+  "scene": "open_.2",
+  "init": 300,
+  "kind": "ball",
+  "ok": {
+   "L": true,
+   "ONE": true,
+   "OURS": true
+  }
+ },
+ {
+  "scene": "block_.1",
+  "init": 300,
+  "kind": "ball",
+  "ok": {
+   "L": true,
+   "ONE": true,
+   "OURS": true
+  }
+ },
+ {
+  "scene": "block_.2",
+  "init": 300,
+  "kind": "ball",
+  "ok": {
+   "L": true,
+   "ONE": true,
+   "OURS": true
+  }
+ },
+ {
+  "scene": "block_.3",
+  "init": 300,
+  "kind": "ball",
+  "ok": {
+   "L": false,
+   "ONE": true,
+   "OURS": true
+  }
+ },
+ {
+  "scene": "block_.4",
+  "init": 301,
+  "kind": "ball",
+  "ok": {
+   "L": false,
+   "ONE": false,
+   "OURS": false
+  }
+ },
+ {
+  "scene": "cushion_.2",
+  "init": 300,
+  "kind": "ball",
+  "ok": {
+   "L": true,
+   "ONE": true,
+   "OURS": true
+  }
+ },
+ {
+  "scene": "cushion_.4",
+  "init": 301,
+  "kind": "ball",
+  "ok": {
+   "L": true,
+   "ONE": true,
+   "OURS": true
+  }
+ }
+]

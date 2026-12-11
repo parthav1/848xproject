@@ -1,0 +1,8 @@
+# Source before any moving-objects command, from the repository root, after building the SPARK runtime (spark/REPRODUCE.md).
+source "$SPARK_CHECKOUT/.venv/bin/activate"
+export PYTHONPATH="$SPARK_CHECKOUT/src:$SPARK_CHECKOUT/third_party/LIBERO"
+export LIBERO_CONFIG_PATH="$SPARK_CHECKOUT/.libero"
+export SAM3_CKPT_REVISION=3c879f39826c281e95690f02c7821c4de09afae7
+export PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+export SPARK_IGNORE_DONE=1 SPARK_FAST_CLOSE=0 SPARK_NO_ORACLE=1 SPARK_MOTION_FIX=1 SPARK_FOLLOW_RETARGET=1   # flags of the stock-SPARK baseline
+export MUJOCO_GL=egl PYOPENGL_PLATFORM=egl
